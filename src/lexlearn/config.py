@@ -361,8 +361,9 @@ class CheckpointConfig(_Section):
     acquisition point is known only to within it: rounding variance is about `spacing ** 2 / 12`.
     The pilot checks that this is under 5% of the run-adjusted seed variance
     (`sigma_word ** 2`) on the grid the full array will train on, and that thinning the grid
-    by two leaves acquisition points unchanged beyond rounding. The pilot rerun is scored on
-    this grid itself, so the row to hold under 5% is the scored grid's.
+    by two moves acquisition points by a mean square (`thinning_rms ** 2`) under 5% of it too.
+    The pilot rerun is scored on this grid itself, so the rounding row that counts is the
+    scored grid's, `rounding_share`.
 
     `keep_weights` says which scored checkpoints keep their weights on disk: `all`, `final`
     (the last one only), `none`, or a number `N` of checkpoints a doubling: the checkpoints of

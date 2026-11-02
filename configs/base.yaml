@@ -120,9 +120,8 @@ schedule:
 # selects the run's dropout masks. Changing either so that a run sits in another stack makes
 # every such run another run, to be trained again. Settle both before the first run trains.
 #
-# 24 is the pilot run again on these eight learners, sized to name the first component only,
-# so the method can be tried and fixed before more seeds train. Its runs are the full
-# array's first 24 seeds: more stacks of 12 leave every one of them as it is.
+# 24, by the owner's ruling: the pilot run again on these eight learners is the full array
+# (outline, Stage 3). Should S grow, more stacks of 12 leave every one of its runs as it is.
 design:
   seeds: 24
   stacks: 2             # 12 replicates to a stack

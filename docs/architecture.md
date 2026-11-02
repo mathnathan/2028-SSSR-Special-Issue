@@ -40,8 +40,8 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 5a Structure | `structure` | `structure.py` | `acquisition`, `runs` | `spectrum`, `loadings`, `denoised` |
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
 
-Run them in that order. The pilot is this pipeline on `configs/base.yaml` alone; its 24 seeds
-are the full array's first 24:
+Run them in that order. The pilot is this pipeline on `configs/base.yaml` alone, and at 24
+seeds its runs are the full array:
 
 ```bash
 C="--config configs/base.yaml"
@@ -208,11 +208,11 @@ is a placeholder until a pilot or a probe settles it.
 | How a run ends: at the first checkpoint at or past the plan's length at which every core word has been read right at one checkpoint or more. Past the plan a run trains on, at the floor rate, only while a core word has never been read right. No stability window, and holdout accuracy gates nothing | `acquisition.has_ended`, `schedule.plan_examples` | Fixed by the outline: the plan is 2^24 examples |
 | The cap on training past the plan, so a broken run cannot train for ever. A run that reaches it with a core word unread is recorded as capped, and is trained again when the cap is raised | `extension.max_examples` | Fixed here: 2^25, one doubling past the plan. The rehearsal's slowest run read its last core word at 2^23.75 |
 | A run whose training fails: its loss, or one of its weights, stops being a finite number. It is closed at that checkpoint as `diverged`, kept, and refused by the analysis. No cap trains it again and no seed is put in its place: the learning schedule is retuned for every learner and every run trained again | `train.train_stack`, the `status` column of `runs`, `variance.load_array` | Fixed by the owner's ruling. A loss that is not finite is written to `run.json` as null |
-| Checkpoint grid: log-spaced, `per_doubling` per doubling | `acquisition.checkpoint_steps`, `checkpoints.*` | 128 a doubling, fixed by the owner's ruling: the sparsest grid whose own noise a dense-checkpoint test put under 5% of `sigma_word ** 2` |
+| Checkpoint grid: log-spaced, `per_doubling` per doubling | `acquisition.checkpoint_steps`, `checkpoints.*` | 128 a doubling, fixed by the owner's ruling: the sparsest grid whose own noise a dense-checkpoint test put under 5% of `sigma_word ** 2`, confirmed by the pilot rerun (outline, Stage 2) |
 | Learner configurations | `learners:` in the config | Fixed by the owner's ruling. Encoder depth 2 or 4 by decoder depth 2 or 4, each at both levels of exposure. Width, heads, the mixing layer and the bottleneck `d_embedding` (4) are the same for all eight |
 | How many configurations | `learners:` | Fixed by the owner's ruling: eight. The number of configurations, not of seeds, sets what the learner side of naming can find (`naming.shuffle_test`) |
 | The learning schedule: the batch size, the weight decay, a learning rate that climbs in a straight line to a peak, falls along half a cosine to a floor and stays there, and the plan's length. The rate is a function of examples seen. One for every learner. Not a learner option | `schedule.*`, `train.rate` | Fixed by the outline (Stage 0): 32 words to an update, no warm-up, no weight decay, a rate that falls from 0.0005 to 0.0001 over 2^23 examples and holds there to 2^24 |
-| Core and holdout words | `words.build_words`, `words.*` | **Open**: a seeded sample of the d-ELP words, with feature correlations reported |
+| Core and holdout words | `words.build_words`, `words.*` | Fixed by the owner's ruling: a seeded draw of 500 holdout words, the other 6,309 candidates the core; `words` reports the feature correlations |
 | Background words: one list, ranked by how many children's books for ages 7 to 9 a word is in. A learner with `background_words: N` trains on the core and the first `N` | `words.background_list`, `words.background_source` | Fixed here. Nine screens, each stated with its reason in the docstring. None asks how a word is spelled |
 | How often a word is shown: `copies` times per pass, `round(log2(f + 2))` of its frequency per million `f`. A count, never a draw. Not a learner option | `words.copies`, the `copies` column of `words`, `train.training_copies` | Fixed by the outline |
 | Which learners read how much | `background_words` on each learner | Fixed by the owner's ruling: every depth reads none of the background list and all 4,174 of it. A name ending in `b4174` has read it |

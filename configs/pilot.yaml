@@ -5,11 +5,11 @@
 # Its runs are in runs/_pilot_2026-10-14/, their weights in _pilot_2026-10-14/ on the weights
 # drive and its tables in runs/_pilot_2026-10-14/derived/. Point LEXLEARN_RUNS_DIR and
 # LEXLEARN_WEIGHTS_DIR at the two folders to read them; the verbs write to data/derived, so
-# copy those tables aside first. The pilot is run again on base.yaml itself: the study's eight
-# learners on the study's grid, whose runs are the full array's first 24 seeds.
+# copy those tables aside first. The pilot was run again on base.yaml itself: the study's eight
+# learners on the study's grid at 24 seeds, and those runs are the full array.
 #
-# A handful of learner configurations, the full core, 20 to 30 seeds per cell (outline,
-# handoff). Its three jobs, in order of importance, all answered by `lexlearn pilot`:
+# Six learner configurations, the full core, 24 seeds per cell (outline, Stage 3). Its three
+# jobs, in order of importance, all answered by `lexlearn pilot`:
 #
 #   1. sigma. Two numbers, and only one sets the seed budget.
 #      `sigma_word` is the sigma of the seed budget: the word-level noise within a run, with
@@ -20,8 +20,8 @@
 #   2. Are the seeds exchangeable? The one thing seeds share is their stack, so: does a
 #      learner's stack split hold more energy than its random seed splits do?
 #   3. Is the checkpoint grid fine enough? Rounding variance under 5% of `sigma_word`
-#      squared on the grid the full array will train on, and acquisition points unchanged beyond
-#      rounding when the grid is thinned by two.
+#      squared on the grid the full array will train on, and, when the grid is thinned by two,
+#      a move of acquisition points whose mean square is under 5% of it as well.
 #
 # These runs are scored at 16 checkpoints a doubling, and job 3 thins them to 8. Neither is
 # the full array's grid, base.yaml's 128, so their rounding rows size nothing for it. The

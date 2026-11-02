@@ -103,5 +103,7 @@ Find out why.
 - **Thresholded checkpoints.** An acquisition point is known to within the checkpoint spacing. The
   pilot confirms rounding variance is under 5% of `sigma_word ** 2` on the grid the full array
   will train on. The pilot is scored on that grid, so that row is `rounding_share`;
-  `rounding_share_thinned` is the grid half as dense.
+  `rounding_share_thinned` is the grid half as dense. Halving the grid must also move
+  acquisition points by a mean square, `thinning_rms ** 2`, under 5% of `sigma_word ** 2`.
+  Words waver, so `thinning_ratio` sits well above 1, and it is not the bar.
 - **Words: "acquisition point", and no other name for it. Never "onset".**

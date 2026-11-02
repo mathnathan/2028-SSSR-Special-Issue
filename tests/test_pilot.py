@@ -676,6 +676,7 @@ def test_report_puts_each_statistic_where_it_belongs(pilot) -> None:
         "thinning_max",
         "thinning_expected_rms",
         "thinning_ratio",
+        "thinning_share",
     }
     budget = {"n_learners", "n_words", "n_seeds", "d_star"}
     budget |= {f"seeds_to_{goal}_{size}" for goal in ("detect", "name") for size in sizes}
@@ -878,7 +879,8 @@ def test_report_resolution_by_hand(pilot) -> None:
     """Oracle: hand computation. At 16 checkpoints per doubling the spacing is 1/16 and the
     rounding variance `(1/16) ** 2 / 12`. Its share is that over `sigma_word ** 2` on the
     log2 scale. The thinned grid has 8 per doubling, so a clean flip moves by `(1/8) / 4`,
-    and the inputs were built to move by exactly that.
+    and the inputs were built to move by exactly that. Every point moves by `1/32`, so the
+    move's share is `(1/32) ** 2` over `sigma_word ** 2`.
 
     The thinned grid's share swaps one rounding for the other. `sigma_word ** 2` holds the
     scored grid's rounding variance, so that comes out and `(1/8) ** 2 / 12` goes in, and the
@@ -896,6 +898,9 @@ def test_report_resolution_by_hand(pilot) -> None:
     assert _value(frame, "log2", POOLED, "thinning_expected_rms") == pytest.approx(1 / 32)
     assert _value(frame, "log2", POOLED, "thinning_ratio") == pytest.approx(1.0, rel=1e-9)
     assert _value(frame, "log2", POOLED, "thinning_max") == pytest.approx(1 / 32, rel=1e-9)
+    assert _value(frame, "log2", POOLED, "thinning_share") == pytest.approx(
+        (1 / 32) ** 2 / sigma_word(values) ** 2, rel=1e-9
+    )
 
 
 def test_the_thinned_share_is_the_share_the_coarse_grid_itself_reports() -> None:

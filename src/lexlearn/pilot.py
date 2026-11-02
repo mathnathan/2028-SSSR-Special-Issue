@@ -21,8 +21,9 @@ budget.
    pilot is where a mark would first show.
 3. **Checkpoint resolution.** An acquisition point is known only to within the checkpoint spacing.
    The rounding variance must be under 5% of `sigma_word ** 2` on the grid the full array
-   will train on, and :func:`thinning_check` confirms that a grid half as dense reports the
-   same acquisition points up to that rounding.
+   will train on. :func:`thinning_check` measures how far acquisition points move on a grid
+   half as dense, and the mean square of that move, `thinning_rms ** 2`, must be under 5% of
+   `sigma_word ** 2` as well.
 
 One trap gives a number and no error. **The 5% bar belongs to one grid, and a pilot can be
 scored on another.** The rounding share of a scored grid is about a quarter of the share of
@@ -86,6 +87,8 @@ __all__ = [
 #: ``rounding_share``          that over `sigma_word ** 2`: the share on the scored grid
 #: ``rounding_share_thinned``  the same share on the thinned grid, half as dense
 #: ``thinning_rms`` ...        how far acquisition points move from the scored grid to the thinned
+#: ``thinning_share``          `thinning_rms ** 2` over `sigma_word ** 2`: the outline holds it
+#:                             under 5%
 #: ``d_star``                  detection threshold at the pilot's `S`, from `sigma_word`
 #: ``seeds_to_detect_<d>``     seeds that bring `d*` down to `d` times `sigma_word`
 #: ``seeds_to_name_<d>``       seeds that put such a component at 2.5 times `d*`
@@ -102,7 +105,7 @@ __all__ = [
 #: **Which grid a resolution row describes.** The scored grid is the one the runs were scored
 #: on, `checkpoints.per_doubling` to a doubling. The thinned grid is every second checkpoint
 #: of it. `rounding_variance` and `rounding_share` describe the scored grid,
-#: `rounding_share_thinned` the thinned grid, and the four `thinning_*` rows the move from one
+#: `rounding_share_thinned` the thinned grid, and the five `thinning_*` rows the move from one
 #: to the other. **The 5% bar applies to the grid the full array will train on.** Runs scored
 #: on base.yaml's own grid, as the pilot rerun's are, hold `rounding_share` under 0.05. Runs
 #: scored twice as densely as the full array would hold `rounding_share_thinned`:
@@ -167,6 +170,7 @@ STATISTICS: Final[tuple[str, ...]] = (
     "thinning_max",
     "thinning_expected_rms",
     "thinning_ratio",
+    "thinning_share",
     "d_star",
     "seeds_to_detect_<d>",
     "seeds_to_name_<d>",
@@ -289,10 +293,11 @@ def thinning_check(
       flip moves by exactly a quarter of the coarse spacing, up or down.
     * ``thinning_ratio``: `thinning_rms / thinning_expected_rms`.
 
-    A ratio near 1 is the outline's "unchanged beyond rounding". A ratio well above 1 means
-    words flip more than once between coarse checkpoints, so the coarse grid is too coarse
-    to place them. The ratio can sit a little under 1: a word already right at the first
-    checkpoint does not move at all.
+    A ratio near 1 means the coarser grid only rounds. A ratio well above 1 means words flip
+    more than once between coarse checkpoints, as wavering words do. The ratio can sit a
+    little under 1: a word already right at the first checkpoint does not move at all. The
+    ratio is not the outline's bar. The bar is on the size of the move: `thinning_rms ** 2`
+    under 5% of `sigma_word ** 2`.
 
     `LexlearnError` when the two tables do not hold the same runs and words.
     """
@@ -345,7 +350,8 @@ def report(
       `stack_energy_ratio` and `stack_split_p`.
     * **Pooled, `log2` only:** the rounding variance and its share of `sigma_word ** 2` on
       the grid the runs were scored on, `rounding_share_thinned` for the grid that thinning
-      leaves, and the four numbers of :func:`thinning_check`. The grid is even on that scale
+      leaves, the four numbers of :func:`thinning_check`, and `thinning_share`, the mean
+      square of the move over `sigma_word ** 2`. The grid is even on that scale
       alone.
     * **Pooled:** `d_star` at the pilot's `S`, and for each size `d` in
       `cfg.analysis.detectable` the seeds to detect and to name it.
@@ -451,6 +457,8 @@ def report(
             # same runs would hold the coarse rounding in its place.
             pooled["rounding_share_thinned"] = coarse / (squares["ms_error"] - fine + coarse)
             pooled.update(thinning_check(acquisition, thinned, cfg.checkpoints.per_doubling / 2))
+            # The outline's bar on the move: its mean square under 5% of `sigma_word ** 2`.
+            pooled["thinning_share"] = pooled["thinning_rms"] ** 2 / squares["ms_error"]
         pooled["d_star"] = detection_threshold(sigma, n_seeds, n_learners, n_words)
         for label, size in {f"{d:g}": d for d in cfg.analysis.detectable}.items():
             pooled[f"seeds_to_detect_{label}"] = float(
