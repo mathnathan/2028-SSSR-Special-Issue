@@ -1,0 +1,81 @@
+# What is and is not committed is a decision here, not housekeeping. External
+# data never is; derived tables are not yet. Read each block before adding to it.
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+.Python
+/dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+.python-version.local
+
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Secrets and local overrides ----------------------------------------------
+.env
+.env.*
+!.env.example
+
+# Project .claude/settings.json IS committed; the .local.json overlay is personal.
+.claude/settings.local.json
+
+# --- probes/ : the scratch floor -----------------------------------------------
+# Throwaway measurement, written freely and deleted freely. Only the README is
+# committed. If something here became worth keeping, it belongs in src/lexlearn/
+# with a test, not in the index.
+probes/*
+!probes/README.md
+
+# --- External data ----------------------------------------------------------------
+# NOTHING here is committed except the text describing it. At least one source
+# forbids redistribution. MANIFEST.toml records the sha256 of what you should have.
+data/external/*
+!data/external/README.md
+!data/external/MANIFEST.toml
+!data/external/public/
+!data/external/restricted/
+data/external/public/*
+!data/external/public/.gitkeep
+data/external/restricted/*
+!data/external/restricted/.gitkeep
+
+# --- Derived tables and per-run payloads -----------------------------------------------
+# data/derived/ holds every table the verbs write. All of it is regenerable from the
+# external files, the configs and runs/. It is ignored for a second reason too: the core
+# word list is built from the d-ELP file, whose licence asks for the rightsholders' leave
+# before anything built from it is shared (data/DATA_LICENSES.md). Unignore a table here
+# only once that is settled.
+# runs/ holds one directory per training run: its record, its trajectory and, unless
+# $LEXLEARN_WEIGHTS_DIR sends them elsewhere, its weights.
+data/derived/*
+!data/derived/.gitkeep
+runs/*
+!runs/.gitkeep
+
+# --- OS and editor ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+
+# .vscode/ is COMMITTED: settings.json points the IDE at the uv-managed .venv,
+# without which Pylance resolves against the system 3.10.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.vscode/settings.local.json
+
+# --- Deliberately NOT ignored -------------------------------------------------------
+# uv.lock records the resolved BRIDGE commit, which every sidecar cites. Ignoring it is a
+# change to the science, not to the build.

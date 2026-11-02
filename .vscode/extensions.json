@@ -1,0 +1,20 @@
+{
+  // Recommended, not required. Everything in this repo is driven by `just` and `uv` from a
+  // terminal; the editor is a convenience. Nothing here is needed for CI or for a fresh-clone
+  // reproduction.
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "ms-toolsai.jupyter",
+    "tamasfe.even-better-toml",
+    "redhat.vscode-yaml",
+    "editorconfig.editorconfig"
+  ],
+  "unwantedRecommendations": [
+    // Conflicts with ruff-as-formatter; pyproject.toml is the single source of style.
+    "ms-python.black-formatter",
+    "ms-python.isort",
+    "ms-python.flake8"
+  ]
+}

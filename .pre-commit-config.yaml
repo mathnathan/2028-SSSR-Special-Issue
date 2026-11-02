@@ -1,0 +1,39 @@
+# Cheap gates only. A hook that takes thirty seconds gets bypassed with
+# `--no-verify` within a week. This is the only automatic gate on a commit: there
+# is no CI job.
+#
+# Installed by `just setup` (`uv run --no-sync pre-commit install`).
+
+default_install_hook_types: [pre-commit]
+fail_fast: false
+
+repos:
+  # Deliberately `local` / `language: system` rather than astral-sh/ruff-pre-commit:
+  # the upstream hook pins its own ruff in `rev:`, which drifts from the ruff in the
+  # dev group, and you get a commit pre-commit accepts and `just check` rejects.
+  # Tradeoff: `pre-commit autoupdate` will not manage ruff; bump it in pyproject.
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (project ruff via uv)
+        entry: uv run --no-sync ruff check --force-exclude --fix
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format (project ruff via uv)
+        entry: uv run --no-sync ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      # 50 MB: a backstop behind .gitignore, which keeps the runs, their weights
+      # and the external data out of the index.
+      - id: check-added-large-files
+        args: [--maxkb=51200]
+      - id: detect-private-key
+      - id: check-merge-conflict
