@@ -2,9 +2,9 @@
 #
 # local_pool.sh: train every stack of the design, N processes at a time.
 #
-#     uv run --no-sync lexlearn --config configs/base.yaml words
-#     uv run --no-sync lexlearn --config configs/base.yaml design
 #     bash scripts/launch/local_pool.sh -j 1 -c configs/base.yaml
+#
+# after `words` and `design` have run (README.md, "Run it").
 #
 # A stack is the replicates of one learner that train together, as one stacked model. Each
 # process takes one shard of the design's stacks (`lexlearn train --shard K/N`) and trains them

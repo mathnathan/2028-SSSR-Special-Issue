@@ -38,15 +38,8 @@ under one seed), `checkpoint` (**examples seen, not epochs**) and `scale` (`log2
 
 ## Commands
 
-| Task | Command |
-|---|---|
-| Bootstrap / lint + fast tests / full suite | `just setup`, `just check`, `just test` |
-| One pipeline verb | `uv run --no-sync lexlearn --config configs/base.yaml <verb>` |
-| Train every run of the design | `just train` |
-| Check the external datasets | `uv run --no-sync lexlearn data` |
-
-`just --list` is authoritative. Global options precede the verb; nothing runs outside
-`uv run --no-sync`.
+Every command is in the README, under "Run it". `just --list` is authoritative for the `just`
+targets. Global options precede the verb; nothing runs outside `uv run --no-sync`.
 
 **Use `uv run --no-sync`, or `export UV_NO_SYNC=1` after setup.** A bare `uv run` syncs without
 the torch extra and replaces the CUDA torch build that `just setup` installed.
@@ -54,6 +47,21 @@ the torch extra and replaces the CUDA torch build that `just setup` installed.
 Every verb but `data` refuses a tree git calls dirty, untracked files included; `--allow-dirty`
 before the verb lets it run and the sidecar records it. `acquire` and `pilot` refuse runs trained
 under another config than the one they are given.
+
+## Changes
+
+**Nothing goes out of date.** A change updates, in the same commit, every file that describes
+what it changed. Search by the name of every file, key, function and number whose meaning
+moved, not only by what was edited. Each fact has one home: a setting's value in
+`configs/base.yaml`, a ruling in the outline, a command in the README. Elsewhere, name the key
+or link to the home; do not copy the value. At the end of each turn
+`.claude/hooks/drift_check.py` lists the lines that name what changed, and each is checked
+before the turn ends.
+
+**Commit without asking; the owner approves pull requests.** Commit each finished change once
+lint and the fast tests pass, on a branch, never on `main`, and commit before running a verb so
+its sidecar is clean. Open a pull request into `main` when a unit of work is done. Merge with a
+merge commit, never a squash: every table's sidecar names the commit it was made at.
 
 ## Hard rules
 
@@ -67,10 +75,10 @@ under another config than the one they are given.
    exchangeable, and checks checkpoint resolution. It then gives the least `S` may be: enough
    to name a component, about 2.5 times the detection threshold, never guessed. `S` itself is
    that floor or what the card trains in the time given to the study, whichever is larger.
-4. **Never drop a run.** Every run trains the same plan: the learning rate falls over
-   2^23 examples and holds at its floor to 2^24, where the run ends. A run trains on only
-   while a core word has never been read right. The analysis refuses an array with a hole
-   or a run that has not ended. A run whose training fails, so that its loss or a weight stops
+4. **Never drop a run.** Every run trains the same plan (outline, Stage 2; `schedule` in
+   `configs/base.yaml`): the learning rate falls, then holds at its floor to the run's end.
+   A run trains on only while a core word has never been read right. The analysis refuses an
+   array with a hole or a run that has not ended. A run whose training fails, so that its loss or a weight stops
    being a finite number, is recorded as `diverged` and never replaced by another seed: the learning
    schedule is retuned for every learner and every run is trained again.
 5. **Only the seed differs between replicates.** A run's starting weights and word order come

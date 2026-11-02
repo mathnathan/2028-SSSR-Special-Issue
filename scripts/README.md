@@ -19,15 +19,14 @@ Trains every stack of the design, several processes at a time. A stack is the re
 learner that train together, as one stacked model. `design.parquet` has one row per run and says
 which stack each run sits in.
 
+Run `words` and `design` first (the README, under "Run it"). Then:
+
 ```bash
-C="-c configs/base.yaml"
-uv run --no-sync lexlearn $C words          # the word sets
-uv run --no-sync lexlearn $C design         # the runs
-bash scripts/launch/local_pool.sh -j 1 $C --cpus 0,6     # or: just train -j 1 $C
+bash scripts/launch/local_pool.sh -j 1 -c configs/base.yaml --cpus 0,6     # or: just train
 ```
 
 **Arguments after `--` go to `lexlearn`, before the verb.** That is how a shard gets a global
-option the pool does not know: `just train -j 1 $C -- --allow-dirty`.
+option the pool does not know: `just train -j 1 -c configs/base.yaml -- --allow-dirty`.
 
 **Shards of stacks, never of runs.** Process `K` of `N` runs `lexlearn train --shard K/N`: the
 stacks whose position in the design is `K` modulo `N`, one after another. No stack is in two

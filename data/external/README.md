@@ -168,6 +168,6 @@ spellings only: a British word spelled alike in both countries is not in it.
   a variant-aware source: CMUdict's numbered variants plus a curated heteronym list. That would be
   a new tier-1 manifest entry, and nothing in the outline asks for one.
 - **`phonreps.csv`** (86 phonemes by 31 binary features) also ships inside BRIDGE.
-- **The word sets** are derived, not acquired: `uv run --no-sync lexlearn --config configs/base.yaml words`
+- **The word sets** are derived, not acquired: the `words` verb (README.md, "Run it")
   screens the d-ELP words against BRIDGE's dictionary, builds the background list from the
   children's-book file, and writes the `words` table under `data/derived/`.

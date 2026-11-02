@@ -4,8 +4,7 @@
 # startup error, not an ignored knob.
 #
 # The study runs on this file alone. Overlays in this directory stack ON TOP of it and are
-# never used alone:
-#   uv run --no-sync lexlearn --config configs/base.yaml --config configs/smoke.yaml <verb>
+# never used alone; each overlay's header gives its command.
 # Later overlay wins; mappings merge; LISTS ARE REPLACED, NOT CONCATENATED.
 #
 # The array is L learners x W core words x S seeds (outline, Stage 3). Here that is

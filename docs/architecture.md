@@ -40,16 +40,9 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 5a Structure | `structure` | `structure.py` | `acquisition`, `runs` | `spectrum`, `loadings`, `denoised` |
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
 
-Run them in that order. The pilot is this pipeline on `configs/base.yaml` alone, and at 24
-seeds its runs are the full array:
-
-```bash
-C="--config configs/base.yaml"
-uv run --no-sync lexlearn data && uv run --no-sync lexlearn $C words
-uv run --no-sync lexlearn $C design
-just train -j 1 -c configs/base.yaml
-uv run --no-sync lexlearn $C acquire && uv run --no-sync lexlearn $C pilot
-```
+Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
+The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the full array
+(outline, Stage 3).
 
 Five things hold for that walk.
 
@@ -208,14 +201,14 @@ is a placeholder until a pilot or a probe settles it.
 | How a run ends: at the first checkpoint at or past the plan's length at which every core word has been read right at one checkpoint or more. Past the plan a run trains on, at the floor rate, only while a core word has never been read right. No stability window, and holdout accuracy gates nothing | `acquisition.has_ended`, `schedule.plan_examples` | Fixed by the outline: the plan is 2^24 examples |
 | The cap on training past the plan, so a broken run cannot train for ever. A run that reaches it with a core word unread is recorded as capped, and is trained again when the cap is raised | `extension.max_examples` | Fixed here: 2^25, one doubling past the plan. The rehearsal's slowest run read its last core word at 2^23.75 |
 | A run whose training fails: its loss, or one of its weights, stops being a finite number. It is closed at that checkpoint as `diverged`, kept, and refused by the analysis. No cap trains it again and no seed is put in its place: the learning schedule is retuned for every learner and every run trained again | `train.train_stack`, the `status` column of `runs`, `variance.load_array` | Fixed by the owner's ruling. A loss that is not finite is written to `run.json` as null |
-| Checkpoint grid: log-spaced, `per_doubling` per doubling | `acquisition.checkpoint_steps`, `checkpoints.*` | 128 a doubling, fixed by the owner's ruling: the sparsest grid whose own noise a dense-checkpoint test put under 5% of `sigma_word ** 2`, confirmed by the pilot rerun (outline, Stage 2) |
+| Checkpoint grid: log-spaced, `per_doubling` per doubling | `acquisition.checkpoint_steps`, `checkpoints.*` | Fixed by the owner's ruling (outline, Stage 2): the sparsest grid whose own noise a dense-checkpoint test put under 5% of `sigma_word ** 2`, confirmed by the pilot rerun |
 | Learner configurations | `learners:` in the config | Fixed by the owner's ruling. Encoder depth 2 or 4 by decoder depth 2 or 4, each at both levels of exposure. Width, heads, the mixing layer and the bottleneck `d_embedding` (4) are the same for all eight |
 | How many configurations | `learners:` | Fixed by the owner's ruling: eight. The number of configurations, not of seeds, sets what the learner side of naming can find (`naming.shuffle_test`) |
 | The learning schedule: the batch size, the weight decay, a learning rate that climbs in a straight line to a peak, falls along half a cosine to a floor and stays there, and the plan's length. The rate is a function of examples seen. One for every learner. Not a learner option | `schedule.*`, `train.rate` | Fixed by the outline (Stage 0): 32 words to an update, no warm-up, no weight decay, a rate that falls from 0.0005 to 0.0001 over 2^23 examples and holds there to 2^24 |
-| Core and holdout words | `words.build_words`, `words.*` | Fixed by the owner's ruling: a seeded draw of 500 holdout words, the other 6,309 candidates the core; `words` reports the feature correlations |
+| Core and holdout words | `words.build_words`, `words.*` | Fixed by the owner's ruling (outline, Stage 1): a seeded draw of `words.holdout_size` holdout words, the other candidates the core; `words` reports the feature correlations |
 | Background words: one list, ranked by how many children's books for ages 7 to 9 a word is in. A learner with `background_words: N` trains on the core and the first `N` | `words.background_list`, `words.background_source` | Fixed here. Nine screens, each stated with its reason in the docstring. None asks how a word is spelled |
 | How often a word is shown: `copies` times per pass, `round(log2(f + 2))` of its frequency per million `f`. A count, never a draw. Not a learner option | `words.copies`, the `copies` column of `words`, `train.training_copies` | Fixed by the outline |
-| Which learners read how much | `background_words` on each learner | Fixed by the owner's ruling: every depth reads none of the background list and all 4,174 of it. A name ending in `b4174` has read it |
+| Which learners read how much | `background_words` on each learner | Fixed by the owner's ruling: every depth reads none of the background list and all of it. A name ending in `b4174` has read it |
 | Word features; neighbourhood consistency is corpus OPC | `words.FEATURES`, `words.corpus_opc` | **Open**: the rest of the feature set |
 | Neighbourhoods at 1, 2 and 3 letter edits, counted apart; over the whole lexicon and over each training set | `words.neighbour_shells`, `words.trained_neighbours` | Recorded. Only the published 1-edit pair is a naming feature |
 | A name must pass a shuffle of word families; an exploratory feature must beat the best of all of them | `naming.shuffle_test`, `analysis.n_shuffles` | Fixed by the outline |
@@ -229,7 +222,7 @@ is a placeholder until a pilot or a probe settles it.
 | The null halves each learner's seeds separately; an odd `S` leaves one seed out and rescales | `variance.split_null` | Fixed here |
 | Retention bar: 95th percentile of the same-rank null singular value | `structure.RETENTION_PERCENTILE` | Fixed by the outline; a constant, not a key |
 | Shrinkage for the denoised interaction | `structure.shrink` | Gavish and Donoho, the outline's example |
-| Which weights are kept | `checkpoints.keep_weights` | 16 a doubling and the last, so any save on that grid can be read again later. A closer look at a stretch of training trains its stack again: stacks repeat bit for bit on the same card and build. The saves cover 16 of every 128 scored checkpoints, so a changed `readout.rule` means training again |
+| Which weights are kept | `checkpoints.keep_weights` | A grid coarser than the scored one, and the last checkpoint, so any save on that grid can be read again later. A closer look at a stretch of training trains its stack again: stacks repeat bit for bit on the same card and build. The saves cover only that coarser grid, so a changed `readout.rule` means training again |
 
 Two functions are stubs, each with a docstring that says what it must do:
 `variance.fit_mixed_model` (outline 4.5, held in reserve) and `words.matched_sets` (the causal
@@ -257,13 +250,14 @@ screens, as it is in the core: 13 of the listed words are such spellings (`defen
 and 8 of the core's (`grey`, `theatre`). British words spelled alike in both countries stay
 too (`trousers`, `cupboard`). And d-ELP tested no child on any word of the list.
 
-**The training words are one static list.** The core comes first: 6,309 d-ELP words in 4,189
-word families under `configs/base.yaml`. The background list follows, 4,174 words, each a word
-family the core does not have. A learner's training set is the core and the top `N` of the
+**The training words are one static list.** The core comes first: the d-ELP candidates left
+after the holdout draw. The background list follows, each word a family the core does not
+have. A learner's training set is the core and the top `N` of the
 background, so the sets are nested and two learners with the same `N` train on the same words.
 That is the design's answer to a measured problem: when each learner drew its own background
 words, two learners that differed only in the draw differed word by word in acquisition points
-(`train.training_words`). The 500 holdout words are d-ELP words no learner trains on.
+(`train.training_words`). The holdout words (`words.holdout_size`) are d-ELP words no learner
+trains on.
 
 **A word is in the list `copies` times.** `copies` is a column of the `words` table:
 `round(log2(f + 2))` of the word's frequency per million `f` (`words.copies`). The rarest core
