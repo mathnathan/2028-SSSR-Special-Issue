@@ -90,7 +90,7 @@ merge commit, never a squash: every table's sidecar names the commit it was made
    all in the design table. `design.run_specs` refuses a design in which two runs or two
    stacks would share a seed. No run shares a weight, a batch, an update or a mask with
    another. That sharing a stack left nothing in common is checked, not assumed: the pilot
-   and Stage 4 set a learner's two stacks against each other (`variance.stack_split`) and
+   and Stage 4 set one half of a learner's stacks against the other (`variance.stack_split`) and
    refuse an array whose stacks cannot be halved.
 6. **The seed-split null governs every threshold.** Marchenko-Pastur and the F test assume
    independent noise and are references only. **A name needs a second test**, a shuffle of

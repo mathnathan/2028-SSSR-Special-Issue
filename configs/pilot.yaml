@@ -62,10 +62,11 @@ learners:
   - {name: e4d4b4174, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 4174}
   - {name: e2d2w1, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 1, background_words: 0}
 
-# Every learner gets the same number of replicates, split over two stacks of 12: base.yaml
-# sets `stacks: 2`.
+# Every learner gets the same number of replicates, split over two stacks of 12. Both keys
+# are written here, because base.yaml's are the full array's.
 design:
   seeds: 24
+  stacks: 2
 
 # The plan and how a run ends are base.yaml's: 2 ** 24 examples, and past them only while a
 # core word has never been read right. Neither is set in checkpoints, so no key follows this

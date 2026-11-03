@@ -102,16 +102,16 @@ schedule:
                                   # this plan, 56 runs, every core word was read by 2 ** 23.75
   weight_decay: 0.0               # AdamW's pull of every weight toward zero: none
 
-# Stage 3. S, the replicates of every cell. OPEN until the pilot gives sigma: then
-# `lexlearn pilot` reports the S that names an interaction of each size in analysis.detectable.
+# Stage 3. S, the replicates of every cell, at least the floor `lexlearn pilot` reports: the S
+# that names an interaction of each size in analysis.detectable.
 #
 # `stacks` is how many stacks the replicates of each learner are split over. The split is
 # even, so it must divide `seeds`. A stack is the replicates of one learner that train
 # together, as one stacked model: each keeps its own starting weights and its own word
 # order, and one random generator, seeded per stack, deals each of them its own dropout
-# masks (outline, Stage 1, "Replicates"). Two, so that sharing a stack can never pass for a
-# property of the learner: one stack of a learner can be set against the other (outline,
-# 4.2). That comparison needs an even number of stacks, all of one size. A design with 1 stack
+# masks (outline, Stage 1, "Replicates"). An even number, so that sharing a stack can never
+# pass for a property of the learner: one half of a learner's stacks can be set against the
+# other (outline, 4.2). That comparison needs an even number of stacks, all of one size. A design with 1 stack
 # a learner, or any odd count, still loads and trains, and `lexlearn pilot` and
 # `lexlearn decompose` then refuse its array (`variance.stack_split`).
 #
@@ -119,11 +119,13 @@ schedule:
 # selects the run's dropout masks. Changing either so that a run sits in another stack makes
 # every such run another run, to be trained again. Settle both before the first run trains.
 #
-# 24, by the owner's ruling: the pilot run again on these eight learners is the full array
-# (outline, Stage 3). Should S grow, more stacks of 12 leave every one of its runs as it is.
+# 48, by the owner's ruling of 3 November 2026 (outline, Stage 3). The pilot run again on
+# these eight learners is stacks 1 and 2, seeds 1 to 24; stacks 3 and 4 add seeds 25 to 48.
+# Adding whole stacks of 12 leaves every earlier run as it is, so the rerun's runs stand, and
+# the stack split sets the rerun's two stacks against the two added ones.
 design:
-  seeds: 24
-  stacks: 2             # 12 replicates to a stack
+  seeds: 48
+  stacks: 4             # 12 replicates to a stack
 
 # Stage 2, checkpoint resolution: 128 a doubling, the sparsest grid at which the dense-checkpoint
 # test of the pilot's own stacks put the grid's own noise under 5% of sigma squared. Checkpoint

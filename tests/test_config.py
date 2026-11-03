@@ -277,10 +277,10 @@ def test_stacks_that_do_not_divide_the_seeds_are_refused() -> None:
 
 
 def test_the_shipped_configs_state_their_stacks(base_config, smoke_config) -> None:
-    """Oracle: the three files, read by eye. `base.yaml` writes 24 seeds in 2 stacks, 12 to
+    """Oracle: the three files, read by eye. `base.yaml` writes 48 seeds in 4 stacks, 12 to
     a stack. `smoke.yaml` writes its own two keys, 4 seeds in 2 stacks, so a change to
-    `base.yaml` moves nothing in the smoke array. `pilot.yaml` writes its seeds and takes
-    the stacks from `base.yaml`: the 2 stacks of 12 its comment names.
+    `base.yaml` moves nothing in the smoke array. `pilot.yaml` writes its own two keys too,
+    24 seeds in the 2 stacks of 12 its comment names, so the first pilot's runs still read.
 
     The key is written in `base.yaml` and not left to the default, so `--set` can reach it:
     an override cannot create a key. An odd seed count is refused through the loader until
@@ -290,14 +290,14 @@ def test_the_shipped_configs_state_their_stacks(base_config, smoke_config) -> No
     def written(name: str) -> dict:
         return yaml.safe_load((CONFIGS / name).read_text(encoding="utf-8"))["design"]
 
-    assert written("base.yaml") == {"seeds": 24, "stacks": 2}
+    assert written("base.yaml") == {"seeds": 48, "stacks": 4}
     assert written("smoke.yaml") == {"seeds": 4, "stacks": 2}
-    assert written("pilot.yaml") == {"seeds": 24}
+    assert written("pilot.yaml") == {"seeds": 24, "stacks": 2}
     pilot = load_config(CONFIGS / "base.yaml", CONFIGS / "pilot.yaml")
-    for cfg, size in ((base_config, 12), (smoke_config, 2), (pilot, 12)):
-        assert cfg.design.stacks == 2 and cfg.design.seeds // cfg.design.stacks == size
+    for cfg, stacks, size in ((base_config, 4, 12), (smoke_config, 2, 2), (pilot, 2, 12)):
+        assert cfg.design.stacks == stacks and cfg.design.seeds // cfg.design.stacks == size
 
-    with pytest.raises(ValueError, match="seeds 25 is not divisible by stacks 2"):
+    with pytest.raises(ValueError, match="seeds 25 is not divisible by stacks 4"):
         load_config(CONFIGS / "base.yaml", overrides=["design.seeds=25"])
     alone = load_config(CONFIGS / "base.yaml", overrides=["design.seeds=25", "design.stacks=1"])
     assert (alone.design.seeds, alone.design.stacks) == (25, 1)

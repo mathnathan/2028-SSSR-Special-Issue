@@ -14,8 +14,9 @@ budget.
    contain. It needs the seeds to be independent draws, not to be alike: a pattern that each
    seed carries on its own is ordinary noise, which the null measures (outline 4.4). What
    would break it is something a group of seeds shares, and by design seeds share one thing:
-   the replicates of a learner train in two stacks, and a stack deals its members' dropout
-   masks from one generator. :func:`report` sets one stack against the other
+   the replicates of a learner train in an even number of stacks, and a stack deals its
+   members' dropout masks from one generator. :func:`report` sets one half of a learner's
+   stacks against the other
    (`variance.stack_split`) and asks whether that split holds more energy than the random
    seed splits do. It is the check that sharing a stack left nothing in common, and the
    pilot is where a mark would first show.
