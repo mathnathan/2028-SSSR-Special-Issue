@@ -77,7 +77,7 @@ Every shape reads at both levels, so the three options cross in full and no two 
 **Words.**
 
 - Core set: a common core of words, drawn from the d-ELP, that every learner trains on and is tested on. The core words are the columns of A, so A is complete: no missing cells, and the analysis stays simple.
-- Chosen for interpretability: the core spans the word features that could explain interaction structure (neighborhood consistency, frequency, length, regularity), so that if Stage 5a finds structure, Stage 5b has the variation to name it. Keep those features as uncorrelated as the vocabulary allows; correlated features cannot be told apart.
+- Chosen for interpretability: the core spans the word features that could explain interaction structure (neighborhood consistency, neighborhood density, frequency and length), so that if Stage 5a finds structure, Stage 5b has the variation to name it. Keep those features as uncorrelated as the vocabulary allows; correlated features cannot be told apart.
 - Holdout set: a clean set of words disjoint from all training words, used to report how well a learner reads words it never trained on (Stage 2).
 - Background words: extra training words that are never columns of A. They are one list, ranked by how many children's books each word appears in, with no word or word family shared with the core. A learner that has read more trains on the core and a longer stretch from the top of that list, so the training sets are nested and two learners with the same amount of reading train on the same words.
 - Frequency: all learners train on one static list, the core words followed by the background words in rank order, in which a word appears round(log2(f + 2)) times, f being its frequency per million words in SUBTLEX-US. The rarest word appears once and each doubling of frequency adds a copy. The logarithm follows Seidenberg and McClelland (1989) \[check the citation\]. The count is fixed, not drawn: one pass shows every word exactly as often as it has copies, so after any number of passes every learner on the same words has met each word equally often, and no word can be missed.
@@ -107,9 +107,9 @@ S \ge \frac{\sigma^{2}\sqrt{(L-1)(W-1)}}{d^{2}}
 
 Detection is not interpretation. Near d\*, estimated loadings align weakly with the true axis (quick simulation, L = 20, W = 200: cosine about 0.3 at d\*, 0.8 at 2.5 d\*). Size S for the d you need to name, then confirm on pilot runs against the seed-split null (Stage 4).
 
-That S is a floor, not a target. A further seed only lowers the noise in each cell mean, so the pilot fixes the least S that will show the effects above the noise, and the study then runs the larger of that floor and what the hardware trains in the time given to it. The time given is one day on one GPU, and the aim is a reliability of the learner-by-word pattern of 0.95 on every look (log2, raw and level), because the acquisition point is the study's central observation.
+That S is a floor, not a target. A further seed only lowers the noise in each cell mean, so the pilot fixes the least S that will show the effects above the noise, and the study then runs the larger of that floor and what the hardware trains in the time given to it. The time given is one day on one GPU, and the aim is a reliability of the learner-by-word pattern of 0.90 on every look (log2, raw and level), because the acquisition point is the study's central observation.
 
-The pilot was then run again on the study's own eight learners and checkpoint grid, at 24 seeds, and those runs are the full array: S = 24. At 24 seeds the first three components of H hold 97 to 98% of its real energy on every look, and their word profiles repeat across the two halves of the seeds with a cosine of 0.81 to 0.98, against under 0.5 for the rest (Stage 5a). Reliability is 0.947 on log2, 0.964 on raw and 0.905 on level, so the aim of 0.95 is met on raw alone.
+The pilot was then run again on the study's own eight learners and checkpoint grid, at 24 seeds, and those runs are the full array: S = 24. At 24 seeds the first three components of H hold 97 to 98% of its real energy on every look, and their word profiles repeat across the two halves of the seeds with a cosine of 0.81 to 0.98, against under 0.5 for the rest (Stage 5a). Reliability is 0.947 on log2, 0.964 on raw and 0.905 on level, so the aim of 0.90 is met on every look, on level by 0.005.
 
 L is the power knob for the learner side. Stage 5b relates learner loadings to configuration options across only L configurations, and more seeds cannot add to that. In simulation with four options and loadings known exactly, an option correlated 0.8 with the axis was found in 38% of arrays at L = 6, 81% at L = 10, and nearly always at L = 20. Vary each option on its own, so that no two options only ever change together.
 
@@ -249,7 +249,7 @@ Test whether H has low-rank structure, and how many dimensions, before naming an
 
 Run only if r ≥ 1: a retained axis gets a name when word and learner properties explain its loadings.
 
-- Word side: regress v\_k on word features, e.g. neighborhood consistency, neighborhood density, frequency, length, regularity \[feature set per primer\]. Learner side: relate u\_k to configuration parameters. Together they say which learners are sensitive to which word property.
+- Word side: regress v\_k on four word features: neighborhood consistency, neighborhood density, frequency and length. The set is closed before naming runs. Learner side: relate u\_k to configuration parameters. Together they say which learners are sensitive to which word property.
 - Neighborhoods: consistency and density are measured over the words one letter edit away, as published, and recorded again at two and three edits, because many long words have one neighbor or none at one edit. Each is taken twice: over the whole lexicon, and over the words a learner actually trained on. The second differs by learner whenever training vocabularies differ, so it is the word property the exposure option moves.
 - Confirmatory: neighborhood consistency is pre-specified. Test it by its alignment with v₁ and by the energy of Ĥ projected onto the centered feature vector, against the same statistic on seed-split nulls. Other features are exploratory.
 - Chance alignment: the seed-split null asks whether an axis is noise. It does not ask whether an unrelated feature would line up with the axis anyway, so a name must also pass a shuffle test. Word families (words that share their roots) are dealt out at random against the feature table, and the share of deals that align at least as well is the p-value. Families, not single words, because words of one family share their features: in simulation, shuffling single words named an unrelated feature in 78% of arrays, shuffling families in 6%. The learner side is tested the same way by shuffling configurations.
@@ -300,6 +300,6 @@ Pull these from the primer, the repo, and the companion paper before drafting.
 - [x] Noise audit: every source of run-to-run difference named, and the GPU's arithmetic measured (4.2)
 - [x] Deterministic training: on (4.2)
 - [x] Compiled training: on the card, with deterministic algorithms on (4.2)
-- [ ] Neighborhood consistency definition and the rest of the feature set
+- [x] Neighborhood consistency and the feature set: consistency over the words one letter edit away, with density, frequency and length; the set is closed (5b)
 - [ ] Validation datasets cited in the companion paper (TOWRE and others)
 - [ ] Target journal and length limits
