@@ -6,7 +6,8 @@
 # drive and its tables in runs/_pilot_2026-10-14/derived/. Point LEXLEARN_RUNS_DIR and
 # LEXLEARN_WEIGHTS_DIR at the two folders to read them; the verbs write to data/derived, so
 # copy those tables aside first. The pilot was run again on base.yaml itself: the study's eight
-# learners on the study's grid at 24 seeds, and those runs are the full array.
+# learners on the study's grid at 24 seeds, and those runs are the first half of the full
+# array.
 #
 # Six learner configurations, the full core, 24 seeds per cell (outline, Stage 3). Its three
 # jobs, in order of importance, all answered by `lexlearn pilot`:

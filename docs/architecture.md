@@ -41,8 +41,8 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
 
 Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
-The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the full array
-(outline, Stage 3).
+The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the first half of
+the full array (outline, Stage 3).
 
 Five things hold for that walk.
 
