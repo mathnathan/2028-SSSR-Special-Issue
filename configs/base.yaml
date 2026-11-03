@@ -1,0 +1,173 @@
+# base.yaml: defaults for every lexlearn run.
+#
+# Schema: src/lexlearn/config.py (pydantic, extra="forbid"). A key not declared there is a
+# startup error, not an ignored knob.
+#
+# The study runs on this file alone. Overlays in this directory stack ON TOP of it and are
+# never used alone; each overlay's header gives its command.
+# Later overlay wins; mappings merge; LISTS ARE REPLACED, NOT CONCATENATED.
+#
+# The array is L learners x W core words x S seeds (outline, Stage 3). Here that is
+# `learners` x the core rows of the words table x `design.seeds`.
+#
+# OPEN means the outline lists the choice under "Open items". The value below is a placeholder
+# that lets the pipeline run. It is not a decision.
+
+device: auto            # auto | cpu | cuda | cuda:N. Not hashed.
+
+run:
+  tag: base             # a label for this invocation. Not hashed.
+
+# Stage 1, words. OPEN: the core and holdout lists, with feature coverage.
+#
+# The training words are one static list: the core, then the background words ranked by
+# how many children's books each is in. A word appears in it `copies` times, by its
+# frequency: round(log2(per million + 2)), 1 for the rarest and 15 for the commonest. A
+# learner with `background_words: N` trains on the core and the first N of the background,
+# and every pass is a fresh shuffle of its part of the list. Under these settings the core
+# is 6,309 d-ELP words in 4,189 word families, 22,009 entries with their copies, and the
+# list has 4,174 more families to give.
+words:
+  core_source: delp_word_level     # a [sources.*] key in data/external/MANIFEST.toml
+  frequency_source: subtlex_us     # a [sources.*] key
+  background_source: cyplex_7to9   # children's books, ages 7 to 9. null = no background list
+  morphology_source: elp           # which words are one family; read only for the background
+  spelling_source: varcon          # which spellings Britain prefers: counted, never dropped
+  core_size: null                  # W. null = every candidate left after the holdout draw
+  holdout_size: 500                # words no learner trains on; scored to report holdout accuracy
+  require_opc: true                # a core word must have a neighbourhood-consistency value
+  seed: 1
+
+# Stage 1, learner configurations (theta): the study's eight learners.
+#
+# Each entry is one combination of the outline's Stage 0 options: capacity and exposure.
+# Every learner trains print to sound (o2p) only, under the one learning schedule of the
+# `schedule` section below. The seed is NOT an option: replicates of a learner differ in
+# nothing but the seed.
+#
+# Capacity varies in depth alone: encoder depth 2 or 4 by decoder depth 2 or 4, the four
+# shapes of the depth pilot of 5 October. Width, heads, the mixing layer and the bottleneck
+# `d_embedding` are the same for all eight. The bottleneck is 4 vectors between print and
+# sound: BRIDGE's own default of 1 leaves the decoder nothing to line letters up with.
+#
+# Exposure is `background_words`, how much a learner has read beyond the core: none, or all
+# 4,174 words of the background list. The word property it moves is the core's trained
+# neighbourhoods (outline, Stage 5b), and the whole list moves them most. With the core's
+# 4,189 word families the two levels are 4,189 and 8,363 families, the 27th and 79th
+# percentile of children at the end of grade 2 when the quartiles are taken as 4,000 and
+# 8,000 root words.
+#
+# Every shape reads at both levels, so the eight cross the three options in full and no two
+# options only ever change together. A name ending in b4174 has read the background, and the
+# pilot's learners carry these names.
+#
+# Eight configurations are few for the learner side of Stage 5b. In simulation with 4
+# options (tests/test_naming.py), an option correlated 0.8 with an axis was found in 38% of
+# arrays of 6 configurations and 81% of 10.
+learners:
+  - {name: e2d2, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e2d4, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e4d2, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e4d4, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e2d2b4174, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+  - {name: e2d4b4174, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+  - {name: e4d2b4174, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+  - {name: e4d4b4174, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+
+# Stage 0, the plan: the learning schedule and its length. One for every learner and NOT a
+# learner option: no key under `learners:` can change it. The values are the outline's
+# (Stage 0), set by a tuning study before the pilot.
+#
+# One update is `batch_size` words. Its learning rate follows from the examples seen so
+# far and from nothing else: a straight climb to peak_rate over warmup_updates updates
+# (0 = no warm-up), then half a cosine down to floor_rate. The floor is reached when
+# decline_examples examples have been seen, warm-up included, and is kept for as long as a
+# run trains. A floor equal to the peak with no warm-up is a constant rate.
+#
+# plan_examples is the plan's length: the examples every run trains. A run ends at the first
+# checkpoint at or past it, however early it read its words, because the acquisition point of
+# a word that still wavers late moves with where its run ends. Every key here is part of a
+# run's fingerprint: a run trained under another schedule or to another length is another run.
+#
+# A run whose loss stops being a finite number under this schedule is recorded as diverged.
+# The schedule is then retuned for every learner and every run trained again: no cap gives
+# such a run more training and no seed is put in its place.
+schedule:
+  batch_size: 32                  # words between two updates of the weights
+  warmup_updates: 0               # no warm-up
+  peak_rate: 0.0005
+  floor_rate: 0.0001
+  decline_examples: 8388608       # 2 ** 23
+  plan_examples: 16777216         # 2 ** 24: one doubling at the floor. In the rehearsal of
+                                  # this plan, 56 runs, every core word was read by 2 ** 23.75
+  weight_decay: 0.0               # AdamW's pull of every weight toward zero: none
+
+# Stage 3. S, the replicates of every cell. OPEN until the pilot gives sigma: then
+# `lexlearn pilot` reports the S that names an interaction of each size in analysis.detectable.
+#
+# `stacks` is how many stacks the replicates of each learner are split over. The split is
+# even, so it must divide `seeds`. A stack is the replicates of one learner that train
+# together, as one stacked model: each keeps its own starting weights and its own word
+# order, and one random generator, seeded per stack, deals each of them its own dropout
+# masks (outline, Stage 1, "Replicates"). Two, so that sharing a stack can never pass for a
+# property of the learner: one stack of a learner can be set against the other (outline,
+# 4.2). That comparison needs an even number of stacks, all of one size. A design with 1 stack
+# a learner, or any odd count, still loads and trains, and `lexlearn pilot` and
+# `lexlearn decompose` then refuse its array (`variance.stack_split`).
+#
+# Both numbers place a run in its stack, and a run's stack is part of its fingerprint: it
+# selects the run's dropout masks. Changing either so that a run sits in another stack makes
+# every such run another run, to be trained again. Settle both before the first run trains.
+#
+# 24, by the owner's ruling: the pilot run again on these eight learners is the full array
+# (outline, Stage 3). Should S grow, more stacks of 12 leave every one of its runs as it is.
+design:
+  seeds: 24
+  stacks: 2             # 12 replicates to a stack
+
+# Stage 2, checkpoint resolution: 128 a doubling, the sparsest grid at which the dense-checkpoint
+# test of the pilot's own stacks put the grid's own noise under 5% of sigma squared. Checkpoint
+# j falls near first_examples * 2 ** (j / per_doubling) examples. Log-spaced, so the
+# resolution is constant on the log scale: 1 / per_doubling doublings.
+#
+# keep_weights is all | final | none | N. A number N keeps the weights of N checkpoints a
+# doubling, and of the last. 16 is the first pilot's density: any readout can be run again
+# there, aloud included, without training. A closer look at a stretch of training does not
+# need the weights: a stack repeats bit for bit on the same card and build, so it is trained
+# again from the start and scored as densely as wanted.
+checkpoints:
+  first_examples: 512
+  per_doubling: 128
+  keep_weights: 16
+
+# Stage 2, how a run ends. A run ends at the first checkpoint at or past
+# schedule.plan_examples at which every core word has been read right at one checkpoint or
+# more. A run with a core word it has never read right trains on past the plan, at the floor
+# rate, until that word is read: the extension. There is no stability window, and holdout
+# accuracy is reported and gates nothing.
+#
+# max_examples caps the extension, so a broken run cannot train for ever. A run that reaches
+# it with a core word unread is recorded as capped and the analysis refuses it: raise the cap
+# and train it again, never drop it. The cap is no part of a run's fingerprint, so raising it
+# retrains the capped runs and no other. A cap under schedule.plan_examples is refused.
+extension:
+  max_examples: 33554432          # 2 ** 25: one doubling past the plan. The slowest of the
+                                  # rehearsal's 56 runs read its last core word at 2 ** 23.75,
+                                  # a quarter doubling inside the plan: none needed any of it
+
+# Stage 2, correct decoding. log_odds reads a position as the most probable phoneme row, and
+# is the paper's rule: its verdicts do not move when a learner's outputs get sharper or
+# flatter. euclidean reads it as the row nearest the output probabilities and is kept for
+# comparison. A tie is wrong under both.
+readout:
+  rule: log_odds
+  batch_size: 1024                # throughput only; changes no number
+
+# Stages 4 and 5. The seed-split null governs every threshold.
+analysis:
+  scales: [log2, raw, level]      # both scales and both clocks: each can put structure into H that the others lack
+  n_splits: 1000                  # random halvings of each learner's seeds
+  n_bootstrap: 500                # seed bootstraps behind every loading's uncertainty
+  n_shuffles: 2000                # random deals of word families (or configurations) per name
+  seed: 1
+  detectable: [1.0, 2.0]          # interaction sizes, in units of sigma, to size S for

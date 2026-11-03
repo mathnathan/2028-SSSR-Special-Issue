@@ -1,0 +1,232 @@
+# External data manifest
+#
+# The registry `lexlearn.external` reads. One [sources.<name>] table per source. `uv run --no-sync lexlearn data`
+# prints the state of each: in hand, not obtained, file missing, or checksum mismatch.
+#
+# STATUS: SEVEN SOURCES ARE IN HAND: subtlex_us, delp_word_level, delp_item_level, opc, elp, cyplex_7to9 and
+# varcon. For every other source `retrieved`, `sha256` and `path` are the empty string, which reads as "not obtained" (as distinct from
+# "present but unverified"). Acquisition steps are in README.md; license terms are in ../DATA_LICENSES.md.
+#
+# Field contract -- every [sources.*] table carries all of these and no other. `lexlearn.external.FIELDS` is
+# the same list, and loading the manifest fails on an entry that departs from it.
+#   tier                 1 = open, 2 = gated (account/form/request), 3 = restricted (IRB/DUA)
+#   url                  where to start; not necessarily a direct download
+#   doi                  "" if none
+#   version              release, OSF revision date, or commit SHA. "" until retrieved.
+#   retrieved            ISO date the file was obtained. "" = not obtained.
+#   license              exact terms, or "unconfirmed". Never guess.
+#   redistributable      may this repository or its authors redistribute the file?
+#   sha256               of the primary file, the one `path` names. "" = not obtained.
+#   path                 the primary file, relative to data/external/. "" = not obtained. A config names a
+#                        source and `lexlearn.external.source_file` returns this file once its sha256 matches.
+#   citation_key         key for the manuscript's bibliography
+#   required_for         what in the research outline needs the source. One or more of "stage1_core_words",
+#                        "stage1_background_words", "stage5b_word_features", "check_of_corpus_opc",
+#                        "discussion_test_in_children". [] when nothing in the outline uses it.
+#   contact              who to ask
+#   -- folded-in datasheet fields (deliberately not one datasheet file per source: a hand-maintained
+#      document per source beside this one is a sync problem) --
+#   n_items              0 = unknown until retrieved; otherwise a published estimate, confirm on arrival
+#   unit_of_observation  what one row is
+#   population           who or what it describes
+#   collection_method    how it was produced, and how OUR extract was produced where that matters
+#   known_limitations    what would mislead someone who joined it naively
+#   fields_used          the exact columns this project reads or, where no code reads the file, the columns
+#                        its use in the outline needs. [] when none is named.
+
+[manifest]
+schema_version = 2
+updated = "2026-10-11"
+note = "Seven sources are in hand: subtlex_us, delp_word_level, delp_item_level, opc, elp, cyplex_7to9 and varcon. Every other entry is a plan, not a record."
+
+# ---------------------------------------------------------------------------------------------------
+# TIER 3 -- restricted. No source is tier 3 at present.
+# ---------------------------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------------------------------
+# TIER 2 -- gated
+# ---------------------------------------------------------------------------------------------------
+
+[sources.edwards2023_sfv]
+tier = 2
+url = "https://doi.org/10.3758/s13428-023-02205-2"
+doi = "10.3758/s13428-023-02205-2"
+version = ""
+retrieved = ""
+license = "unconfirmed -- inherits the article's terms; check whether the article is open access (CC-BY) or subscription before treating the supplement as reusable"
+redistributable = false
+sha256 = ""
+path = ""
+citation_key = "edwards2023sfv"
+required_for = []
+contact = "corresponding author, Behavior Research Methods"
+n_items = 0
+unit_of_observation = "one word (item-level SfV demand)"
+population = "words used in the mispronunciation-correction Set for Variability task"
+collection_method = "published supplementary material to the article; item-level measures derived from child responses to the SfV task"
+known_limitations = "The paper reports several related item-level measures. Name one column and record it in fields_used before computing any correlation with it."
+fields_used = []
+
+[sources.elp]
+tier = 2
+url = "https://elexicon.wustl.edu"
+doi = ""
+version = "ELP.csv, an export from the site's query interface. The file is dated 2026-10-04. The query that produced it was not recorded."
+retrieved = "2026-10-04"
+license = "free for research use under the site's terms; free account required; bulk redistribution not permitted"
+redistributable = false
+sha256 = "14fe4614cf3805e2bf52e7dad92e5c26445c41d1a704ac87755fb414017509ca"
+path = "public/ELP.csv"
+citation_key = "balota2007elp"
+required_for = ["stage1_background_words"]
+contact = "elp@artsci.wustl.edu"
+n_items = 40481
+unit_of_observation = "one word"
+population = "English words with adult behavioural norms (lexical decision and naming)"
+collection_method = "web query interface with a user-selected field list. The query that produced this export was not recorded, so the export cannot be made again from this entry: only the checksum identifies it"
+known_limitations = "40,481 rows by 35 columns, counted on the file; the first column is an unnamed row number. This export holds word properties only (length, frequency counts, neighbourhood counts, pronunciation, morphology, semantic measures): no lexical decision or naming time is in it. It helps decide the background words: a word is listed only when it is a lower-case entry here (38,143 of the rows), and MorphSp, the parse of a word into roots, prefixes and suffixes, says which words are one family (lexlearn.words.roots). 1,127 entries carry NA for the parse and count as their own root. The parse does not undo an irregular form: went, mice and sold are their own roots. Its measures come from adults -- they are not developmental measures and must not be substituted for d-ELP difficulty."
+fields_used = ["word", "MorphSp"]
+
+# ---------------------------------------------------------------------------------------------------
+# TIER 1 -- open
+# ---------------------------------------------------------------------------------------------------
+
+[sources.opc]
+tier = 1
+url = "https://osf.io/fmxy8"
+doi = "10.3758/s13423-025-02831-1"
+version = "QuantDepth_AllMonosyllablicWords.xlsx, last modified on OSF 2024-11-22. Beside it: QuanDepth_Supplements.pdf (sha256 3ec3ebbf557a79bdb1bb9bed7e56adab90bfabb9c7844edcdb38df34ebf7125e)"
+retrieved = "2026-10-04"
+license = "unconfirmed -- no license statement on the OSF component (read 2026-10-04); treat as all-rights-reserved, DO NOT REDISTRIBUTE"
+redistributable = false
+sha256 = "1167fca45679b70660975385f1f7a2f4cd84a8cc3310c5d81244181579363c48"
+path = "public/opc/QuantDepth_AllMonosyllablicWords.xlsx"
+citation_key = "schmalz2026opc"
+required_for = ["check_of_corpus_opc"]
+contact = "Xenia Schmalz; Jay G. Rueckl; Noam Siegelman"
+n_items = 8027
+unit_of_observation = "one word of one language: a spelling and a transcription"
+population = "one-syllable words of eight languages, one sheet each; n_items counts the English sheet"
+collection_method = "word lists the paper scored, with one character per sound in the transcription. NOT per-word OPC values: the paper prints language means only. Corpus OPC, the neighbourhood consistency of the outline's Stage 5b, is computed in house by lexlearn.words.corpus_opc, and these lists are the check on that function"
+known_limitations = "No run depends on this file: it validates a function. Our code reproduces the worked example exactly and the Table 6 language means within 0.03 for seven of eight languages; German misses by 0.034 under every reading tried, cause unknown. Transcriptions are British and differ from BRIDGE's: on shared English words that alone moves the mean by +0.028. Digits stand for some letters and sounds, so read every cell as text. Excel turned the words true and false into booleans. The Czech sheet holds combining marks, so one sound can be two characters there. Every word is one syllable. Published OPC is a distance, so higher means LESS consistent, the same direction as the opc column of the words table. Nothing negates it."
+fields_used = ["Orth", "Phon"]
+
+[sources.delp_item_level]
+tier = 1
+url = "https://d-elp.org"
+doi = "10.31234/osf.io/zak2b_v1"
+version = "delp_child_item_response_data_with_demographics.csv from the site's Information and Downloads tab; the site calls itself a beta, last changed 2026-02-26. Beside it: delp_full_sample_demographics.csv (sha256 c8366a0a8d034c25b3d20039ab717d4b10cd93c152bfac09a3eecb0b43636937) and d-ELP_DemographicVariable_Dictionary.xlsx (sha256 26c8c0f33f942b3c8f068c3be9b4803609fb68c2bddfc045b127795655efccd5)"
+retrieved = "2026-10-04"
+license = "CC-BY-NC-ND-4.0, stated on the site for everything on it (read 2026-10-04). Use is allowed; sharing material built from the file needs the rightsholders' leave"
+redistributable = false
+sha256 = "d55f48044d97df1eab7200aebe6c3ff8dfe436a2c0a3869c9573cbcbdc84241b"
+path = "public/delp_item_level/delp_child_item_response_data_with_demographics.csv"
+citation_key = "compton2025delp"
+required_for = ["discussion_test_in_children"]
+contact = "Donald L. Compton, FCRR / Florida State University"
+n_items = 639870
+unit_of_observation = "one child x word response: score is 1, 0 or NA"
+population = "1,907 US children in grades 1 to 6, aged 6 to 13, in 22 schools, each reading a subset of the 9,961 words"
+collection_method = "isolated word reading scored right or wrong by a tester; de-identified by the d-ELP team and published as an open download from the site, which is a Shiny app and needs a browser session"
+known_limitations = "639,870 rows, of which 631,322 carry a score and 8,548 are NA. Each child read a subset: the 99 linking words have 1,083 to 1,907 responses and the other 9,862 words a median of 36, so a child-by-word table is dense only on the linking words. De-identified: children, teachers and schools are numeric codes, with no names and no dates of birth. Each row still repeats the child's demographics, test scores and special-education flags, and sped_other_defined is free text. Keep the files out of git, print no row, and report nothing that singles out a child, a teacher or a school. No substitute exists for a child-by-word table: the test in children of the outline's Discussion cannot be run without this file. No code in the package reads it."
+fields_used = ["student_id", "word", "score"]
+
+[sources.delp_word_level]
+tier = 1
+url = "https://d-elp.org"
+doi = "10.31234/osf.io/zak2b_v1"
+version = "full_item_level_database.csv from the site's Information and Downloads tab; the site calls itself a beta, last changed 2026-02-26. Beside it: variable_dictionary.xlsx (sha256 fcd6ccef1a64050416b801742ab8cdf4ca9a7d06679a1e9d71a152e8ffbe07cd) and infosheet.pdf (sha256 a7ba55516e57e4df8d641071f7aef127ae53c1b1101c65c1002c96342b3ea512)"
+retrieved = "2026-10-04"
+license = "CC-BY-NC-ND-4.0, stated on the site for everything on it (read 2026-10-04). Use is allowed; sharing material built from the file, such as a core word list, needs the rightsholders' leave"
+redistributable = false
+sha256 = "9163465d05e024e7cc0476f63125b025f23ce9c7e921361bf4d9d42f2265caf3"
+path = "public/delp_word_level/full_item_level_database.csv"
+citation_key = "compton2025delp"
+required_for = ["stage1_core_words", "stage1_background_words"]
+contact = "Donald L. Compton, FCRR / Florida State University"
+n_items = 9961
+unit_of_observation = "one word"
+population = "words assessed in the developmental English Lexicon Project"
+collection_method = "IRT difficulty parameters estimated from child word-reading responses (1,907 children, 631,322 responses); an open download from the site, which is a Shiny app and needs a browser session"
+known_limitations = "9,961 rows by 97 columns, confirmed on retrieval. Aggregate parameters only -- a child-by-word table is NOT recoverable from these and requires delp_item_level. No column flags the 99 linking words: they are the words with 1,000 or more attempts (1,083 to 1,907), and every other word has at most 592. The other 9,862 words have a median of 36 attempts, and the standard error of a difficulty has a median of 0.50 logits. Of the 9,961 words, 9,933 pass BRIDGE's screens (short-lived is not alphabetic and 27 have no entry in BRIDGE's dictionary), 9,913 of those have a SUBTLEX-US frequency, and 8,226 of those have a neighbourhood consistency value (the opc column of the words table) over BRIDGE's screened lexicon of 115,552 words. The other 1,687 have no one-edit spelling neighbour, and 1,850 more rest on a single neighbour. Coverage falls with length: 1,320 of the 1,325 five-letter words have a value, 1,087 of the 1,437 with eight letters (76%), and 293 of the 624 with eleven or more (47%). The file also carries word properties gathered from other sources, among them spell2pron (the transparency ratings of edwards2023_sfv, with values for 807 words that source lacks) and four consistency measures; cite those to their own sources. One difficulty per word: no grade-stratified parameters are in the file. MorphSp is the English Lexicon Project's parse of each word, present on every row; it gives the word families the core is counted in (6,309 core words in 4,189 families) and the roots no background word may share."
+fields_used = ["word_lowercase", "MorphSp"]
+
+[sources.subtlex_us]
+tier = 1
+url = "https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus"
+doi = ""
+version = "SUBTLEXus74286wordstextversion.txt: the text version with all 74,286 words and no part-of-speech columns, as unpacked from subtlexus2.zip, which sits beside it (sha256 67e595da1b399d2a21e25a1466a8d9f242f21a219c6bbbd3e089c4779ad83856)"
+retrieved = "2026-10-04"
+license = "unconfirmed -- the download page states no terms of use (read 2026-10-04); cite Brysbaert and New (2009)"
+redistributable = false
+sha256 = "c5f86f065fc5d057fbf366433b8c5ca550aa7c24e128362dea4394f2b29c86e4"
+path = "public/subtlex_us/SUBTLEXus74286wordstextversion.txt"
+citation_key = "brysbaert2009subtlex"
+required_for = ["stage1_core_words", "stage1_background_words", "stage5b_word_features"]
+contact = "Marc Brysbaert; Boris New"
+n_items = 74286
+unit_of_observation = "one word form"
+population = "word frequencies from a 51-million-word corpus of US film and television subtitles"
+collection_method = "corpus counts; distributed as a flat file, with and without part-of-speech information. Word is capitalised when the form is more often capitalised in the corpus, so match on the lowercased form"
+known_limitations = "This file helps decide the core, not only describe it: a d-ELP word is a candidate only when it has a frequency here. It also gives the frequency feature of Stage 5b, log_freq = log10(SUBTLWF + 1), and the number of times a word appears in one pass of training, copies = round(log2(SUBTLWF + 2)). A word absent from the file has NO frequency, which is not a frequency of 0. Word is capitalised in 12,571 of the 74,286 rows, so lexlearn.words.read_frequencies keys on the lowercased form and keeps the row with the higher FREQcount should two rows fall on one key; no two rows of this file do. A background word must be written in lower case here (61,715 of the rows are): that keeps names out, and with them some ordinary words the subtitles mostly capitalise, such as Congratulations. The file is plain ASCII, tab separated, with CRLF line ends and no quote character. The corpus is subtitles: speech written down, not the print a child reads."
+fields_used = ["Word", "FREQcount", "SUBTLWF"]
+
+[sources.cyplex_7to9]
+tier = 1
+url = "https://osf.io/tnu8k"
+doi = "10.1177/17470218241229694"
+version = "main_cyplex79.csv from the OSF project The CYP-LEX database, last modified on OSF 2024-03-21. Beside it: main_cyplex1012.csv (ages 10 to 12, sha256 a1ed3abc5d36a0637f3af3bee80397e579126cc2dd3c7da60eac21fb3b7cceac), CYPLEX_all_age_bands.csv (sha256 32fbc07411261a969184445a670da1f2a1f8ef6f2a55e3296ad9e9bdb02b5010) and README_main.txt (sha256 ec01289920fe72247fbbf31fbd638cc29cdc25542e94c360c88f0e1bc1035291)"
+retrieved = "2026-10-09"
+license = "CC-BY-4.0, stated on the OSF project (read 2026-10-10 through the OSF API)"
+redistributable = true
+sha256 = "c9ea85878a0d33a6251711d36638fbde515d0d71f51b668bedf42a538643bc57"
+path = "public/cyplex/main_cyplex79.csv"
+citation_key = "korochkina2024cyplex"
+required_for = ["stage1_background_words"]
+contact = "Maria Korochkina, maria.korochkina@rhul.ac.uk"
+n_items = 52850
+unit_of_observation = "one word form"
+population = "word forms in 400 books popular with children aged 7 to 9 in the United Kingdom: 11,162,653 tokens"
+collection_method = "corpus counts over the books of one age band, with a lemma and part-of-speech tags for each form; a plain download from OSF, no account"
+known_limitations = "This file decides the background words and their order: a word is listed only when it is a form here, and its rank is the number of the 400 books it is in. The books are British, so spellings are British where the two countries differ and the ranking is that of children in the United Kingdom; lexlearn.words.background_list has no screen on spelling and cannot change the ranking. A spelling Britain prefers is listed when it passes the other screens (13 of the 4,174 listed words: defence, cosy), and many never reach the list because BRIDGE's dictionary or the American word list lacks them (colour, centre). Every form is in lower case, names included: harry is a form, tagged a common noun, so a name is caught only by the frequency file's capital. t and s are cut loose from contractions. 52,851 rows hold 52,850 forms, because the empty string is listed twice; read Word as text, since true and false are among the forms. AllPoS and AllPoSFreq list a form's tags and their counts joined by dots, so a form with two tags has a count that reads as a decimal number. The file opens with a byte-order mark and ends its lines with CRLF. Lemma is empty on 3 rows. The files for ages 10 to 12 and for all bands sit beside it and no code reads them: the list built with lemmas from both bands was the same list."
+fields_used = ["Word", "Lemma", "Count", "CD_book_count_raw", "AllPoS", "AllPoSFreq"]
+
+[sources.varcon]
+tier = 1
+url = "http://wordlist.aspell.net/varcon"
+doi = ""
+version = "varcon.txt from github.com/en-wl/wordlist, branch master, fetched 2026-10-10. The README beside it (sha256 9aace7c213e4f3080bb1b47d343a52b00d4fe830534f3beca149dedf4b64c2e6) calls itself version 2020.12.07"
+retrieved = "2026-10-10"
+license = "Copyright 2000-2020 Kevin Atkinson and Benjamin Titze. Permission to use, copy, modify, distribute and sell for any purpose without fee, provided the copyright notice and the permission notice are kept (the notice is in the README beside the file)"
+redistributable = true
+sha256 = "75af63da46ec12d7eb14b9f1ba8d3898d484dd6872755b73c921b215875a3629"
+path = "public/varcon/varcon.txt"
+citation_key = "atkinson2020varcon"
+required_for = ["stage1_core_words", "stage1_background_words"]
+contact = "Kevin Atkinson, kevina@gnu.org"
+n_items = 18118
+unit_of_observation = "one word in one sense: its spellings, each tagged American, British, Canadian or Australian and preferred or variant"
+population = "English words whose spelling differs between the four conventions, gathered from dictionaries for the SCOWL word lists"
+collection_method = "hand-maintained text file; a plain download from the project's repository. n_items counts the spelling lines, not the cluster headings"
+known_limitations = "This file says which words of the study are spellings Britain prefers (lexlearn.words.read_british_spellings): a spelling tagged preferred British on a line whose American spelling is another word. No word is dropped for being one: lexlearn.words.build_words counts them in each role and puts the counts in the sidecar of the words table, so every words table needs this file, with or without a background list. Under configs/base.yaml they are 8 core words (analyses, blonde, caesar, grey, moustache, mum, theatre, travelled), 1 holdout word (worshipped) and 13 of the 4,174 background words (amongst, apprise, chaperone, cosy, defence, diarrhoea, draught, lustre, mould, phoney, sheikh, sulphate, sulphur). Planted by hand, 20 British spellings and their 20 American twins: all 20 found, none of the twins. The rule over-reaches by design: one sense spelled another way in America is enough, so it returns about fifty ordinary words (blonde, jibe, caulk, mum, spelt). It knows spellings only: a British word spelled alike in both countries is not in it. The file is Latin-1, not UTF-8. Not a table: no columns, so fields_used is empty."
+fields_used = []
+
+[sources.lim2023_bipdp]
+tier = 1
+url = "https://osf.io/wdzqc"
+doi = ""
+version = ""
+retrieved = ""
+license = "unconfirmed -- check the OSF component and github.com/alfred-lim/BiPDP SEPARATELY; materials and code routinely carry different terms"
+redistributable = false
+sha256 = ""
+path = ""
+citation_key = "lim2023bipdp"
+required_for = []
+contact = "Alfred Lim"
+n_items = 0
+unit_of_observation = "mixed: stimulus materials and analysis code"
+population = "materials from a bilingual phonological-decoding study"
+collection_method = "OSF component for materials; companion GitHub repository for code (record the commit SHA as version)"
+known_limitations = "Supplementary comparison only. Nothing in the outline uses it, so its absence never stops a run."
+fields_used = []

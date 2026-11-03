@@ -1,0 +1,62 @@
+# smoke.yaml: the smallest array that walks every verb. Stack on base.yaml:
+#
+#   uv run --no-sync lexlearn --config configs/base.yaml --config configs/smoke.yaml <verb>
+#
+# Two tiny learners, four seeds, a few dozen words, CPU, minutes. Nothing here is a
+# scientific setting and no number from it means anything: it exists to show the pipeline
+# runs end to end. The `words` verb still needs the external word files; the smoke test in
+# tests/ builds its own word table and needs none.
+
+device: cpu
+
+run:
+  tag: smoke
+
+words:
+  background_source: null         # no background list: the smoke array trains on the core
+  core_size: 48
+  holdout_size: 16
+  require_opc: false
+
+learners:
+  - {name: tiny_a, d_model: 32, nhead: 2, encoder_layers: 1, decoder_layers: 1, mixing_layers: 1, d_embedding: 2, background_words: 0}
+  - {name: tiny_b, d_model: 32, nhead: 2, encoder_layers: 1, decoder_layers: 2, mixing_layers: 1, d_embedding: 2, background_words: 0}
+
+# A constant rate: the floor equals the peak and there is no warm-up, so the length of the
+# decline changes no update. Every key is stated, so a change to base.yaml's schedule moves
+# nothing here.
+#
+# The plan's length is measured, on the CPU at one thread: the examples a tiny run had seen
+# when it first read its last core word right. On the word tables the tests train on (32 or
+# 16 short words, 40 runs over 8 seeds) the slowest run took 9,744 examples, 2 ** 13.25, so
+# a plan of 2 ** 14 clears them all. On this file's own 48 d-ELP words (8 runs) five took
+# 11,584 to 16,384, and three train on past the plan, the slowest to 27,552, 2 ** 14.75.
+schedule:
+  batch_size: 16
+  warmup_updates: 0
+  peak_rate: 0.003
+  floor_rate: 0.003
+  decline_examples: 8192          # 2 ** 13, half the plan as in base.yaml; no update depends on it
+  plan_examples: 16384            # 2 ** 14: 1,024 updates
+  weight_decay: 0.0
+
+design:
+  seeds: 4
+  stacks: 2                       # two replicates to a stack
+
+checkpoints:
+  first_examples: 64
+  per_doubling: 4
+  keep_weights: final
+
+extension:
+  max_examples: 65536             # 2 ** 16: two doublings past the plan, where the slowest
+                                  # run measured on this file's own words needed 0.75 of one
+
+readout:
+  batch_size: 256
+
+analysis:
+  n_splits: 50
+  n_bootstrap: 20
+  n_shuffles: 99

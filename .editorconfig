@@ -1,0 +1,53 @@
+# EditorConfig: cross-editor basics. https://editorconfig.org
+#
+# Formatting itself is owned by ruff (line-length 100, 4-space, double quotes);
+# what follows only makes sure a file arrives at ruff in a sane state.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.py]
+indent_size = 4
+max_line_length = 100
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.{json,jsonc}]
+indent_size = 2
+
+[*.{js,mjs}]
+indent_size = 2
+
+[*.toml]
+indent_size = 4
+
+[*.{tex,bib,cls,sty}]
+indent_size = 2
+# LaTeX alignment inside tabular/align environments is meaningful whitespace.
+trim_trailing_whitespace = false
+
+[*.md]
+# Two trailing spaces are a hard line break in Markdown.
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+
+[justfile]
+indent_style = space
+indent_size = 4
+
+[*.sh]
+indent_size = 4
+
+[*.csv]
+trim_trailing_whitespace = false
+insert_final_newline = false

@@ -1,0 +1,75 @@
+# pilot.yaml: the first pilot, kept so its runs can be read again. Stack on base.yaml:
+#
+#   uv run --no-sync lexlearn --config configs/base.yaml --config configs/pilot.yaml <verb>
+#
+# Its runs are in runs/_pilot_2026-10-14/, their weights in _pilot_2026-10-14/ on the weights
+# drive and its tables in runs/_pilot_2026-10-14/derived/. Point LEXLEARN_RUNS_DIR and
+# LEXLEARN_WEIGHTS_DIR at the two folders to read them; the verbs write to data/derived, so
+# copy those tables aside first. The pilot was run again on base.yaml itself: the study's eight
+# learners on the study's grid at 24 seeds, and those runs are the full array.
+#
+# Six learner configurations, the full core, 24 seeds per cell (outline, Stage 3). Its three
+# jobs, in order of importance, all answered by `lexlearn pilot`:
+#
+#   1. sigma. Two numbers, and only one sets the seed budget.
+#      `sigma_word` is the sigma of the seed budget: the word-level noise within a run, with
+#      the shift a run gives to all of its words taken out. It is the noise that reaches the
+#      estimated interaction.
+#      `sigma_cell` is the seed-to-seed spread of an acquisition point within a cell, run shifts
+#      included. It is reported beside `sigma_word` and sizes nothing.
+#   2. Are the seeds exchangeable? The one thing seeds share is their stack, so: does a
+#      learner's stack split hold more energy than its random seed splits do?
+#   3. Is the checkpoint grid fine enough? Rounding variance under 5% of `sigma_word`
+#      squared on the grid the full array will train on, and, when the grid is thinned by two,
+#      a move of acquisition points whose mean square is under 5% of it as well.
+#
+# These runs are scored at 16 checkpoints a doubling, and job 3 thins them to 8. Neither is
+# the full array's grid, base.yaml's 128, so their rounding rows size nothing for it. The
+# rerun on base.yaml is scored on that grid itself and holds `rounding_share` under 0.05.
+#
+#   rounding_share           the grid these runs are scored on, 16 to a doubling
+#   rounding_share_thinned   the grid thinning leaves, 8 to a doubling
+
+run:
+  tag: pilot
+
+# The pilot's six learners. LISTS ARE REPLACED: these stand in for base.yaml's learners, they
+# are not added to them. Five are cells of the full study (capacity by exposure) and carry
+# the names they have there. The sixth, e2d2w1, is in the pilot alone.
+#
+#   name        what it is                                    what it trains on
+#   e2d2        the reference learner: 2 encoder layers and   the core alone:
+#               2 decoder layers                              6,309 words, 22,009 entries a pass
+#   e4d2        a deeper letter encoder: 4 layers             the core alone
+#   e2d4        a deeper sound decoder: 4 layers              the core alone
+#   e2d2b4174   the reference learner that has read the most  the core and all 4,174 background
+#                                                             words: 10,483 words, 28,268 entries
+#   e4d4b4174   the far corner: 4 and 4 layers, and it has    the core and all 4,174 background
+#               read the most                                 words
+#   e2d2w1      the reference learner with a bottleneck of    the core alone
+#               one vector between print and sound
+#
+# The same for all six: width 128, 4 attention heads, one mixing layer, the learning
+# schedule, the 6,309 core and 500 holdout words they are scored on, and `design.seeds`
+# replicates each, every one from its own starting weights and its own word order. Each
+# learner changes ONE thing from the reference, except the far corner, which changes
+# capacity and exposure together: the largest contrast the full study holds.
+learners:
+  - {name: e2d2, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e4d2, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e2d4, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 0}
+  - {name: e2d2b4174, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+  - {name: e4d4b4174, d_model: 128, nhead: 4, encoder_layers: 4, decoder_layers: 4, mixing_layers: 1, d_embedding: 4, background_words: 4174}
+  - {name: e2d2w1, d_model: 128, nhead: 4, encoder_layers: 2, decoder_layers: 2, mixing_layers: 1, d_embedding: 1, background_words: 0}
+
+# Every learner gets the same number of replicates, split over two stacks of 12: base.yaml
+# sets `stacks: 2`.
+design:
+  seeds: 24
+
+# The plan and how a run ends are base.yaml's: 2 ** 24 examples, and past them only while a
+# core word has never been read right. Neither is set in checkpoints, so no key follows this
+# grid. A run's holdout accuracy is the mean over its last `per_doubling` checkpoints:
+# one doubling on this grid as on base.yaml's.
+checkpoints:
+  per_doubling: 16

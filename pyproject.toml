@@ -1,0 +1,157 @@
+[build-system]
+# hatchling >= 1.27 is required for the PEP 639 `license`/`license-files` string form below.
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lexlearn"
+version = "0.1.0"
+description = "Make the learner-by-word interaction in word reading observable with seed-replicated learners, then test its structure."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+# BSD-3-Clause covers CODE ONLY, never the datasets. See data/DATA_LICENSES.md.
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Nathan Crock", email = "mathnathan@gmail.com" },
+    { name = "Nuria Gutierrez" },
+    { name = "Jay G. Rueckl" },
+    { name = "Laura M. Steacy" },
+    { name = "Donald L. Compton" },
+]
+keywords = ["reading-science", "orthography-to-phonology", "learner-by-word-interaction"]
+classifiers = [
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+]
+
+# Runtime dependencies. What is only needed to LOOK at results is in `analysis`;
+# what is only needed to CHECK the code is in `dev`.
+dependencies = [
+    "bridge",  # tracked in [tool.uv.sources]; read that comment, `bridge==0.0.1` is fatal
+    "pydantic>=2.9",
+    "pyyaml",
+    "pandas",
+    "numpy<2",  # an INHERITED ceiling from BRIDGE, not a preference
+    "pyarrow",
+    "scipy",  # distributions for the reference F, and component matching
+    "rapidfuzz",  # Levenshtein for corpus OPC; C-fast, no GPL entanglement
+    "typer",
+]
+
+[project.optional-dependencies]
+# Mutually exclusive torch builds. EXTRAS not groups, because they select an index.
+cpu = ["torch"]
+cu13 = ["torch"]
+
+[project.scripts]
+# `main()` wraps the Typer app so `python -m lexlearn.cli` and the console script
+# share one code path.
+lexlearn = "lexlearn.cli:main"
+
+[project.urls]
+Repository = "https://github.com/mathnathan/2028-SSR-Special-Issue"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-mock",
+    "ruff",
+    "pre-commit",
+]
+# Figures only. Nothing in src/lexlearn/ may import from here: a number that
+# reaches the manuscript comes from a CLI verb with a .prov.json sidecar, and a
+# plotting library is downstream of that.
+analysis = [
+    "matplotlib",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lexlearn"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/lexlearn", "README.md", "LICENSE"]
+
+[tool.uv]
+# Conflicting extras, so uv refuses to install both torch builds at once.
+# `cu13` is the default here: this is the training workstation (RTX 5080,
+# Blackwell sm_120), and it pulls ~2.78 GB: torch plus 15 nvidia-* wheels.
+# `cpu` is ~500 MB for a machine without a GPU. Verified against uv 0.11.16:
+# each set needs >= 2 entries, each exactly one of `package`/`extra`/`group`.
+conflicts = [
+    [
+        { extra = "cpu" },
+        { extra = "cu13" },
+    ],
+]
+
+[tool.uv.sources]
+# WHY branch, and not a tag or a rev.
+#
+#   tag = "v0.0.1"  is FATAL. Verified: that tag is from Sep-2024, predates the
+#                   package by ~20 months, is Poetry-based, and contains NO
+#                   `bridge/` directory at all. `import bridge` fails, after a
+#                   long install, which is why this comment exists.
+#   rev = "<sha>"   works but records the wrong thing. pyproject states the intent
+#                   ("track upstream main"); the resolved SHA belongs in uv.lock,
+#                   which `just bridge-sha` reads back out.
+#
+# Tracking main is deliberate and there is no pin. uv.lock records what
+# resolved (32b66a459500c2decc55bd308502f848021f3526, PR #235). Read it back
+# with `just bridge-sha`. Resync with `uv lock --upgrade-package bridge`. If
+# tests/test_bridge_contract.py fails afterwards, do NOT adapt the test until
+# you know why it failed: a contract change is a change to the science.
+# docs/bridge.md is the record of what was measured at this revision.
+bridge = { git = "https://github.com/emelex-ai/BRIDGE", branch = "main" }
+
+# Extra-scoped index selection for torch. Requires the extras above.
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu130", extra = "cu13" },
+]
+
+# `explicit = true`: consulted ONLY for packages routed here by [tool.uv.sources].
+# Without it every dependency is looked for on download.pytorch.org first. uv
+# requires `name` whenever `explicit = true`.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+# Two exclusions. Ruff formats fenced Python inside Markdown, and code blocks
+# in docs/ are excerpts, not our code. probes/ is the scratch floor: gating
+# throwaway measurement on the formatter is what stops people writing probes.
+extend-exclude = ["*.md", "probes"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]  # length is the formatter's job; E501 only fires on URLs and docstrings
+
+[tool.ruff.lint.per-file-ignores]
+"src/lexlearn/**/__init__.py" = ["F401"]  # re-export surfaces may import without using
+"tests/**" = ["B011"]
+
+[tool.ruff.format]
+indent-style = "space"
+quote-style = "double"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "bridge: pins a BRIDGE fact the pipeline depends on; run after every bridge bump",
+    "smoke: trains tiny learners end to end on CPU; minutes, not seconds",
+    "slow: a Monte Carlo check of a claim in the outline; not part of the fast gate",
+    "data: needs the external files registered in data/external/MANIFEST.toml",
+]
+filterwarnings = ["default"]
