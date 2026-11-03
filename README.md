@@ -75,8 +75,8 @@ What the walk depends on:
   of what the run is: change either after training and the runs it moves must be trained again.
   `train` queues whole stacks: `--run-id` brings the whole stack of a named run, and
   `--shard K/N` deals out stacks, never runs. Before the first stack it tries the device on
-  one stack of each learner, and stops there if one does not fit. Keep `design.stacks` at 2:
-  `pilot` and `decompose` set a learner's two stacks against each other, to check that
+  one stack of each learner, and stops there if one does not fit. Keep `design.stacks` even:
+  `pilot` and `decompose` set one half of a learner's stacks against the other, to check that
   sharing a stack left nothing in common, and refuse an array whose stacks cannot be halved.
 - **A run that fails is kept, and the cure is the schedule.** A run whose training loss or a
   weight stops being a finite number is recorded as `diverged`. `train` exits 1 and names it

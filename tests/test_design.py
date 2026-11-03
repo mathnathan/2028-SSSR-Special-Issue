@@ -418,11 +418,11 @@ def test_every_run_sits_in_exactly_one_stack(seeds: int, stacks: int) -> None:
 
 
 def test_the_shipped_designs_are_cut_into_whole_stacks(base_config, smoke_config) -> None:
-    """Oracle: the two files read by eye. `configs/base.yaml` has eight learners by 24 seeds
-    in two stacks, so sixteen stacks of 12. `configs/smoke.yaml` has two learners by four
+    """Oracle: the two files read by eye. `configs/base.yaml` has eight learners by 48 seeds
+    in four stacks, so thirty-two stacks of 12. `configs/smoke.yaml` has two learners by four
     seeds in two stacks, so four stacks of 2. In both, the stacks read in order are the
     runs."""
-    for cfg, n_stacks, size in ((base_config, 16, 12), (smoke_config, 4, 2)):
+    for cfg, n_stacks, size in ((base_config, 32, 12), (smoke_config, 4, 2)):
         cut = stack_specs(cfg)
 
         assert [len(stack.members) for stack in cut] == [size] * n_stacks
@@ -442,8 +442,8 @@ def test_a_stack_cannot_be_changed() -> None:
 
 def test_each_stack_has_its_own_id_and_its_own_dropout_seed(base_config) -> None:
     """Oracle: an exact count, `config.derive_seed` on the stream and index the contract
-    names, and two values worked by hand. `configs/base.yaml` has eight learners in two stacks
-    each: sixteen stacks, sixteen ids, sixteen dropout seeds, none met twice. Each seed is the
+    names, and two values worked by hand. `configs/base.yaml` has eight learners in four stacks
+    each: thirty-two stacks, thirty-two ids, thirty-two dropout seeds, none met twice. Each seed is the
     `dropout` stream's at the stack's number within its learner, so a number that ran on
     over the whole design fails here, and so does the number itself used as a seed.
 
@@ -451,19 +451,19 @@ def test_each_stack_has_its_own_id_and_its_own_dropout_seed(base_config) -> None
     `tests/test_config.py` sets out. And no stack id is a run id."""
     stacks = stack_specs(base_config)
 
-    assert len(stacks) == 16
-    assert len({stack.stack_id for stack in stacks}) == 16
-    assert len({stack.dropout_seed for stack in stacks}) == 16
+    assert len(stacks) == 32
+    assert len({stack.stack_id for stack in stacks}) == 32
+    assert len({stack.dropout_seed for stack in stacks}) == 32
     for stack in stacks:
         assert stack.stack_id == f"{stack.config}-k{stack.index:02d}"
         assert stack.dropout_seed == derive_seed(stack.config, "dropout", stack.index)
-        assert stack.index in (1, 2) and stack.dropout_seed != stack.index
+        assert stack.index in (1, 2, 3, 4) and stack.dropout_seed != stack.index
     assert [(stack.stack_id, stack.dropout_seed) for stack in stacks[:2]] == [
         ("e2d2-k01", 1810526674),
         ("e2d2-k02", 1361202431),
     ]
     run_ids = {spec.run_id for spec in run_specs(base_config)}
-    assert len(run_ids) == 192 and not run_ids & {stack.stack_id for stack in stacks}
+    assert len(run_ids) == 384 and not run_ids & {stack.stack_id for stack in stacks}
 
 
 @pytest.mark.parametrize(
