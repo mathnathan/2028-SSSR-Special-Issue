@@ -429,7 +429,7 @@ def test_report_refuses_stacks_that_cannot_be_set_against_each_other(
     assert info.traceback[-1].name == "_stack_signs"
     message = str(info.value)
     assert f"learner 3 of 3 trained {held}. " in message
-    assert "Train every learner in two stacks, `design.stacks: 2`" in message
+    assert "Train every learner in an even number of stacks, `design.stacks`" in message
 
 
 def test_with_two_seeds_a_learners_own_stack_rows_can_show_nothing() -> None:

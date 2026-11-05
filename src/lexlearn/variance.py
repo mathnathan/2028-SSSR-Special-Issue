@@ -744,7 +744,8 @@ def _stack_signs(stacks: np.ndarray, n_learners: int, n_seeds: int) -> np.ndarra
                 "stacks from the other half, so every learner needs an even number of "
                 "stacks, all of one size. With one stack, what the stack left on its members "
                 "is in every seed alike and cannot be told from H at all. Train every "
-                "learner in two stacks, `design.stacks: 2`, and train the design again"
+                "learner in an even number of stacks, `design.stacks`, and train the design "
+                "again"
             )
         signs[learner] = np.where(row <= numbers[len(numbers) // 2 - 1], 1.0, -1.0)
     return signs

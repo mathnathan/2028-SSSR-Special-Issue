@@ -1041,7 +1041,7 @@ def test_stacks_that_cannot_be_halved_are_refused_and_the_refusal_says_why(
         assert f"learner 2 of 3 trained {held}. " in message
         assert "every learner needs an even number of stacks, all of one size" in message
         assert "in every seed alike and cannot be told from H at all" in message
-        assert "Train every learner in two stacks, `design.stacks: 2`" in message
+        assert "Train every learner in an even number of stacks, `design.stacks`" in message
 
     with pytest.raises(ValueError, match=r"expected stacks\[L, S\] of whole numbers"):
         stack_split(values, stack_labels(3, 4))
@@ -2471,7 +2471,7 @@ def test_decompose_refuses_stacks_that_cannot_be_set_against_each_other(
     message = str(info.value)
     assert f"learner 1 of 4 trained {held}. " in message
     assert "cannot be told from H at all" in message
-    assert "Train every learner in two stacks, `design.stacks: 2`" in message
+    assert "Train every learner in an even number of stacks, `design.stacks`" in message
 
 
 def test_the_mixed_model_is_a_stub() -> None:

@@ -47,7 +47,7 @@ machine without a GPU, `uv sync --group dev --extra cpu` instead.
 **After setup, always `uv run --no-sync`**, or `export UV_NO_SYNC=1` once in the shell. A bare
 `uv run` syncs first, without the torch extra, and replaces the torch build that setup installed.
 
-The study, start to finish (the pilot's runs are the full array):
+The study, start to finish (the pilot rerun's runs are the first half of the full array):
 
 ```bash
 C="--config configs/base.yaml"

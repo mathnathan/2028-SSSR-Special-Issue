@@ -320,10 +320,10 @@ class DesignConfig(_Section):
     deals each of them its own dropout masks (outline, Stage 1, "Replicates"). The split is
     even, so `stacks` must divide `seeds`: 24 seeds over 2 stacks is 12 in each.
 
-    Two, so that sharing a stack can never pass for a property of the learner. With every
-    learner in two stacks, one stack can be set against the other, which is the outline's
-    check that stacking left no mark (4.2). 1 puts all of a learner's replicates in one
-    stack and gives up that comparison, and so does any odd count: such a design loads and
+    An even number, so that sharing a stack can never pass for a property of the learner.
+    With every learner in an even number of stacks of one size, one half of its stacks can be
+    set against the other, which is the outline's check that stacking left no mark (4.2). 1
+    puts all of a learner's replicates in one stack and gives up that comparison, and so does any odd count: such a design loads and
     trains, and the pilot and Stage 4 then refuse its array
     (`lexlearn.variance.stack_split`).
 
@@ -332,7 +332,7 @@ class DesignConfig(_Section):
     fingerprint (`lexlearn.train.run_fingerprint`): it selects the run's dropout masks.
     Changing either so that a run sits in another stack makes it another run, which is
     refused until it is trained again. So settle both before the first run trains. Adding
-    whole stacks of the same size, 24 seeds in 2 stacks to 36 in 3, leaves the earlier
+    whole stacks of the same size, 24 seeds in 2 stacks to 48 in 4, leaves the earlier
     stacks and their runs as they were.
     """
 

@@ -69,8 +69,9 @@ def stack_labels(n_learners: int, n_seeds: int, n_stacks: int = 2) -> np.ndarray
 
     The layout of the design (`lexlearn.design.stack_specs`): a learner's seeds are cut in
     seed order into `n_stacks` stacks of consecutive seeds, the same way for every learner.
-    With 6 seeds in 2 stacks every row reads `1 1 1 2 2 2`. Two is the design's count, and
-    `lexlearn.variance.stack_split` sets the two against each other.
+    With 6 seeds in 2 stacks every row reads `1 1 1 2 2 2`. The design's count is any even
+    number (`design.stacks`), and `lexlearn.variance.stack_split` sets the lower half of a
+    learner's stacks against the upper half.
 
     **When `n_stacks` does not divide `n_seeds`** the sizes are as equal as can be: seed
     position `s`, from 0, sits in stack `s * n_stacks // n_seeds + 1`. Five seeds in two
