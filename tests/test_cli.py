@@ -495,7 +495,7 @@ def test_stacks_that_cannot_be_split_stop_pilot_and_decompose_in_one_line(
             "lexlearn: the stacks cannot be set against each other: learner 1 of 3 trained "
             f"all {PAPER_SEEDS} of its seeds in one stack. "
         ), verb
-        assert "Train every learner in two stacks, `design.stacks: 2`" in message, verb
+        assert "Train every learner in an even number of stacks, `design.stacks`" in message, verb
         assert not (workspace / f"{written}.parquet").exists(), "a refused verb wrote its table"
 
 
