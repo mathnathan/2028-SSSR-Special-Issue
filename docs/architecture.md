@@ -70,7 +70,7 @@ three judge against the very same draws.
 
 **The stack check.** `decompose` and `pilot` also set each learner's stacks against each other,
 one half against the other half (`variance.stack_split`), and judge that one split against the
-same random splits. A random split puts seeds of both stacks in each half, so noise common to a
+same random splits. A random split puts seeds of every stack in each half, so noise common to a
 stack largely cancels in it. The stack split keeps that noise whole. With exchangeable seeds it
 is one more even split, so the share of random splits with at least its energy is an exact
 p-value (`variance.permutation_p`). `decompose` writes `energy_stack_split` and `stack_split_p`
