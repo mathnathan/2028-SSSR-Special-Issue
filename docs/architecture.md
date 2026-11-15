@@ -41,6 +41,7 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
 | 4, 5b For the article | `summarise` | `summary.py` | `interaction`, `variance`, `loadings`, `words`, `neighbours` | `summary` |
 | 5a, 5b On a known answer | `recover` | `recovery.py` | `acquisition`, `runs`, `words` | `recovery` |
+| Figures | `figures` | `figures.py` | `interaction`, `loadings`, `naming`, `words`, `neighbours`, `summary` | `data/derived/figures/`: each figure as EPS and PNG, no table |
 
 Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
 The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the first half of
@@ -70,7 +71,9 @@ Five things hold for that walk.
 `decompose`, `structure` and `name` each rebuild the seed-split null from the same seed, so all
 three judge against the very same draws.
 
-**Two verbs serve the article and change no stage table.** `summarise` reads the stage tables
+**Three verbs serve the article and change no stage table.** `figures` draws the article's
+figures from the tables and computes nothing the article quotes: its only arithmetic is the
+mean of a contrast over a bin of words (`figures.py`). The other two write tables. `summarise` reads the stage tables
 and writes the numbers the article reports that are no cell of one (`summary.STATISTICS`): how
 the cell means split into pace, difficulty and interaction, how large the interaction is beside
 one run's noise, how each word feature lines up with the leading components taken together,

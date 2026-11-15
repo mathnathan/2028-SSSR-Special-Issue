@@ -33,8 +33,8 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-#: The verbs, in pipeline order, then the two that serve the article. `docs/architecture.md`
-#: section 2 lists the same eleven.
+#: The verbs, in pipeline order, then the three that serve the article.
+#: `docs/architecture.md` section 2 lists the same twelve.
 VERBS = (
     "data",
     "words",
@@ -47,6 +47,7 @@ VERBS = (
     "name",
     "summarise",
     "recover",
+    "figures",
 )
 
 #: Three learners, four seeds: the smallest array on which every stage has something to do.
@@ -66,7 +67,7 @@ WORDS = (
 
 
 def test_help_lists_every_verb_and_loads_nothing_heavy(python_executable: str) -> None:
-    """`--help` names the eleven verbs and imports neither torch nor pandas.
+    """`--help` names the twelve verbs and imports neither torch nor pandas.
 
     Oracle: the literal verb list above. Run in a subprocess, since this session has already
     imported both.
@@ -535,7 +536,7 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
 ) -> None:
     """The two verbs that serve the article, wired end to end on the hand-written runs.
 
-    `acquire`, `decompose` and `structure` write what the two read. `recover` is held to
+    `acquire`, `decompose`, `structure` and `name` write what they and `figures` read. `recover` is held to
     one test array a plant here, through the library's own argument for that: its full
     count is some 700 analyses.
 
@@ -553,7 +554,7 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
 
     _write_neighbours(read_table("words"), config_hash(paper_runs["cfg"]))
     monkeypatch.setattr(recovery, "recover", functools.partial(recovery.recover, arrays=1))
-    for verb in ("acquire", "decompose", "structure", "summarise", "recover"):
+    for verb in ("acquire", "decompose", "structure", "name", "summarise", "recover"):
         result = _invoke(*paper_runs["options"], verb)
         assert result.exit_code == 0, f"{verb} failed:\n{result.output}\n{result.exception!r}"
 
@@ -567,6 +568,12 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
     assert sorted(found["plant"].unique()) == sorted(plant.name for plant in recovery.PLANTS)
     assert sorted(found["scale"].unique()) == sorted(looks)
     assert (found.loc[found["statistic"] == "arrays", "value"] == 1.0).all()
+
+    # `figures` reads the same tables. These runs hold no component for every learner and
+    # no second level of exposure, so it must refuse in one line, not draw an empty figure.
+    pytest.importorskip("matplotlib")
+    refusal = _one_line_refusal(_invoke(*paper_runs["options"], "figures"))
+    assert "component" in refusal or "exposure" in refusal
 
     read = {
         "summary": {"interaction", "variance", "loadings", "words", "neighbours"},
@@ -1763,7 +1770,7 @@ def test_every_verb_runs_in_order_on_tiny_learners(
     options = [arg for layer in layers for arg in ("--config", str(layer))]
     watch = _watch(monkeypatch)
     said: dict[str, str] = {}
-    for verb in VERBS[2:-1]:
+    for verb in VERBS[2:-2]:
         result = _invoke(*options, verb)
         assert result.exit_code == 0, f"{verb} failed:\n{result.output}\n{result.exception!r}"
         said[verb] = result.output

@@ -1,9 +1,10 @@
 """Typer CLI: ``data, words, design, train, acquire, pilot, decompose, structure, name,
-summarise, recover``.
+summarise, recover, figures``.
 
-One verb per step of the outline, in that order, then two that serve the article:
-``summarise`` reads the stage tables, and ``recover`` runs Stages 5a and 5b on arrays with a
-known answer. ``docs/architecture.md`` has the table this file must match.
+One verb per step of the outline, in that order, then three that serve the article:
+``summarise`` reads the stage tables, ``recover`` runs Stages 5a and 5b on arrays with a
+known answer, and ``figures`` draws the article's figures from the tables.
+``docs/architecture.md`` has the table this file must match.
 
 Global options precede the verb
 (``uv run --no-sync lexlearn --config configs/base.yaml design``).
@@ -801,6 +802,31 @@ def recover(
         "recovery", frame, stage="recover", config_hash=digest, inputs=inputs, notes=notes
     )
     typer.echo(f"wrote {path}: {len(frame)} rows")
+
+
+@app.command(name="figures")
+@_verb
+def figures(ctx: typer.Context) -> None:
+    """The article's figures, drawn from the tables: data/derived/figures/.
+
+    Figure 1 is a diagram of the design and of one seed split. Figure 2 shows the learners'
+    loadings on the leading components, and Figure 3 the pre-specified link. Each is saved
+    as EPS and as PNG. Needs matplotlib, which is in the `analysis` dependency group.
+    """
+    from lexlearn import design as design_module
+    from lexlearn import figures as figures_module
+    from lexlearn.paths import FIGURES_DIR
+    from lexlearn.provenance import read_table
+
+    cfg, _, _ = _setup(ctx)
+    names = ("interaction", "loadings", "naming", "words", "neighbours", "summary")
+    paths = figures_module.make(
+        {name: read_table(name) for name in names},
+        design_module.learner_features(cfg),
+        FIGURES_DIR,
+    )
+    for path in paths:
+        typer.echo(f"wrote {path}")
 
 
 def main() -> None:

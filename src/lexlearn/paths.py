@@ -28,6 +28,7 @@ __all__ = [
     "ENV_WEIGHTS_DIR",
     "EXTERNAL_DIR",
     "EXTERNAL_MANIFEST",
+    "FIGURES_DIR",
     "LOCKFILE",
     "PER_RUN_TABLES",
     "REPO_ROOT",
@@ -128,6 +129,10 @@ TABLE_PATHS: dict[str, Path] = {
         "recovery",
     )
 }
+
+#: Where `lexlearn figures` saves the article's figures. Under `data/derived/`, since each is
+#: drawn from the tables there and can be drawn again.
+FIGURES_DIR: Path = DERIVED_DIR / "figures"
 
 #: Tables written once per run, inside the run's own directory, never under `data/derived/`.
 PER_RUN_TABLES: tuple[str, ...] = ("trajectory",)
