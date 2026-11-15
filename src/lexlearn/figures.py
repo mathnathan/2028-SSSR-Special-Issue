@@ -226,12 +226,17 @@ def learners(
     A component's sign is a convention. Each is drawn with the sign that makes its best
     option's upper level positive, so that one option reads the same way on both clocks.
 
-    `LexlearnError` when a clock lacks one of the first `k` components.
+    `LexlearnError` when no clock kept a component, or one lacks one of the first `k`.
     """
     plt = _pyplot()
     k = learner_features.shape[1]
     names = list(learner_features.index)
     clocks = [scale for scale in CLOCK_NAMES if scale in set(loadings["scale"])]
+    if not clocks or not k:
+        raise LexlearnError(
+            "the loadings table holds no component on either clock, or the design varies no "
+            "option: there is no learner side to draw"
+        )
     figure, grid = plt.subplots(
         len(clocks), k, figsize=(7.0, 1.75 * len(clocks) + 0.5), sharey="row", squeeze=False
     )
