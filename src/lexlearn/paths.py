@@ -106,6 +106,8 @@ WEIGHTS_DIR: Path | None = _env_dir(ENV_WEIGHTS_DIR, None)
 #: ``loadings``    5a     one learner or word loading on a retained component
 #: ``denoised``    5a     one cell of the denoised interaction
 #: ``naming``      5b     one feature tested against one retained component
+#: ``summary``     4, 5b  one statistic the article reads off the stage tables
+#: ``recovery``    5a, 5b one statistic of the method run on arrays with a known answer
 #: ==============  =====  ==========================================================
 TABLE_PATHS: dict[str, Path] = {
     name: DERIVED_DIR / f"{name}.parquet"
@@ -122,6 +124,8 @@ TABLE_PATHS: dict[str, Path] = {
         "loadings",
         "denoised",
         "naming",
+        "summary",
+        "recovery",
     )
 }
 

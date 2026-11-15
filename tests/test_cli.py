@@ -33,8 +33,21 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-#: The verbs, in pipeline order. `docs/architecture.md` section 2 lists the same nine.
-VERBS = ("data", "words", "design", "train", "acquire", "pilot", "decompose", "structure", "name")
+#: The verbs, in pipeline order, then the two that serve the article. `docs/architecture.md`
+#: section 2 lists the same eleven.
+VERBS = (
+    "data",
+    "words",
+    "design",
+    "train",
+    "acquire",
+    "pilot",
+    "decompose",
+    "structure",
+    "name",
+    "summarise",
+    "recover",
+)
 
 #: Three learners, four seeds: the smallest array on which every stage has something to do.
 #: Two learners would leave the interaction with a single dimension and nothing to rank, and
@@ -53,7 +66,7 @@ WORDS = (
 
 
 def test_help_lists_every_verb_and_loads_nothing_heavy(python_executable: str) -> None:
-    """`--help` names the nine verbs and imports neither torch nor pandas.
+    """`--help` names the eleven verbs and imports neither torch nor pandas.
 
     Oracle: the literal verb list above. Run in a subprocess, since this session has already
     imported both.
@@ -497,6 +510,53 @@ def test_stacks_that_cannot_be_split_stop_pilot_and_decompose_in_one_line(
         ), verb
         assert "Train every learner in an even number of stacks, `design.stacks`" in message, verb
         assert not (workspace / f"{written}.parquet").exists(), "a refused verb wrote its table"
+
+
+def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
+    workspace: Path, paper_runs: dict, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The two verbs that serve the article, wired end to end on the hand-written runs.
+
+    `acquire`, `decompose` and `structure` write what the two read. `recover` is held to
+    one test array a plant here, through the library's own argument for that: its full
+    count is some 700 analyses.
+
+    Oracles. Each table passes its own schema and has the rows its module says it writes:
+    the three shares of every look sum to 1, by the algebra of the decomposition, and
+    `recovery` holds every plant on every look with `arrays` equal to the one that was
+    run. Each sidecar names the tables the verb read, so a verb that read another table
+    than it lists, or listed one it did not read, fails here.
+    """
+    import functools
+
+    from lexlearn import recovery, schemas
+    from lexlearn.provenance import read_table, sidecar_path
+
+    monkeypatch.setattr(recovery, "recover", functools.partial(recovery.recover, arrays=1))
+    for verb in ("acquire", "decompose", "structure", "summarise", "recover"):
+        result = _invoke(*paper_runs["options"], verb)
+        assert result.exit_code == 0, f"{verb} failed:\n{result.output}\n{result.exception!r}"
+
+    summary = schemas.validate(read_table("summary"), "summary")
+    looks = paper_runs["cfg"].analysis.scales
+    assert sorted(summary["scale"].unique()) == sorted(looks)
+    shares = summary[summary["statistic"].isin(["share_alpha", "share_beta", "share_h"])]
+    np.testing.assert_allclose(shares.groupby("scale")["value"].sum(), 1.0, rtol=0, atol=1e-12)
+
+    found = schemas.validate(read_table("recovery"), "recovery")
+    assert sorted(found["plant"].unique()) == sorted(plant.name for plant in recovery.PLANTS)
+    assert sorted(found["scale"].unique()) == sorted(looks)
+    assert (found.loc[found["statistic"] == "arrays", "value"] == 1.0).all()
+
+    read = {
+        "summary": {"interaction", "variance", "loadings", "words"},
+        "recovery": {"acquisition", "runs", "words"},
+    }
+    for table, tables in read.items():
+        record = json.loads(sidecar_path(workspace / f"{table}.parquet").read_text())
+        named = {Path(name).name for name in record["input_hashes"]}
+        listed = {name for name in named if name.endswith(".parquet")}
+        assert listed == {f"{name}.parquet" for name in tables}, (table, listed)
 
 
 @pytest.mark.parametrize("verb", ["acquire", "pilot"])
@@ -1595,7 +1655,7 @@ def test_a_stack_whose_members_are_all_finished_needs_no_room_for_weights(
 def test_every_verb_runs_in_order_on_tiny_learners(
     workspace: Path, runs_dir, tmp_path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The whole pipeline, design to naming, through the real CLI on real tiny runs.
+    """The whole pipeline, design to the summary, through the real CLI on real tiny runs.
 
     The `words` verb needs the external word files, so the words table is written by hand
     here, from the first 20 of `WORDS`; every later verb is the real one. Oracles: each table
@@ -1682,10 +1742,14 @@ def test_every_verb_runs_in_order_on_tiny_learners(
     options = [arg for layer in layers for arg in ("--config", str(layer))]
     watch = _watch(monkeypatch)
     said: dict[str, str] = {}
-    for verb in VERBS[2:]:
+    for verb in VERBS[2:-1]:
         result = _invoke(*options, verb)
         assert result.exit_code == 0, f"{verb} failed:\n{result.output}\n{result.exception!r}"
         said[verb] = result.output
+    # `recover` makes its test arrays in stacks of two runs or more, and four seeds in two
+    # stacks leave one new run a stack. It must say so in one line. Its passing case is on
+    # the hand-written runs, above.
+    assert "too few" in _one_line_refusal(_invoke(*options, "recover"))
     # `train` opens by saying where the runs go, so a runs folder set in `.env` and missed
     # by a bare `uv run` shows at once.
     assert str(runs_dir) in said["train"].splitlines()[0]
@@ -1728,7 +1792,11 @@ def test_every_verb_runs_in_order_on_tiny_learners(
     assert len(loadings) == int(ranks.sum()) * (n_learners + n_core)
     assert set(naming["scale"]) == {scale for scale, rank in ranks.items() if rank > 0}
 
-    for table in ("design", "runs", "acquisition", "pilot", "interaction", "variance", "naming"):
+    summary = read_table("summary")
+    assert set(summary["scale"]) == set(schemas.SCALES)
+
+    written = ("design", "runs", "acquisition", "pilot", "interaction", "variance", "naming")
+    for table in (*written, "summary"):
         record = json.loads(sidecar_path(workspace / f"{table}.parquet").read_text())
         assert record["config_hash"] == digest, table
         assert record["table"] == table

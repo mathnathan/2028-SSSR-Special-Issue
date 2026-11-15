@@ -5,7 +5,7 @@ description: >-
   The traps: the seed-split null governs, the error term is run-adjusted, both scales and both
   clocks always, never drop a seed, retention stops at the first failure, and a claim about H
   is not a claim about difficulty. Load before writing or changing variance.py, structure.py,
-  naming.py, pilot.py, acquisition.py, design.py or synthetic.py.
+  naming.py, pilot.py, acquisition.py, design.py, synthetic.py, summary.py or recovery.py.
 paths:
   - "src/lexlearn/variance.py"
   - "src/lexlearn/structure.py"
@@ -14,6 +14,8 @@ paths:
   - "src/lexlearn/acquisition.py"
   - "src/lexlearn/design.py"
   - "src/lexlearn/synthetic.py"
+  - "src/lexlearn/summary.py"
+  - "src/lexlearn/recovery.py"
 ---
 
 # Interaction protocol

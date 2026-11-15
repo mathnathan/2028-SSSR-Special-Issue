@@ -39,6 +39,8 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 4 Earning `H` | `decompose` | `variance.py` | `acquisition`, `runs` | `interaction`, `variance` |
 | 5a Structure | `structure` | `structure.py` | `acquisition`, `runs` | `spectrum`, `loadings`, `denoised` |
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
+| 4, 5b For the article | `summarise` | `summary.py` | `interaction`, `variance`, `loadings`, `words` | `summary` |
+| 5a, 5b On a known answer | `recover` | `recovery.py` | `acquisition`, `runs`, `words` | `recovery` |
 
 Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
 The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the first half of
@@ -67,6 +69,18 @@ Five things hold for that walk.
 
 `decompose`, `structure` and `name` each rebuild the seed-split null from the same seed, so all
 three judge against the very same draws.
+
+**Two verbs serve the article and change no stage table.** `summarise` reads the stage tables
+and writes the numbers the article reports that are no cell of one (`summary.STATISTICS`): how
+the cell means split into pace, difficulty and interaction, how large the interaction is beside
+one run's noise, how each word feature lines up with the leading components taken together,
+whether their learner side is the design itself, and which way the pre-specified link points.
+The leading components are as many as the design has options. `recover` is the method on a
+known answer (`recovery.py`). It strips the signal from the trained runs, mixes each
+learner's runs of noise into new ones with the same covariance over words, lays a plant
+over them on `log2` (`recovery.PLANTS`) and runs `structure.analyse` and `naming.name` on
+every test array under the config's own settings. Its rows say what came back beside what
+was planted. It takes `--workers`, which changes no number.
 
 **The stack check.** `decompose` and `pilot` also set each learner's stacks against each other,
 one half against the other half (`variance.stack_split`), and judge that one split against the
@@ -114,7 +128,8 @@ every run already trained. After each stack its memory is handed back to the car
 Three files serve every stage. `config.py` is the schema of the YAML and derives every seed.
 `schemas.py` declares every column of every table. `provenance.py` is the only reader and writer
 of tables and writes the sidecars. `synthetic.py` makes arrays with a known answer, which is how
-Stages 3 to 5 are tested before a real run exists.
+Stages 3 to 5 are tested before a real run exists. `recovery.py` asks the same of the
+noise the trained runs really have.
 
 ---
 
@@ -138,6 +153,8 @@ All under `data/derived/`, except `trajectory`, which sits in each run's own dir
 | `loadings` | one learner or word loading on a retained component | `scale, component, side, label` |
 | `denoised` | one cell of the denoised interaction | `scale, config, word` |
 | `naming` | one feature tested against one retained component | `scale, side, component, feature` |
+| `summary` | one statistic the article reads off the stage tables | `scale, statistic` |
+| `recovery` | one statistic of the method run on arrays with a known answer: a plant on one look, for the whole array (`component` 0) or one component | `plant, scale, component, statistic` |
 
 Six columns join them: `word`, `config`, `seed`, `run_id`, `checkpoint`, `scale`.
 `checkpoint` counts **examples seen, never epochs**: configurations differ in how many words
@@ -176,7 +193,8 @@ level: each word's rank among its run's acquisition points, over `W`, with ties 
 rank. It reads the learner's own clock. A rank is the same whether it is read from log2 or
 from raw, so the level clock has one scale. `schemas.CLOCKS` names the clock of each look.
 Every analysis table carries a `scale` column and holds every look analysed, except that
-`loadings` and `naming` hold only the looks that retained a component. In `spectrum`,
+`loadings` and `naming` hold only the looks that retained a component. In `recovery` the
+`scale` is the look a test array was analysed on: every plant is made on `log2`. In `spectrum`,
 `cross_scale_*` sets `log2` against `raw`, and `cross_clock_*` sets each clock against the
 other.
 
