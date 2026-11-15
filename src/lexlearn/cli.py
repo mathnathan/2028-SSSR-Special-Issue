@@ -728,9 +728,10 @@ def summarise(ctx: typer.Context) -> None:
 
     How the cell means split into pace, difficulty and interaction; how large the
     interaction is beside one run's noise; how each word feature lines up with the leading
-    components taken together; whether their learner side is the design itself; and which
-    way the pre-specified link points. Reads the tables of `decompose`, `structure` and
-    `words`, and trains or resamples nothing.
+    components taken together; whether their learner side is the design itself; which way
+    the pre-specified link points; and whether it follows the change in each word's trained
+    neighbourhood. Reads the tables of `decompose`, `structure` and `words`, and trains
+    nothing.
     """
     from lexlearn import design as design_module
     from lexlearn import summary
@@ -738,7 +739,7 @@ def summarise(ctx: typer.Context) -> None:
     from lexlearn.provenance import read_table, write_table
 
     cfg, digest, config_paths = _setup(ctx)
-    tables = ("interaction", "variance", "loadings", "words")
+    tables = ("interaction", "variance", "loadings", "words", "neighbours")
     frame = summary.summarise(
         *(read_table(table) for table in tables),
         design_module.learner_features(cfg),

@@ -39,7 +39,7 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 4 Earning `H` | `decompose` | `variance.py` | `acquisition`, `runs` | `interaction`, `variance` |
 | 5a Structure | `structure` | `structure.py` | `acquisition`, `runs` | `spectrum`, `loadings`, `denoised` |
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
-| 4, 5b For the article | `summarise` | `summary.py` | `interaction`, `variance`, `loadings`, `words` | `summary` |
+| 4, 5b For the article | `summarise` | `summary.py` | `interaction`, `variance`, `loadings`, `words`, `neighbours` | `summary` |
 | 5a, 5b On a known answer | `recover` | `recovery.py` | `acquisition`, `runs`, `words` | `recovery` |
 
 Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
@@ -74,7 +74,9 @@ three judge against the very same draws.
 and writes the numbers the article reports that are no cell of one (`summary.STATISTICS`): how
 the cell means split into pace, difficulty and interaction, how large the interaction is beside
 one run's noise, how each word feature lines up with the leading components taken together,
-whether their learner side is the design itself, and which way the pre-specified link points.
+whether their learner side is the design itself, which way the pre-specified link points, and
+whether that link follows the change in each word's trained neighbourhood between the two
+levels of exposure (exploratory).
 The leading components are as many as the design has options. `recover` is the method on a
 known answer (`recovery.py`). It strips the signal from the trained runs, mixes each
 learner's runs of noise into new ones with the same covariance over words, lays a plant

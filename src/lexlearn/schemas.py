@@ -712,8 +712,9 @@ SUMMARY: tuple[ColumnSpec, ...] = (
         "value",
         "float64",
         "Its value. Null only where the statistic has none: `design_overlap_next` when every "
-        "ordering reaches the true overlap, and `contrast_top_<option>` when no word lies "
-        "above the feature's 75th percentile.",
+        "ordering reaches the true overlap, `contrast_top_<option>` when no word lies above "
+        "the feature's 75th percentile, `shift_first` when no word met its first neighbour, "
+        "and the three `shift_slope` rows when fewer than three words can be tested.",
         nullable=True,
     ),
 )

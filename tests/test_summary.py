@@ -124,6 +124,39 @@ def test_contrast_reads_a_planted_direction_and_its_top_quarter() -> None:
         summary.contrast(h, np.array([0.0, 1.0, 2.0, 2.0]), feature)
 
 
+def test_trained_shift_reads_a_slope_built_by_hand() -> None:
+    """Oracle: built by hand. Six words. Two keep their count of trained neighbours, one
+    goes from none to two (its first), and three had one or more and gain more: the tested
+    ones. Their consistency changes by 1, 2 and 3 and their contrast is 10, 12 and 14, a
+    line of slope 2. The word that met its first neighbour has a contrast of -5. The held
+    column is at right angles to the change, so the held slope is 2 as well.
+
+    Three tested words have six orderings. The slope's size reaches 2 in two of them, the
+    true order and its mirror, so the shuffles pass a third of the time: the p must lie
+    within four binomial standard errors of 1/3 at 2,000 shuffles, 0.042.
+
+    Fewer than three tested words give no slope, and a count that falls is refused."""
+    before, after = np.array([0, 0, 1, 2, 3, 1]), np.array([0, 2, 1, 3, 5, 4])
+    was = np.array([np.nan, np.nan, 1.0, 1.0, 1.0, 1.0])
+    now = np.array([np.nan, 2.0, 1.0, 2.0, 3.0, 4.0])
+    difference = np.array([0.0, -5.0, 0.0, 10.0, 12.0, 14.0])
+    held = np.array([0.0, 0.0, 0.0, 1.0, -2.0, 1.0])[:, None]
+    found = summary.trained_shift(difference, before, after, was, now, held, 2000, seed=1)
+    counts = {"shift_words_gained": 4.0, "shift_words_first": 1.0, "shift_words_tested": 3.0}
+    assert {name: found[name] for name in counts} == counts
+    assert found["shift_first"] == -5.0
+    assert found["shift_slope"] == pytest.approx(2.0, abs=1e-12)
+    assert found["shift_slope_held"] == pytest.approx(2.0, abs=1e-9)
+    assert abs(found["shift_slope_p"] - 1 / 3) < 0.042
+
+    few = summary.trained_shift(
+        difference[:5], before[:5], after[:5], was[:5], now[:5], held[:5], 50, 1
+    )
+    assert few["shift_words_tested"] == 2 and np.isnan(few["shift_slope"])
+    with pytest.raises(ValueError, match="fewer trained neighbours"):
+        summary.trained_shift(difference, after, before, was, now, held, 50, 1)
+
+
 def test_summarise_reads_a_planted_answer_off_the_stage_tables() -> None:
     """A known answer through the real Stage 4 and Stage 5a.
 
@@ -175,7 +208,12 @@ def test_summarise_reads_a_planted_answer_off_the_stage_tables() -> None:
     learners = pd.DataFrame(
         options, index=names, columns=["encoder_layers", "decoder_layers", "background_words"]
     )
-    frame = summary.summarise(interaction, accounting, loadings, table, learners, 100, 1)
+    table["copies"] = 2
+    same = pd.DataFrame({"word": words, "n_trained_1": 1, "opc_trained_1": 1.0})
+    neighbours = pd.concat([same.assign(background_words=level) for level in (0, 4174)])
+    frame = summary.summarise(
+        interaction, accounting, loadings, table, neighbours, learners, 100, 1
+    )
     schemas.validate(frame, "summary")
     assert not frame.duplicated(subset=list(schemas.PRIMARY_KEYS["summary"])).any()
     found = frame.set_index("statistic")["value"]
@@ -187,7 +225,9 @@ def test_summarise_reads_a_planted_answer_off_the_stage_tables() -> None:
     assert found["space_cosine_background_words"] > 0.98
     assert found["contrast_r_background_words"] > 0.95
     assert abs(found["contrast_r_encoder_layers"]) < 0.2
-    assert found["reliability_one_seed"] < found.get("reliability_one_seed") + 1e-12
+    # No word gained a trained neighbour, so there is nothing to test and no slope.
+    assert found["shift_words_gained"] == 0 and found["shift_words_tested"] == 0
+    assert found[["shift_first", "shift_slope", "shift_slope_p", "shift_slope_held"]].isna().all()
 
 
 def test_a_look_that_kept_too_few_components_gets_no_space_rows() -> None:
@@ -213,8 +253,8 @@ def test_a_look_that_kept_too_few_components_gets_no_space_rows() -> None:
     learners = pd.DataFrame(
         _crossing(), index=names, columns=["encoder_layers", "decoder_layers", "background_words"]
     )
-    empty = schemas.empty_frame("loadings")
-    frame = summary.summarise(interaction, accounting, empty, table, learners, 100, 1)
+    empty, none = schemas.empty_frame("loadings"), schemas.empty_frame("neighbours")
+    frame = summary.summarise(interaction, accounting, empty, table, none, learners, 100, 1)
     assert sorted(frame["statistic"]) == sorted(
         ["share_alpha", "share_beta", "share_h", "interaction_rms", "reliability_one_seed"]
         + [f"contrast_{kind}_{option}" for kind in ("r", "top") for option in learners.columns]

@@ -18,6 +18,11 @@ from nothing else, so that each has a row in a table with a sidecar:
 * **Which way the pre-specified link points** (:func:`contrast`): a direct look at `H-hat`,
   with no component in it. For each word, the learners at the upper level of an option
   against those at the lower, set beside the pre-specified word feature.
+* **Whether that link follows what the learners trained on** (:func:`trained_shift`).
+  Learners that read more train on more of each core word's spelling neighbours. For the
+  words that gained neighbours, does the contrast between the two levels of exposure rise
+  with the change in how consistent the trained neighbourhood is? This one is exploratory:
+  no test of it was fixed in advance.
 
 **Everything here is a description of `H-hat`, never of difficulty** (hard rule 8). Each
 number is taken after the learner's own pace and the word's own difficulty are out.
@@ -47,12 +52,14 @@ if TYPE_CHECKING:  # pragma: no cover - annotations only
     import pandas as pd
 
 __all__ = [
+    "EXPOSURE",
     "STATISTICS",
     "contrast",
     "design_overlap",
     "interaction_size",
     "space_cosine",
     "summarise",
+    "trained_shift",
     "variance_shares",
 ]
 
@@ -74,11 +81,22 @@ __all__ = [
 #: ``contrast_r_<option>``       correlation over words of the option's contrast with the
 #:                               pre-specified feature
 #: ``contrast_top_<option>``     the contrast's mean over the words in the feature's top quarter
+#: ``shift_words_gained``        core words with more trained one-edit neighbours at the upper
+#:                               level of exposure than at the lower
+#: ``shift_words_first``         those among them with none at the lower level
+#: ``shift_words_tested``        the rest: words that had a neighbour and gained more
+#: ``shift_first``               the exposure contrast's mean over the first kind
+#: ``shift_slope``               over the tested words, the slope of the exposure contrast on
+#:                               the change in trained one-edit consistency
+#: ``shift_slope_p``             its two-sided p against shuffles of that change over the words
+#: ``shift_slope_held``          the same slope with the pool's consistency, the word's copies
+#:                               and its length held fixed
 #: ============================  ======================================================
 #:
 #: `<feature>` is each name in `lexlearn.words.FEATURES` and each option the design varies.
 #: `<option>` is each option with exactly two levels. The space and design rows are written
-#: only for a look that kept `k` components or more.
+#: only for a look that kept `k` components or more. The `shift` rows are written when the
+#: design varies exposure at two levels and the `neighbours` table holds both.
 STATISTICS: Final[tuple[str, ...]] = (
     "share_alpha",
     "share_beta",
@@ -94,7 +112,18 @@ STATISTICS: Final[tuple[str, ...]] = (
     "design_orderings",
     "contrast_r_<option>",
     "contrast_top_<option>",
+    "shift_words_gained",
+    "shift_words_first",
+    "shift_words_tested",
+    "shift_first",
+    "shift_slope",
+    "shift_slope_p",
+    "shift_slope_held",
 )
+
+#: The learner option that changes what a learner trains on, and the key of the `neighbours`
+#: table: how many background words a learner reads beyond the core.
+EXPOSURE: Final[str] = "background_words"
 
 #: With this many orderings of the learners or fewer, :func:`design_overlap` tries every
 #: one. The same bound as `lexlearn.naming.shuffle_test`: eight learners have 40,320.
@@ -302,6 +331,85 @@ def contrast(h: np.ndarray, option: np.ndarray, feature: np.ndarray) -> dict[str
     }
 
 
+def trained_shift(
+    difference: np.ndarray,
+    n_before: np.ndarray,
+    n_after: np.ndarray,
+    consistency_before: np.ndarray,
+    consistency_after: np.ndarray,
+    held: np.ndarray,
+    n_shuffles: int,
+    seed: int,
+) -> dict[str, float]:
+    """Does the exposure contrast follow the change in a word's trained neighbourhood?
+
+    Every argument holds one value per core word. `difference` is the contrast of
+    :func:`contrast` for exposure: `H-hat` averaged over the learners that read more, minus
+    its average over those that read less. `n_before` and `n_after` count the word's
+    one-edit spelling neighbours in the smaller and the larger training set, and the two
+    `consistency` arrays hold the mean sound distance to those neighbours (`opc_trained_1`
+    in the `neighbours` table: a distance, so higher is less consistent, and NaN with no
+    neighbour). `held` is `(words, m)`: what the last slope holds fixed.
+
+    Three kinds of word. One whose count did not move trained on the same one-edit
+    neighbours at both levels. One that had none and gained some met its first. One that had
+    some and gained more is **tested**: for it the change in consistency is a number, the
+    larger set's consistency minus the smaller's, positive when the new neighbours sound
+    less like the word than the old ones did.
+
+    * `shift_first`: the mean contrast over the words that met their first neighbour.
+      Negative means the learners that read more are relatively earlier on them.
+    * `shift_slope`: over the tested words, the least-squares slope of the contrast on the
+      change in consistency, in units of `H-hat` per unit of sound distance. Positive means
+      a word whose added neighbours conflict more is acquired relatively later by the
+      learners that trained on them.
+    * `shift_slope_p`: the share of `n_shuffles` shuffles of the change over the tested
+      words whose slope is at least as large in size, the true order counted as one more.
+    * `shift_slope_held`: the same slope from a fit that also holds the columns of `held`.
+
+    **What a slope near zero would mean.** Reading more also thins every core word's share
+    of training. If that alone delayed inconsistent words, the delay would not depend on
+    which neighbours a word happened to gain, and the slope would sit at zero.
+
+    **Exploratory.** Nothing here was fixed in advance, and the tested words are not a
+    random draw of the core: they are words short enough to have neighbours.
+
+    `ValueError` when a count falls with more exposure: the training sets are nested, so
+    that means the two were passed the wrong way round.
+    """
+    before, after = np.asarray(n_before), np.asarray(n_after)
+    if np.any(after < before):
+        raise ValueError("a word has fewer trained neighbours at the upper level of exposure")
+    delta = np.asarray(difference, dtype=np.float64)
+    gained = after > before
+    first = gained & (before == 0)
+    tested = gained & (before > 0)
+    change = (np.asarray(consistency_after, float) - np.asarray(consistency_before, float))[tested]
+    found = {
+        "shift_words_gained": float(gained.sum()),
+        "shift_words_first": float(first.sum()),
+        "shift_words_tested": float(tested.sum()),
+        "shift_first": float(delta[first].mean()) if first.any() else float("nan"),
+        "shift_slope": float("nan"),
+        "shift_slope_p": float("nan"),
+        "shift_slope_held": float("nan"),
+    }
+    centred = change - change.mean() if tested.any() else change
+    if tested.sum() < 3 or not float(centred @ centred) > 0.0:
+        return found
+    y = delta[tested] - delta[tested].mean()
+    scale = float(centred @ centred)
+    slope = float(centred @ y) / scale
+    rng = np.random.default_rng([seed, 0x5F17])
+    dealt = rng.permuted(np.tile(centred, (n_shuffles, 1)), axis=1) @ y / scale
+    at_least = np.abs(dealt) >= abs(slope) - 1e-12 * abs(slope)
+    design = np.column_stack([np.ones(int(tested.sum())), change, np.asarray(held, float)[tested]])
+    found["shift_slope"] = slope
+    found["shift_slope_p"] = float((1.0 + at_least.sum()) / (1.0 + n_shuffles))
+    found["shift_slope_held"] = float(np.linalg.lstsq(design, delta[tested], rcond=None)[0][1])
+    return found
+
+
 def _wide(frame: pd.DataFrame, index: str, columns: str, values: str) -> pd.DataFrame:
     """A long table as one row per `index` and one column per `columns`."""
     return frame.pivot(index=index, columns=columns, values=values)
@@ -312,16 +420,18 @@ def summarise(
     variance: pd.DataFrame,
     loadings: pd.DataFrame,
     words: pd.DataFrame,
+    neighbours: pd.DataFrame,
     learner_features: pd.DataFrame,
     n_shuffles: int,
     seed: int,
 ) -> pd.DataFrame:
     """The `summary` table: every statistic of :data:`STATISTICS`, on every look.
 
-    `interaction`, `variance` and `loadings` are the stage tables of those names and
-    `words` is the `words` table. `learner_features` is `lexlearn.design.learner_features`:
-    one row per configuration and one column per option the design varies. Its column count
-    is `k`, the number of leading components that make the space.
+    `interaction`, `variance` and `loadings` are the stage tables of those names, and
+    `words` and `neighbours` the two tables of the `words` verb. `learner_features` is
+    `lexlearn.design.learner_features`: one row per configuration and one column per option
+    the design varies. Its column count is `k`, the number of leading components that make
+    the space.
 
     One row per look and statistic, looks in the order of `lexlearn.schemas.SCALES`.
 
@@ -332,6 +442,10 @@ def summarise(
       not `k` real directions.
     * The contrast is taken against the pre-specified feature, `lexlearn.words.CONFIRMATORY`,
       for every option with exactly two levels.
+    * The `shift` rows (:func:`trained_shift`) are written when exposure, :data:`EXPOSURE`,
+      is such an option and the `neighbours` table holds both of its levels. The slope is
+      held against the pool's consistency, the base-2 log of the word's copies and its
+      length.
 
     `LexlearnError` when a table lacks a learner or a word that another holds.
     """
@@ -389,6 +503,34 @@ def summarise(
             link = contrast(h.to_numpy(), options[option].to_numpy(), features[CONFIRMATORY])
             found[f"contrast_r_{option}"] = link["r"]
             found[f"contrast_top_{option}"] = link["top"]
+        levels = sorted(options[EXPOSURE].unique()) if EXPOSURE in options.columns else []
+        trained = {
+            level: neighbours[neighbours[EXPOSURE] == level].set_index("word")
+            for level in levels
+            if (neighbours[EXPOSURE] == level).any()
+        }
+        if len(levels) == 2 and len(trained) == 2:
+            upper = options[EXPOSURE].to_numpy() == levels[1]
+            table = h.to_numpy()
+            lower_set, upper_set = (trained[level].loc[h.columns] for level in levels)
+            found.update(
+                trained_shift(
+                    table[upper].mean(axis=0) - table[~upper].mean(axis=0),
+                    lower_set["n_trained_1"].to_numpy(),
+                    upper_set["n_trained_1"].to_numpy(),
+                    lower_set["opc_trained_1"].to_numpy(),
+                    upper_set["opc_trained_1"].to_numpy(),
+                    np.column_stack(
+                        [
+                            features[CONFIRMATORY].to_numpy(),
+                            np.log2(core.loc[h.columns, "copies"].to_numpy(dtype=np.float64)),
+                            features["length"].to_numpy(),
+                        ]
+                    ),
+                    n_shuffles,
+                    seed,
+                )
+            )
         rows += [(scale, statistic, value) for statistic, value in found.items()]
     return pd.DataFrame(
         {

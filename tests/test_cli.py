@@ -123,6 +123,24 @@ def _invoke(*args: str):
     return CliRunner().invoke(app, ["--allow-dirty", *args])
 
 
+def _write_neighbours(words, digest: str) -> None:
+    """A `neighbours` table for hand-written words: the core alone, with no trained
+    neighbour anywhere. `summarise` reads the table, and no learner of these tests reads
+    beyond the core."""
+    import pandas as pd
+
+    from lexlearn.provenance import write_table
+
+    scored = words.loc[words["role"] != "background", "word"]
+    frame = pd.DataFrame(
+        {"background_words": pd.array([0] * len(scored), dtype="int32"), "word": scored.array}
+    )
+    for ring in (1, 2, 3):
+        frame[f"n_trained_{ring}"] = pd.array([0] * len(scored), dtype="int32")
+        frame[f"opc_trained_{ring}"] = pd.array([np.nan] * len(scored), dtype="float64")
+    write_table("neighbours", frame, stage="test", config_hash=digest)
+
+
 def _one_line_refusal(result) -> str:
     """The message of a refused verb, after checking it is a refusal and not a crash.
 
@@ -530,8 +548,10 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
     import functools
 
     from lexlearn import recovery, schemas
+    from lexlearn.config import config_hash
     from lexlearn.provenance import read_table, sidecar_path
 
+    _write_neighbours(read_table("words"), config_hash(paper_runs["cfg"]))
     monkeypatch.setattr(recovery, "recover", functools.partial(recovery.recover, arrays=1))
     for verb in ("acquire", "decompose", "structure", "summarise", "recover"):
         result = _invoke(*paper_runs["options"], verb)
@@ -549,7 +569,7 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
     assert (found.loc[found["statistic"] == "arrays", "value"] == 1.0).all()
 
     read = {
-        "summary": {"interaction", "variance", "loadings", "words"},
+        "summary": {"interaction", "variance", "loadings", "words", "neighbours"},
         "recovery": {"acquisition", "runs", "words"},
     }
     for table, tables in read.items():
@@ -1738,6 +1758,7 @@ def test_every_verb_runs_in_order_on_tiny_learners(
         }
     )
     write_table("words", words, stage="test", config_hash=digest)
+    _write_neighbours(words, digest)
 
     options = [arg for layer in layers for arg in ("--config", str(layer))]
     watch = _watch(monkeypatch)
