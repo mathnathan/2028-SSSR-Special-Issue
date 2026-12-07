@@ -129,30 +129,30 @@ PLANTS: Final[tuple[Plant, ...]] = (
 #: Every statistic :func:`recover` can write to the `recovery` table. A rate is a share of
 #: the plant's test arrays. A statistic of the whole array has `component` 0.
 #:
-#: =========================  ==========================================================
-#: ``arrays``                 how many test arrays the plant was run on
-#: ``planted_rank``           how many components the planted interaction holds
-#: ``retained_rate``          arrays in which the retention rule kept a component or more
-#: ``over_retained_rate``     arrays in which it kept more than were planted
-#: ``reliability_mean`` ...   mean, standard deviation, 5th and 95th percentile of reliability
-#: ``noise_energy_mean``      mean over arrays of the mean energy of the seed-split nulls
-#: ``link_planted``           the planted alignment of component 1 with the feature, on `log2`
-#: ``link_tested``            arrays in which the look kept a component, so the test was run
-#: ``link_median`` ...        5th percentile, median and 95th percentile of the alignment found
-#: ``link_beyond_median``     median of that alignment once word difficulty is out of both
-#: ``link_beyond_max``        the largest such value
-#: ``link_null_rate``         arrays in which the alignment beat the seed-split nulls
-#: ``link_shuffle_rate``      arrays in which it beat the shuffle of word families
-#: ``link_energy_rate``       arrays in which the projected energy beat the nulls
-#: ``link_all_rate``          arrays in which all three did
-#: ``exploratory_rate``       arrays in which some other word feature passed the
-#:                            best-of-all bar on component 1
-#: ``exploratory_null_rate``  the same, with that feature's alignment also beating the nulls
-#: ``singular_value_median``  per component: median singular value, with ``_p05`` and ``_p95``
-#: ``stability_word_median``  per component: median split-half stability of its word loadings
-#: ``recovery_median``        per planted component: median cosine of its planted word
-#:                            loadings with the nearest component kept, with ``_p05``
-#: =========================  ==========================================================
+#: ==========================  ==========================================================
+#: ``arrays``                  how many test arrays the plant was run on
+#: ``planted_rank``            how many components the planted interaction holds
+#: ``retained_rate``           arrays in which the retention rule kept a component or more
+#: ``over_retained_rate``      arrays in which it kept more than were planted
+#: ``reliability_mean`` ...    mean, standard deviation, 5th and 95th percentile of reliability
+#: ``noise_sum_squares_mean``  mean over arrays of the mean sum of squares of the seed-split nulls
+#: ``link_planted``            the planted alignment of component 1 with the feature, on `log2`
+#: ``link_tested``             arrays in which the look kept a component, so the test was run
+#: ``link_median`` ...         5th percentile, median and 95th percentile of the alignment found
+#: ``link_beyond_median``      median of that alignment once word difficulty is out of both
+#: ``link_beyond_max``         the largest such value
+#: ``link_null_rate``          arrays in which the alignment beat the seed-split nulls
+#: ``link_shuffle_rate``       arrays in which it beat the shuffle of word families
+#: ``link_sum_squares_rate``   arrays in which the projected sum of squares beat the nulls
+#: ``link_all_rate``           arrays in which all three did
+#: ``exploratory_rate``        arrays in which some other word feature passed the
+#:                             best-of-all bar on component 1
+#: ``exploratory_null_rate``   the same, with that feature's alignment also beating the nulls
+#: ``singular_value_median``   per component: median singular value, with ``_p05`` and ``_p95``
+#: ``stability_word_median``   per component: median split-half stability of its word loadings
+#: ``recovery_median``         per planted component: median cosine of its planted word
+#:                             loadings with the nearest component kept, with ``_p05``
+#: ==========================  ==========================================================
 #:
 #: `stability_word_median` is written for the plants that leave component 1 as it is: the
 #: link plants need only the test of the name and skip the bootstrap. The link statistics
@@ -166,7 +166,7 @@ STATISTICS: Final[tuple[str, ...]] = (
     "reliability_sd",
     "reliability_p05",
     "reliability_p95",
-    "noise_energy_mean",
+    "noise_sum_squares_mean",
     "link_planted",
     "link_tested",
     "link_p05",
@@ -176,7 +176,7 @@ STATISTICS: Final[tuple[str, ...]] = (
     "link_beyond_max",
     "link_null_rate",
     "link_shuffle_rate",
-    "link_energy_rate",
+    "link_sum_squares_rate",
     "link_all_rate",
     "exploratory_rate",
     "exploratory_null_rate",
@@ -250,8 +250,8 @@ def _fit(array: AcquisitionArray, n_splits: int, seed: int) -> _Fit:
     )
 
 
-def _noise_energy(nulls: np.ndarray) -> float:
-    """The mean energy of the null matrices: the noise energy of `H-hat`."""
+def _noise_sum_squares(nulls: np.ndarray) -> float:
+    """The mean sum of squares of the null matrices: the noise sum of squares of `H-hat`."""
     return float(np.sum(np.square(nulls), axis=(1, 2)).mean())
 
 
@@ -390,7 +390,7 @@ def prepare(
             "to a stack, and a stack of one cannot be split"
         )
     fit = _fit(real, n_splits, seed)
-    noise_sd = math.sqrt(_noise_energy(fit.nulls) / ((n_learners - 1) * (n_words - 1)))
+    noise_sd = math.sqrt(_noise_sum_squares(fit.nulls) / ((n_learners - 1) * (n_words - 1)))
     words = list(real.words)
     return _Setup(
         real=real,
@@ -439,7 +439,7 @@ def array_record(plant_index: int, index: int, setup: _Setup) -> dict[str, Any]:
     stabilities. Stage 5b runs whenever a look kept a component, as the `name` verb does.
 
     Returns the plant's name, the planted rank and link, and per look: the retained rank,
-    the reliability, the noise energy, every singular value, the cosine of each planted
+    the reliability, the noise sum of squares, every singular value, the cosine of each planted
     word axis with the nearest axis kept, the stabilities where they were made, and the
     rows of the naming table for component 1 on the word side.
     """
@@ -471,7 +471,7 @@ def array_record(plant_index: int, index: int, setup: _Setup) -> dict[str, Any]:
         record["looks"][scale] = {
             "rank": fit.rank,
             "reliability": fit.rho,
-            "noise_energy": _noise_energy(fit.nulls),
+            "noise_sum_squares": _noise_sum_squares(fit.nulls),
             "singular_values": fit.s.tolist(),
             "recovery": _matched(planted_v, kept) if planted_rank else [],
             "stability_word": stability.get(scale),
@@ -498,7 +498,7 @@ def array_record(plant_index: int, index: int, setup: _Setup) -> dict[str, Any]:
             "shuffle_p",
             "best_of_all_p",
             "alignment_beyond_main",
-            "projected_energy_p",
+            "projected_sum_squares_p",
         ]
         for scale in arrays:
             rows = first[first["scale"] == scale]
@@ -545,7 +545,11 @@ def _look_rows(records: Sequence[Mapping[str, Any]], scale: str) -> list[tuple[i
         (0, "reliability_sd", float(rho.std(ddof=1)) if n > 1 else float("nan")),
         (0, "reliability_p05", _quantile(rho, 5)),
         (0, "reliability_p95", _quantile(rho, 95)),
-        (0, "noise_energy_mean", float(np.mean([look["noise_energy"] for look in looks]))),
+        (
+            0,
+            "noise_sum_squares_mean",
+            float(np.mean([look["noise_sum_squares"] for look in looks])),
+        ),
         (0, "link_planted", float(records[0]["link_planted"])),
         (0, "link_tested", float(len(tested))),
         (0, "link_p05", _quantile(alignment, 5)),
@@ -555,11 +559,18 @@ def _look_rows(records: Sequence[Mapping[str, Any]], scale: str) -> list[tuple[i
         (0, "link_beyond_max", _quantile(beyond, 100)),
         (0, "link_null_rate", sum(_passes(row, "alignment_p") for row in tested) / n),
         (0, "link_shuffle_rate", sum(_passes(row, "shuffle_p") for row in tested) / n),
-        (0, "link_energy_rate", sum(_passes(row, "projected_energy_p") for row in tested) / n),
+        (
+            0,
+            "link_sum_squares_rate",
+            sum(_passes(row, "projected_sum_squares_p") for row in tested) / n,
+        ),
         (
             0,
             "link_all_rate",
-            sum(_passes(row, "alignment_p", "shuffle_p", "projected_energy_p") for row in tested)
+            sum(
+                _passes(row, "alignment_p", "shuffle_p", "projected_sum_squares_p")
+                for row in tested
+            )
             / n,
         ),
         (0, "exploratory_rate", sum(bool(found) for found in other) / n),

@@ -17,8 +17,8 @@ budget.
    the replicates of a learner train in an even number of stacks, and a stack deals its
    members' dropout masks from one generator. :func:`report` sets one half of a learner's
    stacks against the other
-   (`variance.stack_split`) and asks whether that split holds more energy than the random
-   seed splits do. It is the check that sharing a stack left nothing in common, and the
+   (`variance.stack_split`) and asks whether that split holds a larger sum of squares than
+   the random seed splits do. It is the check that sharing a stack left nothing in common, and the
    pilot is where a mark would first show.
 3. **Checkpoint resolution.** An acquisition point is known only to within the checkpoint spacing.
    The rounding variance must be under 5% of `sigma_word ** 2` on the grid the full array
@@ -53,12 +53,12 @@ from lexlearn.design import detection_threshold, seeds_to_detect, seeds_to_name
 from lexlearn.variance import (
     AcquisitionArray,
     double_centre,
-    energy,
     mean_squares,
     permutation_p,
     split_differences,
     split_nulls,
     stack_difference,
+    sum_squares,
 )
 
 if TYPE_CHECKING:  # pragma: no cover - annotations only
@@ -76,24 +76,24 @@ __all__ = [
 
 #: Every statistic :func:`report` can write to the `pilot` table.
 #:
-#: ==========================  ========================================================
-#: ``n_learners`` ...          `L`, `W` and `S` of the pilot. Pooled row only
-#: ``sigma_cell``              seed-to-seed standard deviation of an acquisition point in a cell
-#: ``sigma_word``              the same with run shifts taken out. The sigma of the budget
-#: ``var_run``                 mean covariance of two words of a run. A run shift is one source
-#: ``cell_sd_p10`` ...         10th, 50th and 90th percentile of the cells' standard deviations
-#: ``stack_energy_ratio``      energy of the stack split over the mean energy of the seed splits
-#: ``stack_split_p``           share of the seed splits with at least the stack split's energy
-#: ``rounding_variance``       `spacing ** 2 / 12` on the log2 scale, for the scored grid
-#: ``rounding_share``          that over `sigma_word ** 2`: the share on the scored grid
-#: ``rounding_share_thinned``  the same share on the thinned grid, half as dense
-#: ``thinning_rms`` ...        how far acquisition points move from the scored grid to the thinned
-#: ``thinning_share``          `thinning_rms ** 2` over `sigma_word ** 2`: the outline holds it
-#:                             under 5%
-#: ``d_star``                  detection threshold at the pilot's `S`, from `sigma_word`
-#: ``seeds_to_detect_<d>``     seeds that bring `d*` down to `d` times `sigma_word`
-#: ``seeds_to_name_<d>``       seeds that put such a component at 2.5 times `d*`
-#: ==========================  ========================================================
+#: ===========================  ========================================================
+#: ``n_learners`` ...           `L`, `W` and `S` of the pilot. Pooled row only
+#: ``sigma_cell``               seed-to-seed standard deviation of an acquisition point in a cell
+#: ``sigma_word``               the same with run shifts taken out. The sigma of the budget
+#: ``var_run``                  mean covariance of two words of a run. A run shift is one source
+#: ``cell_sd_p10`` ...          10th, 50th and 90th percentile of the cells' standard deviations
+#: ``stack_sum_squares_ratio``  sum of squares of the stack split over the seed splits' mean
+#: ``stack_split_p``            share of the seed splits that reach the stack split's sum of squares
+#: ``rounding_variance``        `spacing ** 2 / 12` on the log2 scale, for the scored grid
+#: ``rounding_share``           that over `sigma_word ** 2`: the share on the scored grid
+#: ``rounding_share_thinned``   the same share on the thinned grid, half as dense
+#: ``thinning_rms`` ...         how far acquisition points move from the scored grid to the thinned
+#: ``thinning_share``           `thinning_rms ** 2` over `sigma_word ** 2`: the outline holds it
+#:                              under 5%
+#: ``d_star``                   detection threshold at the pilot's `S`, from `sigma_word`
+#: ``seeds_to_detect_<d>``      seeds that bring `d*` down to `d` times `sigma_word`
+#: ``seeds_to_name_<d>``        seeds that put such a component at 2.5 times `d*`
+#: ===========================  ========================================================
 #:
 #: `<d>` stands for each size in `analysis.detectable`, written with `f"{d:g}"`. The resolution
 #: statistics appear on the `log2` scale only, on the pooled row.
@@ -131,24 +131,23 @@ __all__ = [
 #: out as a word effect, and it never reaches `H-hat`.
 #:
 #: **A learner's p is coarse when seeds are few.** One learner has `C(S, S / 2) / 2`
-#: halvings of its seeds: 3 at 4 seeds, 10 at 6, 35 at 8, 462 at 12. Its own energy takes one
-#: value for each, and a random split repeats the stack split or beats it with a chance of
-#: at least one over that count. So with nothing left by a stack, a learner's p is at or
-#: under 0.05 less often than 5% of the time, by the count alone. At 1,000 splits: never at
-#: 2, 4 or 6 seeds, for 3.3% of learners at 8, 4.6% at 10, 4.9% at 12, and 5% from 16 on. At
-#: 99 splits the figure at 8 seeds is 3.6%, and 24,000 simulated learners gave 3.6%. The test
-#: stays exact and loses power: with 6 seeds or fewer a learner's own row can show nothing.
-#: The pooled rows are far finer, since the learners' halvings multiply: six learners of 4
-#: seeds have 23,328 patterns. A learner's p is one of `L` values, so set the smallest
-#: against `0.05 / L`. With 2 seeds, one to a stack, every split is the stack split: a
-#: learner's ratio is 1 to rounding and its p exactly 1, the pooled p has no power either,
-#: and nothing can show. A slow test in `tests/test_pilot.py` pins the size at 12 seeds and
-#: at 4.
+#: halvings of its seeds: 3 at 4 seeds, 10 at 6, 35 at 8, 462 at 12. Its own sum of squares takes
+#: one value for each, and a random split repeats the stack split or beats it with a chance of at
+#: least one over that count. So with nothing left by a stack, a learner's p is at or under 0.05
+#: less often than 5% of the time, by the count alone. At 1,000 splits: never at 2, 4 or 6 seeds,
+#: for 3.3% of learners at 8, 4.6% at 10, 4.9% at 12, and 5% from 16 on. At 99 splits the figure at
+#: 8 seeds is 3.6%, and 24,000 simulated learners gave 3.6%. The test stays exact and loses power:
+#: with 6 seeds or fewer a learner's own row can show nothing. The pooled rows are far finer, since
+#: the learners' halvings multiply: six learners of 4 seeds have 23,328 patterns. A learner's p is
+#: one of `L` values, so set the smallest against `0.05 / L`. With 2 seeds, one to a stack, every
+#: split is the stack split: a learner's ratio is 1 to rounding and its p exactly 1, the pooled p
+#: has no power either, and nothing can show. A slow test in `tests/test_pilot.py` pins the size at
+#: 12 seeds and at 4.
 #:
 #: **Read the log2 rows first.** Both scales keep the size of the test, and the size on
 #: `level` is not pinned by a test. But a mark that adds on the log2 scale is a factor on the
 #: raw scale, where a cell's noise grows with the cell's size and a few large cells carry the
-#: energy. Over 300 arrays of 4 learners by 60 words by 12 seeds, with main effects of one
+#: sum of squares. Over 300 arrays of 4 learners by 60 words by 12 seeds, with main effects of one
 #: doubling and a stack effect a quarter of the word noise, the pooled p was at or under 0.05
 #: in 89% of arrays on log2 and in 25% on raw. With main effects of a quarter doubling it was
 #: 87% and 80%.
@@ -162,7 +161,7 @@ STATISTICS: Final[tuple[str, ...]] = (
     "cell_sd_p10",
     "cell_sd_p50",
     "cell_sd_p90",
-    "stack_energy_ratio",
+    "stack_sum_squares_ratio",
     "stack_split_p",
     "rounding_variance",
     "rounding_share",
@@ -232,8 +231,8 @@ def _learner_noise(block: np.ndarray) -> tuple[float, float]:
 # --------------------------------------------------------------------------
 
 
-def _row_energies(differences: np.ndarray) -> np.ndarray:
-    """The energy of each learner's row of a half-difference, the row's own mean taken out.
+def _row_sum_squares(differences: np.ndarray) -> np.ndarray:
+    """The sum of squares of each learner's row of a half-difference, the row's own mean taken out.
 
     Words are the last axis and are summed over: `(L, W)` gives `(L,)`, and a stack of draws
     `(n, L, W)` gives `(n, L)`. Nothing is taken out across learners, so each number is one
@@ -251,23 +250,23 @@ def _stack_check(
     `observed` is `variance.stack_difference` of `values`: the stack split before any
     centring. Returns `(ratio, p, own ratios, own ps)`, the last two `(L,)`.
 
-    * **Pooled.** The energy of the double-centred stack split, over the mean energy of
-      `variance.split_nulls(values, n_splits, seed)`, and its `variance.permutation_p`
-      against those energies. This is the test of `variance.decompose`, on the same draws.
-    * **A learner's own.** The energy of that learner's row of the stack split, with only
+    * **Pooled.** The sum of squares of the double-centred stack split, over the mean sum of squares
+      of `variance.split_nulls(values, n_splits, seed)`, and its `variance.permutation_p` against
+      those sums of squares. This is the test of `variance.decompose`, on the same draws.
+    * **A learner's own.** The sum of squares of that learner's row of the stack split, with only
       the row's own mean out, against the same quantity from each draw of
       `variance.split_differences(values, n_splits, seed)`: the same draws, before column
       centring mixes the learners. Each learner is split on its own, so its p is exact too.
 
     Both generators are made here from `seed`. Nothing is drawn from the caller's.
     """
-    null_energy = np.sum(np.square(split_nulls(values, n_splits, seed)), axis=(1, 2))
-    pooled = energy(double_centre(observed).h)
-    own_null = _row_energies(split_differences(values, n_splits, seed))
-    own = _row_energies(observed)
+    null_sum_squares = np.sum(np.square(split_nulls(values, n_splits, seed)), axis=(1, 2))
+    pooled = sum_squares(double_centre(observed).h)
+    own_null = _row_sum_squares(split_differences(values, n_splits, seed))
+    own = _row_sum_squares(observed)
     return (
-        pooled / float(null_energy.mean()),
-        float(permutation_p(null_energy, pooled)),
+        pooled / float(null_sum_squares.mean()),
+        float(permutation_p(null_sum_squares, pooled)),
         own / own_null.mean(axis=0),
         permutation_p(own_null, own),
     )
@@ -348,7 +347,7 @@ def report(
 
     * **Per configuration and pooled:** `sigma_cell`, `sigma_word`, `var_run`, the cell
       standard deviation percentiles, and the two rows of the stack check,
-      `stack_energy_ratio` and `stack_split_p`.
+      `stack_sum_squares_ratio` and `stack_split_p`.
     * **Pooled, `log2` only:** the rounding variance and its share of `sigma_word ** 2` on
       the grid the runs were scored on, `rounding_share_thinned` for the grid that thinning
       leaves, the four numbers of :func:`thinning_check`, and `thinning_share`, the mean
@@ -381,7 +380,7 @@ def report(
 
     **The stack check.** Each learner's stacks are set against each other
     (`variance.stack_split`, on `array.stacks`) and the split is judged against
-    `cfg.analysis.n_splits` random seed splits: by the energy that reaches `H-hat` on the
+    `cfg.analysis.n_splits` random seed splits: by the sum of squares that reaches `H-hat` on the
     pooled row, and by each learner's own row on that learner's. With exchangeable seeds
     both p are exact, and a run shift or words that fluctuate together do not move them.
 
@@ -433,7 +432,7 @@ def report(
         )
         for index, config in enumerate(array.configs):
             per_config = learners[index] | {
-                "stack_energy_ratio": float(own_ratio[index]),
+                "stack_sum_squares_ratio": float(own_ratio[index]),
                 "stack_split_p": float(own_p[index]),
             }
             rows += [(scale, config, name, value) for name, value in per_config.items()]
@@ -445,7 +444,7 @@ def report(
             "sigma_word": sigma,
             "var_run": squares["var_run"],
             **_cell_sd_percentiles(values),
-            "stack_energy_ratio": stack_ratio,
+            "stack_sum_squares_ratio": stack_ratio,
             "stack_split_p": stack_p,
         }
         if scale == "log2":

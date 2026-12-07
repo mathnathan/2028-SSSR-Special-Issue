@@ -490,11 +490,11 @@ SPECTRUM: tuple[ColumnSpec, ...] = (
         "value and in its vectors. Zero for a component that is not retained.",
     ),
     _c(
-        "energy_share",
+        "variance_share",
         "float64",
-        "The component's share of the true interaction energy: its singular value corrected "
-        "for noise, squared, over the observed energy minus the mean null energy. Zero for a "
-        "component that is not retained.",
+        "The component's share of the true interaction variance: its singular value corrected "
+        "for noise, squared, over the observed sum of squares less the mean of the nulls'. Zero "
+        "for a component that is not retained.",
     ),
     _c(
         "stability_learner",
@@ -636,10 +636,10 @@ NAMING: tuple[ColumnSpec, ...] = (
         "as well. A calibrated p-value only when noise is equally strong in every direction. "
         "With words that fluctuate in clusters, or learners of unequal noise, an unrelated "
         "feature passed 0.05 in anything from under 1% to 78% of arrays, by where the feature "
-        "sits in the noise. Requiring `projected_energy_p` as well still passed an unrelated "
-        "within-cluster feature in 17% to 46%. And with independent noise, when the axis and "
-        "an unrelated feature are both constant within groups of words, it passed in about "
-        "half. `lexlearn.naming` gives every measured case.",
+        "sits in the noise. Requiring `projected_sum_squares_p` as well still passed an "
+        "unrelated within-cluster feature in 17% to 46%. And with independent noise, when the "
+        "axis and an unrelated feature are both constant within groups of words, it passed in "
+        "about half. `lexlearn.naming` gives every measured case.",
     ),
     _c(
         "shuffle_p",
@@ -688,15 +688,15 @@ NAMING: tuple[ColumnSpec, ...] = (
         nullable=True,
     ),
     _c(
-        "projected_energy",
+        "projected_sum_squares",
         "float64",
-        "Energy of the estimated interaction along the centred feature. A property of the "
-        "feature, so it repeats on every component row.",
+        "Sum of squares of the estimated interaction along the centred feature. A property of "
+        "the feature, so it repeats on every component row.",
     ),
     _c(
-        "projected_energy_p",
+        "projected_sum_squares_p",
         "float64",
-        "Share of seed-split nulls with at least that much energy along the feature.",
+        "Share of seed-split nulls with at least that sum of squares along the feature.",
     ),
 )
 

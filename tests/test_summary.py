@@ -43,9 +43,9 @@ def test_variance_shares_of_a_table_worked_by_hand() -> None:
 
 def test_interaction_size_undoes_the_spearman_brown_step() -> None:
     """Oracle: the Spearman-Brown formula. A reliability of 0.5 at one seed is
-    `3 * 0.5 / (1 + 2 * 0.5) = 0.75` at three. So an `H-hat` of energy 4 with noise energy 1
-    at three seeds, a reliability of 0.75, must give 0.5 back. Its real energy is 3 over
-    2 by 6 cells: a root mean square of 0.5."""
+    `3 * 0.5 / (1 + 2 * 0.5) = 0.75` at three. So an `H-hat` of sum of squares 4 with noise sum of
+    squares 1 at three seeds, a reliability of 0.75, must give 0.5 back. Its real sum of squares is
+    3 over 2 by 6 cells: a root mean square of 0.5."""
     size = summary.interaction_size(4.0, 1.0, n_learners=2, n_words=6, n_seeds=3)
     assert size == pytest.approx({"interaction_rms": 0.5, "reliability_one_seed": 0.5}, abs=1e-12)
     floored = summary.interaction_size(1.0, 2.0, n_learners=2, n_words=6, n_seeds=3)

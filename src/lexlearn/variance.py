@@ -11,13 +11,13 @@ and 5b start from the numbers made here, and judge against the nulls drawn here.
   run shifts, related words that fluctuate together within a run. The F test and the
   Marchenko-Pastur edge assume independent noise. They are computed here as references and
   decide nothing.
-* **The null is exact in its mean, not in its tail.** Its mean energy is the noise energy of
-  `H-hat`. Its spread is too narrow when `S` is small, so a 95th-percentile bar taken from it
-  passes more than 5% of pure-noise arrays. :func:`split_nulls` gives the measured sizes.
+* **The null is exact in its mean, not in its tail.** Its mean sum of squares is the noise sum of
+  squares of `H-hat`. Its spread is too narrow when `S` is small, so a 95th-percentile bar taken
+  from it passes more than 5% of pure-noise arrays. :func:`split_nulls` gives the measured sizes.
 * **The stack split is a check, not the null.** A learner's seeds train in stacks, a random
   split puts seeds of every stack in each half, and noise common to a stack then largely
   cancels. :func:`stack_split` sets one half of a learner's stacks against the other and
-  keeps that noise whole. :func:`decompose` reports its energy and the share of the random
+  keeps that noise whole. :func:`decompose` reports its sum of squares and the share of the random
   splits that reach it. If the seeds are exchangeable that share is an exact p-value.
 * **The error term is run-adjusted.** A run shifts all of its words together. Row centring
   removes that shift from `H-hat`, so the noise that reaches `H-hat` is word by seed within
@@ -61,7 +61,6 @@ __all__ = [
     "cell_means",
     "decompose",
     "double_centre",
-    "energy",
     "fit_mixed_model",
     "load_array",
     "mean_squares",
@@ -75,57 +74,57 @@ __all__ = [
     "split_nulls",
     "stack_difference",
     "stack_split",
+    "sum_squares",
     "to_scale",
     "tukey_share",
 ]
 
 #: Every statistic :func:`decompose` writes to the `variance` table, in row order.
 #:
-#: =========================  =========================================================
-#: ``n_learners`` ...         `L`, `W`, `S`, and how many seed splits made the null
-#: ``grand_mean``             `mu`, on the array's scale
-#: ``energy_h``               sum of squares of `H-hat`: true interaction plus noise
-#: ``energy_null_mean``       mean energy of a seed-split null: the noise in `energy_h`
-#: ``energy_null_p95``        its 95th percentile over the splits. Too low a bar at small `S`
-#: ``reliability``            share of `energy_h` that is true interaction. The headline
-#: ``f_interaction``          classical interaction F on the run-adjusted error. Reference
-#: ``f_p_value``              its p-value. Assumes independent noise. Reference
-#: ``ms_interaction``         `S * energy_h / ((L - 1)(W - 1))`
-#: ``ms_error``               word by seed within learner: the noise that reaches `H-hat`
-#: ``ms_pooled``              within-cell variance. Holds run shifts, so it is too large
-#: ``var_run``                mean covariance of two words of a run. A run shift is one source
-#: ``sigma_word``             `sqrt(ms_error)`. The sigma of the seed budget
-#: ``sigma_cell``             `sqrt(ms_pooled)`. What a cell's seeds scatter by
-#: ``d_star``                 detection threshold at this `S`, from `sigma_word`
-#: ``mp_edge``                Marchenko-Pastur edge, from `sigma_word`. Reference
-#: ``tukey_share``            share of `energy_h` along `alpha x beta`: the scale flag
-#: ``expected_noise_energy``  `(L - 1)(W - 1) * ms_error / S`: the noise by formula
-#: ``energy_stack_split``     energy of the stack split: each learner's stacks, half against half
-#: ``stack_split_p``          share of the seed splits with at least that energy. The stack check
-#: =========================  =========================================================
+#: ==============================  =========================================================
+#: ``n_learners`` ...              `L`, `W`, `S`, and how many seed splits made the null
+#: ``grand_mean``                  `mu`, on the array's scale
+#: ``sum_squares_h``               sum of the squared entries of `H-hat`: interaction plus noise
+#: ``sum_squares_null_mean``       the same of a seed-split null, averaged: the noise in `H-hat`
+#: ``sum_squares_null_p95``        its 95th percentile over the splits. Too low a bar at small `S`
+#: ``reliability``                 share of `sum_squares_h` that is true interaction. The headline
+#: ``f_interaction``               classical interaction F on the run-adjusted error. Reference
+#: ``f_p_value``                   its p-value. Assumes independent noise. Reference
+#: ``ms_interaction``              `S * sum_squares_h / ((L - 1)(W - 1))`
+#: ``ms_error``                    word by seed within learner: the noise that reaches `H-hat`
+#: ``ms_pooled``                   within-cell variance. Holds run shifts, so it is too large
+#: ``var_run``                     mean covariance of two words of a run. A run shift is one source
+#: ``sigma_word``                  `sqrt(ms_error)`. The sigma of the seed budget
+#: ``sigma_cell``                  `sqrt(ms_pooled)`. What a cell's seeds scatter by
+#: ``d_star``                      detection threshold at this `S`, from `sigma_word`
+#: ``mp_edge``                     Marchenko-Pastur edge, from `sigma_word`. Reference
+#: ``tukey_share``                 share of `sum_squares_h` along `alpha x beta`: the scale flag
+#: ``expected_noise_sum_squares``  `(L - 1)(W - 1) * ms_error / S`: the noise by formula
+#: ``sum_squares_stack_split``     sum of squares of the stack split: a learner's stacks, halved
+#: ``stack_split_p``               share of the seed splits that reach it. The stack check
+#: ==============================  =========================================================
 #:
-#: `energy_stack_split` and `stack_split_p` are the check that sharing a stack left nothing
-#: in common (outline 4.2, :func:`stack_split`). Read the energy beside `energy_null_mean`.
-#: Noise common to a stack, of variance `sc^2` in a cell, adds
-#: `(L - 1)(W - 1) * sc^2 * (S - 2) / (2 (S - 1))` to the first over the second, and nothing
-#: when there is none. The p is `(1 + c) / (1 + n_splits)`, with `c` the seed splits whose
-#: energy is at least the stack split's. It is one-sided, since a mark left by a stack adds
-#: energy, and exact: with exchangeable seeds the stack split is one more even split, as
-#: likely as any drawn. A small p says the random splits understate the noise in `H-hat`.
-#: The outline sets the bar on either scale (4.2, "The stack split"): a `stack_split_p` at or
-#: below 0.05 on `log2` or `raw` is a mark, and the design then changes before the full
-#: array. A `level` p at or below 0.05 is a mark too: this is fixed here and awaits the
-#: owner's ruling. Each look sets its thresholds from its own random splits, and the stack
-#: check is what guards them. Three looks give a pure-noise array more chances to mark than
-#: two. Over 1,000 pure-noise arrays of 6 learners and 400 words, at 4 and at 12 seeds, one
-#: look or more marked 0.10 to 0.12 of them, and `log2` or `raw` 0.07 to 0.085. No test pins
-#: these rates. Nothing here acts on a mark: every threshold still comes from the random
-#: splits.
+#: `sum_squares_stack_split` and `stack_split_p` are the check that sharing a stack left nothing
+#: in common (outline 4.2, :func:`stack_split`). Read the sum of squares beside
+#: `sum_squares_null_mean`. Noise common to a stack, of variance `sc^2` in a cell, adds
+#: `(L - 1)(W - 1) * sc^2 * (S - 2) / (2 (S - 1))` to the first over the second, and nothing when
+#: there is none. The p is `(1 + c) / (1 + n_splits)`, with `c` the seed splits whose sum of squares
+#: is at least the stack split's. It is one-sided, since a mark left by a stack adds to the sum of
+#: squares, and exact: with exchangeable seeds the stack split is one more even split, as likely as
+#: any drawn. A small p says the random splits understate the noise in `H-hat`. The outline sets the
+#: bar on either scale (4.2, "The stack split"): a `stack_split_p` at or below 0.05 on `log2` or
+#: `raw` is a mark, and the design then changes before the full array. A `level` p at or below 0.05
+#: is a mark too: this is fixed here and awaits the owner's ruling. Each look sets its thresholds
+#: from its own random splits, and the stack check is what guards them. Three looks give a
+#: pure-noise array more chances to mark than two. Over 1,000 pure-noise arrays of 6 learners and
+#: 400 words, at 4 and at 12 seeds, one look or more marked 0.10 to 0.12 of them, and `log2` or
+#: `raw` 0.07 to 0.085. No test pins these rates. Nothing here acts on a mark: every threshold still
+#: comes from the random splits.
 #:
 #: `tukey_share` has two signatures, and each needs the number from both scales. High on
 #: `raw` and near 0 on `log2`: a product of the main effects, seen on the raw scale. Near 0
 #: on `raw` and high on `log2`: a sum of the main effects, seen through the log. It is a
-#: share of observed energy, so read it against `reliability` on the same scale. It is null
+#: share of observed sum of squares, so read it against `reliability` on the same scale. It is null
 #: on `level`, which has no learner effect and so no `alpha x beta` direction.
 #:
 #: `var_run` is not only the run shift. Related words that fluctuate together within a run
@@ -138,9 +137,9 @@ STATISTICS: Final[tuple[str, ...]] = (
     "n_seeds",
     "n_splits",
     "grand_mean",
-    "energy_h",
-    "energy_null_mean",
-    "energy_null_p95",
+    "sum_squares_h",
+    "sum_squares_null_mean",
+    "sum_squares_null_p95",
     "reliability",
     "f_interaction",
     "f_p_value",
@@ -153,8 +152,8 @@ STATISTICS: Final[tuple[str, ...]] = (
     "d_star",
     "mp_edge",
     "tukey_share",
-    "expected_noise_energy",
-    "energy_stack_split",
+    "expected_noise_sum_squares",
+    "sum_squares_stack_split",
     "stack_split_p",
 )
 
@@ -545,12 +544,14 @@ def double_centre(matrix: np.ndarray) -> Decomposition:
     )
 
 
-def energy(matrix: np.ndarray) -> float:
-    """The sum of squared entries: the squared Frobenius norm.
+def sum_squares(matrix: np.ndarray) -> float:
+    """The sum of squared entries: the squared Frobenius norm, also known as the energy.
 
-    The squared singular values of a matrix sum to it, so the energy of `H-hat` is the total
-    that Stage 5a splits into components. Energy adds: the expected energy of `H-hat` is the
-    energy of `H` plus the energy of the noise, which is why the two can be separated.
+    A share of it is a share of variance. The squared singular values of a matrix add up to
+    it, so the sum of squares of `H-hat` is the total that Stage 5a splits into components.
+    Sums of squares add: `H-hat` expects that of `H` plus that of the noise, which is why the
+    two can be separated. The interaction sum of squares of a two-way analysis of variance
+    is `S` times that of `H-hat` (`ms_interaction`).
     """
     return float(np.sum(np.square(matrix)))
 
@@ -630,7 +631,7 @@ def split_null(values: np.ndarray, rng: np.random.Generator) -> np.ndarray:
       of another learner (`config.derive_seed`). Seed 3 of one learner is not paired with
       seed 3 of another.
 
-    Averaged over every possible split of one array, the energy of this matrix is exactly
+    Averaged over every possible split of one array, the sum of squares of this matrix is exactly
     `(L - 1)(W - 1) * ms_error / S`, with `ms_error` from :func:`mean_squares`. That identity
     is why reliability tracks `1 - 1 / F`.
 
@@ -646,16 +647,16 @@ def split_nulls(values: np.ndarray, n_splits: int, seed: int) -> np.ndarray:
     """`n_splits` draws of :func:`split_null` from `default_rng(seed)`, stacked `(n, L, W)`.
 
     The same seed gives the same draws. Stages 4, 5a and 5b each call this with
-    `cfg.analysis.seed`, so the interaction energy, every singular value and every feature
+    `cfg.analysis.seed`, so the interaction sum of squares, every singular value and every feature
     are judged against the very same null matrices. Draw the nulls anew for one of them and
     its threshold does not belong with the others.
 
-    **The tail of these draws is too thin when `S` is small.** Their mean energy is exact.
+    **The tail of these draws is too thin when `S` is small.** Their mean sum of squares is exact.
     Their spread is not, for two reasons. All the splits of one array are centred on that
     array's own estimate of the noise, and the error of that estimate is not in them. And
     each seed's own squared length is the same in every split, so only the cross terms vary.
     Both shrink as `S` grows. Until then a 95th-percentile bar read from these draws passes a
-    pure-noise array more often than 5%. In simulation with independent noise the energy of
+    pure-noise array more often than 5%. In simulation with independent noise the sum of squares of
     `H-hat` cleared it in about 35% of arrays at `S = 2`, 12% at `S = 4`, 9% at `S = 6` and
     6% at `S = 24`. The slow tests in `tests/test_variance.py` pin these.
 
@@ -688,8 +689,8 @@ def split_differences(values: np.ndarray, n_splits: int, seed: int) -> np.ndarra
     return np.stack([_split_difference(values, rng) for _ in range(n_splits)])
 
 
-def _null_energies(nulls: np.ndarray) -> np.ndarray:
-    """The energy of each null matrix. `(n, L, W)` in, `(n,)` out."""
+def _null_sum_squares(nulls: np.ndarray) -> np.ndarray:
+    """The sum of squares of each null matrix. `(n, L, W)` in, `(n,)` out."""
     if nulls.ndim != 3:
         raise ValueError(f"expected nulls of shape (n, L, W), got {nulls.shape}")
     return np.sum(np.square(nulls), axis=(1, 2))
@@ -784,16 +785,16 @@ def stack_split(values: np.ndarray, stacks: np.ndarray) -> np.ndarray:
       with them.
     * **This split keeps it whole.** One stack against the other has variance
       `sc^2 / 2 + sigma^2 / S`, exactly the noise variance of the cell mean. Under
-      independent noise its energy therefore expects
+      independent noise its sum of squares therefore expects
       `(L - 1)(W - 1) * sc^2 * (S - 2) / (2 (S - 1))` more than a random split's, and the
       same as a random split's when `sc` is 0.
     * **The test.** If a learner's seeds are exchangeable, this is one more even split, as
-      likely as any that :func:`split_nulls` draws, so its energy is one more draw of
+      likely as any that :func:`split_nulls` draws, so its sum of squares is one more draw of
       theirs and :func:`permutation_p` of the two is an exact p-value. A run shift and
       words that fluctuate together within a run are ordinary noise. They reach every split
       alike and do not trip it.
     * **Two seeds find nothing.** With one seed to a stack, every split of a learner is this
-      one or its mirror image. The extra energy above is 0 and no mark can show.
+      one or its mirror image. The extra sum of squares above is 0 and no mark can show.
 
     `LexlearnError` unless every learner holds an even number of stacks, all of one size.
     The halves must be equal for `D` to carry the variance of a cell mean, as in
@@ -801,7 +802,7 @@ def stack_split(values: np.ndarray, stacks: np.ndarray) -> np.ndarray:
     against: what the stack left on its members is in every seed alike, and cannot be told
     from `H` at all.
 
-    The slow tests in `tests/test_variance.py` pin the energy formula and the size of the
+    The slow tests in `tests/test_variance.py` pin the sum of squares formula and the size of the
     test, with and without run shifts and clustered words.
     """
     return double_centre(stack_difference(values, stacks)).h
@@ -813,20 +814,22 @@ def stack_split(values: np.ndarray, stacks: np.ndarray) -> np.ndarray:
 
 
 def reliability(h: np.ndarray, nulls: np.ndarray) -> float:
-    """The share of the observed interaction energy that is true interaction (outline 4.3).
+    """The share of the observed interaction variance that is true interaction (outline 4.3).
 
-    `1 - mean(energy(N)) / energy(h)`, with `N` running over the seed-split nulls. The
-    expected energy of `H-hat` is the energy of `H` plus the noise energy, and the mean null
-    energy estimates the noise energy.
+    `1 - mean(sum_squares(N)) / sum_squares(h)`, with `N` running over the seed-split nulls. The
+    sum of squares of `H-hat` expects that of `H` plus that of the noise, and the mean over
+    the nulls estimates the noise's.
 
     **Not clipped.** With no true interaction the estimate scatters around zero and is
     negative about half the time. A value near or below zero is the finding "mostly noise".
     Clipping it at zero would bias every average of it upward.
     """
-    observed = energy(h)
+    observed = sum_squares(h)
     if observed == 0.0:
-        raise ValueError("the interaction has no energy, so its reliability is undefined")
-    return float(1.0 - _null_energies(nulls).mean() / observed)
+        raise ValueError(
+            "the interaction's sum of squares is zero, so its reliability is undefined"
+        )
+    return float(1.0 - _null_sum_squares(nulls).mean() / observed)
 
 
 def mean_squares(values: np.ndarray) -> dict[str, float]:
@@ -838,7 +841,7 @@ def mean_squares(values: np.ndarray) -> dict[str, float]:
     ==================  =======================================================  ===============
     key                 definition                                               expectation
     ==================  =======================================================  ===============
-    ``ms_interaction``  `S * energy(H-hat) / ((L - 1)(W - 1))`                   see below
+    ``ms_interaction``  `S * sum_squares(H-hat) / ((L - 1)(W - 1))`              see below
     ``ms_error``        `sum((values - cell - run + row) ** 2) / (L(W-1)(S-1))`  `v - c`
     ``ms_pooled``       `sum((values - cell) ** 2) / (L W (S-1))`                `v`
     ``ms_run``          `W * sum((run - row) ** 2) / (L (S-1))`                  `v + (W - 1) c`
@@ -851,7 +854,7 @@ def mean_squares(values: np.ndarray) -> dict[str, float]:
 
     `v` is the mean variance of one acquisition point over seeds. `c` is the mean covariance
     between two words of one run. `ms_interaction` expects
-    `(v - c) + S * energy(H) / ((L - 1)(W - 1))`.
+    `(v - c) + S * sum_squares(H) / ((L - 1)(W - 1))`.
 
     **Under a run shift plus independent word noise** of variance `sigma^2`, `c` is the run
     variance and `v` is `sigma^2 + run variance`. Then `ms_error` expects `sigma^2`,
@@ -861,7 +864,7 @@ def mean_squares(values: np.ndarray) -> dict[str, float]:
     * **`ms_error` is the run-adjusted error term**: word by seed within learner. It is the
       noise that reaches `H-hat`, because row centring removes a run's shift from both. That
       holds for any word covariance: `ms_error` expects the mean of the `W - 1` eigenvalues
-      of the centred word covariance, and the noise energy of `H-hat` expects `(L - 1) / S`
+      of the centred word covariance, and the noise sum of squares of `H-hat` expects `(L - 1) / S`
       times their sum.
     * **`ms_pooled` is not.** It is the plain within-cell variance and it keeps the run
       shifts, so it overstates the noise in `H-hat` by `run variance / sigma^2`. An F built
@@ -897,10 +900,10 @@ def mean_squares(values: np.ndarray) -> dict[str, float]:
 
     df_interaction = (n_learners - 1) * (n_words - 1)
     df_error = n_learners * (n_words - 1) * (n_seeds - 1)
-    ms_interaction = n_seeds * energy(double_centre(cell).h) / df_interaction
-    ms_error = energy(within - run_shift[:, None, :]) / df_error
-    ms_pooled = energy(within) / (n_learners * n_words * (n_seeds - 1))
-    ms_run = n_words * energy(run_shift) / (n_learners * (n_seeds - 1))
+    ms_interaction = n_seeds * sum_squares(double_centre(cell).h) / df_interaction
+    ms_error = sum_squares(within - run_shift[:, None, :]) / df_error
+    ms_pooled = sum_squares(within) / (n_learners * n_words * (n_seeds - 1))
+    ms_run = n_words * sum_squares(run_shift) / (n_learners * (n_seeds - 1))
     if ms_error <= _ROUNDING * float(np.mean(np.square(values))):
         raise ValueError(
             "the replicates differ by nothing beyond a run shift, so there is no noise to "
@@ -959,9 +962,9 @@ def mp_edge(sigma: float, n_seeds: int, n_learners: int, n_words: int) -> float:
 
 
 def tukey_share(decomposition: Decomposition) -> float:
-    """The share of `energy(h)` that lies along `alpha x beta`: Tukey's one degree of freedom.
+    """The share of `sum_squares(h)` that lies along `alpha x beta`: Tukey's one degree of freedom.
 
-    `(alpha @ h @ beta) ** 2 / (|alpha|^2 * |beta|^2) / energy(h)`, between 0 and 1.
+    `(alpha @ h @ beta) ** 2 / (|alpha|^2 * |beta|^2) / sum_squares(h)`, between 0 and 1.
 
     It flags main effects posing as an interaction, and it has two signatures (outline 4.4).
     Each needs the number from both scales.
@@ -980,7 +983,7 @@ def tukey_share(decomposition: Decomposition) -> float:
     log share measured 0.9998 for main effects of 1% and 2% of the mean, about 0.97 for 10%
     and 20%, and about 0.9 for 15% and 30%.
 
-    **It is a share of the observed energy, noise included, so read it against `reliability`
+    **It is a share of the observed sum of squares, noise included, so read it against `reliability`
     on the same scale.** Noise does not lie along `alpha x beta`. It dilutes the share, and
     the gap below 1 falls as `1 / S`: a pure product read from few seeds can sit well under
     1. What the share can reach is about the reliability. A sum with no interaction, read on
@@ -1001,13 +1004,19 @@ def tukey_share(decomposition: Decomposition) -> float:
     """
     alpha, beta, h = decomposition.alpha, decomposition.beta, decomposition.h
     # The mean square of each part. With `mu ** 2` they add up to the table's own.
-    parts = (float(alpha @ alpha) / alpha.size, float(beta @ beta) / beta.size, energy(h) / h.size)
+    parts = (
+        float(alpha @ alpha) / alpha.size,
+        float(beta @ beta) / beta.size,
+        sum_squares(h) / h.size,
+    )
     if min(parts) <= _ROUNDING * (decomposition.mu**2 + sum(parts)):
         raise ValueError(
             "the share along alpha x beta is undefined when a main effect or the interaction "
             "is zero everywhere"
         )
-    return float(alpha @ h @ beta) ** 2 / (float(alpha @ alpha) * float(beta @ beta) * energy(h))
+    return float(alpha @ h @ beta) ** 2 / (
+        float(alpha @ alpha) * float(beta @ beta) * sum_squares(h)
+    )
 
 
 # --------------------------------------------------------------------------
@@ -1030,15 +1039,15 @@ def decompose(
     The nulls are `split_nulls(array.values, n_splits, seed)`. Pass `cfg.analysis.seed`, as
     Stages 5a and 5b do, so all three judge against the same draws.
 
-    `energy_null_mean` and `expected_noise_energy` estimate the same quantity two ways, by
+    `sum_squares_null_mean` and `expected_noise_sum_squares` estimate the same quantity two ways, by
     splitting and by formula, and agree up to the scatter of the splits. `d_star` and
     `mp_edge` are built from `sigma_word`, so both assume independent noise.
 
-    `energy_null_p95` is the plain percentile of the null energies. At small `S` it is not a
-    5% bar: see :func:`split_nulls`.
+    `sum_squares_null_p95` is the plain percentile of the null sums of squares. At small `S` it is
+    not a 5% bar: see :func:`split_nulls`.
 
-    `energy_stack_split` is the energy of :func:`stack_split` on `array.stacks`, and
-    `stack_split_p` is :func:`permutation_p` of it against the energies of those same nulls.
+    `sum_squares_stack_split` is the sum of squares of :func:`stack_split` on `array.stacks`, and
+    `stack_split_p` is :func:`permutation_p` of it against the sums of squares of those same nulls.
     An array whose stacks cannot be set against each other is refused with the
     `LexlearnError` of :func:`stack_split`, before a null is drawn: the check is never left
     out and never written as a blank.
@@ -1047,11 +1056,11 @@ def decompose(
 
     values = array.values
     n_learners, n_words, n_seeds = _sizes(values)
-    stack_energy = energy(stack_split(values, array.stacks))
+    stack_sum_squares = sum_squares(stack_split(values, array.stacks))
     cell = cell_means(values)
     parts = double_centre(cell)
     nulls = split_nulls(values, n_splits, seed)
-    null_energy = _null_energies(nulls)
+    null_sum_squares = _null_sum_squares(nulls)
     squares = mean_squares(values)
     sigma = math.sqrt(squares["ms_error"])
 
@@ -1074,9 +1083,9 @@ def decompose(
         "n_seeds": n_seeds,
         "n_splits": n_splits,
         "grand_mean": parts.mu,
-        "energy_h": energy(parts.h),
-        "energy_null_mean": null_energy.mean(),
-        "energy_null_p95": np.percentile(null_energy, 95.0),
+        "sum_squares_h": sum_squares(parts.h),
+        "sum_squares_null_mean": null_sum_squares.mean(),
+        "sum_squares_null_p95": np.percentile(null_sum_squares, 95.0),
         "reliability": reliability(parts.h, nulls),
         "f_interaction": squares["f"],
         "f_p_value": squares["p_value"],
@@ -1090,9 +1099,12 @@ def decompose(
         "mp_edge": mp_edge(sigma, n_seeds, n_learners, n_words),
         # No learner effect, as on `level`, leaves no alpha x beta direction to share along.
         "tukey_share": tukey_share(parts) if parts.alpha.any() else math.nan,
-        "expected_noise_energy": (n_learners - 1) * (n_words - 1) * squares["ms_error"] / n_seeds,
-        "energy_stack_split": stack_energy,
-        "stack_split_p": permutation_p(null_energy, stack_energy),
+        "expected_noise_sum_squares": (n_learners - 1)
+        * (n_words - 1)
+        * squares["ms_error"]
+        / n_seeds,
+        "sum_squares_stack_split": stack_sum_squares,
+        "stack_split_p": permutation_p(null_sum_squares, stack_sum_squares),
     }
     # `value` is nullable for `tukey_share` alone, so every other row is checked here.
     blank = [

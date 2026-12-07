@@ -5,9 +5,10 @@ its oracle: a hand computation, an analytic expectation, a reference written out
 with explicit loops, an invariant, or a signal planted with `lexlearn.synthetic`.
 
 The stack check is tested with two controls, because a detector that only ever sees clean
-nulls proves little. A run shift and clustered words must not trip it, and a mark planted on one learner's stacks must show on that learner's rows and move no
-other learner's. Its size is held to the exact rate of a permutation test, worked out in the
-test from the count of ways a learner's seeds can be halved.
+nulls proves little. A run shift and clustered words must not trip it, and a mark planted on one
+learner's stacks must show on that learner's rows and move no other learner's. Its size is held to
+the exact rate of a permutation test, worked out in the test from the count of ways a learner's
+seeds can be halved.
 
 Monte Carlo tolerances are `Z` standard errors, written out from normal theory beside the
 check that uses them. Counts of false alarms are held to a binomial bound, stated in the test.
@@ -220,7 +221,7 @@ def _stack_rows_by_loops(
     mean over the seeds of stack 2, halved. The random splits are drawn as outline 4.2 draws
     them, one shuffled row of signs a learner from `default_rng(seed)`, and taken the same
     way: a mean over a learner's `+` seeds less a mean over its `-` seeds, halved. Centring
-    is by plain means. A draw counts when its energy is at least the observed one, with one
+    is by plain means. A draw counts when its sum of squares is at least the observed one, with one
     part in `1e9` of slack: the two routes round differently, and a draw that repeats the
     stack split must still count.
 
@@ -237,19 +238,19 @@ def _stack_rows_by_loops(
             ]
         )
 
-    def energies(difference: np.ndarray) -> tuple[float, np.ndarray]:
+    def pooled_and_own(difference: np.ndarray) -> tuple[float, np.ndarray]:
         rows = difference - difference.mean(axis=1, keepdims=True)
         both = rows - rows.mean(axis=0, keepdims=True)
         return float(np.sum(both**2)), np.sum(rows**2, axis=1)
 
-    pooled, own = energies(halved(np.where(stacks == 1, 1.0, -1.0)))
+    pooled, own = pooled_and_own(halved(np.where(stacks == 1, 1.0, -1.0)))
     rng = np.random.default_rng(seed)
     pooled_null, own_null = np.empty(n_splits), np.empty((n_splits, n_learners))
     for draw in range(n_splits):
         signs = np.zeros((n_learners, n_seeds))
         signs[:, :half] = 1.0
         signs[:, half:] = -1.0
-        pooled_null[draw], own_null[draw] = energies(halved(rng.permuted(signs, axis=1)))
+        pooled_null[draw], own_null[draw] = pooled_and_own(halved(rng.permuted(signs, axis=1)))
     slack = 1.0 - 1e-9
     return (
         pooled / float(pooled_null.mean()),
@@ -265,14 +266,14 @@ def test_report_stack_rows_are_the_stack_check_and_touch_no_other_row(
     """Oracles: a reference written here (`_stack_rows_by_loops`), a differential against
     Stage 4, and a differential against the same report with the stack check stood in for.
 
-    On both scales the pooled `stack_energy_ratio` and `stack_split_p`, and each learner's
+    On both scales the pooled `stack_sum_squares_ratio` and `stack_split_p`, and each learner's
     two rows, are the reference's numbers. A ratio is compared to rounding. A p is a count
     and is compared exactly: at 8 seeds a learner has 35 halvings, so of 1,000 draws about
     29 repeat its stack split, and each of them must count as a tie.
 
     The pooled p is Stage 4's own: `variance.decompose` on the same array, with the same
     count of splits and the same seed, writes the same `stack_split_p`, and the ratio is its
-    `energy_stack_split` over its `energy_null_mean`.
+    `sum_squares_stack_split` over its `sum_squares_null_mean`.
 
     No other row moves by a bit. The report is made again with `_stack_check` replaced by a
     stand-in that draws nothing and returns ones: every row but the stack rows is equal,
@@ -287,10 +288,12 @@ def test_report_stack_rows_are_the_stack_check_and_touch_no_other_row(
         ratio, p, own_ratio, own_p = _stack_rows_by_loops(
             array.values, array.stacks, cfg.analysis.n_splits, cfg.analysis.seed
         )
-        assert _value(frame, scale, POOLED, "stack_energy_ratio") == pytest.approx(ratio, rel=1e-9)
+        assert _value(frame, scale, POOLED, "stack_sum_squares_ratio") == pytest.approx(
+            ratio, rel=1e-9
+        )
         assert _value(frame, scale, POOLED, "stack_split_p") == p
         for index, config in enumerate(configs):
-            assert _value(frame, scale, config, "stack_energy_ratio") == pytest.approx(
+            assert _value(frame, scale, config, "stack_sum_squares_ratio") == pytest.approx(
                 own_ratio[index], rel=1e-9
             )
             assert _value(frame, scale, config, "stack_split_p") == own_p[index]
@@ -300,14 +303,14 @@ def test_report_stack_rows_are_the_stack_check_and_touch_no_other_row(
         _, accounting = decompose(array, cfg.analysis.n_splits, cfg.analysis.seed)
         stage4 = dict(zip(accounting["statistic"], accounting["value"], strict=True))
         assert _value(frame, scale, POOLED, "stack_split_p") == stage4["stack_split_p"]
-        assert _value(frame, scale, POOLED, "stack_energy_ratio") == pytest.approx(
-            stage4["energy_stack_split"] / stage4["energy_null_mean"], rel=1e-12
+        assert _value(frame, scale, POOLED, "stack_sum_squares_ratio") == pytest.approx(
+            stage4["sum_squares_stack_split"] / stage4["sum_squares_null_mean"], rel=1e-12
         )
 
     ones = (1.0, 1.0, np.ones(n_learners), np.ones(n_learners))
     monkeypatch.setattr("lexlearn.pilot._stack_check", lambda *arguments: ones)
     stood_in = report(arrays, thinned, fine, cfg)
-    stack_rows = frame["statistic"].isin(["stack_energy_ratio", "stack_split_p"])
+    stack_rows = frame["statistic"].isin(["stack_sum_squares_ratio", "stack_split_p"])
     assert stack_rows.sum() == 2 * 2 * (n_learners + 1)
     assert set(stood_in.loc[stack_rows, "value"]) == {1.0}
     assert stood_in[~stack_rows].equals(frame[~stack_rows])
@@ -332,7 +335,7 @@ def test_report_finds_a_mark_left_on_one_learners_stacks_and_moves_no_other_lear
       and the report draws nothing whose count depends on a value. Their p-values are
       therefore those of an array with no mark, whose size the slow test below pins.
 
-    Catches: a learner's energy taken after the column means are out, which leaks the
+    Catches: a learner's sum of squares taken after the column means are out, which leaks the
     marked learner into the others' rows."""
     values = simulate(4, 60, 12, rng=np.random.default_rng(65), sigma=0.4, mu=14.0).values
     left = np.random.default_rng(66).standard_normal((60, 2))
@@ -345,7 +348,7 @@ def test_report_finds_a_mark_left_on_one_learners_stacks_and_moves_no_other_lear
         assert _value(found, scale, "learner001", "stack_split_p") < 0.01
         assert _value(plain, scale, "learner001", "stack_split_p") > 0.01
     assert _value(found, "log2", POOLED, "stack_split_p") < 0.01
-    assert 3.0 < _value(found, "log2", "learner001", "stack_energy_ratio") < 6.0
+    assert 3.0 < _value(found, "log2", "learner001", "stack_sum_squares_ratio") < 6.0
     assert _value(found, "log2", "learner001", "stack_split_p") > 1 / 1001
     others = plain["config"].isin(["learner000", "learner002", "learner003"])
     assert others.sum() > 0 and found[others].equals(plain[others])
@@ -363,7 +366,7 @@ def test_a_mark_every_learner_shares_shows_in_each_learners_rows_and_not_in_the_
       double-centred stack split is what it is without the mark, to rounding, and so is
       `H-hat`: such a mark never reaches the interaction.
     * A random split gives each learner's copy of the vector a weight of its own, between
-      -1 and 1, so those do not cancel: the pooled null energies rise, the pooled ratio
+      -1 and 1, so those do not cancel: the pooled null sums of squares rise, the pooled ratio
       falls and the pooled p does not get smaller. The pooled rows cannot see this mark.
     * A learner's own row keeps its own mean only, so the mark is in it whole: every
       learner's p is under 0.01 and every learner's ratio above 2.
@@ -434,7 +437,7 @@ def test_report_refuses_stacks_that_cannot_be_set_against_each_other(
 
 def test_with_two_seeds_a_learners_own_stack_rows_can_show_nothing() -> None:
     """Oracle: a count, by hand. With one seed to a stack a learner has one split and its
-    mirror image, and its row has the same energy under both. So every draw ties with the
+    mirror image, and its row has the same sum of squares under both. So every draw ties with the
     stack split: the learner's p is exactly 1, whatever its stacks hold, and its ratio is 1
     to rounding. A stack effect five times the word noise is planted here, and neither
     number moves.
@@ -454,11 +457,10 @@ def _own_p_rate(n_halvings: int, n_splits: int) -> float:
     """The chance that one learner's own stack p is at or under 0.05 with nothing planted.
 
     A learner's seeds can be halved in `n_halvings` ways, each as likely as the stack split
-    to hold the largest energy. If the stack split's energy ranks `r`-th from the top, a
-    random draw is at least as large with chance `r / n_halvings`. With `n_splits` under 40,
-    `(1 + c) / (1 + n_splits) <= 0.05` only when no draw is, so the chance is the mean over
-    `r` of `(1 - r / n_halvings) ** n_splits`. With many halvings that is
-    `1 / (1 + n_splits)`.
+    to hold the largest sum of squares. If the stack split's sum of squares ranks `r`-th from the
+    top, a random draw is at least as large with chance `r / n_halvings`. With `n_splits` under 40,
+    `(1 + c) / (1 + n_splits) <= 0.05` only when no draw is, so the chance is the mean over `r` of
+    `(1 - r / n_halvings) ** n_splits`. With many halvings that is `1 / (1 + n_splits)`.
     """
     assert 19 <= n_splits < 39
     ranks = np.arange(1, n_halvings + 1)
@@ -496,8 +498,8 @@ def test_a_learners_own_stack_p_has_its_size_when_no_stack_left_a_mark(
     The pooled p of the same arrays is checked beside it, at its own size, 0.05, with the
     wider bound that 400 arrays give.
 
-    Catches: a learner's observed energy and its null energies centred differently, which
-    run shifts or the other learners then separate."""
+    Catches: a learner's observed sum of squares and its null sums of squares centred differently,
+    which run shifts or the other learners then separate."""
     n_learners, n_words, n_splits, n_arrays = 6, 30, 19, 400
     rng = np.random.default_rng(72)
     stacks = stack_labels(n_learners, n_seeds)
@@ -687,7 +689,7 @@ def test_report_puts_each_statistic_where_it_belongs(pilot) -> None:
         "cell_sd_p10",
         "cell_sd_p50",
         "cell_sd_p90",
-        "stack_energy_ratio",
+        "stack_sum_squares_ratio",
         "stack_split_p",
     }
 

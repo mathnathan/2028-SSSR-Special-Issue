@@ -592,14 +592,14 @@ def test_multiplicative_truth_describes_the_natural_log() -> None:
 def test_multiplicative_is_additive_on_the_log_scale_only() -> None:
     """The outline's scale artifact (4.4), planted and found.
 
-    Log scale. Oracle: analytic. With no interaction the energy of the double-centred cell
+    Log scale. Oracle: analytic. With no interaction the sum of squares of the double-centred cell
     means is `sigma^2 / S` times a chi-square on `(L - 1)(W - 1)` degrees of freedom: mean
     `(L - 1)(W - 1) sigma^2 / S`, standard error `sqrt(2 (L - 1)(W - 1)) sigma^2 / S`. Any
     interaction left on this scale would add to it.
 
     Raw scale. Oracle: algebra. Double centring a product `speed[l] * difficulty[w]` leaves
     `(speed - mean)(difficulty - mean)`: one component, whose vectors are the two main
-    effects. So the leading component holds most of the energy and correlates with both.
+    effects. So the leading component holds most of the variance and correlates with both.
     """
     n_learners, n_words, n_seeds, sigma_log = 20, 200, 20, 0.1
     sim = simulate_multiplicative(
@@ -608,10 +608,10 @@ def test_multiplicative_is_additive_on_the_log_scale_only() -> None:
     df = (n_learners - 1) * (n_words - 1)
 
     log_cells = np.log(sim.values).mean(axis=2)
-    log_energy = float((_double_centre(log_cells) ** 2).sum())
+    log_sum_squares = float((_double_centre(log_cells) ** 2).sum())
     expected = df * sigma_log**2 / n_seeds
     se = np.sqrt(2 * df) * sigma_log**2 / n_seeds
-    assert abs(log_energy - expected) < Z * se
+    assert abs(log_sum_squares - expected) < Z * se
 
     raw_cells = sim.values.mean(axis=2)
     raw_h = _double_centre(raw_cells)
@@ -619,10 +619,10 @@ def test_multiplicative_is_additive_on_the_log_scale_only() -> None:
     share = singular[0] ** 2 / (singular**2).sum()
     alpha_raw = raw_cells.mean(axis=1) - raw_cells.mean()
     beta_raw = raw_cells.mean(axis=0) - raw_cells.mean()
-    assert share > 0.8, f"leading share of raw interaction energy is {share:.3f}"
+    assert share > 0.8, f"leading share of raw interaction variance is {share:.3f}"
     assert abs(np.corrcoef(u[:, 0], alpha_raw)[0, 1]) > 0.99
     assert abs(np.corrcoef(vt[0], beta_raw)[0, 1]) > 0.99
 
     log_singular = np.linalg.svd(_double_centre(log_cells), compute_uv=False)
     log_share = log_singular[0] ** 2 / (log_singular**2).sum()
-    assert log_share < 0.2, f"leading share of log interaction energy is {log_share:.3f}"
+    assert log_share < 0.2, f"leading share of log interaction variance is {log_share:.3f}"
