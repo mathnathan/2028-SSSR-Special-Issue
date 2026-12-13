@@ -198,6 +198,8 @@ is `2 ** acquisition_point`. Both read the examples clock. The `level` look is t
 level: each word's rank among its run's acquisition points, over `W`, with ties at the mean
 rank. It reads the learner's own clock. A rank is the same whether it is read from log2 or
 from raw, so the level clock has one scale. `schemas.CLOCKS` names the clock of each look.
+The article names the measures, not the clocks: `figures.CLOCK_NAMES` holds its name for each
+look it shows.
 Every analysis table carries a `scale` column and holds every look analysed, except that
 `loadings` and `naming` hold only the looks that retained a component. In `recovery` the
 `scale` is the look a test array was analysed on: every plant is made on `log2`. In `spectrum`,
