@@ -2,8 +2,13 @@
 
 This file governs every sentence written in this repo or about it: replies in chat, anything
 drafted for the manuscript, documents, pages published as artifacts, figure labels and captions,
-commit and pull-request messages, comments and docstrings. Where it disagrees with a more
-general instruction about style, this file wins.
+commit and pull-request messages, comments and docstrings. It applies to this repo only.
+
+Within this repo it outranks every more general instruction about style, including a user's
+own instructions for all their projects. Three habits such instructions commonly ask for give
+way here: holding a reply to a fixed number of words, cutting every sentence down to a single
+idea, and attaching a definition to each name where the reader's own word would have needed
+none. Whatever such instructions say that does not conflict with this file still holds.
 
 ## The reader
 

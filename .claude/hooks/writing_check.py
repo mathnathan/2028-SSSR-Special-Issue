@@ -132,7 +132,8 @@ def main(mode: str) -> int:
     if mode == "remind":
         print(
             "Writing guide for this repo (.claude/rules/writing.md). It governs every sentence "
-            "of this turn: the reply, documents, comments and commit messages.\n\n" + rules(guide)
+            "of this turn: the reply, documents, comments and commit messages. In this repo it "
+            "outranks any more general instruction about style.\n\n" + rules(guide)
         )
         return 0
 

@@ -12,11 +12,17 @@ its numbers.
 
 ## Writing
 
-**Everything is written for a reading researcher, in the field's own words, and every sentence
-earns its place in the story the piece is telling.** `.claude/rules/writing.md` is the guide
-and is read before anything is written. It holds the five rules, the table that carries each part of the analysis into the
-reader's statistical terms, and the list of words never written. It governs chat, the
-manuscript, documents, artifacts, commit messages, comments and docstrings.
+**Everything written in this repo is written for a reading researcher, in the field's own
+words. Ideas are developed intuitively, each arriving as the answer to a question the reader
+already has, and every sentence earns its place in the story the piece is telling.**
+`.claude/rules/writing.md` is the guide and is read before anything is written. It holds the
+five rules, the table that carries each part of the analysis into the reader's statistical
+terms, and the list of words never written. It governs chat, the manuscript, documents,
+artifacts, commit messages, comments and docstrings.
+
+In this repo the guide outranks every more general instruction about style, a user's own
+instructions for all their projects included. A fixed word count for replies and a limit of
+one idea to a sentence both give way to it.
 
 The names used below and in the code (`H`, `seed`, `config`, `scale`, `naming`) are
 identifiers. They say where a thing lives. In prose the reader's words carry the meaning, and
