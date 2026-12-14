@@ -10,6 +10,21 @@ against a measured noise floor.
 or this file disagrees with it, the outline wins and the other is fixed. Stage numbers below are
 its numbers.
 
+## Writing
+
+**Everything is written for a reading researcher, in the field's own words, and every sentence
+earns its place in the story the piece is telling.** `.claude/rules/writing.md` is the guide
+and is read before anything is written. It holds the five rules, the table that carries each part of the analysis into the
+reader's statistical terms, and the list of words never written. It governs chat, the
+manuscript, documents, artifacts, commit messages, comments and docstrings.
+
+The names used below and in the code (`H`, `seed`, `config`, `scale`, `naming`) are
+identifiers. They say where a thing lives. In prose the reader's words carry the meaning, and
+an identifier follows in code type only where it is needed to find the thing.
+
+`.claude/hooks/writing_check.py` puts the five rules in front of every turn, and checks each
+reply and each prose file written for the words never written.
+
 ## The stages, and where each lives
 
 | Stage | What it settles | Module | Verb | Table |
