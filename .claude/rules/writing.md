@@ -32,9 +32,11 @@ costs him the translation.
    tell the story. A mathematical name such as singular value decomposition arrives once,
    after the idea is clear, tied to the nearest thing the reader knows. That is the one place
    a definition belongs.
-4. **Develop ideas; do not list facts.** Start from something the reader already holds, raise
-   the difficulty it leads to, and let what was done answer that difficulty. Each sentence
-   takes up what the last one left and says why the next thing follows.
+4. **Develop ideas intuitively; do not list facts.** This is the heart of writing in this
+   field. Begin with something the reader already believes. Raise the difficulty it leads to.
+   Let each new idea arrive as the answer to a question the reader now has, so that they could
+   almost have reached it themselves. Each sentence takes up what the last one left and says
+   why the next thing follows.
 5. **Give every sentence its place in the story.** A piece tells one story from its first line
    to its last, and each sentence is there because the story needs it at that point. Before
    writing any part, know what the reader has met so far and what this part must leave them
@@ -86,7 +88,9 @@ it once, in code type or in parentheses, where a reader will need it to find the
 right column is the idea the reader already owns, to be used when building intuition.
 
 The rows are proposals drawn from the manuscript's current wording and from standard
-statistics. Nathan and the co-authors amend them; a row they change is changed here.
+statistics. Nathan and the co-authors amend them; a row they change is changed here. The
+co-authors' comments in the manuscript are the best evidence of which words stop this reader.
+Where a comment and a row disagree, the comment wins and the row is corrected.
 
 | In the code and the mathematics | Write | The reader's nearest familiar idea |
 |---|---|---|
@@ -156,11 +160,6 @@ has already been met.
 quantity, no invented label, the mathematical name only as a bridge. Rules 4 and 5 apply to
 anything of paragraph length. Existing identifiers such as `cross_clock_*` are named as they
 are.
-
-Three habits asked for elsewhere give way here: cutting every sentence down to a single idea,
-holding a reply to a fixed number of words, and attaching a definition to a name where the
-reader's own word would have needed none. Leading with the answer, grounding each claim in a
-number or a file, and never writing an em dash all stay.
 
 ## Before sending anything
 
