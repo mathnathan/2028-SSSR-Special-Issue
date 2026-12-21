@@ -248,6 +248,25 @@ Noticed for later phases:
 - Table 1 names learners "e2d2b"; the figures label them "E2 D2" with hatching. Harmless,
   but one style would be cleaner.
 
+**Owner's rulings, 2026-12-21 (after Phase 2):**
+
+- The companion paper is no longer referenced. Done: the "[Companion paper.]" entry is out of
+  the reference list.
+- No text points to the analysis that relates BRIDGE to children. Done: two sentences
+  removed, one in The Role of Artificial Intelligence ("BRIDGE's correspondence to children's
+  word reading is evaluated in Supplement 1") and one in A Laboratory for Measurement
+  ("BRIDGE's correspondence to human readers rests on [link]"). The sentence in Limitations
+  that proposes a test with children is future work, not that analysis, and stays.
+  **Phase 3 must leave any such comparison out of the supplements.**
+- An architecture figure, in the paper or a supplement. Done as Figure S1 of Supplement S1:
+  `paper/supplement/figureS1_architecture.{png,pdf,eps}` with its caption in
+  `paper/supplement/S1_architecture.md`, drawn by
+  `probes/figure_architecture/draw_architecture.py`. The Method points to it. Facts come from
+  `docs/bridge.md` (BRIDGE at the commit the study used), not from the BRIDGE repository's
+  main branch, which has since changed (position coding and the output reader). The website
+  could not be read (it is drawn by script). Moving the figure into the paper would make it
+  Figure 1, shift the other five, and add its caption (about 130 words) to the count.
+
 ### Phase 3: The supplement map
 - [ ] List every pointer to an appendix, blog, supplement, "available online" or outside source.
 - [ ] Design the supplement's sections: everything promised, plus what moves out of the body to
