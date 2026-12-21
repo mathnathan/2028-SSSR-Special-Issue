@@ -51,12 +51,12 @@ REL_1 = (
 EQ2 = "ρ̂ = 1 − (mean sum of squares of the chance tables) / (sum of squares of the observed table)    (2)"
 REL_2 = (
     "which carries the logic of split-half reliability from a test score to a whole table. As a conventional "
-    "check we also report the F test of the interaction from the two-way analysis of variance.¹ We rely on "
+    "check we also report the F test of the interaction from the two-way analysis of variance.³ We rely on "
     "the split-half comparison because F assumes independent residuals, and the residuals of different words "
     "within one training run need not be independent."
 )
 FOOT = (
-    "¹ The F statistic is the ratio of the interaction mean square to the residual mean square. The residual "
+    "³ The F statistic is the ratio of the interaction mean square to the residual mean square. The residual "
     "is the variability across training runs of the same learner and word, after each training run's own "
     "mean is removed. With no systematic interaction the ratio is expected to be near 1."
 )
@@ -89,18 +89,20 @@ DIM_1 = (
     "learners the dimension sets against which. It gives every word a score, and the scores show on which "
     "words those learners differ: a word with a high score was acquired relatively later by the learners "
     "with positive weights and relatively earlier by the learners with negative weights. A learner's weight "
-    "multiplied by a word's score is that dimension's share of their interaction effect, and the dimensions "
-    "are ordered by the variance they account for."
+    "multiplied by a word's score is that dimension's share of their interaction effect. The dimensions "
+    "are ordered by size, that is, by the variance they account for, so the first dimension accounts for "
+    "the most."
 )
 DIM_2 = (
     "How many dimensions to keep is the familiar question of how many factors to retain. A dimension was "
-    "kept when it met two conditions. It had to account for more variance than the dimension of the same "
-    "rank did in 95% of the chance tables, which is the logic of parallel analysis (Horn, 1965) with the "
+    "kept when it met two conditions. It had to be larger than the dimension of the same "
+    "rank was in 95% of the chance tables, which is the logic of parallel analysis (Horn, 1965) with the "
     "split halves in place of random data. And its word scores had to agree when they were estimated "
     "separately from two random halves of the training runs, as measured by the congruence coefficient "
     "between the two sets of scores (Tucker, 1951). Before applying this rule to the trained learners, we "
-    "confirmed on simulated data with a known interaction that it reports a dimension where none exists at "
-    "close to the nominal 5% rate and recovers the dimensions that were built in (Supplement S5)."
+    "confirmed on simulated data with a known interaction that the first condition reports a dimension where "
+    "none exists at close to the nominal 5% rate, and that the two conditions together keep the dimensions "
+    "that were built in and no others (Supplement S5)."
 )
 INTERP = (
     "A dimension is interpreted from both of its sides. On the learner side, we compared each dimension's "
@@ -115,8 +117,8 @@ INTERP = (
     "in which whole morphological families were reassigned at random. Because OPC is itself related to "
     "overall word difficulty, we computed the correlation a second time with overall word difficulty "
     "partialled out of both (Appendix A). Neighborhood density, frequency, and length were exploratory and "
-    "were held to a stricter standard: each had to exceed the largest correlation that any of the four "
-    "characteristics reached in each permutation."
+    "were held to a stricter standard in the permutation test: each had to exceed the largest correlation "
+    "that any of the four characteristics reached in each permutation."
 )
 
 APP = [
@@ -124,7 +126,7 @@ APP = [
     ("P130", "Model Specification", ""),
     ("P131", None, "Interaction effects. With Ā_θw the mean of a learner-by-word cell over its S training runs, the estimated interaction effect is"),
     ("P132", None, "Ĥ_θw = Ā_θw − Ā_θ· − Ā_·w + Ā_··    (A1)"),
-    ("P133", None, "where a dot marks the mean over that index. Ĥ is unbiased for H. Under independent residuals, the sum of squares that chance is expected to contribute to Ĥ is (L − 1)(W − 1)σ²/S, where σ² is the variance of an acquisition point across training runs. Split-half comparison. For one random division of each learner's training runs into two halves, with cell means Ā⁽¹⁾ and Ā⁽²⁾,"),
+    ("P133", None, "where a dot marks the mean over that index. Ĥ is unbiased for H. Under independent residuals, the sum of squares that chance is expected to contribute to Ĥ is (L − 1)(W − 1)σ²/S, where L = 8 learners, W = 6,309 words, S = 48 training runs, and σ² is the variance of an acquisition point across training runs of the same learner and word, with each training run's own mean removed. Split-half comparison. For one random division of each learner's training runs into two halves, with cell means Ā⁽¹⁾ and Ā⁽²⁾,"),
     ("P134", None, "D_θw = (Ā⁽¹⁾_θw − Ā⁽²⁾_θw) / 2    (A2)"),
     ("P135", None, "Removing learner and word means from D as in Equation A1 gives one chance table N. It contains no H, and its random variability has the same covariance as that of Ĥ. Each learner's training runs are divided independently of the others', and the same 1,000 divisions serve every test. Dimensions. The singular value decomposition Ĥ = Σ_k d_k u_k v_kᵀ gives, for dimension k, the eight learner weights u_k, the 6,309 word scores v_k, and the sum of squares d_k² that the dimension accounts for. This is a principal components analysis of the table of interaction effects (Gollob, 1968). Dimension k was larger than chance when"),
     ("P136", None, "d_k(Ĥ) > q.95[d_k(N)]    (A3)"),
@@ -140,6 +142,16 @@ CAP1 = (
     "cancels everything systematic and keeps chance, which gives one table of interaction effects as chance "
     "alone would produce them. The observed table is compared with 1,000 such tables."
 )
+CAP2 = (
+    "Figure 2. The two measures of acquisition (schematic). (A) The acquisition point of one word in one "
+    "training run. Upper bar: the word's record, read incorrectly (shaded) or correctly (open) as training "
+    "went on. Lower bar: the same stretches of incorrect reading placed end to end. The acquisition point is "
+    "where they end, so each later lapse moves it later. (B) Acquisition points of six words for two "
+    "learners. A learner that is slow at first and then catches up is delayed most on the words it acquired "
+    "first, which resembles a learner-by-word interaction. (C) The same words as relative acquisition "
+    "points, each word's rank among the words of its training run. The learners now agree except on words 4 "
+    "and 5, which changed places in the order."
+)
 CAP3 = (
     "Figure 3. What a dimension of the interaction is (schematic). Left: a table of interaction effects for "
     "eight learners and twelve words. Darker cells mark words that a learner acquired relatively later. "
@@ -152,16 +164,16 @@ CAP3 = (
 items = [
     dict(id="ANALYTIC-01", paragraph="P047", where="Analytic Approach, before Equation 1", kind="comment", priority="must",
          now="To separate the learner-by-word interaction from noise, we decomposed each acquisition point additively:",
-         problem="The section opens on an equation with no account of where the analysis is going. Jay (comment 15) read the equation as a regression and looked for frequency, OPC and encoder depth among its terms. A reader used to explanatory item response models will do the same, because in those models the predictors are named at the start. Here they come last, and nothing says so.",
+         problem="The section opens on an equation with no account of where the analysis is going. Jay read the equation as a regression and looked for frequency, OPC and encoder depth among its terms. A reader used to explanatory item response models will do the same, because in those models the predictors are named at the start. Here they come last, and nothing says so.",
          do="Insert one paragraph ahead of the equation that gives the three questions and the familiar method that answers each, and that says plainly that predictors enter only at the end.",
          replacement=LEAD, comment_ids=[15],
          reply="You are right that it reads like a regression at first sight, and that was the problem. I have added a paragraph before the equation that lays out the three steps (the two-way decomposition, the split-half comparison, the principal components analysis) and says that no word or learner predictor enters until the last one. The sentence after the equation now says it has the form of a two-way analysis of variance with replication."),
     dict(id="ANALYTIC-02", paragraph="P049", where="Analytic Approach, the paragraph after Equation 1", kind="comment", priority="must",
          now="α_(θ) is the configuration’s pace, μ + β_(w) is the difficulty of word w",
-         problem="Three things stop the reader here. 'Pace' is not a term of the field (Jay, comment 17, asked what it is). 'Double-centered' arrives before the plain description of what was done. And 'configuration' is used where every other section says learner. Jay also asked (comment 16) whether the grand mean is constant on the second measure; it is, and the text never says so. The closing two sentences of the paragraph repeat the Introduction's argument that children give one observation per cell.",
-         do="Replace P047 to P049 with the three blocks below. They name each term by its analysis-of-variance name, say that this is not a regression, describe the computation as the subtraction of means that the reader already knows, and end by telling the reader how to read one entry of the table. Cut the last two sentences of P049 (from 'Of particular interest' to the end): the Introduction owns that argument.",
+         problem="Three things stop the reader here. 'Pace' is not a term of the field (Jay asked what it is). 'Double-centered' arrives before the plain description of what was done. And 'configuration' is used where every other section says learner. Jay also asked whether the grand mean is constant on the second measure; it is, and the text never says so. The closing two sentences of the paragraph repeat the Introduction's argument that children give one observation per cell.",
+         do="Replace the sentence before Equation 1 and the paragraph after it with the blocks below. They name each term by its analysis-of-variance name, say that this is not a regression, describe the computation as the subtraction of means that the reader already knows, and end by telling the reader how to read one entry of the table. Equation 1 itself is unchanged, so keep the typeset one in the document. Cut the last two sentences of the present paragraph (from 'Of particular interest' to the end): the Introduction owns that argument.",
          replacement=DECOMP_1 + "\n\n" + EQ1 + "\n\n" + DECOMP_2, comment_ids=[16, 17],
-         reply="Comment 17: 'pace' was my shorthand for the learner main effect; the text now says 'the learner's overall rate of acquisition'. Comment 16: yes. The relative acquisition point is a rank divided by the number of words, so every training run has the same mean and the learner main effects are zero by construction. The section on the two measures now says this in one sentence, and the note to Table 2 says it too."),
+         reply="On 'pace': it was my shorthand for the learner main effect, and the text now says 'the learner's overall rate of acquisition'. On the grand mean: yes. The relative acquisition point is a rank divided by the number of words, so every training run has the same mean and the learner main effects are zero by construction. The section on the two measures now says this in one sentence, and the note to Table 2 says it too."),
     dict(id="ANALYTIC-03", paragraph="P050", where="Heading above P051", kind="leftover", priority="must",
          now="The Seed-Split Null",
          problem="The heading names the procedure after the one word the paper is retiring. What is divided is the set of training runs, and the reader's own word for comparing random halves is split-half. See the note on 'seed' at the top of this page.",
@@ -169,8 +181,8 @@ items = [
          replacement="The Split-Half Comparison", comment_ids=[], reply=None),
     dict(id="ANALYTIC-04", paragraph="P051", where="The paragraph under that heading", kind="comment", priority="must",
          now="formed the null distribution against which every threshold was judged",
-         problem="The paragraph states the procedure in the notation of the model ('Both halves hold the same μ, α, β, and H') before the reader knows why halves are being compared. Jay (comment 18) stopped at 'threshold', which appears nowhere else. The last sentence, on runs trained together, uses two words the paper is dropping and reports a check the reader does not need in the main text.",
-         do="Replace P051 with the paragraph below, which starts from the reader's worry (some of every interaction effect is chance), shows why halves answer it, and says what the 1,000 tables are for. Delete the last sentence of P051 ('One further split kept each stack...'). That check belongs in Supplement S3; remove its sentence from the first Results section and its row from Table 2 as well.",
+         problem="The paragraph states the procedure in the notation of the model ('Both halves hold the same μ, α, β, and H') before the reader knows why halves are being compared. Jay stopped at 'threshold', which appears nowhere else. The last sentence, on runs trained together, uses two words the paper is dropping and reports a check the reader does not need in the main text.",
+         do="Replace P051 with the paragraph below, which starts from the reader's worry (some of every interaction effect is chance), shows why halves answer it, and says what the 1,000 tables are for. Delete the last sentence of P051 ('One further split kept each stack...'). The check keeps one row of Table 2, explained in the note to that table, and its account in Supplement S3; its sentence leaves the first Results section.",
          replacement=SPLIT, comment_ids=[18],
          reply="Agreed, 'threshold' came from nowhere. The paragraph now says what the 1,000 random divisions produce (tables of interaction effects as chance alone would give them) and that every quantity computed from the real table is compared with the same quantity in those tables."),
     dict(id="ANALYTIC-05", paragraph="P055", where="'Reliability, Structure, and Their Interpretation', first paragraph and Equation 2", kind="clarity", priority="must",
@@ -180,13 +192,13 @@ items = [
          replacement=REL_1 + "\n\n" + EQ2 + "\n\n" + REL_2, comment_ids=[], reply=None),
     dict(id="ANALYTIC-06", paragraph="P051", where="The F test sentence, now in the split-half section", kind="comment", priority="should",
          now="we also conducted an F test of the learner-by-word interaction",
-         problem="Nuria (comment 19) proposed a footnote explaining the F statistic. Her wording describes the residual as variability across replications of the same learner and word. The degrees of freedom in Table 2 (44,156 and 2,371,808) show that the error term is narrower than that: each training run's own mean is removed first. A reader who computed F from the plain within-cell variance would not reproduce the value.",
+         problem="Nuria proposed a footnote explaining the F statistic. Her wording describes the residual as variability across replications of the same learner and word. The degrees of freedom in Table 2 (44,156 and 2,371,808) show that the error term is narrower than that: each training run's own mean is removed first. A reader who computed F from the plain within-cell variance would not reproduce the value.",
          do="Add the footnote below at the F test sentence. It is Nuria's footnote with the error term stated exactly.",
          replacement=FOOT, comment_ids=[19],
          reply="Thank you, added as a footnote. I changed one phrase: the residual is the variability across training runs of the same learner and word after each run's own mean is removed, which is what gives the 2,371,808 degrees of freedom in Table 2."),
     dict(id="ANALYTIC-07", paragraph="P053", where="Two Measures of Acquisition", kind="clarity", priority="should",
          now="Removing each learner's mean removes a difference among learners only when that difference is the same for every word.",
-         problem="The paragraph is in its new place but still opens as if nothing came before it, and its last sentence speaks of 'structure', which the reader has not yet met at this point. It also misses the one-sentence answer to Jay's comment 16.",
+         problem="The paragraph is in its new place but still opens as if nothing came before it, and its last sentence speaks of 'structure', which the reader has not yet met at this point. It also lacks the one-sentence answer to Jay's question about the grand mean.",
          do="Replace P053 with the version below. Three changes only: two bridging sentences at the start, one sentence saying that learner main effects are zero on the relative acquisition point, and a last sentence that needs nothing from later sections.",
          replacement=TWO, comment_ids=[16], reply=None),
     dict(id="ANALYTIC-08", paragraph="P054", where="Heading", kind="clarity", priority="should",
@@ -196,8 +208,8 @@ items = [
          replacement="The Dimensions of the Interaction\n\nInterpreting a Dimension", comment_ids=[], reply=None),
     dict(id="ANALYTIC-09", paragraph="P057", where="The sentences on singular value decomposition", kind="comment", priority="must",
          now="we split Ĥ by singular value decomposition into components, each pairing a pattern over learners with a pattern over words",
-         problem="This is the passage behind Jay's comment 22 ('I don't understand what the components are, what analysis was used to reveal them, and why we are interpreting them as related to learner properties and not word properties'). One sentence introduces the central tool of the paper by its mathematical name, and the rule for keeping a component is given in terms of singular values and cosines. The reader owns all of these ideas under other names: principal components, eigenvalues on a scree plot, parallel analysis, the congruence coefficient. The text never says that a dimension has a learner side and a word side, which is the whole answer to his question.",
-         do="Replace the rest of P057 with the two paragraphs below, under the heading 'The Dimensions of the Interaction'. They motivate the step from the second research question, name it as a principal components analysis (with the mathematical name once, in parentheses), say what the two sides of a dimension are and how to read each, and state the rule for keeping a dimension as the reader's own two questions. Cite the new Figure 3 here. The sentence on simulated data moves here from the end of P058, because it vouches for this rule.",
+         problem="This is the passage behind Jay's comment on the second Results section ('I don't understand what the components are, what analysis was used to reveal them, and why we are interpreting them as related to learner properties and not word properties'). One sentence introduces the central tool of the paper by its mathematical name, and the rule for keeping a component is given in terms of singular values and cosines. The reader owns all of these ideas under other names: principal components, eigenvalues on a scree plot, parallel analysis, the congruence coefficient. The text never says that a dimension has a learner side and a word side, which is the whole answer to his question.",
+         do="Replace the rest of P057 with the two paragraphs below, under the heading 'The Dimensions of the Interaction'. They motivate the step from the second research question, name it as a principal components analysis (with the mathematical name once, in parentheses), say what the two sides of a dimension are and how to read each, and state the rule for keeping a dimension as the reader's own two questions. Cite the new Figure 3 here. The sentence on simulated data moves here from the end of P058, because it vouches for this rule. I have made it say exactly what the simulated data show (table of simulated results, read 14 December): with no interaction built in, a dimension exceeded chance in 3.5% and 4.5% of 200 simulated tables on the two measures; with three dimensions built in, more than three exceeded chance in every table, and agreement between halves is what separated the three (.90 to .98) from the rest (.15 or less). The second condition is therefore doing real work, and the sentence now says so.",
          replacement=DIM_1 + "\n\n" + DIM_2, comment_ids=[22],
          reply="This was the weakest part of the Method and your comment is why it has been rewritten. A 'component' is a dimension from a principal components analysis of the 8 by 6,309 table of interaction effects. Each dimension has two sides: a weight for every learner, which shows which learners it sets against which, and a score for every word, which shows on which words those learners differ. We interpret both sides: the learner weights against the three design factors in the second Results section, and the word scores against OPC and the other word characteristics in the third. There is also a new schematic figure of one table split into two dimensions."),
     dict(id="ANALYTIC-10", paragraph="P058", where="The paragraph on the confirmatory test", kind="clarity", priority="must",
@@ -253,7 +265,7 @@ revised = [
     ("P058", None, INTERP),
 ] + APP + [
     ("P184", None, CAP1),
-    ("P185", None, numbered["P185"].lstrip("[]")),
+    ("P185", None, CAP2),
     ("P185a", None, CAP3),
 ]
 

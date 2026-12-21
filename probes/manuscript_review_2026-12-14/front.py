@@ -98,8 +98,8 @@ SECTION_LEADS = {
         "Figure 2). What is left here is the reference list, the supplements, and two facts that only the authors "
         "can confirm.</p>"
         "<p class='small'>The scripts and their output are in "
-        "<code>/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/</code> (a scratch folder that a restart may "
-        "clear): <code>a02_numbers.out</code> lists every number with its table row.</p>"),
+        "<code>probes/manuscript_review_2026-12-14/audit/</code>: "
+        "<code>a02_numbers.out</code> lists every number with its table row.</p>"),
 }
 
 F3 = ("replacement", "reply", "revised")
@@ -134,9 +134,15 @@ SUBS = {
         ("Figure 4", "Figure 5", F3),
         ("Figure 3", "Figure 4", F3),
     ],
+    "audit": [
+        ("/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/", "probes/manuscript_review_2026-12-14/audit/", F5),
+        ("/tmp/claude-1000/s/003509429840/scratchpad/v3/", "probes/manuscript_review_2026-12-14/", F5),
+    ],
     "discussion": [
         ("about 19% more or less training to acquire a word than", "about 19% more training to acquire a word, or 16% less, than", F3),
         ("Figure 4C", "Figure 5C", F5),
+        ("The prediction about consistency was confirmed in its direction as well as its presence: words",
+         "The prediction about consistency was confirmed, and the relation had a direction that the prediction had not specified: words", F3),
     ],
 }
 
@@ -286,7 +292,7 @@ FIG_ITEMS = [
                   "'double-centered'."),
          do=("Replace the picture with the redrawn one, data/derived/figures/figure1_method.png (the EPS for the "
              "journal is beside it). It overwrote the earlier file of the same name; the earlier picture is kept at "
-             "/tmp/claude-1000/s/003509429840/scratchpad/v3/figure_backup/. Replace the caption with the one below."),
+             "probes/manuscript_review_2026-12-14/figure_backup/. Replace the caption with the one below."),
          replacement=CAP1, comment_ids=[], reply=None, img="f1"),
     dict(id="FIG-02", kind="figure", priority="must", where="Figure 2: keep the picture, replace the caption",
          now="The learners now agree except on word 4, the one word that changed its place in the order.",

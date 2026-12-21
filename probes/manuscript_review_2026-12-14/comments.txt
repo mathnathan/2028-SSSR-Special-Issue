@@ -1,0 +1,118 @@
+CORRECTED PARAGRAPH FOR EACH COMMENT (trust this list over the 'paragraph' field below):
+  comment 0: P008
+  comment 1: P013
+  comment 2: P015
+  comment 3: P015 (the word 'it' in 'Three dimensions carried 97% of it')
+  comment 4: P028 (first 'orthographic neighborhood consistency')
+  comment 5: P028 (same place as 4)
+  comment 6: P040
+  comment 7: P040
+  comment 8: P042 ('ranking the acquisition points')
+  comment 9: P042 (Nathan's reply to 8)
+  comment 10: P043 ('All training runs were completed,')
+  comment 11: P043 (Nathan's reply to 10)
+  comment 12: P043
+  comment 13: P044 (heading 'Design')
+  comment 14: P044 (Nuria's reply to 13)
+  comment 15: P047 (the colon before equation 1)
+  comment 16: P049
+  comment 17: P049 (the word 'pace')
+  comment 18: P051 (the word 'threshold')
+  comment 19: P051 (the F test sentence)
+  comment 20: P061
+  comment 21: P061 (Nathan's reply to 20)
+  comment 22: P065
+
+Comments 9, 11, 14 and 21 are replies already posted; they need no action.
+
+COMMENT 0 | Nathan Crock | paragraph P008
+  anchored on: "3,993"
+  says: Need to calculate this again...
+
+COMMENT 1 | Donald Compton | paragraph P012
+  anchored on: "Abstract"
+  says: This abstract is probably too long, we can ask the co-authors to cut it down a bit. Right now it has everything we think is important.
+
+COMMENT 2 | Nuria Gutierrez | paragraph P015
+  anchored on: "The interaction held 1.7% of the variance in acquisition (reliability .97). Three dimensions"
+  says: Revisit this sentence after reading the method section @nuria.gutierrez1991@gmail.com / _Assigned to nuria.gutierrez1991@gmail.com_
+
+COMMENT 3 | Laura Steacy | paragraph P003
+  anchored on: "it"
+  says: interaction variance?
+
+COMMENT 4 | Jay Rueckl | paragraph P001
+  anchored on: "?"
+  says: orthographic-phonological consistency?  (in this literature orthographic neighborhoods are defined purely orthographically
+
+COMMENT 5 | Nuria Gutierrez | paragraph P028
+  anchored on: "orthographic neighborhood consistency["
+  says: I agree. Also, do we need to provide a stronger theoretical rationale in the Introduction for selecting orthographic/phon neighborhood consistency as our primary predictor?
+
+COMMENT 6 | Jay Rueckl | paragraph P040
+  anchored on: "Checkpoints"
+  says: need to define
+
+COMMENT 7 | Nuria Gutierrez | paragraph P040
+  anchored on: "Words were rarely acquired in one step: in 99.99% of the records of one run on one word, the word was read correctly and later incorrectly at least once."
+  says: I would leave this for the results
+
+COMMENT 8 | Jay Rueckl | paragraph P001
+  anchored on: "?"
+  says: Meaning the examples clock?
+
+COMMENT 9 | Nathan Crock | paragraph ?
+  anchored on: "the acquisition points["
+  says: Yes, per everyone's unanimous feedback, I'm converting all references of "examples clock" and "level clock" to "acquisition point" and "relative acquisition point".  /  / I clearly didn't get a degree in marketing... =)
+
+COMMENT 10 | Jay Rueckl | paragraph P001
+  anchored on: "?"
+  says: Drop?  (I don't know why we'd need to say this)
+
+COMMENT 11 | Nathan Crock | paragraph P043
+  anchored on: "All training runs were completed, ["
+  says: Ya, that is fair. I spent quite some time tuning hyperparameters to ensure that an acquisition point was defined for every word for every learner. Otherwise the acquisition matrix would have empty values and the analysis would become more complicated. I'll add this to the Supplement 2.
+
+COMMENT 12 | Nuria Gutierrez | paragraph P043
+  anchored on: "Across training runs, accuracy on the holdout words during the final doubling of training ranged from .76 to .83."
+  says: Results?
+
+COMMENT 13 | Jay Rueckl | paragraph P001
+  anchored on: "?"
+  says: should we also include a "Method" header at the same level as the "Results" header?
+
+COMMENT 14 | Nuria Gutierrez | paragraph ?
+  anchored on: "Design["
+  says: I believe its on page 8
+
+COMMENT 15 | Jay Rueckl | paragraph P007
+  anchored on: ":"
+  says: I find this somewhat confusing because usually this equation looks like a regression equation, with most of the components corresponding to the word properties discussed above (Eg frequency, OPC, density) and or the child/model predictors (e.g.encoder and decoder layers).   I think we need a non-technical explanation of the strategy before going into the details.
+
+COMMENT 16 | Jay Rueckl | paragraph P049
+  anchored on: "μ is the grand mean,"
+  says: just to check my understanding, I think u must be constant for the levels clock.   Yes?
+
+COMMENT 17 | Jay Rueckl | paragraph P040
+  anchored on: "pace"
+  says: what is this?
+
+COMMENT 18 | Jay Rueckl | paragraph P051
+  anchored on: "threshold"
+  says: I don't know what this means, and I don't think this word appears anywhere else in the document.
+
+COMMENT 19 | Nuria Gutierrez | paragraph P013
+  anchored on: "interaction"
+  says: Maybe add something like this as a footnote: The F statistic was calculated as the ratio of the learner-by-word interaction mean square to the residual mean square, with the latter reflecting variability across replications of the same learner–word combination. Under the null hypothesis of no systematic learner-by-word interaction, this ratio is expected to be approximately 1, with larger values providing evidence of systematic interaction effects
+
+COMMENT 20 | Nuria Gutierrez | paragraph P001
+  anchored on: "?"
+  says: Probably need to describe also the level clock (relative acquisition)?
+
+COMMENT 21 | Nathan Crock | paragraph ?
+  anchored on: "held 97.8%["
+  says: Rewrote to remove "clock' language and include the definition of word difficulty (which is \beta_{w} from the Analytic Approach introduction
+
+COMMENT 22 | Jay Rueckl | paragraph P065
+  anchored on: "On both measures, three components carried the interaction (Table 3)."
+  says: I'm lost here.  I don't understand what the components are, what analysis was used to reveal them, and why (based on later in this section) we are interpreting them as  related to learner properties and not word properties.

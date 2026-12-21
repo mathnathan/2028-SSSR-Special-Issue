@@ -1,0 +1,550 @@
+{
+ "section": "audit",
+ "items": [
+  {
+   "id": "AUDIT-01",
+   "paragraph": "P061",
+   "kind": "error",
+   "priority": "must",
+   "where": "Results, Reliability of the Interaction, last sentence of the first paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The tables give 78.7%, which rounds to 79%. With overall word difficulty set aside, what remains is the learner main effect (`share_alpha` = .00468) and the interaction (`share_h` = .01726), and .01726 / (.01726 + .00468) = .7868. The printed 77% is what the rounded figures give, 1.7 / (1.7 + 0.5) = .773. Measured by /tmp/claude [... cut off in the log]",
+   "do": "Change 77% to 79%.",
+   "replacement": "it accounted for approximately 79% of the variance remaining after overall word difficulty was removed",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-02",
+   "paragraph": "P075",
+   "kind": "error",
+   "priority": "must",
+   "where": "Discussion, opening paragraph, the sentence beginning 'Nevertheless'",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The Results (P063) give 19% for the same quantity, and the table supports 19%: the root-mean-square interaction effect is 0.2471 doublings (`interaction_rms`, summary table), and 2 to that power is 1.187, so 18.7% more. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429 [... cut off in the log]",
+   "do": "Change 20% to 19%, so that the Discussion repeats the Results.",
+   "replacement": "a difference of approximately 19% in the amount of training experience",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-03",
+   "paragraph": "P063",
+   "kind": "clarity",
+   "priority": "should",
+   "where": "Results, Reliability of the Interaction, second sentence of the last paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The percentage holds in one direction only. An interaction effect of 0.247 doublings is a factor of 1.187: a word acquired late by that much needed 18.7% more presentations than predicted, and a word acquired early by that much needed 15.7% fewer (1 minus 1/1.187), not 19% fewer. Measured by /tmp/claude-1000/s/003509429840/scrat [... cut off in the log]",
+   "do": "State the factor, or give both percentages. Also change 'training examples' to 'presentations', the word the Method uses for the same unit.",
+   "replacement": "corresponding to approximately 19% more presentations than predicted for a word acquired late, or 16% fewer for a word acquired early",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-04",
+   "paragraph": "P015",
+   "kind": "error",
+   "priority": "should",
+   "where": "Abstract, Results, second sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The Results give two values, 97.6% for the acquisition point and 96.6% for the relative acquisition point, and the spectrum table confirms both (the `variance_share` of components 1 to 3 sums to .97597 and .96579). Rounded to a whole number these are 98% and 97%, so the single figure 97% matches only the relative acquisition poi [... cut off in the log]",
+   "do": "Write 'about 97%', which is true of both measures, or give both values.",
+   "replacement": "Three dimensions carried about 97% of it",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-05",
+   "paragraph": "P015",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Abstract, Results, first sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The value is the acquisition point's, .97295 in the variance table (.973 in P062 and Table 2). The relative acquisition point's reliability is .95122 (.951). The Abstract gives the higher of the two and does not say that there are two measures. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tm [... cut off in the log]",
+   "do": "Leave .97 if the Abstract is to report the acquisition point only, and say so. Otherwise give both.",
+   "replacement": "(reliability .97 on the acquisition point and .95 on the relative acquisition point)",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-06",
+   "paragraph": "P036",
+   "kind": "error",
+   "priority": "should",
+   "where": "Method, Words and Training, last sentence of the fourth paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The largest of the three Spearman correlations of OPC with the other characteristics is .2042 (density); the others are .1798 in size (length) and .0741 (frequency). The bound as printed is true, but the value rounds to .20, and the facts measured today give .20. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a0 [... cut off in the log]",
+   "do": "Change .21 to .20.",
+   "replacement": "(|ρ| ≤ .20)",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-07",
+   "paragraph": "P036",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Method, Words and Training, the example in parentheses in the second sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Not found: the words and neighbours tables hold the number of each word's neighbors, not which words they are, and mints is not one of the study's words, so the three examples could not be checked against a table. Each is one letter from mint by the rule stated. The words table gives mint 32 neighbors in the model's dictionary,  [... cut off in the log]",
+   "do": "Mark the three words as examples.",
+   "replacement": "(the neighbors of mint include hint, mist, and mints)",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-08",
+   "paragraph": "P038",
+   "kind": "error",
+   "priority": "should",
+   "where": "Method, Human Data and Ethics, second sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Not found in any derived table: I searched every table and sidecar in data/derived for the size, grades and ages of the d-ELP sample. The only record in the repository is a line of text, data/external/MANIFEST.toml line 129, which reads '1,907 US children in grades 1 to 6, aged 6 to 13'. It agrees with the manuscript on 1,907 an [... cut off in the log]",
+   "do": "Check the grade range against Compton et al. (2026) and correct whichever is wrong. If the manifest is the one in error, correct it in the same change.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-09",
+   "paragraph": "P045",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Method, Design, second sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Not found in a table: the pilot, variance and summary tables hold no row for a target of .90, and the pilot table holds no reliability at all. The figure is in the research outline (line 110, the aim; line 112, reliabilities of .947 and .905 after 24 runs per learner). The final reliabilities, .973 and .951, meet it. The rest of [... cut off in the log]",
+   "do": "No change to the number. The Data Availability Statement says every statistic is a row of a table; this one is a design aim, so that sentence still holds.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-10",
+   "paragraph": "P069",
+   "kind": "error",
+   "priority": "must",
+   "where": "Results, RQ3, third and fourth sentences",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Both numbers are confirmed (.1224 in the naming table; .1485 as the median of 100 test arrays in the recovery table, plant `link_0`, with a largest value of .158). But the recovery table shows that this check could not have failed. After word difficulty is removed, a first dimension built to have no relation to consistency reads .148, one built with a relation of .10 reads .036, one built with .20 reads .081, and the real dimensions planted as they are read .122. The figure does not rise with the size of the true relation, and the observed .122 is lower than what no relation at all produces. So it cannot support the claim in P028 that consistency is related to the first dimension 'independent of overall word difficulty'. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (block 'recovery rows used', statistic `link_beyond_median`, acquisition point). The plain correlation behaves as it should: with no relation planted it reads .003 and the test passes in 0 of 100 arrays, and with .10 planted it passes in 100 of 100.",
+   "do": "Do not call the check passed. Say what the recovery check showed, and remove 'independent of overall word difficulty' from the hypothesis in P028 and from any sentence that leans on it, or replace this check with one that can fail. The replacement below keeps both numbers.",
+   "replacement": "With word difficulty removed, a correlation of .122 remained. This figure cannot be interpreted: in the recovery checks, a first dimension built to have no relation to consistency gave .15 after the same step (Supplement S5), because that dimension is itself related to word difficulty.",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-11",
+   "paragraph": "P070",
+   "kind": "error",
+   "priority": "should",
+   "where": "Results, RQ3, first three sentences; and the note to Table 3 (P181)",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The value .101 and its two p values are confirmed in the naming table. The recovery table shows what they are worth. With a first dimension built to have no relation to consistency, the relative acquisition point read .108 (5th to 95th percentile over 100 arrays: .102 to .113), and both tests were passed in 100 of 100 arrays. With the real dimensions planted it read .099 (.096 to .102). The observed .101 lies between the two, so on this measure neither the value nor its p values distinguish a relation from none. The paragraph says as much in its second sentence, yet '(same p values)' and the note to Table 3 ('on both measures') still present the p values as evidence. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (block 'recovery rows used': plants `link_0` and `components_3`, relative measure, statistics `link_p05`, `link_median`, `link_p95`, `link_null_rate`, `link_shuffle_rate`).",
+   "do": "Delete '(same p values)' in P070. In the note to Table 3, give the p values for the acquisition point only and say that on the relative acquisition point the same test passes whether or not the first dimension is related to consistency (Supplement S5). The evidence that consistency matters on the relative measure is then the contrast in P071 (r = .10) and the multiple correlation in P073 (.12), and the sentence beginning 'Taken together' should rest on those.",
+   "replacement": "For the relative acquisition point the correlation was .101.",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-12",
+   "paragraph": "P058",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Method, last sentence of the Analytic Approach",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The first half is confirmed: with nothing planted, a dimension exceeded chance in 3.5% of 200 test arrays on the acquisition point and 4.5% on the relative acquisition point. The second half holds for the acquisition point (the three planted dimensions came back with median agreement .996, .994 and .978) and less well for the relative acquisition point (.63, .57 and .86), because the dimensions were planted on the acquisition point. One more row belongs in Supplement S5: with three dimensions planted, more than three exceeded the 95th percentile of chance in 100 of 100 arrays on both measures, and the extra ones agreed between halves at .05 to .15. The first criterion alone therefore keeps too many once real dimensions are present, and the second criterion is what holds the number at three. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (section 'P058 / S5 recovery').",
+   "do": "Keep the sentence if the lead editor's new Analytic Approach names both criteria. In Supplement S5 report the three rows above. In the sentence, limit 'recovers the dimensions' to the acquisition point or give the range.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-13",
+   "paragraph": "P065",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Results, RQ2, third sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Confirmed: the six ratios of a dimension's singular value to the 95th percentile of chance are 8.19, 7.89 and 4.48 (acquisition point) and 6.23, 5.10 and 4.09 (relative acquisition point). The reader should also know that dimensions 4 to 7 exceed that percentile too, by 1.2 to 1.9 times, on both measures: the spectrum table mark [... cut off in the log]",
+   "do": "Leave the numbers. Make sure the sentence on the remaining dimensions does not imply that they failed the comparison with chance; they failed the second criterion.",
+   "replacement": "The remaining dimensions also exceeded chance, but they were small, each under 2% of the systematic interaction variance, and agreed only partly between halves (.56 or less). We do not interpret them. [... cut off in the log]",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-14",
+   "paragraph": "P078",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Discussion, Learner Differences and Word Difficulty, first sentence of the second paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "This holds cleanly for the relative acquisition point, where the first dimension correlates 1.00 with exposure. For the acquisition point the first dimension correlates .81 with exposure and .58 with encoder depth, as P065 says. The claim survives in a form that does not depend on single dimensions: the share of the interaction  [... cut off in the log]",
+   "do": "Say 'the largest share' in place of 'the largest dimension'. The shares above are not in the manuscript; add them only if the authors want the claim quantified.",
+   "replacement": "differences in word exposure, rather than differences in the computational architecture of the artificial learners, accounted for the largest share of systematic learner-by-word interaction variance",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-15",
+   "paragraph": "P133",
+   "kind": "clarity",
+   "priority": "should",
+   "where": "Appendix A, sentence after equation A1",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The formula reproduces the split halves only for one reading of σ². With the word-by-run term within learner (σ = 0.305, the value in Table 2) it gives 85.62, against 85.67 from the 1,000 split halves. With the plain variance among a cell's 48 runs (σ = 0.3095) it gives 88.12. The sentence does not say which is meant, and the qu [... cut off in the log]",
+   "do": "For the lead editor, who is rewriting Appendix A: define σ² as the variance of one run on one word after the run's own mean is removed, the same σ as in Table 2, and call the quantity a sum of squares.",
+   "replacement": "under independent chance variation the sum of squares it owes to chance is expected to be (L − 1)(W − 1)σ²/S, where σ² is the variance of one training run on one word after that run's own mean is remo [... cut off in the log]",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-16",
+   "paragraph": "P008",
+   "kind": "error",
+   "priority": "must",
+   "where": "Title page, word count",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Counting whitespace-separated words in the numbered manuscript gives 6,912 for the main text (P018 to P091, headings included), 279 for Appendix A and 302 for the figure captions: 7,493 in all, against the 3,993 printed. The Abstract holds 302 words. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_ [... cut off in the log]",
+   "do": "Recount after the revision and replace the figure. As it stands the paper is well over the journal's limit.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-17",
+   "paragraph": "P185",
+   "kind": "error",
+   "priority": "must",
+   "where": "Figure 2 caption, last sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "In panel C of the figure two words change place, not one: word 4 moves up to fifth and word 5 moves down to fourth. Read from data/derived/figures/figure_measures.png. The rest of the caption matches the figure (six words, two learners, later lapses moving the acquisition point later).",
+   "do": "Correct the sentence, or redraw panel C so that only one word moves (which a rank cannot do: when one word moves, at least one other must).",
+   "replacement": "The learners now agree except on words 4 and 5, which trade places.",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-18",
+   "paragraph": "P144",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Table 1, the learner labels in the last four rows (P148 to P151)",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The tables name these four learners e2d2b4174, e2d4b4174, e4d2b4174 and e4d4b4174. Every other cell of Table 1 matches the design table: layers, background words, words trained (6,309 and 10,483), passes (762.3 and 593.5, printed as 762 and 594), runs, and the shared settings in the note (width 128, 4 attention heads, one mixing [... cut off in the log]",
+   "do": "Keep the short labels, and say in the note that the shared data name these learners with the number of background words appended, so that a reader of the data can match them.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-19",
+   "paragraph": "P040",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Method and Results, every number not listed in another item",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Record of what matched. Of 293 printed numbers checked, 272 match their table row outright; each is listed under `checks` in this file with its paragraph, the table and row, the table's value and the verdict. Among them, the statements the brief named: 512 and 128 per doubling (the grid rebuilt from the code has 1,638 checkpoint [... cut off in the log]",
+   "do": "No change.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-20",
+   "paragraph": "P073",
+   "kind": "clarity",
+   "priority": "should",
+   "where": "Results, RQ3, second sentence of the last paragraph; and P058, P069, P137 to P139",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Two identities, both confirmed. (a) The figure reported for one characteristic and one dimension is the absolute Pearson correlation between the characteristic and the dimension's word scores: src/lexlearn/naming.py lines 191 to 238 (`centred_unit`, `alignment`), and recomputed from the loadings and words tables, where the large [... cut off in the log]",
+   "do": "Call (a) a correlation and (b) a multiple correlation, the reader's own words for both, and drop the remark about rotation.",
+   "replacement": "However, consistency was not the strongest correlate of the interaction. The multiple correlation of each word characteristic with the three dimensions together was larger for length (R = .43) and den [... cut off in the log]",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-21",
+   "paragraph": "P100",
+   "kind": "error",
+   "priority": "must",
+   "where": "Reference list, entries to add",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Cited and not in the reference list, 11 works: Ziegler and Goswami (2005), P019; Venezky (1999), P019; Seidenberg (2005), P019; Seidenberg (2017), P019; Rueckl and Seidenberg (2011), P019; Seidenberg et al. (2020), P019; Kearns et al. (2016), P020; Kellenberger et al. (2024), P020; Harm and Seidenberg (1999), P079; Steacy et al. [... cut off in the log]",
+   "do": "Add the eleven entries. Four are given in full in `revised` because their details are certain (Harm and Seidenberg, 1999; Seidenberg, 2017; Venezky, 1999; Ziegler and Goswami, 2005). The other seven are marked 'details to be supplied by the authors'. Two candi [... cut off in the log]",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-22",
+   "paragraph": "P103",
+   "kind": "cut",
+   "priority": "should",
+   "where": "Reference list, Biemiller and Slonim (2001)",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Listed and never cited. It is the only such entry: every other listed work has a citation in the text, Horn (1965) in Appendix A only. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'LISTED, N [... cut off in the log]",
+   "do": "Delete the entry.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-23",
+   "paragraph": "P093",
+   "kind": "error",
+   "priority": "must",
+   "where": "Data Availability Statement, last parenthesis",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The same work is Compton et al. (2026) in P020, P022, P033 and P038 and in the reference list (P106). Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'YEAR DISAGREEMENTS'). Which year is right  [... cut off in the log]",
+   "do": "Make the year the same in all six places. If 2026 is right, change P093.",
+   "replacement": "(Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024)",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-24",
+   "paragraph": "P106",
+   "kind": "error",
+   "priority": "should",
+   "where": "Reference list, visible defects in five entries",
+   "comment_ids": [],
+   "now": null,
+   "problem": "P106 (Compton et al.): no DOI; the authors are cut short with three dots and an ampersand, where APA style lists up to 20 authors in full; '58(12), 342' should be confirmed as volume, issue and article number. P116 (Petscher et al.): two leading spaces, a double period after the title, a hyphen in the page range, no DOI, and 'St [... cut off in the log]",
+   "do": "Apply the corrections in `revised` for P116, P122 and P123. Supply the missing DOIs, the full author lists for P106 and P123, and the article number for P119: details to be supplied by the authors. Confirm that Kim et al. (2026) is the work meant in P022. Use  [... cut off in the log]",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-25",
+   "paragraph": "P128",
+   "kind": "error",
+   "priority": "must",
+   "where": "Reference list, last entry; with P085 and P093",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Three unresolved placeholders stand in the text: '[Companion paper.]' as a reference (P128), 'BRIDGE's correspondence to human readers rests on [link]' (P085), and '[repository DOI; anonymized link for review]' (P093). No citation in the text points to P128. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_ref [... cut off in the log]",
+   "do": "Delete P128 unless the companion paper can be cited in full, in which case cite it in P024 and P085. Replace '[link]' in P085 with the source the authors settle on (see AUDIT-28 on Supplement 1). Fill the repository link in P093 before submission.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-26",
+   "paragraph": "P020",
+   "kind": "error",
+   "priority": "should",
+   "where": "Introduction, two citation strings",
+   "comment_ids": [],
+   "now": null,
+   "problem": "A comma stands where a semicolon belongs in P020, and P022 has a stray semicolon and space before the closing parenthesis: '(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020; )'. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit [... cut off in the log]",
+   "do": "Correct both. In P022 the stray semicolon may mark a citation that was dropped; check.",
+   "replacement": "P020: (e.g., Kearns et al., 2016; Kellenberger et al., 2024; Steacy et al., 2022). P022: (Kim et al., 2026; Petscher et al., 2020; Steacy, 2020).",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-27",
+   "paragraph": "P045",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Whole manuscript, inventory of cross-references",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Every cross-reference, by paragraph. Figures: Figure 1 in P045 and P051; Figure 2 in P053; Figure 3 in P065; Figure 4A in P071, 4B in P072, 4C in P073; captions at P184, P185, P187, P189. Tables: Table 1 in P031; Table 2 in P061 and P062; Table 3 in P065. Supplements: 'Supplement 1' in P024 and P031; S1 in P033 and P035; S3 in P [... cut off in the log]",
+   "do": "No change for figures, tables, equations and the appendix. In P028 write '(RQ1)' at the first question so that the headings' labels have been met. The faults are in AUDIT-27 to AUDIT-31.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-28",
+   "paragraph": "P024",
+   "kind": "error",
+   "priority": "should",
+   "where": "Role of Artificial Intelligence, last sentence of the first paragraph; and P031",
+   "comment_ids": [],
+   "now": null,
+   "problem": "P024 and P031 write 'Supplement 1'; P033, P035, P043, P058 and P069 and the list at P095 to P099 write 'Supplement S1' and so on.",
+   "do": "Write 'Supplement S1' in P024 and P031.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-29",
+   "paragraph": "P024",
+   "kind": "error",
+   "priority": "must",
+   "where": "Role of Artificial Intelligence, last sentence of the first paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Supplement S1 is titled 'BRIDGE architecture and training settings', and no supplement in the list (P095 to P099) covers the model's correspondence to children's reading. The same claim is left open in P085 ('rests on [link]') and in the placeholder reference P128.",
+   "do": "Decide where the evidence of correspondence lives and cite that one place in P024 and P085: a supplement added to the list with a title that says so, or the published source. Until then the sentence points at nothing.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-30",
+   "paragraph": "P098",
+   "kind": "error",
+   "priority": "should",
+   "where": "Supplemental Material, the list; with P033, P035, P043",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Four faults. (1) Supplement S4 is never cited in the text. (2) The supplements are first cited in the order S1, S3, S2, S5: S3 (P035) comes before S2 (P043). (3) P033 cites S1 for the 6,809 words retained, but S1's title covers the architecture and training settings, not the selection of words; no supplement's title does. (4) P0 [... cut off in the log]",
+   "do": "Cite S4 where the full results belong: after '(Table 3)' in P065 and after '(Figure 4C)' in P073. Move the citation of S2 from P043 to the end of P041. In P033 either drop '(Supplement S1)' or widen S1's title to 'BRIDGE architecture, word selection, and train [... cut off in the log]",
+   "replacement": "Supplement S3. Sources of difference between training runs, deterministic training, and the check on runs trained together. Supplement S4. Full results on both measures: the variance each dimension ac [... cut off in the log]",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-31",
+   "paragraph": "P071",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Results, RQ3, third sentence of the third paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The sentence gives the correlation on both measures and cites Figure 4A, which shows the acquisition point only (its caption says so, and the figure's vertical axis is in doublings). Both values are confirmed: .172 and .100.",
+   "do": "Move the figure citation next to the value it shows.",
+   "replacement": "This exposure contrast rose with a word's inconsistency on both measures (r = .17 for the acquisition point, Figure 4A; r = .10 for the relative acquisition point).",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-32",
+   "paragraph": "P189",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Figure captions and figure files",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Three small things. (1) Panel B plots five groups of words (two below zero, those with no change, two above), which the caption does not say; panel A's eight equal bins and the error bars of one standard error are as stated. Read from /tmp/claude-1000/s/003509429840/scratchpad/v3/figures_branch.py lines 318 to 346. (2) '1,523 words that gained neighbors' should read as in P072: 1,784 words gained neighbors, and 1,523 of them already had one. (3) The figure files are numbered as before Figure 2 was added: data/derived/figures/figure2_learners.png is Figure 3, figure3_consistency.png is Figure 4, and figure_measures.png is Figure 2. The labels drawn inside Figures 3 and 4 still say 'Component', 'learner loading', 'Alignment' and 'Neighborhood consistency'. Empty picture markers stand at P183, P186 and P188, and at the head of P185.",
+   "do": "Correct the caption as below. Hand the file names and the labels inside the figures to whoever redraws them.",
+   "replacement": "(B) The same contrast by the change in the consistency of each word's trained neighborhood, for the 1,523 words that already had a neighbor and gained more, in five groups: two in which the neighborhood became more consistent, one with no change, and two in which it became less consistent.",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-33",
+   "paragraph": "P018",
+   "kind": "error",
+   "priority": "must",
+   "where": "Title, as given on the title page (P001, P011) and above the Introduction (P018)",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The paper carries two titles. P001 and P011 read 'Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading'; P018 has a different subtitle.",
+   "do": "Keep one. If the title page is the current one, replace P018 with it.",
+   "replacement": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading",
+   "reply": null
+  },
+  {
+   "id": "AUDIT-34",
+   "paragraph": "P028",
+   "kind": "error",
+   "priority": "should",
+   "where": "The third design factor, wherever it is named",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The same manipulation is described in ways that can be read as different designs: 'the amount of word exposure' (P028), 'print exposure' (P031), 'learners with more exposure' (P071, P072), 'how much print they had met' (P077), 'the amount of print experience' (P072) and 'vocabularies' (P087), against 'breadth' in P031, P067 and  [... cut off in the log]",
+   "do": "Apply the ruling in the brief everywhere: breadth of word exposure, the number of different words trained on, with the total amount of training held equal. 'More exposure' becomes 'broader exposure' or 'learners trained on more different words'.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-35",
+   "paragraph": "P062",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Quantities stated more than once, and which value the tables support",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The remaining pairs, with the table's value for each. Reliability: .97 (P015), .973 (P062, Table 2), 'highly reliable' (P075); the table gives .97295, and .95122 for the relative acquisition point. Size of the interaction: 1.7% (P015, P061 twice), .017 (Table 2), 'less than 2%' (P075); the table gives 1.726%, and 0.954% for the  [... cut off in the log]",
+   "do": "No number changes here. Print each quantity to the same number of decimals in text and table where space allows (0.25 and 0.31 in P063 could be 0.247 and 0.305), and use 'presentation' and 'withheld words' throughout.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "AUDIT-36",
+   "paragraph": "P010",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Title page, use of generative AI",
+   "comment_ids": [],
+   "now": null,
+   "problem": "Not found: no table or sidecar records which model was used, so this could not be checked.",
+   "do": "Confirm the model name and version against the sessions in which the work was done.",
+   "replacement": null,
+   "reply": null
+  }
+ ],
+ "revised": [
+  {
+   "paragraph": "P103",
+   "heading": null,
+   "text": ""
+  },
+  {
+   "paragraph": "P110a",
+   "heading": null,
+   "text": "Harm, M. W., & Seidenberg, M. S. (1999). Phonology, reading acquisition, and dyslexia: Insights from connectionist models. Psychological Review, 106(3), 491–528. https://doi.org/10.1037/0033-295X.106.3.491"
+  },
+  {
+   "paragraph": "P112a",
+   "heading": null,
+   "text": "Kearns et al. (2016): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P112b",
+   "heading": null,
+   "text": "Kellenberger et al. (2024): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P116",
+   "heading": null,
+   "text": "Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H. (2020). Past perspectives and new opportunities for the explanatory item response model. Annals of Dyslexia, 70(2), 160–179."
+  },
+  {
+   "paragraph": "P118a",
+   "heading": null,
+   "text": "Rueckl and Seidenberg (2011): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P119a",
+   "heading": null,
+   "text": "Seidenberg (2005): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P119b",
+   "heading": null,
+   "text": "Seidenberg, M. S. (2017). Language at the speed of sight: How we read, why so many can't, and what can be done about it. Basic Books."
+  },
+  {
+   "paragraph": "P120a",
+   "heading": null,
+   "text": "Seidenberg et al. (2020): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P122",
+   "heading": null,
+   "text": "Steacy, L. M. (2020). Capitalizing on the promise of item-level analyses to inform new understandings of word reading development. Annals of Dyslexia, 70(2), 153–159."
+  },
+  {
+   "paragraph": "P122a",
+   "heading": null,
+   "text": "Steacy et al. (2021a): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P122b",
+   "heading": null,
+   "text": "Steacy et al. (2021b): details to be supplied by the authors."
+  },
+  {
+   "paragraph": "P123",
+   "heading": null,
+   "text": "Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., ... & Compton, D. L. (2022). Modeling complex word reading: Examining influences at the level of the word and child on mono- and polymorphemic word reading. Scientific Stud [... cut off in the log]"
+  },
+  {
+   "paragraph": "P126a",
+   "heading": null,
+   "text": "Venezky, R. L. (1999). The American way of spelling: The structure and origins of American English orthography. Guilford Press."
+  },
+  {
+   "paragraph": "P127a",
+   "heading": null,
+   "text": "Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages: A psycholinguistic grain size theory. Psychological Bulletin, 131(1), 3–29. https://doi.org/10.1037/0033-2909.131.1.3"
+  }
+ ]
+}

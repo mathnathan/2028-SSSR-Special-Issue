@@ -109,6 +109,18 @@ def apply_subs(key, sec):
                     r["text"] = r["text"].replace(old, new)
         if n == 0:
             print(f"  !! no match in {key}: {old[:70]!r}")
+    # Google Docs shows no comment numbers, so an item names the co-author, not a number.
+    tidy = ((r" \(comments? \d+(?:(?:,| and| to) \d+)*(?:, on P\d+ and P\d+)?\)", ""),
+            (r"(['’]s) comment \d+", r"\1 comment"),
+            (r"the answer to comment \d+", "the answer to Jay Rueckl's comment"),
+            (r"the turn comment \d+ asks", "the turn Jay Rueckl's comment asks"))
+    for it in sec["items"]:
+        for f in ("problem", "do", "reply", "replacement"):
+            if it.get(f):
+                for pattern, repl in tidy:
+                    it[f] = re.sub(pattern, repl, it[f])
+                if re.search(r"[Cc]omments? \d", it[f]):
+                    print("  !! comment number left in", it["id"], f)
 
 
 sections, nav, total, by_comment = [], [], 0, {}

@@ -1,0 +1,542 @@
+{
+ "section": "discussion",
+ "items": [
+  {
+   "id": "DISC-01",
+   "paragraph": "P075",
+   "kind": "error",
+   "priority": "must",
+   "where": "Discussion, first paragraph, the sentence beginning 'Nevertheless, the typical magnitude'",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-02",
+   "paragraph": "P075",
+   "kind": "cut",
+   "priority": "must",
+   "where": "Discussion, the whole first paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-03",
+   "paragraph": "P075",
+   "kind": "cut",
+   "priority": "must",
+   "where": "Discussion, first paragraph, second sentence from the end",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-04",
+   "paragraph": "P077",
+   "kind": "error",
+   "priority": "must",
+   "where": "Learner Differences and Word Difficulty, first sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P077, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-05",
+   "paragraph": "P077",
+   "kind": "clarity",
+   "priority": "should",
+   "where": "Learner Differences and Word Difficulty, whole paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P077, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-06",
+   "paragraph": "P078",
+   "kind": "error",
+   "priority": "must",
+   "where": "Learner Differences and Word Difficulty, second paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P078, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-07",
+   "paragraph": "P079",
+   "kind": "error",
+   "priority": "must",
+   "where": "Learner Differences and Word Difficulty, third paragraph (dyslexia)",
+   "comment_ids": [],
+   "now": null,
+   "problem": "The paragraph proposes that a learner's processing skill changes what reading experience does for particular words. Two paragraphs earlier, P077 reports that in these learners it did not: the effects of the three factors added and little depended on their combinations. A reviewer will see the two side by side. The paragraph also never says which finding it rests on, and nothing here was built as a model of dyslexia.",
+   "do": "Keep the idea, since it is a fair question for children, but rest it on the depth dimensions, state what these learners showed on the very question raised, and say why that does not close it. This paragraph reads as Don's; show him the change.",
+   "replacement": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training [... cut off in the log]",
+   "reply": null
+  },
+  {
+   "id": "DISC-08",
+   "paragraph": "P079",
+   "kind": "leftover",
+   "priority": "should",
+   "where": "Dyslexia paragraph, second and last sentences (only if DISC-07 is declined)",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P079, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-09",
+   "paragraph": "P079",
+   "kind": "error",
+   "priority": "must",
+   "where": "Citations in P079 and P081",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P079, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-10",
+   "paragraph": "P080",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Heading",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P080, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-11",
+   "paragraph": "P081",
+   "kind": "cut",
+   "priority": "must",
+   "where": "Spelling–sound consistency, first paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P081, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-12",
+   "paragraph": "P082",
+   "kind": "cut",
+   "priority": "should",
+   "where": "Spelling–sound consistency, second paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P082, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-13",
+   "paragraph": "P083",
+   "kind": "cut",
+   "priority": "should",
+   "where": "Qualifications, first qualification",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-14",
+   "paragraph": "P083",
+   "kind": "error",
+   "priority": "must",
+   "where": "Qualifications, second qualification",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-15",
+   "paragraph": "P083",
+   "kind": "clarity",
+   "priority": "should",
+   "where": "Qualifications, third qualification and closing sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-16",
+   "paragraph": "P085",
+   "kind": "error",
+   "priority": "must",
+   "where": "A Laboratory for Measurement, fourth sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": "A placeholder. The Introduction (P024) sends the reader to 'Supplement 1' for the same evidence, and none of the five supplements listed is about it. On 15 November you planned to post the comparisons on the BRIDGE website and cite them from the paper; as far as the repository shows, they are still scratch work, and no number in the paper may come from scratch work.",
+   "do": "Point both sentences at one place. I recommend a sixth supplement, because a reader asked to accept artificial learners will look for that evidence by name and a web page can change after publication; the supplement can give the website's address as well. Use the sentence below here, and ask the Introduction's editor to change P024 to match (see handoffs). If you prefer the website alone, cite it in both places and remove the supplement from P024.",
+   "replacement": "How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6.",
+   "reply": null
+  },
+  {
+   "id": "DISC-17",
+   "paragraph": "P085",
+   "kind": "cut",
+   "priority": "should",
+   "where": "A Laboratory for Measurement, whole paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P085, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-18",
+   "paragraph": "P087",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Implications for Research With Children, last sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P087, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-19",
+   "paragraph": "P087",
+   "kind": "clarity",
+   "priority": "must",
+   "where": "Implications for Research With Children, first four sentences",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P087, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-20",
+   "paragraph": "P089",
+   "kind": "error",
+   "priority": "must",
+   "where": "Limitations, whole paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-21",
+   "paragraph": "P089",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Limitations, first sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-22",
+   "paragraph": "P089",
+   "kind": "error",
+   "priority": "must",
+   "where": "Limitations, third sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-23",
+   "paragraph": "P091",
+   "kind": "cut",
+   "priority": "must",
+   "where": "Conclusion, whole paragraph",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P091, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-24",
+   "paragraph": "P093",
+   "kind": "error",
+   "priority": "must",
+   "where": "Data Availability Statement, last sentence",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P093, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-25",
+   "paragraph": "P095",
+   "kind": "error",
+   "priority": "must",
+   "where": "Supplemental Material, Supplement S1",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P095, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-26",
+   "paragraph": "P096",
+   "kind": "clarity",
+   "priority": "consider",
+   "where": "Supplemental Material, Supplement S2",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P096, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-27",
+   "paragraph": "P097",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Supplemental Material, Supplement S3",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P097, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-28",
+   "paragraph": "P098",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Supplemental Material, Supplement S4",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P098, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-29",
+   "paragraph": "P099",
+   "kind": "leftover",
+   "priority": "must",
+   "where": "Supplemental Material, Supplement S5",
+   "comment_ids": [],
+   "now": null,
+   "problem": null,
+   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P099, in the whole section below, shows where this item ended.",
+   "replacement": null,
+   "reply": null
+  },
+  {
+   "id": "DISC-30",
+   "paragraph": "P099",
+   "kind": "error",
+   "priority": "must",
+   "where": "Supplemental Material, after Supplement S5",
+   "comment_ids": [],
+   "now": null,
+   "problem": "P024 and P085 both send the reader to evidence on how BRIDGE's reading compares with children's, and no supplement in the list holds it.",
+   "do": "Add a sixth supplement with the title below, or settle on the BRIDGE website as the single source (DISC-16). It is numbered S6 so that no other citation has to change; if the journal wants supplements numbered in order of first mention, renumber at the end, since this one is cited first. The supplement has to be written, and its numbers have to come from the repository's own tables.",
+   "replacement": "Supplement S6. Comparison of BRIDGE with children's word reading.",
+   "reply": null
+  }
+ ],
+ "revised": [
+  {
+   "paragraph": "P074",
+   "heading": "Discussion",
+   "text": ""
+  },
+  {
+   "paragraph": "P075",
+   "heading": null,
+   "text": "Training each artificial learner 48 times removed the obstacle with which the Introduction began, that a child reads each word only once, and the three research questions received three answers. The learner-by-word interaction was small beside overall word difficulty, but almost all of it was systematic. Nearly all of the systematic part lay along three dimensions, one for each way the learners differed. Spelling–sound consistency was related to the largest of them, modestly, as predicted."
+  },
+  {
+   "paragraph": "P075a",
+   "heading": null,
+   "text": "Consider first what a small but highly reliable interaction means. A single difficulty value for each word describes these learners well, and yet not completely: part of a word's difficulty depended, reliably, on which learner was reading it. How small that part is depends on the design and should not be carried over to children. The learners differed in only three ways within one model, whereas the words were drawn from a database that represents a broad developmental range of word difficulty, so word difficulty was bound to dominate. Nor was the interaction negligible in units of training: a typical interaction effect amounted to about 19% more or less training to acquire a word than the word's overall difficulty and the learner's overall rate of acquisition predicted."
+  },
+  {
+   "paragraph": "P076",
+   "heading": "Learner Differences and Word Difficulty",
+   "text": ""
+  },
+  {
+   "paragraph": "P077",
+   "heading": null,
+   "text": "That each dimension matched one design factor matters because it need not have turned out that way. The eight learners formed a 2 × 2 × 2 design, which has seven degrees of freedom among learners: three for the main effects of breadth of word exposure, the number of layers that process the letters (encoder depth), and the number that produce the pronunciation (decoder depth), and four for the interactions among those factors. The learners could have differed in which words they found hard along all seven. They differed almost only along the first three. Each factor thus changed which words were relatively hard in its own way, and the changes added: what broader exposure did to a word's relative difficulty was much the same in a learner with two layers as in a learner with four. This holds for two levels of each factor, in a comparison that was not planned in advance."
+  },
+  {
+   "paragraph": "P078",
+   "heading": null,
+   "text": "The largest dimension was the one that followed breadth of word exposure, most clearly on the relative acquisition point. The learners on either side of it had received the same amount of training, spread over more different words or fewer; one caution, taken up under Limitations, is that more different words meant fewer repetitions of each. That the words a learner has met should change which words it finds hard is what the accounts of Perfetti (2007) and Share (1995) lead one to expect. In those accounts what a reader knows about a word comes from experience with that word and with words that resemble it, so in a quasi-regular orthography two children who have read different words should find different words hard, even at the same overall level of skill. The two depth dimensions make the complementary point: learners given identical training, differing only in the number of layers on the print side or the sound side, also differed reliably in which words they found hard."
+  },
+  {
+   "paragraph": "P079",
+   "heading": null,
+   "text": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training but different depth found different words hard. In these learners, however, broader exposure did much the same at either depth, which is the additivity described above. Two layers against four is a narrow contrast and no model of dyslexia. Whether a child's facility with spelling–sound correspondences changes what wider reading does for particular words therefore remains a question for behavioral research, and it can be put in the form described under Implications for Research With Children."
+  },
+  {
+   "paragraph": "P080",
+   "heading": "Spelling–Sound Consistency: Confirmed but Modest",
+   "text": ""
+  },
+  {
+   "paragraph": "P081",
+   "heading": null,
+   "text": "The prediction about consistency was confirmed in its direction as well as its presence: words whose neighbors are pronounced differently were relatively harder for the learners trained on more different words. One reading of this result starts from the fact that OPC describes a word's neighbors in English at large, whereas a learner can be influenced only by the neighbors it has met. The background words changed which neighbors those were. In the exploratory analysis, core words that gained their first neighbor became relatively easier, and core words whose trained neighbors became more conflicting became relatively harder. That is the pattern expected if a word's difficulty reflects the balance of neighbors that support its pronunciation and neighbors that compete with it, its friends and enemies (Jared et al., 1990; Steacy et al., 2021b)."
+  },
+  {
+   "paragraph": "P082",
+   "heading": null,
+   "text": "If that reading is right, it bears on how consistency is measured in studies of children. Consistency is usually computed once for each word, from a reference lexicon, and treated as a property of the word. A reference lexicon stands in for the words a reader has met, and it stands in well only for a reader who has met most of them. For a child partway there, the consistency that matters would be that of the neighbors read so far. It would change as the child reads more widely, and it would differ between children who have read different things. Consistency would then belong to the child and the word together, which may help to explain why consistency effects change in size over development and why children differ in the words they find hard."
+  },
+  {
+   "paragraph": "P083",
+   "heading": null,
+   "text": "Three qualifications apply. First, the relation was modest, and consistency was not the word characteristic most strongly related to the three dimensions taken together: length and neighborhood density were more strongly related for the acquisition point, and frequency for the relative acquisition point (Figure 4C). Length and density are so closely related in these words that their contributions cannot be separated here. Second, the reading offered above is not established. The analysis behind it was exploratory and correlational: words that gained conflicting neighbors in training tend to be words whose neighbors conflict in English at large, and holding a word's OPC constant statistically is weaker than training the same words with a given neighbor withheld, which was not done. Nor were the background words chosen to vary spelling–sound correspondences. They were chosen so that none was a morphological relative of a d-ELP word, so they could add neighbors that merely look alike but never relatives, and whether relatives would act differently is untested. Third, a neighbor was defined as a word one letter away. Larger units, such as orthographic bodies and phonological rimes (Treiman et al., 1995), or graded measures of orthographic similarity (Yarkoni et al., 2008), may come closer to the units that matter in learning to read. A direct test would train learners on sets of words that differ only in the neighbors they supply."
+  },
+  {
+   "paragraph": "P084",
+   "heading": "A Laboratory for Measurement",
+   "text": ""
+  },
+  {
+   "paragraph": "P085",
+   "heading": null,
+   "text": "Everything above rests on a property that artificial learners have and children lack: the same learner can learn the same word again. In this study, then, artificial intelligence served as a laboratory for measurement and not as a stand-in for children. How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6. The measurement carries a lesson for any work that compares such models. One training run is one draw: with a single run per learner, more than half of the observed interaction would have been chance variation. The variability between training runs should therefore be measured before a difference between two models is interpreted."
+  },
+  {
+   "paragraph": "P086",
+   "heading": "Implications for Research With Children",
+   "text": ""
+  },
+  {
+   "paragraph": "P087",
+   "heading": null,
+   "text": "With children the obstacle remains: the full table of child-by-word interaction effects cannot be estimated from one reading of each word. A single contrast specified in advance can be tested, however, and the artificial learners supply such contrasts. Each dimension gives every core word a score. Multiplied by a measure of the child that corresponds to the dimension's design factor (for breadth of word exposure, an index of how widely the child has read), a word's score becomes one predictor, the product of one number for the word and one for the child. Entered as a product term in a crossed random-effects model of children's item responses, such as those of the d-ELP, it tests with one degree of freedom whether the words that separated the learners separate children in the same way. This is the logic of Tukey's (1949) test for non-additivity, which was devised for a two-way table with one observation in each cell. If the reading of the consistency result offered above is right, a second prediction follows: a word should be relatively harder for a child who has met more of the neighbors that conflict with its pronunciation."
+  },
+  {
+   "paragraph": "P088",
+   "heading": "Limitations",
+   "text": ""
+  },
+  {
+   "paragraph": "P089",
+   "heading": null,
+   "text": "The learners were versions of a single model, and eight of them sample a small part of the ways in which learners can differ. The three dimensions reflect the three factors that were varied; other differences among learners would add others. Nor did the breadth factor vary alone. Because total training was held equal, the learners trained on more different words met each core word about 22% less often, so breadth and repetition changed together. The learner main effect removes a slowing that is the same for every word, but not one that fell more heavily on some words than on others, and this design cannot separate such a slowing from the effect of breadth."
+  },
+  {
+   "paragraph": "P089a",
+   "heading": null,
+   "text": "The words set limits of their own. The core words exclude every word with more than one pronunciation in the model's dictionary, among them the most frequent function words (the, and, to, of), and they under-represent long words: 35% of the d-ELP words of 11 or more letters were retained, against 90% of the words of four or fewer (Supplement S1). Conclusions about length and about multisyllabic words are limited accordingly. The background words came from books read by children in the United Kingdom, whereas the core words came from a study of children in the United States. Finally, what the interaction contains depends on how acquisition is measured, which is why every result was reported on two measures and why Supplement S2 compares other definitions of the acquisition point. Every claim concerns BRIDGE learners; whether children show the same structure is the test proposed above."
+  },
+  {
+   "paragraph": "P090",
+   "heading": "Conclusion",
+   "text": ""
+  },
+  {
+   "paragraph": "P091",
+   "heading": null,
+   "text": "Which words are hard for whom? For these artificial learners the question could be answered by measurement. Beyond the difficulty a word had for every learner, a small and highly reliable part of its difficulty depended on the learner, and that part followed the few ways in which the learners had been made to differ: the breadth of the words they were trained on and the depth of their processing of print and of sound. Whether children's word reading has the same structure cannot be learned from artificial learners. What they have provided is a measured example of such structure and specific contrasts with which to look for it in children."
+  },
+  {
+   "paragraph": "P092",
+   "heading": "Data Availability Statement",
+   "text": ""
+  },
+  {
+   "paragraph": "P093",
+   "heading": null,
+   "text": "The code, training records, and derived data that support the findings of this study are openly available at [repository DOI; anonymized link for review]. Every statistic reported here is a row of a table written by that code, with a record of the code version that wrote it. The d-ELP, SUBTLEX-US, English Lexicon Project, and CYP-LEX data are available from their original sources (Balota et al., 2007; Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024)."
+  },
+  {
+   "paragraph": "P094",
+   "heading": "Supplemental Material",
+   "text": ""
+  },
+  {
+   "paragraph": "P095",
+   "heading": null,
+   "text": "Supplement S1. The learners and their training: BRIDGE architecture, selection of the core, withheld, and background words, and training settings."
+  },
+  {
+   "paragraph": "P096",
+   "heading": null,
+   "text": "Supplement S2. The acquisition point: its definition, alternative definitions compared, the spacing of checkpoints, and the completeness of the observations."
+  },
+  {
+   "paragraph": "P097",
+   "heading": null,
+   "text": "Supplement S3. Chance variation between training runs: its sources, the reproducibility of training, and a check that runs trained together on one graphics card remained independent."
+  },
+  {
+   "paragraph": "P098",
+   "heading": null,
+   "text": "Supplement S4. Full results on both measures: the variance each dimension accounts for, word scores and learner weights, the exploratory word characteristics, and the analysis of neighbors gained in training."
+  },
+  {
+   "paragraph": "P099",
+   "heading": null,
+   "text": "Supplement S5. Checks of the analysis on simulated data with a known interaction."
+  },
+  {
+   "paragraph": "P099a",
+   "heading": null,
+   "text": "Supplement S6. Comparison of BRIDGE with children's word reading."
+  }
+ ]
+}
