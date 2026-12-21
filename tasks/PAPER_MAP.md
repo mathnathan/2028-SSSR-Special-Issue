@@ -45,8 +45,16 @@ voice, and keeping the concerns raised by the co-authors.
 ## Phases (in order)
 
 ### Phase 0: Rebuild the starting state
-- [ ] 0.1 Writing-rules harness: install into `.claude/` (pull request). Confirm the exact
-      word-count rule is in it; if not, ask the owner.
+- [ ] 0.1 Writing-rules harness. In progress, 2026-12-21.
+      - [x] Instructions received (`tasks/inputs/harness-setup-instructions.md`). No committed
+            guide or check exists on any branch on GitHub (checked).
+      - [x] Guide rebuilt as recorded and the check drafted: draft pull request 13, branch
+            `writing-guide-rebuilt`. The check is not registered yet.
+      - [ ] Owner answers the five open points in pull request 13, then register and merge.
+      - [ ] Owner says where the user-level rules go on this Mac (instructions, section 7).
+      - [ ] **The word-count rule is NOT in the instructions.** It was probably in
+            `SSR_guide.html` (26 rules for this submission), which is on the desktop only.
+            Ask the owner for the limit and how the journal counts.
 - [ ] 0.2 Latest paper: local copy, starting word count recorded.
 - [ ] 0.3 `summary.md`: list every claim and number it asks the paper to carry, including X, the
       share of the interaction that all word features tested together explain.
@@ -89,9 +97,13 @@ start to finish. The research outline still governs the science.
 
 ## Waiting on the owner
 
-- [ ] Writing-rules harness instructions
+- [x] Writing-rules harness instructions (arrived 2026-12-21)
+- [x] Rebuilt probe scripts (arrived 2026-12-21, in `probes/`, never run here)
 - [ ] The paper: Google Drive connector signed in, and a .docx upload
-- [ ] `summary.md`
+- [ ] `SUMMARY.md` of the 20 December analysis (`probes/rq3_joint_check/`). Not on this Mac yet.
+- [ ] The word-count rule: the limit, and what the journal counts
+- [ ] `SSR_guide.html`'s 26 submission rules, if the owner has them anywhere
+- [ ] Answers to the open points in pull request 13
 
 ## Rebuild ledger
 
@@ -99,3 +111,18 @@ What was rebuilt or inferred here rather than recovered, for the merge with the 
 
 | Date | What | Rebuilt from | Confidence | Where |
 |---|---|---|---|---|
+| 2026-12-21 | `.claude/rules/writing.md` | Outline recorded in the harness instructions, copied as given | Outline certain; body text missing | PR 13 |
+| 2026-12-21 | `.claude/hooks/writing_check.py` | New script from the recorded behaviour; events, file types and blocking are a proposal | Behaviour likely; code is new | PR 13 |
+| 2026-12-21 | `probes/rq3_joint_check/` (10 scripts), `probes/figure_measures/relabel_data_figures.py`, `probes/manuscript_review_2026-12-14/` (4 files) | Session logs; `front.py` and `make_analytic.py` lack five later small edits | Word for word, but never run here | this branch |
+
+## Known to be on the desktop only
+
+From the harness instructions, section 10. None of it is rebuilt.
+
+- Branch `writing-guide-for-reading-researchers` at `7ce518b9`: the real guide and check.
+- `SSR_guide.html` (26 submission rules) and `SSR_review.html` (148 review items).
+- `probes/figure_measures/draw_measures.py` and `draw_method_and_dimensions.py`, which drew the
+  new Figures 1 and 2 and the dimensions schematic, and the figures they wrote.
+- `probes/manuscript/ms_numbers.py`.
+- The outputs of `probes/rq3_joint_check/`, the Chee norms and `predictors.parquet`.
+- Claude's project memory on the desktop and `~/.claude/CLAUDE.md`.
