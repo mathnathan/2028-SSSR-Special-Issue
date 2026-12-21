@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSR submission guide</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --ink: #1d1d1b; --soft: #5c5b57; --line: #dddad2; --card: #ffffff;
+    --journal: #1f5f8b; --publisher: #6a4c93; --editor: #2b7a4b; --ours: #8a5a00; --open: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #171716; --ink: #ecebe6; --soft: #a9a79f; --line: #3a3936; --card: #201f1d;
+      --journal: #7db9e0; --publisher: #b79ee0; --editor: #7fcf9c; --ours: #e0b25c; --open: #f2877f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  p { margin: 8px 0; }
+  .lede { color: var(--soft); }
+  ol.rules { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  ol.rules > li { background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+                  margin: 8px 0; padding: 10px 14px 10px 52px; position: relative; }
+  ol.rules > li::before { content: attr(data-n); position: absolute; left: 14px; top: 10px;
+                          font-weight: bold; color: var(--soft); }
+  .tag { display: inline-block; font: 600 0.72rem/1 system-ui, sans-serif; letter-spacing: 0.03em;
+         text-transform: uppercase; padding: 3px 6px; border-radius: 3px; border: 1px solid currentColor;
+         margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  .journal { color: var(--journal); } .publisher { color: var(--publisher); }
+  .editor { color: var(--editor); } .ours { color: var(--ours); } .open { color: var(--open); }
+  .note { color: var(--soft); font-size: 0.93rem; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--soft); }
+  code { font-size: 0.9em; }
+  a { color: var(--journal); }
+  ul { margin: 6px 0; padding-left: 20px; }
+  .box { border-left: 3px solid var(--open); padding: 2px 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Submission guide for the SSR paper</h1>
+<p class="lede">Written for: Nathan as first author, and any session that edits the paper. Rebuilt on 21 December 2026. The first version of this page is on the desktop and was not recovered, so the rule numbers here are new.</p>
+
+<p>This page states what <em>Scientific Studies of Reading</em> asks of a manuscript, and how we apply each rule to this paper. How to write a sentence is a separate matter. That is in <code>.claude/rules/writing.md</code> in the repo.</p>
+
+<h2>Where each rule comes from</h2>
+<table>
+  <tr><th>Mark</th><th>Source</th><th>How far to trust it</th></tr>
+  <tr><td><span class="tag editor">Editor</span></td><td>What the journal's editor told Nathan.</td><td>Overrides the published rules.</td></tr>
+  <tr><td><span class="tag journal">Journal</span></td><td>The journal's instructions for authors, as the Society's website carries them.</td><td>Read on 21 December 2026. The copy looks several years old. See the warning below.</td></tr>
+  <tr><td><span class="tag publisher">Publisher</span></td><td>Taylor &amp; Francis pages that the instructions point to.</td><td>General advice for all its journals. The journal's own rule wins where they differ.</td></tr>
+  <tr><td><span class="tag ours">Ours</span></td><td>Our working reading where the sources are silent.</td><td>Holds until the editor or the journal says otherwise.</td></tr>
+  <tr><td><span class="tag open">Open</span></td><td>Not settled.</td><td>Listed again at the end, with who can settle it.</td></tr>
+</table>
+
+<div class="box">
+<p><strong>One check only Nathan can make.</strong> The publisher's own copy of the instructions refused automated reading. The copy on the Society's site still carries a notice about COVID-19 and figures dated 2020, so it may be out of date. Please open the publisher's page once in a browser and compare rules 1 to 6 with it:<br>
+<a href="https://www.tandfonline.com/action/authorSubmission?show=instructions&amp;journalCode=hssr">tandfonline.com, instructions for authors, Scientific Studies of Reading</a></p>
+</div>
+
+<h2>Length</h2>
+<ol class="rules">
+  <li data-n="1">The paper may have at most <strong>5,000 words</strong>. <span class="tag editor">Editor</span>
+    <div class="note">The published limit for a Research Article is 8,000 words. The editor's number replaces it for this paper.</div></li>
+  <li data-n="2">The published count leaves out four things: <strong>the abstract, the references, the tables and the footnotes</strong>. <span class="tag journal">Journal</span>
+    <div class="note">The instructions say a Research Article has "max 8000 words, not including the abstract, references, tables, or footnotes".</div></li>
+  <li data-n="3">Until the editor says otherwise, we count everything else. <span class="tag ours">Ours</span> <span class="tag open">Open</span>
+    <table>
+      <tr><th>Counted</th><th>Not counted</th></tr>
+      <tr><td>The main text, from the first word of the introduction to the last word before the references. Headings and citations in the text are part of it.<br>Figure captions.<br>Appendices.<br>Acknowledgments and the statements that follow the text, when they stay in the main file.</td>
+          <td>The title page.<br>The abstract.<br>The reference list.<br>Tables, with their titles and notes.<br>Footnotes.<br>Supplemental material.</td></tr>
+    </table>
+    <div class="note">This is the strict reading. An appendix is not on the journal's list of things left out, so an appendix costs words. Material that moves to the supplement costs none.</div></li>
+  <li data-n="4">The reference list may be no longer than <strong>10 manuscript pages</strong>. <span class="tag journal">Journal</span></li>
+  <li data-n="5">The abstract has at most <strong>200 words</strong> under four headings: Purpose, Method, Results, Conclusion. <span class="tag journal">Journal</span></li>
+  <li data-n="6">Keywords are unsettled. The instructions list keywords in the order of parts, and their checklist says not to include them. <span class="tag open">Open</span>
+    <div class="note">The submission form will show whether it asks for keywords. If it does, the publisher suggests five or six.</div></li>
+</ol>
+
+<h2>What the paper must contain</h2>
+<ol class="rules">
+  <li data-n="7">A Research Article has a review of the literature, methods and results that can be understood without another source, and a discussion of what the findings mean and where they are limited. <span class="tag journal">Journal</span></li>
+  <li data-n="8">An analysis is described in detail only when it is new or unusually complex. <span class="tag journal">Journal</span>
+    <div class="note">Our analysis is new to most readers of the journal, so it earns a full account. The rule also supports keeping the main text to what a reader needs and placing the rest in the supplement.</div></li>
+  <li data-n="9">The parts come in this order: title page, abstract, keywords, main text (introduction, method, results, discussion), acknowledgments, declaration of interest, references, appendices, tables, figures, and a list of figure captions. <span class="tag journal">Journal</span>
+    <div class="note">Each table goes on its own page with its title. Figures are saved as separate files and not placed in the text.</div></li>
+  <li data-n="10">The journal asks authors to report participants' grades, ages and spoken language, and to describe standardized tests well enough to judge their validity. <span class="tag journal">Journal</span>
+    <div class="note">Our learners are simulated, so the paper should say plainly that no children or adults took part. Where the paper uses published human data, such as word ratings, it names the source and its sample.</div></li>
+  <li data-n="11">The journal encourages authors to cite relevant articles it has published. <span class="tag journal">Journal</span></li>
+</ol>
+
+<h2>Anonymous review</h2>
+<ol class="rules">
+  <li data-n="12">Review is double-blind. The main file must hold nothing that identifies the authors. <span class="tag journal">Journal</span></li>
+  <li data-n="13">We cite our own work in full and in the third person, for example "Jones et al. (2010) reported that", never "we showed". <span class="tag journal">Journal</span></li>
+  <li data-n="14">In the review copy, mask every link and name that leads to us: the code repository, the model's repository, any blog or supplement address, the acknowledgments and the funding. <span class="tag ours">Ours</span>
+    <div class="note">Author names, affiliations, ORCID numbers and the corresponding author go on the title page, which reviewers do not see.</div></li>
+</ol>
+
+<h2>Language and layout</h2>
+<ol class="rules">
+  <li data-n="15"><strong>American spelling</strong> throughout. <span class="tag journal">Journal</span>
+    <div class="note">The repo's code and notes use British spelling, such as "neighbours" and "summarise". Text copied from them into the paper must be changed.</div></li>
+  <li data-n="16">Double quotation marks, with single marks for a quotation inside a quotation. A quotation of 40 words or more is set as an indented block without quotation marks. <span class="tag journal">Journal</span> <span class="tag publisher">Publisher</span></li>
+  <li data-n="17">Language is free of bias, as the APA manual (7th edition) describes. <span class="tag journal">Journal</span></li>
+  <li data-n="18">The file is a Word document in Times New Roman, size 12, double spaced, with margins of at least 2.5 cm (1 inch). <span class="tag publisher">Publisher</span></li>
+  <li data-n="19">Headings follow the publisher's layout guide: level 1 bold, level 2 bold italic, level 3 italic. Levels 4 and 5 run into the start of the paragraph. <span class="tag publisher">Publisher</span>
+    <div class="note">This was reported to me from the publisher's page and not checked against its Word template. Check it against the template before the final formatting.</div></li>
+  <li data-n="20">Equations are typed with Word's equation editor so they can be edited. Units are SI and not in italics. <span class="tag journal">Journal</span></li>
+</ol>
+
+<h2>Citations and references</h2>
+<ol class="rules">
+  <li data-n="21">Style is <strong>APA, 7th edition</strong>, as set out in the publisher's reference guide (version 3.1, 2021). <span class="tag journal">Journal</span> <span class="tag publisher">Publisher</span></li>
+  <li data-n="22">In the text: a work with one or two authors names them every time. A work with three or more authors names the first, then "et al.", from its first citation. "And" joins two names in a sentence, and "&amp;" joins them inside parentheses. <span class="tag publisher">Publisher</span></li>
+  <li data-n="23">Several works in one pair of parentheses go in alphabetical order, with semicolons between them. Works by the same authors share the names and list the years in order of date. <span class="tag publisher">Publisher</span></li>
+  <li data-n="24">A quotation carries a page number. <span class="tag publisher">Publisher</span></li>
+  <li data-n="25">The reference list is alphabetical by first author, with a hanging indent. An entry lists up to 20 authors. With 21 or more it lists the first 19, an ellipsis, and the last. <span class="tag publisher">Publisher</span></li>
+  <li data-n="26">A journal article reads: Author, A. A. (year). Title of the article. <em>Journal Title</em>, <em>volume</em>(issue), pages. https://doi.org/&hellip; <span class="tag publisher">Publisher</span>
+    <div class="note">The publisher adds missing DOIs for journal articles in production. We still give each DOI we have, in the form above, so the list is consistent.</div></li>
+  <li data-n="27">Software and data sets are cited and have their own entries: Developer, A. A. (year). <em>Title</em> (Version x.x) [Computer software]. Address. A data set takes [Data set] in place of [Computer software]. <span class="tag publisher">Publisher</span></li>
+  <li data-n="28">Every work in the reference list is cited in the text, and every citation in the text is in the list. <span class="tag ours">Ours</span></li>
+</ol>
+
+<h2>Tables and figures</h2>
+<ol class="rules">
+  <li data-n="29">A table gives new information and does not repeat the text. A reader can understand it without the text. It is a real Word table that can be edited, not a picture. <span class="tag journal">Journal</span></li>
+  <li data-n="30">The text marks where each table and figure belongs, for example "[Table 1 near here]". <span class="tag publisher">Publisher</span></li>
+  <li data-n="31">Each figure is a separate file at its final size: 1200 dpi for line art, 600 dpi for grayscale, 300 dpi for color. Accepted formats are EPS, PS, JPEG and TIFF, or Word for a figure drawn in Word. <span class="tag journal">Journal</span>
+    <div class="note">PNG is not on the list. Figures that the repo draws as PNG or PDF need to be exported again in an accepted format.</div></li>
+  <li data-n="32">Color is free online. In print it costs £300 a figure, and the instructions give £50 a figure from the fifth figure on. <span class="tag journal">Journal</span>
+    <div class="note">Unless we pay for color, each figure must still be readable in grayscale.</div></li>
+  <li data-n="33">Every table and figure is mentioned in the text, in number order, and supports the passage that mentions it. <span class="tag ours">Ours</span></li>
+  <li data-n="34">Material taken from another source needs written permission before submission. <span class="tag journal">Journal</span></li>
+</ol>
+
+<h2>Supplement and data</h2>
+<ol class="rules">
+  <li data-n="35">The journal accepts supplemental online material that bears on the paper, such as data sets, files, video and sound. The publisher hosts it on Figshare. <span class="tag journal">Journal</span></li>
+  <li data-n="36">Everything the paper promises "in the supplement" must be in the supplement, and each supplement section is cited at least once in the text. <span class="tag ours">Ours</span></li>
+  <li data-n="37">The publisher's page with the detailed rules for supplemental material could not be found. File types, size limits, and whether reviewers and copyeditors read the supplement are not known. <span class="tag open">Open</span></li>
+  <li data-n="38">If data belong to the paper, a data availability statement is required. It sits just before the references under the heading "Data availability statement" and gives a link or DOI. <span class="tag journal">Journal</span> <span class="tag publisher">Publisher</span></li>
+  <li data-n="39">Open data are placed in a recognized repository, with a DOI or other lasting identifier, at or before submission. <span class="tag journal">Journal</span>
+    <div class="note">For review, the statement must not name us. See rule 14.</div></li>
+</ol>
+
+<h2>Statements</h2>
+<ol class="rules">
+  <li data-n="40">Funding uses the publisher's sentence: "This work was supported by the [Funding Agency] under Grant [number xxxx]." <span class="tag journal">Journal</span></li>
+  <li data-n="41">A disclosure statement declares any financial interest. If there is none, the paper says so clearly. <span class="tag journal">Journal</span></li>
+  <li data-n="42">An ethics statement is required for studies with human participants. <span class="tag journal">Journal</span>
+    <div class="note">Ours has none. The paper should say so in one sentence so that an editor does not have to ask.</div></li>
+  <li data-n="43">Any use of a generative AI tool must be acknowledged in the article: the tool's full name and version, how it was used, and why. An AI tool cannot be an author. The authors answer for every word and number. <span class="tag publisher">Publisher</span>
+    <div class="note">This applies to our paper. The policy does not say where the statement goes. The authors decide its wording together.</div></li>
+  <li data-n="44">The cover letter states that the findings are original, unpublished and not under review elsewhere, and that the work meets the APA's ethical standards. <span class="tag journal">Journal</span></li>
+</ol>
+
+<h2>Submitting</h2>
+<ol class="rules">
+  <li data-n="45">Submission is through ScholarOne at mc.manuscriptcentral.com/hssr. The journal screens each submission for overlap with published text. <span class="tag journal">Journal</span></li>
+  <li data-n="46">A video abstract is optional. <span class="tag journal">Journal</span></li>
+</ol>
+
+<h2>Still open</h2>
+<table>
+  <tr><th>Question</th><th>Who can settle it</th><th>Rule</th></tr>
+  <tr><td>Does the 5,000 leave out the same four things as the published limit? Do figure captions, appendices and the closing statements count?</td><td>The editor</td><td>3</td></tr>
+  <tr><td>Did the editor, or the call for this special issue, set any other rule: number of tables or figures, a reference limit, a deadline, a supplement limit?</td><td>Nathan, from the editor's message and the call</td><td>1, 4</td></tr>
+  <tr><td>Do the publisher's current instructions match rules 1 to 6?</td><td>Nathan, in a browser</td><td>1 to 6</td></tr>
+  <tr><td>Keywords: wanted or not?</td><td>The submission form</td><td>6</td></tr>
+  <tr><td>The detailed rules for supplemental material.</td><td>The publisher's current page, or the editor</td><td>37</td></tr>
+  <tr><td>The wording and place of the AI statement.</td><td>The authors</td><td>43</td></tr>
+</table>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://www.triplesr.org/contributor-information">Society for the Scientific Study of Reading: instructions for authors</a>, read 21 December 2026. The same text is at triplesr.org/node/66.</li>
+  <li><a href="https://authorservices.taylorandfrancis.com/tf_quick_guide/">Taylor &amp; Francis: quick layout guide</a>, read 21 December 2026.</li>
+  <li><a href="https://files.taylorandfrancis.com/tf_APA.pdf">Taylor &amp; Francis Journals Standard Reference Style Guide: APA, Seventh Edition</a>, version 3.1, 28 September 2021.</li>
+  <li><a href="https://taylorandfrancis.com/our-policies/ai-policy/">Taylor &amp; Francis: AI policy</a>, read 21 December 2026.</li>
+  <li><a href="https://authorservices.taylorandfrancis.com/data-availability-statement-templates/">Taylor &amp; Francis: data availability statement templates</a>, read 21 December 2026.</li>
+  <li>The 5,000-word limit: the journal's editor, as told to Nathan.</li>
+  <li>Not read: the publisher's own instructions page for the journal, which refused automated access, and the publisher's page on supplemental material, which was not found.</li>
+</ul>
+<p class="note">How the pages were read: the two Society pages and three publisher pages were fetched by a helper that reported their content in its own words, apart from short quotations. The word limits and the abstract rule were confirmed a second time by a separate search. The reference guide was read directly from its PDF.</p>
+
+</main>
+</body>
+</html>
