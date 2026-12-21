@@ -309,41 +309,40 @@ instructions page on the publisher's site in a browser (it refuses automated rea
 
 ### Phase 4: Cut to 5,000 words
 - [x] Count per the harness rule: 8,468 before the cut (`probes/manuscript/word_count.py`).
-- [x] A proposed cut is written as 137 edits, each with its reason
+- [x] A proposed cut is written as 115 edits, each with its reason
       (`probes/manuscript/phase4/edits.py`). `build.py` beside it applies them to a copy and
-      never writes `paper/manuscript.md`. With every edit accepted the count is 4,986 and the
-      abstract is 200 words. By section: Introduction 889, Method 1,564, Results 1,179,
-      Discussion 1,067, figure captions 287.
+      never writes `paper/manuscript.md`. With every edit accepted the count is 4,997 and the
+      abstract is 199 words. By section: Introduction 947, Method 1,458, Results 1,206,
+      Discussion 1,174, figure captions 212.
+- [x] This is the second version. The first (137 edits, commit `ff41144`) met the limit, but it
+      cut the sentences that say what the results mean. The second takes more from the Method
+      and the captions and gives the words to interpretation, transitions and co-authors' points.
 - [x] The owner reads the cut as suggestions in a Google Doc of their own, private to them:
-      "SSR_2028_manuscript (proposed cut to 5,000 words, 21 Dec)", made from
+      "SSR_2028_manuscript (proposed cut to 5,000 words, SECOND VERSION, 21 Dec)", made from
       `paper/drafts/phase4_proposed_cut.docx` by `to_docx.py`. Each suggestion carries a comment
-      with its reason and its cost in words. The official document is untouched.
+      with its reason. The official document is untouched. The copy of the first version is
+      renamed SUPERSEDED.
 - [ ] Owner accepts or rejects each edit. Then the accepted edits go into
       `paper/manuscript.md` and the count on the title page is set.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
-      The 28 edits marked "Judgment cut" (about 1,000 words) are the ones that remove content
-      and not repetition. The largest: the paragraph on the three dimensions adding and not
-      multiplying (140), the joint match with the design (122, to S6), the section A Laboratory
-      for Measurement (104), the third qualification in the Discussion (76), the three questions
-      that open the Analytic Approach (74).
+      The 11 edits marked "Judgment cut" remove content and not repetition. The first two to
+      restore if words come free, both Don's: the last sentence of the Conclusion, on
+      predictions for children, and the end of the dyslexia paragraph.
 
 What the cut changes beyond length, for the phases after it:
 
-- Figure 3 (a dimension's two sides) moves to Supplement S4 as Figure S2. Figures 4 and 5
-  become Figures 3 and 4.
-- The section Two Measures of Acquisition is gone. Its reason for two measures follows the
-  definition of the second measure in Outcome Measures.
-- Kim et al. (2026) is no longer cited, and its reference entry is struck.
-- The passages a supplement must now carry are the edits whose reason says "Moved to
-  Supplement" (`python3 -I probes/manuscript/phase4/build.py --log` lists them): S1, what
-  encoder and decoder layers do, the count of words at each step, the pint and mint example;
-  S3, the first-correct-reading case, the constant difference between learners, the note on
-  morphological relatives of withheld words; S4, Equation 2 and the F test, why 48 runs, the
-  count of reassignments, Figure S2; S5, the false-alarm rate of the first condition; S6, the
-  joint match with the design, the third dimension across measures, checks on the neighbor
-  relation.
+- All five figures stay, with their numbers.
+- The sections Two Measures of Acquisition and A Laboratory for Measurement are gone. The reason
+  for two measures follows the definition of the second measure in Outcome Measures; a
+  laboratory and not a stand-in for children opens Implications for Research With Children.
+- Kim et al. (2026) and Tukey (1949) are no longer cited, and their reference entries are struck.
+- Three corrections come with it, for the owner to confirm: the caption of Figure 2C (words 4
+  and 5 change places, not one word), the reason for the blend on the acquisition point (the two
+  design factors account for similar variance, not the two dimensions), and BRIDGE described as
+  built on the transformer, the architecture behind current language technologies.
+- The passages a supplement must now carry are listed at the end of `tasks/SUPPLEMENT_MAP.md`.
 - Two ways to buy words back, neither used: ask the editor whether figure captions count
-  toward the 5,000 (287 words), and put the definitions of the word characteristics in a table.
+  toward the 5,000 (212 words), and put the definitions of the word characteristics in a table.
 
 ### End: carry the changes to the Google Doc, together, from a diff.
 
