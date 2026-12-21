@@ -54,8 +54,9 @@ under another config than the one they are given.
 ## Writing
 
 `.claude/rules/writing.md` governs every sentence, in chat and in files. `.claude/rules/style.md`
-holds the owner's own rules for replies. `.claude/hooks/writing_check.py` warns when a reply or
-a prose file has something they never write.
+holds the owner's own rules for replies and, under "The manuscript", for the paper's prose, which
+is connected and follows Donald Compton's register. `.claude/hooks/writing_check.py` warns
+when a reply or a prose file has something they never write.
 
 ## Changes
 

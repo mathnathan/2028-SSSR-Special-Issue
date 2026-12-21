@@ -12,7 +12,8 @@ from its input (.claude/settings.json registers all three):
 * `PostToolUse` on `Write` or `Edit`: checks the text just written to a prose file. It
   checks the new text only, never the rest of the file, so a word that was there before
   the edit is not charged to it. The owner and the session both see the warning.
-* `UserPromptSubmit`: gives the session the guide's five rules as a reminder.
+* `UserPromptSubmit`: gives the session the guide's five rules as a reminder, and the
+  first paragraph of "The manuscript" in `.claude/rules/style.md`.
 
 Two things are checked. The words come from `.claude/rules/writing.md`, under "Words
 never written", and the five rules from "The five rules", so the guide and this check
@@ -31,6 +32,7 @@ import sys
 from pathlib import Path
 
 GUIDE = Path(__file__).resolve().parents[1] / "rules" / "writing.md"
+STYLE = GUIDE.with_name("style.md")
 #: Files whose text is checked when written. Everything else is left alone.
 PROSE = (".md", ".html", ".htm", ".txt")
 #: At most this many located lines are written out.
@@ -41,12 +43,12 @@ FENCE = re.compile(r"^(```|~~~).*?^\1[^\n]*$", re.S | re.M)
 TICKED = re.compile(r"`[^`\n]*`")
 
 
-def section(heading: str) -> str:
-    """The guide's text under one `## ` heading, comments left out."""
-    text = re.sub(r"<!--.*?-->", "", GUIDE.read_text(encoding="utf-8"), flags=re.S)
+def section(heading: str, source: Path = GUIDE) -> str:
+    """A rules file's text under one `## ` heading, comments left out."""
+    text = re.sub(r"<!--.*?-->", "", source.read_text(encoding="utf-8"), flags=re.S)
     found = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not found:
-        raise RuntimeError(f'{GUIDE.name} has no "{heading}" section')
+        raise RuntimeError(f'{source.name} has no "{heading}" section')
     return found.group(1).strip()
 
 
@@ -113,6 +115,8 @@ def main() -> int:
 
     if event == "UserPromptSubmit":
         print("Writing guide (.claude/rules/writing.md). " + section("The five rules"))
+        paper = section("The manuscript", STYLE).split("\n\n")[0].replace("\n", " ")
+        print("The paper's prose (.claude/rules/style.md, The manuscript). " + paper)
     elif event == "Stop":
         if found := hits(last_reply(payload), markdown=True):
             print(json.dumps({"systemMessage": report(found, "The reply")}))
