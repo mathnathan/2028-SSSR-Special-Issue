@@ -346,6 +346,10 @@ What the cut changes beyond length, for the phases after it:
 
 ### End: carry the changes to the Google Doc, together, from a diff.
 
+- [ ] **Changes to the official document appear under the owner's name, Nathan Crock**, and the
+      reasoning comments stay out of it. The private review copy keeps the label "Claude", which
+      `AUTHOR` in `probes/manuscript/phase4/build.py` sets. Test on a private copy that the name
+      shows correctly before the official document is touched.
 - [ ] **Every symbol in the prose that comes from an equation is an equation object** in the
       official document, not italic text with subscripts (owner, 21 December 2026). In the Word
       file of 21 December the displayed equations are objects and the inline symbols are not.
