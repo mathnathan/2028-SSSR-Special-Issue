@@ -346,6 +346,21 @@ What the cut changes beyond length, for the phases after it:
 
 ### End: carry the changes to the Google Doc, together, from a diff.
 
+- [ ] **Every symbol in the prose that comes from an equation is an equation object** in the
+      official document, not italic text with subscripts (owner, 21 December 2026). In the Word
+      file of 21 December the displayed equations are objects and the inline symbols are not.
+      - The sentence after Equation 1: A_{\theta ws}, w, \theta, s, \mu, \alpha_{\theta},
+        \beta_{w}, H_{\theta w}, \varepsilon_{\theta ws}.
+      - Words and Training: round(log_2(f + 2)), the f that follows it, and 2^{24}, which is
+        already an object in Table 1 but not in the text.
+      - The same rule for every symbol in the supplements, S4 above all.
+      - Statistics reported in the text (r, p, F, \rho, SE) stay italic or plain text, as APA
+        style has them, unless the owner says otherwise.
+      How: when the accepted edits go into `paper/manuscript.md`, write these symbols as `$...$`,
+      which pandoc turns into Word equation objects. Before the final edit, test on a private
+      copy that the objects survive the route into the official document; if they do not, they
+      are entered there by hand. Last check: count the objects against this list.
+
 ## Across every phase
 
 No invented words or jargon; everything plain for a reading researcher; one clear story from
