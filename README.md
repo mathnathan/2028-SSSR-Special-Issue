@@ -2,8 +2,9 @@
 
 **Make the learner-by-word interaction in word reading observable, then test its structure.**
 
-Research code for the 2028 SSSR special issue (Crock, Gutierrez, Rueckl, Steacy & Compton). One
-Python package, `lexlearn`, under `src/`, wrapping
+Research code for the article "Which Words Are Hard for Whom? Using Artificial Learners to
+Investigate Individual Differences in Word Reading" (Crock, Gutierrez, Rueckl, Steacy & Compton),
+written for the 2028 SSSR special issue. One Python package, `lexlearn`, under `src/`, wrapping
 [BRIDGE](https://github.com/emelex-ai/BRIDGE): a transformer that learns to pronounce printed
 words.
 

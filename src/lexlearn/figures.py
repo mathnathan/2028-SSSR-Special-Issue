@@ -41,7 +41,10 @@ __all__ = ["CLOCK_NAMES", "FORMATS", "consistency", "learners", "method", "save"
 
 #: The looks the figures show, and what the article calls each. `raw` is left out: it is
 #: the examples clock on another scale, and the article reads that clock on `log2`.
-CLOCK_NAMES: Final[dict[str, str]] = {"log2": "Examples clock", "level": "Level clock"}
+CLOCK_NAMES: Final[dict[str, str]] = {
+    "log2": "Acquisition point",
+    "level": "Relative acquisition point",
+}
 
 #: File formats every figure is saved in: EPS for the journal, PNG to look at.
 FORMATS: Final[tuple[str, ...]] = ("eps", "png")
