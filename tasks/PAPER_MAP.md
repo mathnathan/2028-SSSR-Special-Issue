@@ -181,6 +181,35 @@ From `comments.txt`. A cut must not undo the answer to any of these.
 | Laura Steacy | Say what "it" refers to: the interaction variance (comment 3). |
 | Nathan Crock | The 3,993 needs calculating again (comment 0). The note on completed training runs goes to Supplement 2 (comment 11). |
 
+### The fuller comment history, pasted from the Doc's panel on 2026-12-21
+
+`tasks/inputs/comments_2026-12-21_from_doc_panel.txt` is the owner's paste (first comment of
+each thread, some replies, untidy). `comments_2026-12-21_parsed.json` is the same sorted into
+280 threads: 55 comments and 225 suggested edits. The Drive connector reads the paper's text
+but returns no comments, because the paper is a Word file edited in Google Docs.
+
+**The owner's ruling (2026-12-21):** the rewrite largely follows Don's rewrites and edit
+history. His style is well respected in the field. The rewrite must also meet every
+co-author's concern below.
+
+What each co-author keeps asking for:
+
+| Who | The pattern in their comments |
+|---|---|
+| Jay Rueckl (24 comments) | Define every term before using it. Give the plain strategy before the detail. Use the field's terms with the field's meanings (consistency, neighborhood, naming, word family). Keep each claim to the characteristics we studied. Drop what a reader does not need. OPC is one definition of consistency among many, and not the most common. |
+| Nuria Gutierrez (12 comments, 22 edits) | Plain, familiar terms. Findings in Results, definitions in Method. A stronger reason in the Introduction for choosing consistency. A figure or an example for an important idea. |
+| Laura Steacy (4 comments, 8 edits) | Frame the abstract in language most readers know. Avoid words that imply meaning (vocabulary). Say what a pronoun refers to. Gloss the two depth factors as orthographic and phonological processing. |
+| Donald Compton (7 comments, 72 edits) | Ground every term for the journal's readers. Frame findings in developmental theory. After a result, say what it suggests ("Although the magnitude was modest, these findings suggest"; "Of particular theoretical interest"; "From a developmental perspective"). Procedural detail is of less concern to these readers and can go to the supplement. |
+
+Where Don's hand is in the passages Phase 1 touches (from his accepted edits):
+
+- Results, research question 3: the interpretive sentences that close paragraphs 1 to 5
+  (working copy lines 138, 140, 142, 144, 146).
+- Discussion: the opening paragraph (150), Learner Differences (154, 156), and by its style
+  the consistency section (162 to 166).
+- The abstract's conclusion (32), the Introduction's first two paragraphs (38, 40), and the
+  Conclusion (182).
+
 ## Waiting on the owner
 
 - [x] Writing-rules harness instructions (arrived 2026-12-21)

@@ -1,0 +1,2849 @@
+
+SSR_2028_manuscript
+SSR_2028_manuscript
+
+Convert to PDF
+
+100%
+12
+Turn on screen reader supportTo enable screen reader support, press ⌘+Option+Z To learn about keyboard shortcuts, press ⌘slash
+Comments
+Inactive comments may be removed if edited outside of Google DocsLearn more
+Tab 1
+·
+7,496
+Nathan Crock
+Nathan Crock
+8:34 PM Dec 14
+@nathan@emelex.ai work on a cut after the final pass of edits that you complete this week
+Assigned to nathan@emelex.ai
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:08 AM Dec 14
+Replace: “Double-centering removes only effects that add. On the logarithmic scale of the acquisition point, a…” with “Removing each learner's mean removes a difference among learners only when that difference is the sa…”
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:00 PM Dec 11
+Maybe add something like this as a footnote: The F statistic was calculated as the ratio of the learner-by-word interaction mean square to the residual mean square, with the latter reflecting variability across replications of the same learner–word combination. Under the null hypothesis of no systematic learner-by-word interaction, this ratio is expected to be approximately 1, with larger values providing evidence of systematic interaction effects
+Show more
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:52 PM Dec 11
+reliable?
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:52 PM Dec 11
+Needs to be defined better in the methods
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:36 AM Dec 11
+Would it be possible to use a more intuitive and descriptive term here? I find “examples clock” a bit confusing (probably because of my lack of familiarity with computational modeling). Maybe we could just use “acquisition point” and “relative acquisition point” consistently throughout the manuscript?
+Show more
+Nuria Gutierrez
+Nuria Gutierrez
+11:37 AM Dec 11
+Also, I think this part is really important, and maybe the readers would benefit from a figure or an example
+Nathan Crock
+Nathan Crock
+11:52 PM Dec 13
+Removing "examples clock" and "level clock" from the entire manuscript and replacing with "acquisition point" and "relative acquisition point". I will also add an additional figure for this @nathan@emelex.ai TODO
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:48 AM Dec 10
+This language will be unfamiliar to most readers and we can frame this more generally in the abstract would be helpful.
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:26 PM Dec 9
+why is this important?   (I'm sure it is, but I don't get the significance)
+Nathan Crock
+Nathan Crock
+12:30 AM Dec 14
+It is a parameter recovery check, similar to what one might do with a new IRT model before trusting its estimates. This SVD analysis is new to this kind of data and this field, so before reading anything off the trained learners I asked whether it gives the right answer when we already know the answer! I took the real chance variation between training runs, added a known custom interaction, or none, and ran the analysis. With nothing added, it reported finding a dimension in about 4% of 200 trials, close to my 5% threshold that I chose beforehand. With three dimensions added, the analysis returned those three. Further dimensions sometimes passed the threshold but did not hold up across halves of the runs, which is why I require both! And when the added dimension had nothing to do with consistency, the consistency test never passed in 100 trials. So that is the story and I think it is important for the interested reader, but I agree it does not need a section in the manuscript and cramming it in here makes it more confusing than helpful. I'll cut it to one sentence that points to Supplement S5.
+Show more
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:22 PM Dec 9
+do you mean an interaction term
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:05 PM Dec 9
+what is this?
+Nathan Crock
+Nathan Crock
+9:55 PM Dec 14
+my shorthand for the learner main effect. I'll be more precise
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:22 PM Dec 9
+orthographic-phonological consistency?  (in this literature orthographic neighborhoods are defined purely orthographically
+Nuria Gutierrez
+Nuria Gutierrez
+11:06 AM Dec 11
+I agree. Also, do we need to provide a stronger theoretical rationale in the Introduction for selecting orthographic/phon neighborhood consistency as our primary predictor?
+Nathan Crock
+Nathan Crock
+9:32 PM Dec 14 (edited 9:34 PM Dec 14)
+Agreed. This seems like a reasonable place to motivate it. Can you both double check my rewrite above? Also, @donald.l.compton@gmail.com my motivation might benefit from your eyes as well.
+
+I am defaulting to "spelling-sound consistency" when referencing the concept in general and defer introducing and defining OPC until the methods section. In the motivation, I'm trying to reference Perfetti's Lexical Quality hypothesis that word difficulty is relative to the reader and Share's lexicalization idea where decoding becomes sensitive to a child's developing lexicon. Those both seem like grounding ideas that suggest consistency should be a source of learner-by-word interaction, no? And I think Jared's 1990 study that traces the size of the consistency effect to a word's neighborhood is sound (though there were some frequency weighting details that I don't recall)
+Show more
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:17 PM Dec 9
+may need to explain this
+Original content deleted
+Donald Compton
+Donald Compton
+5:18 PM Dec 6
+Replace: “is therefore” with “was defined as”
+Original content deleted
+Donald Compton
+Donald Compton
+5:17 PM Dec 6
+Format: indent first line, indent left
+Original content deleted
+Donald Compton
+Donald Compton
+5:01 PM Dec 6
+Replace: “5” with “6”
+Original content deleted
+Donald Compton
+Donald Compton
+4:56 PM Dec 6
+Add space
+Original content deleted
+Donald Compton
+Donald Compton
+3:16 PM Dec 6
+Add: “beause”
+Original content deleted
+Donald Compton
+Donald Compton
+3:16 PM Dec 6
+Add: “However, such”
+Original content deleted
+Donald Compton
+Donald Compton
+3:05 PM Dec 6
+Replace: “predict this second kind of difficulty” with “help to explain the rational movement of developing readers from relatively novice readers of words …”
+Original content deleted
+Donald Compton
+Donald Compton
+3:02 PM Dec 6
+Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages: A psycholinguistic grain size theory. Psychological Bulletin, 131(1), 3–29.
+
+Venezky, R. L. (1999). The American way of spelling: The structure and origins of American English orthography. Guilford Press.
+
+Seidenberg, M. S. (2005). Connectionist models of word reading. Current Directions in Psychological Science, 14(5), 238–242.
+
+Seidenberg, M. (2017). Language at the speed of sight: How we read, why so many can’t, and what can be done about it. Basic Books.
+
+Plaut, D. C., McClelland, J. L., Seidenberg, M. S., & Patterson, K. (1996). Understanding normal and impaired word reading: Computational principles in quasi-regular domains. Psychological Review, 103, 56–115.
+
+Rueckl, J. G., & Seidenberg, M. S. (2011). Computational modeling and the neural bases of reading and reading disorders. How children learn to read (pp. 101–133). Psychology press.
+
+Seidenberg, M. S., Cooper Borkenhagen, M., & Kearns, D. M. (2020). Lost in translation? Challenges in connecting reading science and educational practice. Reading Research Quarterly, 55, S119–S130.
+
+Seidenberg, M. S., & McClelland, J. L. (1989). A distributed, developmental model of word recognition and naming. Psychological Review, 96(4), 523.
+Show more
+Original content deleted
+Donald Compton
+Donald Compton
+2:35 PM Dec 6
+Replace: “studies show that a word’s difficulty can depend on the reader. With” with “have relied on”
+Original content deleted
+Donald Compton
+Donald Compton
+2:30 PM Dec 6
+Add: “Understanding what words are difficult for which children has been an age-old question for decades o…”
+Original content deleted
+Nathan Crock
+Nathan Crock
+7:27 PM Nov 22
+Need to calculate this again...
+Resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:18 AM Dec 18
+perhaps lexicons here?
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+done. Thanks!
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:12 AM Dec 18
+Replace: “e.g.” with “i.e.,”
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+Suggestion accepted
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:08 AM Dec 18
+Add: “(phonological processing)”
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+Suggestion accepted
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:08 AM Dec 18
+Add: “(orthographic processing)”
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+Suggestion accepted
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:05 AM Dec 18
+Replace: “met” with “been exposed to”
+Nathan Crock
+Nathan Crock
+11:09 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:27 PM Dec 15
+@nathan@emelex.ai Emphasize this before the three questions. This is really the big shift in perspective.
+Nathan Crock
+Nathan Crock
+11:44 AM Dec 18
+Marked as resolved
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:48 PM Dec 14
+Format: normal text
+Nathan Crock
+Nathan Crock
+11:44 AM Dec 18
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:48 PM Dec 14
+Replace: “To separate the learner-by-word interaction from noise, we decomposed each acquisition point additiv…” with “The analysis asks three questions in turn, and each is answered with a method familiar from work wit…”
+Nathan Crock
+Nathan Crock
+11:44 AM Dec 18
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:45 PM Dec 14
+Add: “words”
+Nathan Crock
+Nathan Crock
+9:45 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:44 PM Dec 14
+Add space
+Nathan Crock
+Nathan Crock
+9:44 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:44 PM Dec 14
+Replace: “Variation in print” with “Breadth of word”
+Nathan Crock
+Nathan Crock
+9:44 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:43 PM Dec 14
+Add: “S”
+Nathan Crock
+Nathan Crock
+9:43 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:36 PM Dec 14
+Replace: “Simulated” with “Artificial”
+Nathan Crock
+Nathan Crock
+9:36 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:25 PM Dec 14
+Replace: “Third, we examined whether orthographic neighborhood consistency, identified a priori as a theoretic…” with “Third, is spelling–sound consistency correlated with the first dimension, the one that accounts for …”
+Nathan Crock
+Nathan Crock
+10:17 AM Today
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Replace: “Second, we investigated whether these systematic learner-by-word interactions could be characterized…” with “Second, can the systematic interaction be characterized by a small number of underlying dimensions t…”
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Delete: “We hypothesized that a substantial proportion of the learner-by-word interaction variance would be s…”
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Replace: “First, we examined the extent to which learner-by-word interaction variance in word acquisition refl…” with “First, how much of the learner-by-word interaction variance in word acquisition is systematic, and h…”
+Nathan Crock
+Nathan Crock
+9:24 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:23 PM Dec 14
+Replace: “This experimental design allowed us to address three interrelated research questions.” with “This design allowed us to address three research questions.”
+Nathan Crock
+Nathan Crock
+9:23 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:23 PM Dec 14
+Replace: “This experimental design allowed us to address three interrelated research questions. First, we exam…” with “This design allowed us to address three research questions. First, how much of the learner-by-word i…”
+Nathan Crock
+Nathan Crock
+9:23 PM Dec 14
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:20 PM Dec 14
+Replace: “For each training run, we recorded the acquisition point of each of 6,309 words, defined as the poin…” with “For each training run, we recorded the acquisition point of each of 6,309 words: the amount of train…”
+Nathan Crock
+Nathan Crock
+9:20 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Replace: “systematically varied along three dimensions” with “differed in three ways”
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Replace: “configurations” with “learners”
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Add: “learners”
+Nathan Crock
+Nathan Crock
+9:16 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:15 PM Dec 14
+Delete: “configurations of”
+Nathan Crock
+Nathan Crock
+9:15 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:11 PM Dec 14
+Replace: “Second, artificial intelligence provides an experimental framework for investigating systematic lear…” with “Second, artificial intelligence provides the replication that children cannot. The same learner can …”
+Nathan Crock
+Nathan Crock
+9:13 PM Dec 14
+@donald.l.compton@gmail.com I think the second and third roles as I initially posed them are kind of the same thing... Or at least too similar. Perhaps we can emphasize that artificial learners allow us to systematically control how learners differ. This way I combine the previous second and third part into one and add a more distinct third mechanism. (overall words a less too which is something I'm working through now)
+Show more
+Nathan Crock
+Nathan Crock
+10:17 AM Today
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Add: “s”
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Add: “e”
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Replace: “i” with “e”
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Delete: “(seeds)”
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:06 PM Dec 14
+Replace: “To overcome these methodological limitations and advance our understanding of individual differences…” with “To overcome this limitation, the present study uses artificial intelligence in three ways.”
+Nathan Crock
+Nathan Crock
+9:07 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:02 PM Dec 14
+Replace: “D” with “d”
+Nathan Crock
+Nathan Crock
+9:02 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:01 PM Dec 14
+Delete: “;”
+Nathan Crock
+Nathan Crock
+9:01 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:01 PM Dec 14
+Replace: “features” with “characteristics”
+Nathan Crock
+Nathan Crock
+9:01 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:00 PM Dec 14
+Add: “Item-level research has worked within this limit.”
+Nathan Crock
+Nathan Crock
+9:00 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:57 PM Dec 14
+Replace: “,” with “;”
+Nathan Crock
+Nathan Crock
+8:57 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:56 PM Dec 14
+Replace: “(see Ziegler & Goswami, 2005; Venezky, 1999)” with “(see Venezky, 1999; Ziegler & Goswami, 2005)”
+Nathan Crock
+Nathan Crock
+8:56 PM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:54 PM Dec 14
+Replace: “Replicated artificial learners turn the learner-by-word interaction into a measured quantity with in…” with “Training artificial learners repeatedly makes the learner-by-word interaction measurable and interpr…”
+Nathan Crock
+Nathan Crock
+8:54 PM Dec 14
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:52 PM Dec 14
+Replace: “associated” with “correlated”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:52 PM Dec 14
+Add: “Spelling-sound”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:52 PM Dec 14
+Replace: “: word exposure, encoder depth, and decoder depth. Orthographic neighborhood” with “.”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:51 PM Dec 14
+Replace: “matched” with “corresponded to”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:51 PM Dec 14
+Replace: “independent” with “random”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:50 PM Dec 14
+Replace: “The interaction held 1.7% of the variance in acquisition (reliability .97). Three dimensions carried…” with “The learner-by-word interaction accounted for 1.7% of the variance in mean acquisition points and wa…”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:46 PM Dec 14
+Add: “the same”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:45 PM Dec 14
+Replace: “configurations” with “versions”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:45 PM Dec 14
+Replace: “, and recorded when each run acquired each word. We decomposed the acquisition points into learner, …” with “. The learners differed in breadth of word exposure and in the depth of the network’s print and soun…”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:45 PM Dec 14
+Add: “The learners differed in breadth of word exposure and in the depth of the network’s print and sound …”
+Nathan Crock
+Nathan Crock
+8:45 PM Dec 14
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:43 PM Dec 14
+Delete: “, and recorded when each run acquired each word”
+Nathan Crock
+Nathan Crock
+8:45 PM Dec 14
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:41 PM Dec 14
+Format: highlight
+Nathan Crock
+Nathan Crock
+10:17 AM Today
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:40 PM Dec 14
+Add: “s”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:40 PM Dec 14
+Replace: “the factors that” with “what”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:39 PM Dec 14
+Add: “to”
+Nathan Crock
+Nathan Crock
+8:41 PM Dec 14
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:39 PM Dec 14
+Add: “ed”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:39 PM Dec 14
+Replace: “Here, w” with “W”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:39 PM Dec 14
+Delete: “capitalize on the ability to”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:38 PM Dec 14
+Delete: “readily”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:38 PM Dec 14
+Add: “A”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:38 PM Dec 14
+Delete: “Understanding which words are difficult for which children has long been a central question in readi…”
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:58 AM Dec 14
+Replace: “Level clock” with “Relative acquisition point”
+Nathan Crock
+Nathan Crock
+12:58 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:58 AM Dec 14
+Replace: “Examples clock” with “Acquisition point”
+Nathan Crock
+Nathan Crock
+12:58 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:57 AM Dec 14
+Format: italic
+Nathan Crock
+Nathan Crock
+12:57 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:56 AM Dec 14
+Replace: “Level clock” with “Relative acquisition point”
+Nathan Crock
+Nathan Crock
+12:56 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:56 AM Dec 14
+Replace: “Examples clock” with “Acquisition point”
+Nathan Crock
+Nathan Crock
+12:56 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:55 AM Dec 14
+Replace: “clock” with “measure”
+Nathan Crock
+Nathan Crock
+12:55 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:55 AM Dec 14
+Replace: “than consistency (.27) on the examples clock, and frequency (.25) more closely than consistency (.12…” with “than consistency (.27) for the acquisition point, and frequency (.25) more closely than consistency …”
+Nathan Crock
+Nathan Crock
+12:55 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Replace: “on the level clock” with “for the relative acquisition point”
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Replace: “clocks” with “measures”
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Replace: “results from the two clocks” with “two measures”
+Nathan Crock
+Nathan Crock
+12:54 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:53 AM Dec 14
+Replace: “In the recovery checks this clock’s leading component blended the three planted ones and read .11 ev…” with “In the recovery checks, the leading component of this measure blended the three planted ones and rea…”
+Nathan Crock
+Nathan Crock
+12:53 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:52 AM Dec 14
+Replace: “On the level clock” with “For the relative acquisition point”
+Nathan Crock
+Nathan Crock
+12:52 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:52 AM Dec 14
+Replace: “On the examples clock” with “For the acquisition point”
+Nathan Crock
+Nathan Crock
+12:52 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:51 AM Dec 14
+Replace: “clocks” with “measures”
+Nathan Crock
+Nathan Crock
+12:51 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:51 AM Dec 14
+Replace: “No such relation appeared on the level clock (|r| ≤ .03), so we attribute it to pace.” with “No such relation appeared for the relative acquisition point (|r| ≤ .03), so we attribute it to rate…”
+Nathan Crock
+Nathan Crock
+12:51 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:50 AM Dec 14
+Replace: “On the examples clock the word patterns of components 1 and 2” with “For the acquisition point, the word patterns of components 1 and 2”
+Nathan Crock
+Nathan Crock
+12:50 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:50 AM Dec 14
+Replace: “2.99 of a possible 3 on the level clock and 2.94 on the examples clock” with “2.99 of a possible 3 for the relative acquisition point and 2.94 for the acquisition point”
+Nathan Crock
+Nathan Crock
+12:50 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:48 AM Dec 14
+Replace: “On the examples clock” with “For the acquisition point”
+Nathan Crock
+Nathan Crock
+12:48 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:47 AM Dec 14
+Replace: “On the level clock, component 1 separated” with “For the relative acquisition point, component 1 separated”
+Nathan Crock
+Nathan Crock
+12:47 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:47 AM Dec 14
+Replace: “on the examples clock and 96.6% on the level clock” with “for the acquisition point and 96.6% for the relative acquisition point”
+Nathan Crock
+Nathan Crock
+12:47 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:46 AM Dec 14
+Replace: “clocks” with “measures”
+Nathan Crock
+Nathan Crock
+12:46 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:41 AM Dec 14
+Delete: “On the examples clock it”
+Replace: “Word difficulty dominated acquisition.” with “For the acquisition point, word difficulty βw”
+Nathan Crock
+Nathan Crock
+12:42 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:35 AM Dec 14
+Add: “Two Measures of Acquisition Removing each learner's mean removes a difference among learners only wh…”
+Nathan Crock
+Nathan Crock
+1:25 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:33 AM Dec 14
+Replace: “Naming” with “Their Interpretation”
+Nathan Crock
+Nathan Crock
+1:24 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:29 AM Dec 14
+Delete: “Two Measures of Acquisition Removing each learner's mean removes a difference among learners only wh…”
+Nathan Crock
+Nathan Crock
+12:35 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:29 AM Dec 14
+Add: “Before applying the analysis to the trained learners, we confirmed on simulated data with a known in…”
+Nathan Crock
+Nathan Crock
+12:29 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:17 AM Dec 14
+Replace: “2” with “3”
+Nathan Crock
+Nathan Crock
+12:17 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Replace: “3” with “4”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Replace: “3” with “4”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Replace: “3” with “4”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Replace: “3” with “4”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Replace: “2” with “3”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:15 AM Dec 14
+Add: “Figure 2. The two measures of acquisition (schematic). (A) The acquisition point of one word in one …”
+Nathan Crock
+Nathan Crock
+12:16 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:14 AM Dec 14
+@nathan@emelex.ai add new figure here also reference it above in the previous sections when talking about the two measures
+Assigned to nathan@emelex.ai
+Nathan Crock
+Nathan Crock
+12:17 AM Dec 14
+Marked as done
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:03 AM Dec 14
+Replace: “We treated structure related to word difficulty on the examples clock alone as pace.” with “We attributed structure related to word difficulty on the acquisition point alone to rate of acquisi…”
+Nathan Crock
+Nathan Crock
+12:03 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:02 AM Dec 14
+Replace: “the examples clock and the level clock” with “measures”
+Nathan Crock
+Nathan Crock
+12:02 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Replace: “pace cannot” with “a learner’s overall rate of acquisition cannot”
+Nathan Crock
+Nathan Crock
+12:02 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Replace: “level” with “point”
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Add: “relative”
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:00 AM Dec 14
+Replace: “Clocks” with “Measures of Acquisition”
+Nathan Crock
+Nathan Crock
+12:01 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+12:00 AM Dec 14
+Replace: “acquisition clocks” with “measures”
+Nathan Crock
+Nathan Crock
+12:00 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:59 PM Dec 13
+Replace: “during training” with “across training checkpoints”
+Nathan Crock
+Nathan Crock
+11:59 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:58 PM Dec 13
+Delete: “We refer to this measure as the level clock.”
+Nathan Crock
+Nathan Crock
+11:58 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:57 PM Dec 13
+Replace: “across training checkpoints” with “during training”
+Nathan Crock
+Nathan Crock
+11:57 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Add: “.”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Replace: “differences in learning rate across learners.” with “rate of acquisition”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Add: “learners’”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Add: “,”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Delete: “word”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Delete: “ing”
+Nathan Crock
+Nathan Crock
+11:56 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:55 PM Dec 13
+Replace: “level clock” with “relative acquisition point”
+Nathan Crock
+Nathan Crock
+11:58 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:55 PM Dec 13
+Replace: “examples clock” with “acquisition point”
+Nathan Crock
+Nathan Crock
+11:58 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+11:53 PM Dec 13
+Delete: “We refer to this measure as the examples clock.”
+Nathan Crock
+Nathan Crock
+11:57 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:14 PM Dec 13
+Replace: “All learners trained and were tested on a common core of 6,309 English words. The d-ELP (Compton et …” with “Every learner was observed on the same words, so that learners and words were fully crossed. The wor…”
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+9:02 PM Dec 13
+Replace: “5” with “6”
+Nathan Crock
+Nathan Crock
+9:02 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:56 PM Dec 13
+Replace: “None shared a morphological family with the core (families from the English Lexicon Project; Balota …” with “No word in the background set was morphologically related to a d-ELP word. The English Lexicon Proje…”
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:15 PM Dec 13
+Delete table: with text “Learner Encoder layers Decoder layers Background words Word trained Presentations per pass Seeds e2d…”
+Add table: with text “Learner Encoder layers Decoder layers Background words Word trained Presentations per pass Seeds e2d…”
+Nathan Crock
+Nathan Crock
+8:15 PM Dec 13
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:15 PM Dec 13
+Delete table: with text “Learner Encoder layers Decoder layers Background words Word trained Presentations per pass Seeds e2d…”
+Add table: with text “Learner Encoder layers Decoder layers Background words Word trained Presentations per pass Seeds e2d…”
+Nathan Crock
+Nathan Crock
+8:15 PM Dec 13
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:14 PM Dec 13
+Format row: minimum height
+Nathan Crock
+Nathan Crock
+8:14 PM Dec 13
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:14 PM Dec 13
+Format row: minimum height
+Nathan Crock
+Nathan Crock
+8:14 PM Dec 13
+Suggestion rejected
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:13 PM Dec 13
+Add column: with text “Presentations per pass”
+Nathan Crock
+Nathan Crock
+8:13 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Replace: “vocabulary” with “set”
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Replace: “families” with “trained”
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Replace: “families” with “trained”
+Nathan Crock
+Nathan Crock
+8:10 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+8:05 PM Dec 13
+Delete: “The two exposure levels correspond to vocabularies of 4,189 and 8,363 word families, near the 27th a…”
+Nathan Crock
+Nathan Crock
+8:08 PM Dec 13 (edited 8:10 PM Dec 13)
+Upon a second inspection Biemiller & Slonim specifically estimated known root word meanings, requiring children to actively demonstrate semantic understanding rather than merely recognizing a word's spelling or sound. Our learner's only pronounce. We're probably better off dropping this altogether. It also removes the other reference to word families and the only use of `vocabularies`.
+Show more
+Nathan Crock
+Nathan Crock
+1:21 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:13 PM Dec 11
+I suggest we call it this way and not examples clock
+Nathan Crock
+Nathan Crock
+12:44 AM Dec 14
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:11 PM Dec 11
+Replace: “Though small, the interaction was almost entirely real: ρ̂ = .973 on the examples clock and .951 on …” with “These proportions reflect the variance among learner–word means averaged across 48 replications, rat…”
+Nathan Crock
+Nathan Crock
+12:45 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:10 PM Dec 11
+Add: “Although this component accounted for less than 2% of the variance in acquisition, its relative cont…”
+Nathan Crock
+Nathan Crock
+1:13 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:10 PM Dec 11
+Delete: “Although this component accounted for less than 2% of the variance in acquisition, its typical magni…”
+Nathan Crock
+Nathan Crock
+1:13 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:08 PM Dec 11
+Add space
+Nuria Gutierrez
+Nuria Gutierrez
+7:09 PM Dec 11
+Suggestion rejected
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+7:08 PM Dec 11
+Format: alignment
+Nathan Crock
+Nathan Crock
+1:12 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:58 PM Dec 11
+Format: normal text
+Nathan Crock
+Nathan Crock
+12:45 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:58 PM Dec 11
+Replace: “Under its independence assumption, the F test agreed (F = 36.99 and 20.49).” with “Results from the conventional F test were consistent with those obtained using the seed-split approa…”
+Nathan Crock
+Nathan Crock
+12:46 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:58 PM Dec 11
+Format: normal text
+Nathan Crock
+Nathan Crock
+1:10 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:58 PM Dec 11
+Add: “To provide a comparison with a more conventional statistical approach, we also conducted an F test o…”
+Nathan Crock
+Nathan Crock
+1:11 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:58 PM Dec 11
+Delete: “The classical F test assumes independent noise and is reported for comparison only.”
+Add space
+Nathan Crock
+Nathan Crock
+1:11 AM Dec 14
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+6:53 PM Dec 11
+Probably need to describe also the level clock (relative acquisition)?
+Nathan Crock
+Nathan Crock
+12:43 AM Dec 14
+Rewrote to remove "clock' language and include the definition of word difficulty (which is \beta_{w} from the Analytic Approach introduction
+Nathan Crock
+Nathan Crock
+2:38 PM Yesterday
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:41 AM Dec 11
+Add: “learner”
+Nuria Gutierrez
+Nuria Gutierrez
+11:42 AM Dec 11
+Suggestion rejected
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:39 AM Dec 11
+Results?
+Nathan Crock
+Nathan Crock
+11:29 AM Dec 18
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:37 AM Dec 11
+Format: italic
+Nuria Gutierrez
+Nuria Gutierrez
+11:38 AM Dec 11
+Suggestion rejected
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:29 AM Dec 11
+Add: “by tracking correct and incorrect responses across training checkpoints, rather than relying on the …”
+Nathan Crock
+Nathan Crock
+11:57 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:25 AM Dec 11
+I would leave this for the results
+Nathan Crock
+Nathan Crock
+11:29 AM Dec 18
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+11:13 AM Dec 11
+Until now I was under the impression that the main property we were analyzing was orthographic/phon neighbourhood, probably because of this sentence in the Present Study section "third, we examined whether orthographic neighborhood consistency, identified a priori as a theoretically important determinant of word-reading difficulty...".
+Show more
+Nathan Crock
+Nathan Crock
+11:50 PM Dec 13
+Good call, I used neighborhood consistency loosely. This and Jay's comments demand a more clear definition which is incorporated in paragraph 4 of the rewrite.
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+4:29 PM Dec 10
+Often vocabulary implies semantic information. Could we replace this with another term?
+Nathan Crock
+Nathan Crock
+11:36 PM Dec 13
+Thanks, collectively, this is just a bad sentence. Addressed by removing. See comment on edit above.
+Nathan Crock
+Nathan Crock
+1:21 AM Dec 14
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+3:42 PM Dec 10
+Replace: “spelling-to-pronunciation transparency” with “morphological structure”
+Nathan Crock
+Nathan Crock
+12:21 PM Dec 13
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:31 PM Dec 10
+Add: “, based on a set of computational artificial learners,”
+Nathan Crock
+Nathan Crock
+12:56 AM Dec 14
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:31 PM Dec 10
+Add: “(research question 3)”
+Nathan Crock
+Nathan Crock
+12:34 PM Dec 13
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:30 PM Dec 10
+Add: “(research question 2)”
+Nathan Crock
+Nathan Crock
+12:34 PM Dec 13
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:30 PM Dec 10
+Add: “(research question 1)”
+Nathan Crock
+Nathan Crock
+12:34 PM Dec 13
+Suggestion accepted
+Tab 1
+·
+Studies therefore test interactions between named predictors, as Rigobon et al. (2024) did for decoding skill by spelling-to-pronunciation transparency in predicting item-level spelling performance, rather than asking how large the whole interaction is and whether it has structure.
+Laura Steacy
+Laura Steacy
+9:59 AM Dec 10
+This example is predicting spelling difficulty but the rest of the paragraph is referring to word reading difficulty - I've tried to clarify that here.
+Donald Compton
+Donald Compton
+12:29 PM Dec 10
+Laura, can you make sure this is accurate now?
+Nathan Crock
+Nathan Crock
+12:21 PM Dec 13
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:57 AM Dec 10
+Add: “in predicting item-level spelling performance”
+Donald Compton
+Donald Compton
+12:29 PM Dec 10
+Suggestion rejected
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:55 AM Dec 10
+Add: “e.g.,”
+Nathan Crock
+Nathan Crock
+12:18 PM Dec 13
+Suggestion accepted
+Tab 1
+·
+Results suggest that the influence of a particular linguistic characteristic on word-reading difficulty may depend on the accumulated linguistic experience and functional organization of the individual learner’s developing reading system.
+Laura Steacy
+Laura Steacy
+9:52 AM Dec 10
+This is great.
+Nathan Crock
+Nathan Crock
+12:17 PM Dec 13
+Marked as resolved
+Tab 1
+·
+print exposure
+Laura Steacy
+Laura Steacy
+9:52 AM Dec 10
+I'm wondering if "word exposure" might be a better term here. Print exposure in reading research usually refers to exposure in connected text.
+Nathan Crock
+Nathan Crock
+7:55 PM Dec 12
+I'm replacing 20 instances of "print exposure" with "word exposure". I left the few where its use does or could reference connected text.
+Nathan Crock
+Nathan Crock
+12:17 PM Dec 13
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:50 AM Dec 10
+interaction variance?
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Marked as resolved
+Original content deleted
+Laura Steacy
+Laura Steacy
+9:47 AM Dec 10
+Delete: “from different random seeds”
+Nathan Crock
+Nathan Crock
+6:35 PM Dec 12
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:24 AM Dec 10
+Is this referring to the print exposure? if so, I think it should go earlier (before the sentence 'together, these manipulations...' and also clarify how it relates to "the core words alone or the core words supplemented with 4,174 background words"
+Show more
+Nathan Crock
+Nathan Crock
+6:21 PM Dec 13
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:10 AM Dec 10
+Add space
+Nathan Crock
+Nathan Crock
+2:26 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:09 AM Dec 10
+Delete: “Variation in encoder and decoder depth was intended to introduce individual differences among artifi…”
+Nathan Crock
+Nathan Crock
+6:19 PM Dec 13
+Suggestion rejected
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:07 AM Dec 10
+Add: “learner”
+Nathan Crock
+Nathan Crock
+12:41 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:07 AM Dec 10
+Delete: “were created by systematically crossing three experimental factors”
+Nathan Crock
+Nathan Crock
+12:41 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:06 AM Dec 10
+Format: normal text
+Nathan Crock
+Nathan Crock
+7:56 PM Dec 12
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:05 AM Dec 10
+Replace: “E” with “To investigate how individual differences in both the computational mechanisms supporting word readi…”
+Nathan Crock
+Nathan Crock
+12:41 PM Dec 13
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:00 AM Dec 10
+Replace: “An orthographic encoder reads a word one letter at a time” with “The architecture supporting this pathway consists of three components that progressively transform o…”
+Nathan Crock
+Nathan Crock
+7:56 PM Dec 12
+Suggestion accepted
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:42 PM Dec 9
+I'm lost here.  I don't understand what the components are, what analysis was used to reveal them, and why (based on later in this section) we are interpreting them as  related to learner properties and not word properties.
+Nathan Crock
+Nathan Crock
+2:49 PM Yesterday
+Rewritten here, but also SVD and PCA is introduced more thoroughly in the methods section
+Nathan Crock
+Nathan Crock
+2:49 PM Yesterday
+Marked as resolved
+Tab 1
+·
+This experimental design allowed us to address three interrelated research questions.
+Jay Rueckl
+Jay Rueckl
+4:28 PM Dec 9
+Maybe add RQ1,2,3 as appropriate here.  When I got to the results I didn't know what RQ1 stood for and when i searched for RQ1 I only found it in the results
+Nathan Crock
+Nathan Crock
+12:33 PM Dec 13
+Agreed. Don provided parentheticals after each RQ statement below to incorporate this.
+Nathan Crock
+Nathan Crock
+12:34 PM Dec 13
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:24 PM Dec 9
+I don't know what Naming has to do with anything in this section
+Nathan Crock
+Nathan Crock
+12:33 AM Dec 14
+Excellent catch. Another clash in jargon. For me "naming" meant "interpreting the dimensions". Essentially, identifying which word features correlate most strongly with each dimension. But clearly, "naming" in the reading research space means reading a word aloud. I'm going to change it to "Their Interpretation" unless you have another suggestion.
+Show more
+Nathan Crock
+Nathan Crock
+1:24 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:20 PM Dec 9
+hard to parse given the preceding sentence,  I'm not really sure how to understand this whole paragraph.
+Nathan Crock
+Nathan Crock
+12:13 AM Dec 14
+It was. I use too much of my jargon and need to communicate with examples that anchor to reading research. The rewrite above attempts to portray the idea in a more story-like manner. Let me know if this doesn't do the trick
+Nathan Crock
+Nathan Crock
+1:24 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:15 PM Dec 9
+configuration?
+Nathan Crock
+Nathan Crock
+8:32 PM Dec 13
+agreed
+Nathan Crock
+Nathan Crock
+8:32 PM Dec 13
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:14 PM Dec 9
+I don't know what this means, and I don't think this word appears anywhere else in the document.
+Nathan Crock
+Nathan Crock
+11:57 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:10 PM Dec 9
+I find this somewhat confusing because usually this equation looks like a regression equation, with most of the components corresponding to the word properties discussed above (Eg frequency, OPC, density) and or the child/model predictors (e.g.encoder and decoder layers).   I think we need a non-technical explanation of the strategy before going into the details.
+Show more
+Nathan Crock
+Nathan Crock
+9:49 PM Dec 14
+Absolutely agree. A reader trained on explanatory item response models expects the predictors to be named at the start, because in those models they are. Here they come last, and nothing makes that clear. Everything after the equation then reads as a regression with its predictors missing. I'll get this section straightened out
+Show more
+Nathan Crock
+Nathan Crock
+11:44 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+4:03 PM Dec 9
+should we also include a "Method" header at the same level as the "Results" header?
+Nuria Gutierrez
+Nuria Gutierrez
+11:41 AM Dec 11
+I believe its on page 8
+Nathan Crock
+Nathan Crock
+11:07 AM Dec 18
+Marked as resolved
+Tab 1
+·
+μ is the grand mean,
+Jay Rueckl
+Jay Rueckl
+4:01 PM Dec 9
+just to check my understanding, I think u must be constant for the levels clock.   Yes?
+Nathan Crock
+Nathan Crock
+9:51 PM Dec 14
+Yes it is! And per everyone's feedback levels clock -> relative acquisition point.
+Nathan Crock
+Nathan Crock
+11:39 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:59 PM Dec 9
+Drop?  (I don't know why we'd need to say this)
+Nathan Crock
+Nathan Crock
+12:38 AM Dec 14
+Ya, that is fair. I spent quite some time tuning hyperparameters to ensure that an acquisition point was defined for every word for every learner. Otherwise the acquisition matrix would have empty values and the analysis would become more complicated. I'll add this to the Supplement 2.
+Show more
+Nathan Crock
+Nathan Crock
+11:29 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:58 PM Dec 9
+Meaning the examples clock?
+Nathan Crock
+Nathan Crock
+11:54 PM Dec 13
+Yes, per everyone's unanimous feedback, I'm converting all references of "examples clock" and "level clock" to "acquisition point" and "relative acquisition point". 
+
+I clearly didn't get a degree in marketing... =)
+Show more
+Nathan Crock
+Nathan Crock
+11:07 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:56 PM Dec 9
+need to define
+Nathan Crock
+Nathan Crock
+11:29 AM Dec 18
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:55 PM Dec 9
+has this been explained?  (Maybe i missed it?)
+1 more reply
+Nathan Crock
+Nathan Crock
+11:46 PM Dec 13
+You're both correct. It has not been defined, but is a bit involved and may not be worth defining in the manuscript body. It is however a real and significant source of variability during training, so in the rewrite, I still name it and point to a Supplement for further details. Is that okay?
+Show more
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:55 PM Dec 9
+Does this number include core and background words?
+Nathan Crock
+Nathan Crock
+11:34 PM Dec 13 (edited 11:51 PM Dec 13)
+Yes. The rewritten section makes that more clear and Table 1 has been updated to help see this number next to dataset sizes, and full passes through the training set
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:53 PM Dec 9
+Drop this.  All of our predictors are embodied in the learning environment, albeit in different ways.  (But maybe I'm not getting the point of this statement.)
+Nathan Crock
+Nathan Crock
+11:44 PM Dec 13
+Dropped in paragraph 3 of the rewrite.
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:52 PM Dec 9
+Not sure how what this means for the contrast between models trained on the core set vs the core+background set.  Either the number of times a core word was presented differed between those two conditions, or the number of words presented in a single "training round" differed, or maybe the number of training rounds differed
+Show more
+Nathan Crock
+Nathan Crock
+11:43 PM Dec 13
+Agreed, this was unclear. Paragraph 3 of the rewrite pulls this together more smoothly and Table 1 has supplementary training details for each learner
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:47 PM Dec 9
+Is this right?  It doesn't make sense to me
+Nathan Crock
+Nathan Crock
+8:55 PM Dec 13 (edited 8:55 PM Dec 13)
+I believe this is correct. The original ELP carried the morphological parse column that I filtered on. e.g. {act}>or> for actor and {teach}>er> for teacher. Though perhaps you mean how the citation is structured... "families from the ELP" doesn't make sense. I'll fix that.
+Show more
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:45 PM Dec 9
+This is one definition among many, and not the one used most frequently. (And not in (most of) our studies).   One strength of this measure of OPC is that it is easy to  compute for words of any length, and especially any number of syllables.
+
+It might work better to break this paragraph in two:  The first about how the words were sampled, the second about their properties.   And maybe the second could come after the description of the selection of the background words and the word frequency manipulation.
+Show more
+Nathan Crock
+Nathan Crock
+11:48 PM Dec 13
+combined and addressed in paragraph 4 of the rewrite.
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:35 PM Dec 9
+In the literature, phonological neighborhoods are usually characterized this way, but the most common measure of orthographic neighborhoods (Coltheart's N) only uses substitution neighbors.  We could add a footnote, or say something like "Neighbors can be defined in a variety of ways.  Here, we definition orthographic neighbors as ..."
+Show more
+Nathan Crock
+Nathan Crock
+11:39 PM Dec 13
+Your three comments on neighborhoods have all been incorporated in paragraph 4 of the rewrite. It acknowledges the numerous definitions, says we choose OPC and defines it, and comments on its merits. Thanks
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:32 PM Dec 9
+There are many many properties in principle.  Is the scope of this claim the properties that we studies?  Maybe say something like:  "Of the properties included in the analyses below" or something like that.
+1 more reply
+Nathan Crock
+Nathan Crock
+11:38 PM Dec 13
+Agreed. This various feedback in this section provided a clearer direction on how this should have been structured. The rewrite incorporates all your feedback and "tells a story" from starting with the raw d-ELP and bringing the reader along to the final core and background sets.
+Show more
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Jay Rueckl
+Jay Rueckl
+3:29 PM Dec 9
+is there a commonly accepted meaning of 'word family'?    I don't know, but a google search turned up a variety of uses of the term.
+1 more reply
+Nathan Crock
+Nathan Crock
+8:24 PM Dec 13
+I updated the references in most places where word families is addressed (I updated Table 1 with Jay's feedback). I'll clean up any leftovers. I ensured that all words in the background set did not share a morphological family with words in the core set from d-ELP. It is the `morphological parse` column in the d-ELP database. So I think "word families" was the wrong term. Thanks for the clarification.
+Show more
+Nathan Crock
+Nathan Crock
+1:21 AM Dec 14
+Marked as resolved
+Tab 1
+·
+Some words are hard for every beginning reader, whereas others are hard for some children and easy for others.
+Jay Rueckl
+Jay Rueckl
+2:54 PM Dec 9
+This is sort of intuitive, but it might be better if we could cite evidence.
+Jay Rueckl
+Jay Rueckl
+2:55 PM Dec 9
+I guess we do later in the paragraph, so probably all right as is
+Nathan Crock
+Nathan Crock
+12:18 PM Dec 13
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:34 AM Dec 9
+Revisit this sentence after reading the method section @nuria.gutierrez1991@gmail.com
+Assigned to Nuria Gutierrez
+Nathan Crock
+Nathan Crock
+11:06 AM Dec 18
+Marked as done
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+12:29 AM Dec 9
+learned?
+Nuria Gutierrez
+Nuria Gutierrez
+12:29 AM Dec 9
+Marked as resolved
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+4:20 PM Dec 8
+Delete: “and was almost entirely real”
+Nathan Crock
+Nathan Crock
+7:51 PM Dec 12
+Suggestion accepted
+Original content deleted
+Nuria Gutierrez
+Nuria Gutierrez
+4:18 PM Dec 8
+Delete: “(384 runs)”
+Nathan Crock
+Nathan Crock
+6:35 PM Dec 12
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+1:33 PM Dec 7
+Format: normal text
+Nathan Crock
+Nathan Crock
+2:34 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+1:32 PM Dec 7
+Add link: with url “https://doi.org/10.1080/10888430701530730”
+Nathan Crock
+Nathan Crock
+2:34 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+1:32 PM Dec 7
+Add: “Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H. (2020). Past perspectives and new opportuniti…”
+Nathan Crock
+Nathan Crock
+2:35 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+1:31 PM Dec 7
+Add link: with url “https://doi.org/10.1016/0010-0277(94)00645-2”
+Nathan Crock
+Nathan Crock
+2:35 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+1:31 PM Dec 7
+Add: “Steacy, L. M. (2020). Capitalizing on the promise of item-level analyses to inform new understanding…”
+Nathan Crock
+Nathan Crock
+2:35 PM Dec 7
+Suggestion accepted
+Tab 1
+·
+Abstract
+Donald Compton
+Donald Compton
+1:30 PM Dec 7
+This abstract is probably too long, we can ask the co-authors to cut it down a bit. Right now it has everything we think is important.
+Nathan Crock
+Nathan Crock
+10:17 AM Today
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+1:29 PM Dec 7
+Replace: “They yield single-contrast predictions that can be tested with children.” with “Results suggest that the influence of a particular linguistic characteristic on word-reading difficu…”
+Nathan Crock
+Nathan Crock
+2:36 PM Dec 7
+Suggestion accepted
+Tab 1
+·
+Yarkoni et al., 2008
+Donald Compton
+Donald Compton
+1:24 PM Dec 7
+Yarkoni, T., Balota, D., & Yap, M. (2008). Moving beyond Coltheart’s N: A new measure of orthographic similarity. Psychonomic Bulletin & Review, 15(5), 971-979.
+Nathan Crock
+Nathan Crock
+2:38 PM Dec 7
+Marked as resolved
+Tab 1
+·
+Treiman et al., 1995
+Donald Compton
+Donald Compton
+1:23 PM Dec 7
+Treiman, R., Mullennix, J., Bijeljac-Babic, R., & Richmond-Welty, E. D. (1995). The special role of rimes in the description, use, and acquisition of English orthography. Journal of Experimental Psychology: General, 124(2), 107.
+Nathan Crock
+Nathan Crock
+3:52 PM Dec 8
+Marked as resolved
+Tab 1
+·
+Jared et al., 1990; Steacy et al., 2021b
+Donald Compton
+Donald Compton
+1:22 PM Dec 7
+Jared, D., McRae, K., & Seidenberg, M. S. (1990). The basis of consistency effects in word naming. Journal of memory and language, 29(6), 687-715.
+
+Steacy, L. M., Petscher, Y., Elliott, J. D., Smith, K., Rigobon, V. M., Abes, D. R., ... & Compton, D. L. (2021b). The effect of facilitative versus inhibitory word training corpora on word reading accuracy growth in children with dyslexia. Learning Disability Quarterly, 44(3), 158-169.
+Show more
+Nathan Crock
+Nathan Crock
+3:50 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+1:16 PM Dec 7
+Replace: “The confirmatory prediction held, and the exploratory analysis suggests a mechanism. A larger vocabu…” with “As predicted, neighborhood consistency was associated with the primary dimension of systematic learn…”
+Nathan Crock
+Nathan Crock
+3:48 PM Dec 8
+Suggestion accepted
+Tab 1
+·
+Harm & Seidenberg, 1999; Steacy et al., 2021
+Donald Compton
+Donald Compton
+1:10 PM Dec 7
+Harm, M. W., & Seidenberg, M. S. (1999). Phonology, reading acquisition, and dyslexia: insights from connectionist models. Psychological Review, 106(3), 491.
+
+Steacy, L. M., Edwards, A. A., Rueckl, J. G., Petscher, Y., & Compton, D. L. (2021a). Modeling and visualizing the codevelopment of word and nonword reading in children from first through fourth grade: Informing developmental trajectories of children with dyslexia. Child Development, 92(3), e252-e269.
+Show more
+Nathan Crock
+Nathan Crock
+3:48 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+1:05 PM Dec 7
+Replace: “The largest dimension belonged to exposure, a difference in history rather than in architecture. Lex…” with “Of particular theoretical interest was the finding that differences in print exposure, rather than d…”
+Nathan Crock
+Nathan Crock
+3:46 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:58 PM Dec 7
+Add: “In other words, within the range of conditions examined in the present study, differences in print e…”
+Nathan Crock
+Nathan Crock
+3:46 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:50 PM Dec 7
+Replace: “Three replicable dimensions carried it, and the leading one aligned with neighborhood consistency as…” with “Three replicable dimensions, corresponding closely to the experimentally manipulated differences in …”
+Replace: “Word difficulty in these learners is therefore not one number per word. A reliable part of it depend…” with “Word difficulty in these artificial learners cannot, therefore, be fully characterized by a single e…”
+Nathan Crock
+Nathan Crock
+3:44 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:48 PM Dec 7
+Add: “Specifically, independent replications of the learning process allowed us to separate systematic lea…”
+Nathan Crock
+Nathan Crock
+3:42 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:44 PM Dec 7
+Replace: “Replicating artificial learners separated learner-specific word difficulty from noise and gave resea…” with “Taken together, the results of the present study suggest that the influence of a particular linguist…”
+Nathan Crock
+Nathan Crock
+3:54 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:41 PM Dec 7
+Format: bold, font
+Nathan Crock
+Nathan Crock
+3:42 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:39 PM Dec 7
+Format: normal text
+Nathan Crock
+Nathan Crock
+3:41 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:39 PM Dec 7
+Replace: “Taken together results suggest that the effect of a particular linguistic characteristic on word-rea…” with “Although neighborhood consistency was selected a priori as a theoretically motivated predictor of sy…”
+Nathan Crock
+Nathan Crock
+3:42 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:39 PM Dec 7
+Format: normal text
+Nathan Crock
+Nathan Crock
+3:40 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:37 PM Dec 7
+Add: “These exploratory findings provide insight into a potential mechanism underlying the interaction bet…”
+Nathan Crock
+Nathan Crock
+3:41 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:37 PM Dec 7
+Format: normal text
+Nathan Crock
+Nathan Crock
+3:38 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:37 PM Dec 7
+Add: “Of particular theoretical interest is the direction of this interaction. Increasing the breadth of p…”
+Nathan Crock
+Nathan Crock
+3:38 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:36 PM Dec 7
+Format: normal text
+Nathan Crock
+Nathan Crock
+3:36 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:36 PM Dec 7
+Add: “Taken together, the results from the two measures of word acquisition suggest that neighborhood cons…”
+Nathan Crock
+Nathan Crock
+3:37 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:32 PM Dec 7
+Add: “Although the magnitude of the association was modest, these findings suggest that neighborhood consi…”
+Nathan Crock
+Nathan Crock
+3:34 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:15 PM Dec 7
+Add: “The dominance of word-level variance was expected given that the words were drawn from the d-ELP, wh…”
+Nathan Crock
+Nathan Crock
+2:40 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:09 PM Dec 7
+Add: “Taken together, these findings suggest that systematic learner-by-word interactions in word acquisit…”
+Nathan Crock
+Nathan Crock
+3:27 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:09 PM Dec 7
+Delete paragraph
+Nathan Crock
+Nathan Crock
+3:12 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:09 PM Dec 7
+Format: indent first line, indent left
+Donald Compton
+Donald Compton
+3:46 PM Dec 7
+Suggestion rejected
+Original content deleted
+Donald Compton
+Donald Compton
+12:09 PM Dec 7
+Delete paragraph
+Nathan Crock
+Nathan Crock
+3:12 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:09 PM Dec 7
+Format: indent first line, indent left
+Nathan Crock
+Nathan Crock
+3:12 PM Dec 7
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+12:04 PM Dec 7
+Is this an accepted term for measuring the strength of a relationship?
+1 more reply
+Donald Compton
+Donald Compton
+3:46 PM Dec 7
+okay cool, let's keep it then!
+Nathan Crock
+Nathan Crock
+3:25 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+12:02 PM Dec 7
+Replace: “In a typical cell the interaction moved acquisition by 0.25 doublings, about 19% more or fewer examp…” with “To characterize the magnitude of the learner-by-word interaction, we examined the extent to which th…”
+Nathan Crock
+Nathan Crock
+2:45 PM Dec 7
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+6:40 PM Dec 6
+@donald.l.compton@gmail.com 
+
+Throughout the rest of the paper and in the figures/supplements, I refer to each of these measures with a different label. Perhaps your clear description here, followed by an introduction of the new labels will make the rest of the paper easier to read.
+
+For example, the "acquisition point measure" and "relative acquisition point measure", I refer to as "examples clock" and "level clock". There are a few reasons for this. 
+
+1. When needed, I can refer precisely to an individual acquisition point with less conflation with the overall measure.
+2. I liked the "clock" analogy because it is an intuitive word and accurately captures how both measures are counting and ordering things on the training axis. Essentially, exposures (the 2^24 examples). So "examples clock" is how I refer to the raw acquisition point measure - it is counting exposures until the artificial learner started reading the word correctly.
+3. I chose "level clock" for the relative acquisition point measure because it aligned with how "reading levels" are calculated in this field - or how I think they're calculated to be precise. So if there is a true similarity here, we can leverage the existing semantic model in our reader's heads associated with the word "level" and let it do work for us in anchoring the relative acquisition point measure.
+
+What do you think?
+Show more
+Assigned to donald.l.compton@gmail.com
+Donald Compton
+Donald Compton
+1:43 PM Dec 7
+These terms are foreign to SSR readership and just need to be grounded, which is what I tried to do here. You can modify as needed of course!
+Nathan Crock
+Nathan Crock
+3:28 PM Dec 8
+Marked as done
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:58 PM Dec 6
+Add: “^”
+Nathan Crock
+Nathan Crock
+5:58 PM Dec 6
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:55 PM Dec 6
+Replace: “The training list was reshuffled before each pass, maintaining the relative frequency of exposure to…” with “The training list was reshuffled before each pass, in an order set by the run's random seed, maintai…”
+Nathan Crock
+Nathan Crock
+5:55 PM Dec 6
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:51 PM Dec 6
+Add space
+Nathan Crock
+Nathan Crock
+5:51 PM Dec 6
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:45 PM Dec 6
+Replace: “No feature was balanced. Across core words, length and neighborhood density were strongly related (S…” with “We did not select or match words on any property, so the properties of the core overlap as they do i…”
+Nathan Crock
+Nathan Crock
+2:51 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:36 PM Dec 6
+Add: “Of particular interest in the present study is the distinction between Hw, which captures systematic…”
+Nathan Crock
+Nathan Crock
+6:44 PM Dec 6
+Yes! You nailed it and I really like the emphasis on it here as it is a core contribution
+Nathan Crock
+Nathan Crock
+6:44 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:21 PM Dec 6
+Add paragraph
+Nathan Crock
+Nathan Crock
+6:15 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:17 PM Dec 6
+Replace: “iven this, a A word’s acquisition point was defined asis therefore the mean of its whole correct-or-…” with “Two complementary measures were used to characterize the acquisition of individual words. The first,…”
+Nathan Crock
+Nathan Crock
+6:18 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:16 PM Dec 6
+Is this correct?
+Nathan Crock
+Nathan Crock
+6:14 PM Dec 6
+Very close! I made a few small modifications for precision.
+
+- "beginning at 512 examples" states where scoring starts.
+- The example now names doublings that do hold 128 checkpoints (only once we reached 8,192 did each subsequent doubling contain a full 128 checkpoints).
+- The clause after the semicolon covers the early doublings (16, 32, 64 and 117 checkpoints, up to 8,192 examples).
+
+Though, now that I'm reading them I'm starting to feel a fuzzy line between the level of precision I'm accustomed to and that expected in this journal... So, I'm totally happy removing the idiosyncrasies and going back to your original example.
+Show more
+Nathan Crock
+Nathan Crock
+2:51 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+5:16 PM Dec 6
+Replace: “Checkpoints were spaced evenly on a logarithmic scale of examples seen, 128 per doubling.” with “Checkpoints were spaced evenly on a logarithmic scale based on the cumulative number of training exa…”
+Nathan Crock
+Nathan Crock
+6:05 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:11 PM Dec 6
+Replace: “No data were collected from human participants for this study. The human data used are de-identified…” with “No new data were collected from human participants for the present study, and all human-derived data…”
+Nathan Crock
+Nathan Crock
+6:03 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:09 PM Dec 6
+Replace: “Human data defined the learners’ words and exposure and were not used as predictors. The d-ELP estim…” with “Existing linguistic databases informed the selection of words and their frequency of presentation wi…”
+Nathan Crock
+Nathan Crock
+6:03 PM Dec 6
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:08 PM Dec 6
+Replace: “acquired the word” with “correctly decodes the input orthography”
+Nathan Crock
+Nathan Crock
+5:11 PM Dec 6
+Here we defined "acquisition point" as the point during training when the learner "acquired" the word. Perhaps we can unpack that a bit more? I suggest we go for the core of it which is the average point in time during training from which the model correctly maps the input orthography to the target output phonology.
+Show more
+Nathan Crock
+Nathan Crock
+3:56 PM Dec 8
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+5:08 PM Dec 6
+Add: “in time”
+Nathan Crock
+Nathan Crock
+3:56 PM Dec 8
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:00 PM Dec 6
+Add paragraph
+Nathan Crock
+Nathan Crock
+5:51 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+5:00 PM Dec 6
+Delete paragraph
+Replace: “Each word appeared in a fixed training list round (log2(f + 2)) times, where f is its frequency per …” with “To approximate the differential exposure to printed words that characterizes children's reading expe…”
+Nathan Crock
+Nathan Crock
+5:51 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:56 PM Dec 6
+what exactly is "family" referring to here?
+3 more replies
+Nathan Crock
+Nathan Crock
+8:49 PM Dec 13 (edited 8:53 PM Dec 13)
+Per feedback from Laura and Jay later on, I'm going to replace "word family" with "morphological family" in spirit of the `morophological parse` column in the ELP which I used to filter on. Please comment here if you think we should take a different approach.
+Show more
+Nathan Crock
+Nathan Crock
+1:22 AM Dec 14
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+4:54 PM Dec 6
+Add: “to explore variations in the breadth of print exposure”
+Nathan Crock
+Nathan Crock
+5:48 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:54 PM Dec 6
+Replace: “B” with “Additional b”
+Nathan Crock
+Nathan Crock
+5:18 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:52 PM Dec 6
+Again, need to define.
+1 more reply
+Donald Compton
+Donald Compton
+1:38 PM Dec 7
+Great, we'll see if co-authors have anything else to add.
+Nathan Crock
+Nathan Crock
+2:50 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+4:52 PM Dec 6
+Need to define.
+Nathan Crock
+Nathan Crock
+5:32 PM Dec 6
+Neighborhood density is a word's number of orthographic neighbors: words whose spelling differs from it by one letter substituted, inserted, or deleted. Neighbors were counted among all 115,552 words in BRIDGE's dictionary, not only among the study's words.
+Show more
+Nathan Crock
+Nathan Crock
+2:50 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+4:50 PM Dec 6
+Not sure what this means?
+1 more reply
+Donald Compton
+Donald Compton
+1:36 PM Dec 7
+Yep, that works.
+Nathan Crock
+Nathan Crock
+2:50 PM Dec 8
+Marked as resolved
+Original content deleted
+Donald Compton
+Donald Compton
+4:31 PM Dec 6
+Replace: “Eight configurations crossed three options (Table 1): encoder depth and decoder depth (two or four l…” with “Eight configurations were created by systematically crossing three experimental factors (Table 1): o…”
+Nathan Crock
+Nathan Crock
+5:17 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:21 PM Dec 6
+Replace: “We trained eight configurations of BRIDGE 48 times each from different random seeds. The configurati…” with “In the present study, we trained eight configurations of BRIDGE 48 times each, using different rando…”
+Nathan Crock
+Nathan Crock
+5:06 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:06 PM Dec 6
+Delete paragraph
+Replace: “Third, artificial intelligence is itself an object of study. Networks trained from different seeds d…” with “Third, artificial intelligence provides a means of quantifying the variability in word acquisition t…”
+Nathan Crock
+Nathan Crock
+5:04 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+4:04 PM Dec 6
+Replace: “Second, artificial intelligence serves as an instrument. An artificial learner can be trained many t…” with “Second, artificial intelligence provides an experimental framework for investigating systematic lear…”
+Nathan Crock
+Nathan Crock
+5:03 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:57 PM Dec 6
+Replace: “Artificial intelligence has three roles.” with “To overcome these methodological limitations and advance our understanding of individual differences…”
+Replace: “First, it supplies the learner. BRIDGE (Crock, 2026) is a transformer, the neural network architectu…” with “First, artificial intelligence provides a computational model of the learner in the form of BRIDGE (…”
+Nathan Crock
+Nathan Crock
+5:02 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:50 PM Dec 6
+Replace: “learner” with “child”
+Nathan Crock
+Nathan Crock
+5:00 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:50 PM Dec 6
+Replace: “Compton, D. L., Rueckl, J. G., Steacy, L. M., Siegelman, N., Edwards, A. A., Petscher, Y., Terry, N.…” with “Compton, D. L., Rueckl, J. G., Steacy, L. M., Siegelman, N., Edwards, A. A., Petscher, Y., ... & Sta…”
+Nathan Crock
+Nathan Crock
+6:27 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:49 PM Dec 6
+Replace: “5” with “6”
+Nathan Crock
+Nathan Crock
+5:00 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:44 PM Dec 6
+Add: “; Petscher et al., 2020; Steacy, 2020;”
+Nathan Crock
+Nathan Crock
+5:00 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:20 PM Dec 6
+Replace: “When each learner is observed once on each word, the learner-by-word interaction and the error in th…” with “When each learner is observed only once on each word, systematic learner-by-word interactions cannot…”
+Nathan Crock
+Nathan Crock
+4:59 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:18 PM Dec 6
+Replace: “However, such interactions are hard to observe beause.” with “However, characterizing the nature and magnitude of these interactions has proven methodologically c…”
+Nathan Crock
+Nathan Crock
+4:59 PM Dec 6
+You are really good at this. This is a great paragraph!
+Nathan Crock
+Nathan Crock
+4:59 PM Dec 6
+Suggestion accepted
+Viewers of this file can see comments and suggestions
+Original content deleted
+Donald Compton
+Donald Compton
+3:16 PM Dec 6
+Delete: “ch”
+Nathan Crock
+Nathan Crock
+4:58 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:13 PM Dec 6
+Replace: “Theories of reading development help to explain the rational movement of developing readers from rel…” with “Developmental theories of word reading provide a theoretical basis for understanding this second sou…”
+Nathan Crock
+Nathan Crock
+4:57 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:11 PM Dec 6
+Format: normal text
+Nathan Crock
+Nathan Crock
+4:56 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+3:10 PM Dec 6
+Add: “The English orthography is characterized by probabilistic rather than strictly rule-governed mapping…”
+Nathan Crock
+Nathan Crock
+4:56 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+2:58 PM Dec 6
+Replace: “Some words are hard for every beginning reader, whereas others are hard for some children and easy f…” with “The English orthography is characterized by probabilistic rather than strictly rule-governed mapping…”
+Add: “t”
+Donald Compton
+Donald Compton
+3:09 PM Dec 6
+Suggestion rejected
+Original content deleted
+Donald Compton
+Donald Compton
+2:46 PM Dec 6
+Replace: “As predicted, neighborhood consistency aligned with the leading dimension, modestly (.25). Learners …” with “Orthographic neighborhood consistency was modestly associated with the primary dimension of learner-…”
+Nathan Crock
+Nathan Crock
+4:53 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+2:33 PM Dec 6
+Replace: “Previous iItem-level have relied onstudies show that a word’s difficulty can depend on the reader. W…” with “Understanding which words are difficult for which children has long been a central question in readi…”
+Nathan Crock
+Nathan Crock
+4:44 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+2:30 PM Dec 6
+Replace: “Which Words Are Hard for Whom? Replicated Artificial Learners Make Learner-by-Word Interactions in W…” with “Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Wo…”
+Nathan Crock
+Nathan Crock
+4:44 PM Dec 6
+Suggestion accepted
+Original content deleted
+Donald Compton
+Donald Compton
+2:28 PM Dec 6
+Replace: “Which Words Are Hard for Whom? Replicated Artificial Learners Make Learner-by-Word Interactions in W…” with “Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Wo…”
+Donald Compton
+Donald Compton
+2:30 PM Dec 6
+I think this might resonate better with readers and connect with the special issue goals a bit cleaner.
+Nathan Crock
+Nathan Crock
+4:43 PM Dec 6
+Suggestion accepted
+Original content deleted
+Nathan Crock
+Nathan Crock
+7:10 PM Nov 22
+Three points of the test procedure are not stated: the replication value that counts as "closely"; how alignment is computed between a learner pattern and a design option (Results, Table 3, Figure 2); and what the family reassignment reassigns and why families are kept whole. I don't have space, but need these somewhere. Perhaps in the supplements?
+Show more
+Donald Compton
+Donald Compton
+1:44 PM Dec 7
+It will be less of a concern to our readers.
+Nathan Crock
+Nathan Crock
+3:56 PM Dec 8
+Marked as resolved
+Original content deleted
+Nathan Crock
+Nathan Crock
+7:08 PM Nov 22
+we cite Horn (1965) for this threshold only in Appendix A and never name parallel analysis... Perhaps the main text should name it and cite Horn here?
+Donald Compton
+Donald Compton
+1:43 PM Dec 7
+up to you.
+Nathan Crock
+Nathan Crock
+3:56 PM Dec 8
+Marked as resolved
+Original content deleted
+Nathan Crock
+Nathan Crock
+6:53 PM Nov 22
+This should probably be anonymized, right? Double blind review and all...
+2 more replies
+Nathan Crock
+Nathan Crock
+12:39 PM Dec 13
+I will put all supporting BRIDGE evidence/documentation/figures in Supplement 1
+Nathan Crock
+Nathan Crock
+12:40 PM Dec 13
+Marked as resolved
+Banner hidden 
+
+Displaying open and resolved comments.Displaying comments on all tabs.
