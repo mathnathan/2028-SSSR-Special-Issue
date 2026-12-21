@@ -45,16 +45,23 @@ voice, and keeping the concerns raised by the co-authors.
 ## Phases (in order)
 
 ### Phase 0: Rebuild the starting state
-- [ ] 0.1 Writing-rules harness. In progress, 2026-12-21.
+- [ ] 0.1 Writing-rules harness. Built 2026-12-21; waiting for the owner to merge.
       - [x] Instructions received (`tasks/inputs/harness-setup-instructions.md`). No committed
             guide or check exists on any branch on GitHub (checked).
-      - [x] Guide rebuilt as recorded and the check drafted: draft pull request 13, branch
-            `writing-guide-rebuilt`. The check is not registered yet.
-      - [ ] Owner answers the five open points in pull request 13, then register and merge.
-      - [ ] Owner says where the user-level rules go on this Mac (instructions, section 7).
-      - [ ] **The word-count rule is NOT in the instructions.** It was probably in
-            `SSR_guide.html` (26 rules for this submission), which is on the desktop only.
-            Ask the owner for the limit and how the journal counts.
+      - [x] Pull request 13 (`writing-guide-rebuilt`): the guide as recorded, the owner's style
+            rules in `.claude/rules/style.md` (repo only, his ruling), and the check. The check
+            warns and never blocks, catches the em dash, and is registered. Measured live.
+      - [x] Pull request 14 (`retire-four-words`): the four retired words reworded in prose on
+            `main`, 27 lines in six files. Five outline passages are for the owner to read.
+      - [ ] Owner merges 13 and 14.
+      - [x] Submission guide rebuilt: `SSR_guide.html` on this branch, 46 rules, each marked
+            with its source. Limit: 5,000 words (editor). Published count leaves out the
+            abstract, references, tables and footnotes. Our strict reading counts captions
+            and appendices until the editor says otherwise.
+      - [ ] Owner compares rules 1 to 6 with the publisher's page in a browser (it refused
+            automated reading), and settles the open questions at the end of the guide.
+      - [ ] New sessions should start in `~/Code/2028-SSSR-Special-Issue` and accept the trust
+            dialog once, so the repo's hooks, rules and permissions load.
 - [ ] 0.2 Latest paper: local copy, starting word count recorded.
 - [ ] 0.3 `summary.md`: list every claim and number it asks the paper to carry, including X, the
       share of the interaction that all word features tested together explain.
@@ -101,9 +108,10 @@ start to finish. The research outline still governs the science.
 - [x] Rebuilt probe scripts (arrived 2026-12-21, in `probes/`, never run here)
 - [ ] The paper: Google Drive connector signed in, and a .docx upload
 - [ ] `SUMMARY.md` of the 20 December analysis (`probes/rq3_joint_check/`). Not on this Mac yet.
-- [ ] The word-count rule: the limit, and what the journal counts
-- [ ] `SSR_guide.html`'s 26 submission rules, if the owner has them anywhere
-- [ ] Answers to the open points in pull request 13
+- [x] The word-count rule: 5,000 (editor), counted as in `SSR_guide.html` rules 1 to 3
+- [ ] Merge pull requests 13 and 14
+- [ ] The open questions at the end of `SSR_guide.html` (what the 5,000 counts; any other
+      rule from the editor or the call; keywords; the AI statement)
 
 ## Rebuild ledger
 
@@ -114,6 +122,9 @@ What was rebuilt or inferred here rather than recovered, for the merge with the 
 | 2026-12-21 | `.claude/rules/writing.md` | Outline recorded in the harness instructions, copied as given | Outline certain; body text missing | PR 13 |
 | 2026-12-21 | `.claude/hooks/writing_check.py` | New script from the recorded behaviour; events, file types and blocking are a proposal | Behaviour likely; code is new | PR 13 |
 | 2026-12-21 | `probes/rq3_joint_check/` (10 scripts), `probes/figure_measures/relabel_data_figures.py`, `probes/manuscript_review_2026-12-14/` (4 files) | Session logs; `front.py` and `make_analytic.py` lack five later small edits | Word for word, but never run here | this branch |
+| 2026-12-21 | `.claude/rules/style.md` | Summaries of the owner's user-level rules, 1 and 3 November | Summary only | PR 13 |
+| 2026-12-21 | `SSR_guide.html` | The journal's instructions on the Society's site, publisher pages, the editor's limit. Not the 26 rules of the desktop's page | New page, sources marked | this branch |
+| 2026-12-21 | Prose rewording of the four retired words | The guide's word list; the outline's names for the two measures | Desktop may have reworded differently: expect conflicts | PR 14 |
 
 ## Known to be on the desktop only
 
