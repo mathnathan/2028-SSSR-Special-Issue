@@ -115,7 +115,16 @@ the desktop, so no verb can produce them now. The owner decides how the paper ma
 them: labelled as exploratory with the scripts in the supplement, or held until the desktop
 is back.
 
-- [ ] Owner settles the fork above.
+- [x] Owner settles the fork above. **Ruling, 2026-12-21:** the desktop analysis cannot be
+      reached before the deadline, so the paper carries these results as exploratory comments
+      that surround the study, not as formal claims. Open with the prediction about OPC, then
+      "this led to a broader question", then the directions it opens. New text replaces
+      existing text. Don's text is the scaffolding. The neighbor analysis stays as Don wrote
+      it, as a potential mechanism, with no stronger claim; a follow-up paper will test it.
+- [x] Draft written: `paper/drafts/phase1_new_text.md`, blocks A to H, each marked with the
+      lines it replaces. Counted text 1,366 to 1,345 words. Round numbers in the main text,
+      exact ones for a new Supplement S6.
+- [ ] Owner approves the draft. Nothing is in `paper/manuscript.md` until then.
 - [ ] Find every place the 6% consistency result appears (abstract, research question 3,
       Interpreting a Dimension, Results, Discussion, Limitations, Conclusion, Table 3).
 - [ ] Reframe: the characteristics that explain four fifths of overall word difficulty
@@ -216,8 +225,10 @@ Where Don's hand is in the passages Phase 1 touches (from his accepted edits):
 - [x] Rebuilt probe scripts (arrived 2026-12-21, in `probes/`, never run here)
 - [x] The paper as .docx (arrived 2026-12-21)
 - [x] `SUMMARY.md` of the 20 December analysis (arrived 2026-12-21)
-- [ ] Google Drive sign-in through `/mcp`, account nathan@emelex.ai, for the comment history
-- [ ] The ruling on exploratory numbers (Phase 1, the fork)
+- [x] Google Drive connected (nathan@emelex.ai). It reads the paper but returns no comments,
+      so the owner pasted the comment panel by hand (2026-12-21)
+- [x] The ruling on exploratory numbers (given 2026-12-21, see Phase 1)
+- [ ] Approval of the Phase 1 draft, `paper/drafts/phase1_new_text.md`
 - [x] The word-count rule: 5,000 (editor), counted as in `SSR_guide.html` rules 1 to 3
 - [ ] Merge pull requests 13 and 14
 - [ ] The open questions at the end of `SSR_guide.html` (what the 5,000 counts; any other
