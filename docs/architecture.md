@@ -186,24 +186,23 @@ they train on, so an epoch is not the same amount of training for two of them.
 | | `variance.stack_split`, `AcquisitionArray.stacks` | the one split that sets a learner's stacks against each other, and which stack each replicate trained in, numbered from 1 by each stack's lowest seed |
 | sigma | `sigma_word` | word-level noise within a run, run shifts removed |
 | | `sigma_cell` | seed-to-seed spread within a cell, run shifts included |
-| | `variance.sum_squares` | the sum of a matrix's squared entries, also known as its energy. A share of it is a share of variance |
+| | `variance.sum_squares` | the sum of a matrix's squared entries. A share of it is a share of variance |
 | rho-hat | `variance` statistic `reliability` | share of the interaction variance that is real |
 | `d`, `d*` | `design.detection_threshold` | a component's singular value, and the smallest detectable |
 | `r` | sum of `spectrum.retained` | effective rank: components that clear their null |
 | `u_k`, `v_k` | `loadings` with `side` learner, word | learner and word loadings of component `k` |
 | `H-tilde` | `denoised.h_denoised` | the denoised interaction |
 
-**Scales and clocks.** A stored acquisition point is in log2 of examples seen. The `raw` scale
-is `2 ** acquisition_point`. Both read the examples clock. The `level` look is the acquisition
+**Scales and measures.** A stored acquisition point is in log2 of examples seen. The `raw` scale
+is `2 ** acquisition_point`. Both are the acquisition point. The `level` look is the acquisition
 level: each word's rank among its run's acquisition points, over `W`, with ties at the mean
-rank. It reads the learner's own clock. A rank is the same whether it is read from log2 or
-from raw, so the level clock has one scale. `schemas.CLOCKS` names the clock of each look.
-The article names the measures, not the clocks: `figures.CLOCK_NAMES` holds its name for each
-look it shows.
+rank. A rank is the same whether it is read from log2 or from raw, so the acquisition level has
+one scale. `schemas.CLOCKS` names the measure of each look. The article has its own name for
+each measure: `figures.CLOCK_NAMES` holds it for each look the article shows.
 Every analysis table carries a `scale` column and holds every look analysed, except that
 `loadings` and `naming` hold only the looks that retained a component. In `recovery` the
 `scale` is the look a test array was analysed on: every plant is made on `log2`. In `spectrum`,
-`cross_scale_*` sets `log2` against `raw`, and `cross_clock_*` sets each clock against the
+`cross_scale_*` sets `log2` against `raw`, and `cross_clock_*` sets each measure against the
 other.
 
 **Direction.** An acquisition point is a cost: higher is later. `opc`, the neighbourhood consistency

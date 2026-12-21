@@ -68,7 +68,7 @@ last line of each failed shard's log and exits 1.
 - **A crash.** The traceback is in the shard's log.
 
 **Polite by default.** Every process runs at the lowest priority with two math threads. Pin the
-pool with `--cpus` when the machine is also a desktop. Measure wall clock before raising `-j`:
+pool with `--cpus` when the machine is also a desktop. Measure elapsed time before raising `-j`:
 the processes share one GPU, and each holds a whole stack on it.
 
 Logs go to `runs/_logs/`, one file per shard. `LEXLEARN_RUNS_DIR` moves the runs and the logs

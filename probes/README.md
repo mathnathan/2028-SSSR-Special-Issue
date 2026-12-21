@@ -57,6 +57,6 @@ seed exchangeability and checkpoint resolution.
 Some measurements get asked again. Do not preserve the script; rewrite the probe when the
 question returns.
 
-- Wall clock per run and peak GPU memory at the largest configuration.
+- Elapsed time per run and peak GPU memory at the largest configuration.
 - Whether a BRIDGE behaviour this repository relies on still holds after a bump. When one
   changes, the finding belongs in `docs/bridge.md` and `tests/test_bridge_contract.py`.
