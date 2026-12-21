@@ -132,7 +132,11 @@ is back.
 - [x] Draft rewritten in that register (third version). Counted text 1,366 to 1,541 words,
       175 more. `paper/drafts/phase1_old_vs_new.html` shows the paper and the draft side by
       side. Phase 4 must recover the 175 as well as the 3,326.
-- [ ] Owner approves the draft. Nothing is in `paper/manuscript.md` until then.
+- [x] Owner approved the draft (2026-12-21, "I accept"). All eight blocks are applied to
+      `paper/manuscript.md`. Count by the paper's rule: 8,501, over the limit by 3,501.
+- [x] The body now tells one story with one set of terms. What still uses the earlier terms
+      is all outside the body and belongs to Phase 2: Appendix A (line 276), Tables 2 and 3
+      and their notes (lines 321 to 339), and the figure captions (lines 408 to 424).
 - [ ] Find every place the 6% consistency result appears (abstract, research question 3,
       Interpreting a Dimension, Results, Discussion, Limitations, Conclusion, Table 3).
 - [ ] Reframe: the characteristics that explain four fifths of overall word difficulty
@@ -236,7 +240,7 @@ Where Don's hand is in the passages Phase 1 touches (from his accepted edits):
 - [x] Google Drive connected (nathan@emelex.ai). It reads the paper but returns no comments,
       so the owner pasted the comment panel by hand (2026-12-21)
 - [x] The ruling on exploratory numbers (given 2026-12-21, see Phase 1)
-- [ ] Approval of the Phase 1 draft, `paper/drafts/phase1_new_text.md`
+- [x] Approval of the Phase 1 draft (given 2026-12-21)
 - [x] The word-count rule: 5,000 (editor), counted as in `SSR_guide.html` rules 1 to 3
 - [ ] Merge pull requests 13 and 14
 - [ ] The open questions at the end of `SSR_guide.html` (what the 5,000 counts; any other
