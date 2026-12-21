@@ -102,6 +102,38 @@ voice, and keeping the concerns raised by the co-authors.
 No invented words or jargon; everything plain for a reading researcher; one clear story from
 start to finish. The research outline still governs the science.
 
+## Reference material from the review of 14 December
+
+The owner's ruling (2026-12-21): the rebuilt review is a reliable pointer to the work done so
+far. Use it as context and look things up in it as needed. It describes the paper as it stood on
+14 December. The Google Doc has moved on since, so the Doc is the current text.
+
+- `SSR_review.html`: the review page, 17 sections. It holds the story of the paper, the
+  agreed vocabulary, the decisions left to the owner, and a pass over every section.
+- `probes/manuscript_review_2026-12-14/out/*.json`: the same review as data. Six files: intro,
+  method, analytic, results, discussion, audit. Each has `items` (what was wrong and what to
+  do) and `revised` (the rewritten paragraphs). Item bodies are mostly missing; the revised
+  text is complete.
+- `probes/manuscript_review_2026-12-14/comments.txt`: the 23 co-authors' comments as of
+  14 December, with the paragraph each sits on.
+- `tasks/inputs/figures-display-copies/`: seven figure pictures at viewing size. Two carry old
+  labels, and Figure 1 is cut from a screenshot. Not submission quality.
+
+### The co-authors' concerns to protect when cutting
+
+From `comments.txt`. A cut must not undo the answer to any of these.
+
+| Who | Concern |
+|---|---|
+| Jay Rueckl | The analysis lost him: what the components are, what analysis finds them, and why they are read as learner properties (comments 15, 22). He asks for a plain account of the strategy before the detail. |
+| Jay Rueckl | Use "orthographic-phonological consistency". In this literature an orthographic neighborhood is defined by spelling alone (comment 4). |
+| Jay Rueckl | Define a term before using it: checkpoints, pace, threshold (comments 6, 17, 18). Drop what a reader does not need (comment 10). Give Method a heading at the level of Results (comment 13). |
+| Jay Rueckl, Nuria Gutierrez | The two measures are the acquisition point and the relative acquisition point. Both need describing (comments 8, 16, 20). |
+| Nuria Gutierrez | Findings belong in Results, not Method (comments 7, 12). Give a stronger reason in the Introduction for choosing consistency as the main predictor (comment 5). Explain the F statistic, perhaps in a footnote (comment 19). |
+| Donald Compton | The abstract is probably too long (comment 1). |
+| Laura Steacy | Say what "it" refers to: the interaction variance (comment 3). |
+| Nathan Crock | The 3,993 needs calculating again (comment 0). The note on completed training runs goes to Supplement 2 (comment 11). |
+
 ## Waiting on the owner
 
 - [x] Writing-rules harness instructions (arrived 2026-12-21)
