@@ -203,8 +203,6 @@ Baayen, R. H., Davidson, D. J., & Bates, D. M. (2008). Mixed-effects modeling wi
 
 Balota, D. A., Yap, M. J., Hutchison, K. A., Cortese, M. J., Kessler, B., Loftis, B., Neely, J. H., Nelson, D. L., Simpson, G. B., & Treiman, R. (2007). The English Lexicon Project. *Behavior Research Methods, 39*(3), 445–459. https://doi.org/10.3758/BF03193014
 
-Biemiller, A., & Slonim, N. (2001). Estimating root word vocabulary growth in normative and advantaged populations: Evidence for a common sequence of vocabulary acquisition. *Journal of Educational Psychology, 93*(3), 498–520. https://doi.org/10.1037/0022-0663.93.3.498
-
 Brennan, R. L. (2001). *Generalizability theory*. Springer.
 
 Brysbaert, M., & New, B. (2009). Moving beyond Kučera and Francis: A critical evaluation of current word frequency norms and the introduction of a new and improved word frequency measure for American English. *Behavior Research Methods, 41*(4), 977–990. https://doi.org/10.3758/BRM.41.4.977
@@ -227,7 +225,7 @@ Kim, J., Harriott, E. M., Spencer, M., Gaab, N., Gabrieli, J. D. E., & Norton, E
 
 Korochkina, M., Marelli, M., Brysbaert, M., & Rastle, K. (2024). The Children and Young People’s Books Lexicon (CYP-LEX): A large-scale lexical database of books read by children and young people in the United Kingdom. *Quarterly Journal of Experimental Psychology, 77*(12), 2418–2438. https://doi.org/10.1177/17470218241229694
 
-Perfetti, C. (2007). Reading ability: Lexical quality to comprehension. *Scientific Studies of Reading, 11*(4), 357–383. [[https://doi.org/10.1080/10888430701530730]{.underline}](https://doi.org/10.1080/10888430701530730)
+Perfetti, C. (2007). Reading ability: Lexical quality to comprehension. *Scientific Studies of Reading, 11*(4), 357–383. https://doi.org/10.1080/10888430701530730
 
 > Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H. (2020). Past perspectives and new opportunities for the explanatory item response model.. *Annals of Dyslexia, 70(2), 1*60-179.
 
@@ -239,7 +237,7 @@ Schmalz, X., Rueckl, J. G., & Siegelman, N. (2026). How we should measure orthog
 
 Seidenberg, M. S., & McClelland, J. L. (1989). A distributed, developmental model of word recognition and naming. *Psychological Review, 96*(4), 523–568. https://doi.org/10.1037/0033-295X.96.4.523
 
-Share, D. L. (1995). Phonological recoding and self-teaching: Sine qua non of reading acquisition. *Cognition, 55*(2), 151–218. [[https://doi.org/10.1016/0010-0277(94)00645-2]{.underline}](https://doi.org/10.1016/0010-0277(94)00645-2)
+Share, D. L. (1995). Phonological recoding and self-teaching: Sine qua non of reading acquisition. *Cognition, 55*(2), 151–218. https://doi.org/10.1016/0010-0277(94)00645-2
 
 [Steacy, L. M. (2020). Capitalizing on the promise of item-level analyses to inform new understandings of word reading development. *Annals of Dyslexia, 70(2),* 153-159.]{.underline}
 

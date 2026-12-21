@@ -188,6 +188,51 @@ Earlier terms outside the body: Appendix A (line 276), Tables 2 and 3 with their
 Tables 2 and 3, their notes, and the captions of Figures 3 and 4
 (`probes/manuscript_review_2026-12-14/out/results.json`, paragraphs P153 to P189).
 
+**Done 2026-12-21 (commit `5487df6` and the one after):**
+
+- [x] Step 1. Five figures, numbered in the order the text cites them. The consistency figure
+      is Figure 5 in the text and the captions. A caption is written for Figure 3. The stray
+      second copy of the Figure 2 image is gone.
+- [x] Step 2. Tables 2 and 3, their notes, Appendix A and all five captions use the paper's
+      terms (from the review's wording where it had some). Table 1's column reads "Total
+      presentations". The word the guide never writes is gone from the sentence after
+      Equation 2. A few leftover terms in the Discussion are fixed. The empty heading is
+      removed and "Discussion" is a heading at the level of Method and Results.
+- [x] Step 3. Mentions checked against content. Added: Figure 1 at the first statement of the
+      crossed design (it was first cited after Figure 2); Table 1 where the training totals are
+      given; Table 2 where the typical effect and single-run reliability are given; Table 3
+      where the correlations with the design factors are given; Figures 2B and 2C where the
+      two cases are explained; Appendix A at the split-half comparison and the retention rule.
+- [ ] Step 4. References (lookup running).
+- [x] Step 5. No figure needs redrawing from data. See the table below.
+
+Figure files after this pass (`paper/media/`):
+
+| Figure | File | Labels | In the Google Doc now? |
+|---|---|---|---|
+| 1 | `image2.png` (2,048 px wide) | current | yes |
+| 2 | `image3.png` (2,048 px) | current | yes |
+| 3 | `figure3_dimensions.png` (2,576 px) | current | **no, must be added** |
+| 4 | `figure4_learner_weights.png` (2,505 px) | current | **no, the Doc has the earlier labels** |
+| 5 | `figure5_consistency.png` (2,575 px) | current | **no, the Doc has the earlier labels** |
+
+At 6.5 inches wide these are 315 to 396 dots per inch: enough for the journal's 300 for
+greyscale, short of its 1,200 for line art. Vector files need the drawing scripts on the
+desktop, or a rebuild, and can wait for acceptance.
+
+Cost in words: the paper's own rule counts the appendix and the captions. Appendix A went from
+253 to 353 words (symbols that were never defined are now defined) and the captions from 302
+to 513 (a fifth caption, and fuller ones). The count is 8,829. Phase 3 decides whether the
+appendix moves to the supplement.
+
+Noticed for later phases:
+
+- The Method reports the F test's result, and the Results report it again (Nuria's concern
+  that findings belong in Results). A Phase 4 cut.
+- Supplements are first cited in the order S1, S3, S2. Phase 3.
+- Table 1 names learners "e2d2b"; the figures label them "E2 D2" with hatching. Harmless,
+  but one style would be cleaner.
+
 ### Phase 3: The supplement map
 - [ ] List every pointer to an appendix, blog, supplement, "available online" or outside source.
 - [ ] Design the supplement's sections: everything promised, plus what moves out of the body to
