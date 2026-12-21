@@ -70,7 +70,7 @@ voice, and keeping the concerns raised by the co-authors.
         references and tables do not.
       - **Starting count, 2026-12-21: 8,326 counted (main text 7,771, Appendix A 253, figure
         captions 302). Limit 5,000. Over by 3,326.** The title page still says 7,496, which
-        is stale. The abstract has 262 words against a limit of 200.
+        is stale. The abstract has 267 words against a limit of 200.
       - The Word export carries one comment only (the owner's open note of 15 December on
         the cut). Resolved comments are not in it. The comments as of 14 December are in
         `probes/manuscript_review_2026-12-14/comments.txt`. Later ones need the Google Doc:
