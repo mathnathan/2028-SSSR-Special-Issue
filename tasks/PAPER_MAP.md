@@ -124,6 +124,14 @@ is back.
 - [x] Draft written: `paper/drafts/phase1_new_text.md`, blocks A to H, each marked with the
       lines it replaces. Counted text 1,366 to 1,345 words. Round numbers in the main text,
       exact ones for a new Supplement S6.
+- [x] **Ruling on register, 2026-12-21.** The first drafts read as robotic because the reply
+      rules (one idea per sentence, about 150 words) were applied to the paper. The paper is
+      connected prose in Don's register. The rule, with a model passage, is in
+      `.claude/rules/style.md` under "The manuscript" (pull request 13, commit `7e49605`), and
+      the prompt reminder now carries it. Every phase after this one follows it.
+- [x] Draft rewritten in that register (third version). Counted text 1,366 to 1,541 words,
+      175 more. `paper/drafts/phase1_old_vs_new.html` shows the paper and the draft side by
+      side. Phase 4 must recover the 175 as well as the 3,326.
 - [ ] Owner approves the draft. Nothing is in `paper/manuscript.md` until then.
 - [ ] Find every place the 6% consistency result appears (abstract, research question 3,
       Interpreting a Dimension, Results, Discussion, Limitations, Conclusion, Table 3).
