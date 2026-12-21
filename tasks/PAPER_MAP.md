@@ -308,9 +308,42 @@ the English Lexicon Project in the data availability sentence; Nathan to read th
 instructions page on the publisher's site in a browser (it refuses automated reading).
 
 ### Phase 4: Cut to 5,000 words
-- [ ] Count per the harness rule.
-- [ ] Make the Phase 3 moves first, then trim line by line.
+- [x] Count per the harness rule: 8,468 before the cut (`probes/manuscript/word_count.py`).
+- [x] A proposed cut is written as 137 edits, each with its reason
+      (`probes/manuscript/phase4/edits.py`). `build.py` beside it applies them to a copy and
+      never writes `paper/manuscript.md`. With every edit accepted the count is 4,986 and the
+      abstract is 200 words. By section: Introduction 889, Method 1,564, Results 1,179,
+      Discussion 1,067, figure captions 287.
+- [x] The owner reads the cut as suggestions in a Google Doc of their own, private to them:
+      "SSR_2028_manuscript (proposed cut to 5,000 words, 21 Dec)", made from
+      `paper/drafts/phase4_proposed_cut.docx` by `to_docx.py`. Each suggestion carries a comment
+      with its reason and its cost in words. The official document is untouched.
+- [ ] Owner accepts or rejects each edit. Then the accepted edits go into
+      `paper/manuscript.md` and the count on the title page is set.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
+      The 28 edits marked "Judgment cut" (about 1,000 words) are the ones that remove content
+      and not repetition. The largest: the paragraph on the three dimensions adding and not
+      multiplying (140), the joint match with the design (122, to S6), the section A Laboratory
+      for Measurement (104), the third qualification in the Discussion (76), the three questions
+      that open the Analytic Approach (74).
+
+What the cut changes beyond length, for the phases after it:
+
+- Figure 3 (a dimension's two sides) moves to Supplement S4 as Figure S2. Figures 4 and 5
+  become Figures 3 and 4.
+- The section Two Measures of Acquisition is gone. Its reason for two measures follows the
+  definition of the second measure in Outcome Measures.
+- Kim et al. (2026) is no longer cited, and its reference entry is struck.
+- The passages a supplement must now carry are the edits whose reason says "Moved to
+  Supplement" (`python3 -I probes/manuscript/phase4/build.py --log` lists them): S1, what
+  encoder and decoder layers do, the count of words at each step, the pint and mint example;
+  S3, the first-correct-reading case, the constant difference between learners, the note on
+  morphological relatives of withheld words; S4, Equation 2 and the F test, why 48 runs, the
+  count of reassignments, Figure S2; S5, the false-alarm rate of the first condition; S6, the
+  joint match with the design, the third dimension across measures, checks on the neighbor
+  relation.
+- Two ways to buy words back, neither used: ask the editor whether figure captions count
+  toward the 5,000 (287 words), and put the definitions of the word characteristics in a table.
 
 ### End: carry the changes to the Google Doc, together, from a diff.
 

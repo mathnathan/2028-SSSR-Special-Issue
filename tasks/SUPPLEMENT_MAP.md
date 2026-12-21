@@ -213,6 +213,21 @@ and shows every cut for approval first. Word counts are estimates.
 The count is 3,823 over the limit. The supplement can take about 1,100 of that. The other
 2,700 or so must come from the prose itself, and that is Phase 4's work.
 
+### What the proposed cut to 5,000 words adds to this list
+
+The cut (Phase 4, `probes/manuscript/phase4/edits.py`) is still a proposal. If the owner accepts
+it, each supplement also receives the passages whose reason there says "Moved to Supplement".
+S1: what encoder and decoder layers do, the count of words at each step of selection, the pint
+and mint example of OPC, the note that a common reduction in presentations is removed with the
+learner main effect. S3: the case in which the acquisition point equals the first correct
+reading, the case of a constant difference between learners, the note on morphological relatives
+of the withheld words. S4: Equation 2 with its symbols, the account of the F test, why 48
+training runs were chosen, the count of reassignments, and Figure 3 of the paper as Figure S2.
+S5: the false-alarm rate of the first condition for retention. S6: the joint match of the three
+dimensions with the three design factors, the third dimension across the two measures, and the
+checks on the neighbor relation. The withheld-word accuracy now stays in the body, in one
+sentence of Words and Training.
+
 ## 7. The owner's answers (21 December 2026)
 
 | Question | Answer |
