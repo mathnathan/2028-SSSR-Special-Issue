@@ -322,8 +322,9 @@ instructions page on the publisher's site in a browser (it refuses automated rea
       `paper/drafts/phase4_proposed_cut.docx` by `to_docx.py`. Each suggestion carries a comment
       with its reason. The official document is untouched. The copy of the first version is
       renamed SUPERSEDED.
-- [ ] Owner accepts or rejects each edit. Then the accepted edits go into
-      `paper/manuscript.md` and the count on the title page is set.
+- [x] The owner accepted the edits (21 December 2026). They are in `paper/manuscript.md`, with
+      the inline symbols as equations. The count is 4,995 and the title page says so. `build.py`
+      reads the text from before the cut, which is `paper/manuscript.md` at commit `cfb3a17`.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
       The 11 edits marked "Judgment cut" remove content and not repetition. The first two to
       restore if words come free, both Don's: the last sentence of the Conclusion, on
@@ -345,6 +346,23 @@ What the cut changes beyond length, for the phases after it:
   toward the 5,000 (212 words), and put the definitions of the word characteristics in a table.
 
 ### End: carry the changes to the Google Doc, together, from a diff.
+
+- [x] Dry run. The official document is a Word file in Drive, which the Drive connector cannot
+      edit. `probes/manuscript/final/official_docx.py` writes every difference between it and
+      `paper/manuscript.md` into a copy of it, `paper/drafts/official_with_changes.docx`, as
+      tracked changes by Nathan Crock. Checked: rejecting all gives the official file back,
+      accepting all gives the manuscript, 22 equation objects, the tables keep their frames. The
+      test copy in Drive is "DRY RUN 2 SSR_2028_manuscript (test copy, not the official file)".
+- [ ] Before the real step: download the official file again and compare it with
+      `paper/source/`. If it changed, run the tool on the new copy.
+- [ ] Resolved comment threads are not in the Word file, and Google warns that they may be lost
+      when a file is edited outside Google Docs. Keep an archive copy made in Google Docs first.
+- [ ] The real step is the owner's: in Drive, Manage versions, upload the new file. The link and
+      the sharing stay. Try it on the test copy or a copy of the official file first.
+- [ ] After accepting: look for leftover pieces of the five display equations that were struck
+      (Equation 2 and A1 to A4). Google does not mark their subscripts when it saves to Word.
+- [ ] The title page says Claude Code ran Opus 5.5. Fable 5.2 and Opus 5.6 also edited the text:
+      the owner decides the wording.
 
 - [ ] **Changes to the official document appear under the owner's name, Nathan Crock**, and the
       reasoning comments stay out of it. The private review copy keeps the label "Claude", which
