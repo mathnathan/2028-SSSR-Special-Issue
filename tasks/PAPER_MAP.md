@@ -272,7 +272,10 @@ Noticed for later phases:
 - [x] Design the supplement's sections: everything promised, plus what moves out of the body to
       save words (probably the appendix).
 - [x] Output: a map of what moves where. Nothing cut yet. **`tasks/SUPPLEMENT_MAP.md`**, written
-      21 December against the paper at `18c25bd`. Awaiting the owner's review.
+      21 December against the paper at `18c25bd`. **Approved by the owner on 21 December and
+      applied to the local paper**: appendix to Supplement S4
+      (`paper/supplement/S4_statistical_details.md`), supplements renumbered S1 to S7 in order of
+      first mention, new titles, one pointer dropped. Count now 8,468 (3,468 over).
 
 Owner's ruling of 21 December: the full supplements will be produced before submission, so the
 map weakens no pointer for want of the trained runs.
@@ -292,6 +295,17 @@ What the map proposes (none of it applied to the paper yet):
   whether S1 sets the two levels of exposure beside children's vocabularies; masking for review;
   the terms of the Chee norms; the third scale.
 - Kept out of S7: the summary's comparison of the dimensions with children's item difficulty.
+
+Owner's answers (21 December): move the appendix, yes. Don approves sharing the word-level files
+built from the d-ELP (keep a note from Don in writing). The word list is a data file in the
+repository, not printed in the supplement. Children's vocabularies stay out of S1. The form is
+one supplement document (PDF, marked for review) plus data files in the repository, because the
+publisher says research data are not supplemental material. The publisher's rules are in
+section 9 of the supplement map.
+
+Still open from Phase 3: masking the supplement for review; the terms of the Chee norms; naming
+the English Lexicon Project in the data availability sentence; Nathan to read the journal's own
+instructions page on the publisher's site in a browser (it refuses automated reading).
 
 ### Phase 4: Cut to 5,000 words
 - [ ] Count per the harness rule.

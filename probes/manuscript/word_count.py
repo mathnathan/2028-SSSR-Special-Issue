@@ -3,8 +3,9 @@
 A probe: it decides how much must be cut, and no number from it goes into the paper except
 the word count on the title page.
 
-The rule is the paper's own, from its title page: "main text, appendix and figure captions,
-excluding abstract, references and tables". SSR_guide.html, rules 1 to 3, gives the journal's
+The rule is the paper's own, from its title page: "main text and figure captions, excluding
+abstract, references and tables". An appendix, if the paper has one, is counted: the appendix
+of earlier drafts became Supplement S4 on 21 December 2026. SSR_guide.html, rules 1 to 3, gives the journal's
 side. A word is anything between two spaces, as in Word's own count, once the Markdown
 markup is taken off. Displayed equations are left out and counted separately.
 
@@ -58,7 +59,7 @@ def count(path: Path) -> list[tuple[str, bool | None, int, int]]:
             if marker is not None and name not in starts and marker.match(line):
                 starts[name] = number
     starts["Title page"] = 0
-    missing = [name for name, _, _ in PARTS if name not in starts]
+    missing = [name for name, _, _ in PARTS if name not in starts and name != "Appendix A"]
     if missing:
         raise SystemExit(f"cannot find the start of: {', '.join(missing)}")
     order = sorted(starts.items(), key=lambda item: item[1])

@@ -2,8 +2,9 @@
 
 Written for: Nathan, and any co-author who wants to see what the supplement will hold.
 
-**Status.** A proposal for review, made on 21 December 2026 against `paper/manuscript.md` at
-commit `18c25bd`. Nothing in the paper has been changed. Line numbers are that file's.
+**Status.** Approved by the owner on 21 December 2026, with the answers in section 7. The changes
+in section 8 have been made to the local paper. Line numbers are those of `paper/manuscript.md`
+at commit `18c25bd`, before the changes.
 
 **Working assumption (owner, 21 December).** The full supplements will be produced before
 submission. So no pointer in the paper is weakened or removed for want of the trained runs. The
@@ -15,8 +16,10 @@ ordered.
 ## 1. The recommendation in brief
 
 1. **One supplement document with seven numbered sections, S1 to S7**, with its own tables
-   (Table S1 onward), figures (Figure S1 onward) and reference list. The code, training records
-   and derived tables stay in the repository named in the data availability statement.
+   (Table S1 onward), figures (Figure S1 onward) and reference list, uploaded as a PDF marked
+   "for review". **The data files are not part of it.** The word list, the word scores, the
+   code, the training records and the derived tables go in the repository named in the data
+   availability statement. Section 9 gives the publisher's rules behind this.
 2. **Appendix A moves into the supplement as S4.** An appendix counts toward the 5,000 words and
    a supplement does not. This removes 353 counted words (8,823 to 8,470) and loses nothing,
    since every pointer to it becomes a pointer to S4.
@@ -78,7 +81,8 @@ paragraph (line 164) draws on the exploratory analysis of vowels and rimes and o
 comparison of first correct reading with later misreading. S7.5 and S7.8 must hold both.
 
 **One promise outside any pointer.** Line 172 says "the simulation supplies a set of word scores
-for each dimension." A reader will look for that file. See question 3 in section 7.
+for each dimension." A reader will look for that file. It goes in the repository (S6, data
+file).
 
 ## 4. Sources outside the paper
 
@@ -107,9 +111,10 @@ writes it.
 | S1.1 The architecture | Figure S1 and its caption. A plain account of the letter tokens, the encoder, the mixing layer, the embedding of four vectors, the decoder, and the 31 articulatory features. How an output is read as a phoneme. | Done: `paper/supplement/`. Text from `docs/bridge.md` |
 | Table S1 | The settings common to all eight learners: width, attention heads, the mixing layer, dropout rate, words per update, the learning rate and how it fell over training. | `configs/base.yaml`, `docs/bridge.md` |
 | S1.2 The words | The count of words lost at each step from 9,961 to 6,809, the random draw of 500 withheld words, and the source of the pronunciation dictionary (Table S2). | `words` (verb `words`) |
-| S1.3 The background words | How the 4,174 were chosen from CYP-LEX and how morphological families kept each one new. The number of families at each level of exposure (4,189 and 8,363). | `configs/base.yaml`, outline Stage 1, `words` |
+| S1.3 The background words | How the 4,174 were chosen from CYP-LEX and how morphological families kept each one new. The number of families at each level of exposure (4,189 and 8,363). No comparison with children's vocabularies (owner, 21 December). | `configs/base.yaml`, outline Stage 1, `words` |
 | S1.4 Frequency in training | The rule round(log₂(f + 2)), the number of words at each number of appearances (Table S3), the length of one pass, and the passes each learner made. | `words`, `design` |
 | S1.5 The four word characteristics | Definitions, descriptive statistics and correlations among them (Table S4). | `words`, `neighbours` |
+| Data file, in the repository | The word list as a table, one row a word: the word, its role (core, withheld or background), its number of appearances in one pass, and the four characteristics as we computed them. S1.2 points to it and prints no list. | `words` |
 
 ### S2. How training runs of one learner differ
 
@@ -164,7 +169,7 @@ unstated and "need somewhere".
 | S6.4 The word side | Each dimension's word scores against each of the four characteristics, with both tests, with and without word difficulty partialled out (Table S13). The numbers behind Figure 5C. | `naming` (verb `name`) |
 | S6.5 The contrast for breadth of exposure | Its relation to OPC on each measure, and the size for the least consistent quarter of words. The numbers behind Figure 5A. | `summary` |
 | S6.6 The neighbor analysis | The counts of words that gained neighbors, the slopes, and the checks with OPC, frequency of presentation and length held constant, on both measures (Table S14). | `summary`, `neighbours` |
-| Data file | The word scores of the 6,309 core words on each dimension and measure. | `loadings`. See question 3 |
+| Data file, in the repository | The word scores of the 6,309 core words on each dimension and measure, and the eight learner weights. This is the file that line 172 offers. | `loadings` |
 
 ### S7. Exploratory analyses of word characteristics
 
@@ -208,41 +213,65 @@ and shows every cut for approval first. Word counts are estimates.
 The count is 3,823 over the limit. The supplement can take about 1,100 of that. The other
 2,700 or so must come from the prose itself, and that is Phase 4's work.
 
-## 7. Questions for the owner
+## 7. The owner's answers (21 December 2026)
 
-1. **Appendix A.** Move it to S4, as recommended? Some readers of the journal expect the model
-   specification in the article itself. The cost of keeping it is 353 words.
-2. **One document or several files?** The recommendation is one document. The publisher's
-   detailed rules for supplemental material could not be found, so the form may change.
-3. **The word-level files.** Line 172 offers the word scores to researchers, and S1 would
-   naturally list the core words. Both are built from the d-ELP word file, whose terms
-   (CC BY-NC-ND) ask for the rightsholders' written leave before material built from it is
-   shared. Don is the rightsholder. The background words come from CYP-LEX (CC BY) and can be
-   shared with attribution.
-4. **The two levels of exposure and children's vocabularies.** The repo sets the two levels
-   (4,189 and 8,363 families) beside the vocabularies of children at the end of grade 2. That
-   is a reason for the design, not a comparison of the learners' reading with children's, and
-   its source (Biemiller & Slonim, 2001) left the reference list as uncited. Include it in S1.3
-   or leave it out?
-5. **Masking.** Figure S1, the BRIDGE reference and the repository link each identify an author.
-   The review copy of the supplement needs the same masking as the paper.
-6. **The Chee norms in S7.** Their terms have not been checked. The norms themselves would not
-   be shared, only results computed with them, but the check should be made before submission.
-7. **A third scale.** The pipeline also analyses the acquisition point in presentations instead
-   of doublings. The paper never mentions it. The recommendation is to leave it out of S6 unless
-   a reviewer asks.
+| Question | Answer |
+|---|---|
+| Move Appendix A to S4? | Yes. Done. |
+| One document or several files? | One document for S1 to S7, with the data files in the repository. See section 9. |
+| May the word-level files be shared? | Yes. Don, the rightsholder of the d-ELP file, approves. The terms ask for leave in writing, so a short note from Don should be kept with the submission records. |
+| Print the word list in the supplement? | No. It is a data file in the repository, and S1.2 points to it. |
+| Set the two levels of exposure beside children's vocabularies? | No. It was a weak reason, it supports no conclusion, and its reference has already left the paper. |
+| Drop the pointer at line 114? | Yes. Done. |
 
-## 8. What changes in the paper once this map is approved
+**Why the word list is a file of our own and not a pointer to the d-ELP.** The d-ELP lists
+9,961 words. The study used 6,809 of them, chosen by three conditions that need two other
+sources and the model's dictionary, and then drew 500 of those at random to withhold. A reader
+with the d-ELP alone cannot tell which words were core and which were withheld. The file gives
+the word, its role and the values we computed. It copies none of the d-ELP's own measures, which
+stay at d-elp.org.
 
-None of these has been made.
+**Still open.**
+- Masking for review: Figure S1, the BRIDGE reference and the repository link each identify an
+  author. The journal asks that the manuscript hold "no clues" to identity. The publisher's
+  pages do not say whether supplemental files must be masked too, so we mask them.
+- The terms of the Chee et al. (2020) norms used in S7 have not been checked.
+- The third scale (presentations instead of doublings) stays out of S6 unless a reviewer asks.
+- The English Lexicon Project is not yet named in the data availability sentence.
 
-1. The six titles under "Supplemental Material" become the seven in section 2.
-2. Appendix A leaves the paper, and "(Appendix A)" becomes "(Supplement S4)" in five sentences
-   and one table note.
-3. Old S3 becomes S2, old S2 becomes S3, old S4 becomes S6, and old S6 becomes S7, in the lines
-   listed in section 3.
-4. The parenthetical at line 114 is dropped.
+## 8. Changes made to the local paper (21 December 2026)
+
+1. The six titles under "Supplemental Material" became the seven in section 2.
+2. Appendix A left the paper. Its text is in `paper/supplement/S4_statistical_details.md`,
+   whole, with Equations A1 to A4 renamed S1 to S4. "(Appendix A)" became "(Supplement S4)" in
+   five sentences and one table note.
+3. Old S3 became S2, old S2 became S3, old S4 became S6, and old S6 became S7.
+4. The parenthetical at line 114 was dropped. First mentions now run S1 to S7 in order.
 5. The title page's rule for the word count no longer says "appendix".
+6. A heading "Tables" now stands where the appendix was.
+
+The count by the paper's rule went from 8,823 to 8,468. It is 3,468 over the limit.
+
+## 9. The publisher's rules for supplemental material
+
+Read on 21 December 2026 from the publisher's author pages and the Society's instructions.
+
+| Question | What the pages say |
+|---|---|
+| One file or several? | Several are allowed. No limit on their number is stated. |
+| Formats | Those that Figshare takes, among them .pdf, .docx, .csv, .xlsx, .txt, .eps, .png, .tiff and .zip. |
+| Size | "There are no size limits for your files." |
+| Editing | "The material/s will not be checked or modified by Taylor & Francis." No proofs are sent. What we upload is what readers get. |
+| Review | Each file is marked "for review" or "not for review" at upload. Files marked for review go to the reviewers with the paper. |
+| Hosting | Figshare, under a Creative Commons licence, with a DOI for each file at publication. |
+| Data | "Research Data should not be treated as supplementary material." Data go in a recognized repository with a lasting identifier, named in the data availability statement. |
+| Appendices | Allowed in the paper, after the references. Ours is now S4. |
+| A caution | Extensive additional analyses "should be included in the body of your article and subject to peer review." This is why S7 is marked for review and why the paper states its main exploratory results in the body. |
+
+Not stated on the pages read: whether supplemental files must be masked for review, how to
+name the files, how to mention them in the text, and which Creative Commons licence applies.
+The journal's own page on the publisher's site refused automated reading, so Nathan should
+check it in a browser before submission.
 
 ## Sources
 
@@ -253,4 +282,8 @@ None of these has been made.
 - `probes/rq3_joint_check/SUMMARY.md`: the contents of S7.
 - `data/DATA_LICENSES.md`: the terms in questions 3 and 6.
 - `tasks/inputs/comments_2026-12-21_parsed.json`: the co-authors' comments named above.
-- `SSR_guide.html`: what counts toward the word limit, and the open rule on supplements.
+- `SSR_guide.html`: what counts toward the word limit.
+- Taylor & Francis Author Services, "Enhancing your article with supplemental material",
+  the article submission checklist, and "Writing a data availability statement"; Society for
+  the Scientific Study of Reading, instructions for authors (triplesr.org/node/66). All read
+  21 December 2026 through a helper that reported the pages with short quotations.
