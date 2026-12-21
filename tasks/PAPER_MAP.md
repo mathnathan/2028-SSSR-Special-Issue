@@ -152,6 +152,42 @@ is back.
 - [ ] Places where pointing to a table or figure would make the text clearer.
 - [ ] Every reference cited, every citation in the references, formatted in the journal's style.
 
+**Inventory taken 2026-12-21, after Phase 1 (read only, nothing changed yet).**
+
+Citations (28 references, 40 distinct citations):
+
+- Cited but missing from the list (14): Gollob 1968; Harm & Seidenberg 1999; Kearns et al.
+  2016; Kellenberger et al. 2024; Rueckl & Seidenberg 2011; Seidenberg 2005; Seidenberg 2017;
+  Seidenberg et al. 2020; Steacy et al. 2021a; Steacy et al. 2021b; Tucker 1951; Venezky
+  1999; Ziegler & Goswami 2005. Don pasted six of these in full in a comment of 6 December
+  (Ziegler, Venezky, Seidenberg 2005 and 2017, Rueckl, Seidenberg et al. 2020), in
+  `tasks/inputs/comments_2026-12-21_parsed.json`.
+- Year mismatch: the data statement cites Compton et al. 2025; the list and the text have 2026.
+- In the list but never cited: Biemiller & Slonim 2001.
+- Format: two author lists cut with an ellipsis (Compton 2026; Steacy 2022); three entries
+  still underlined from accepted suggestions (Perfetti 2007; Share 1995; Steacy 2020); two
+  with a doubled period (Compton 2026; Petscher 2020); two DOIs in doubled brackets.
+- Placeholders: "[link]" (line 170), "[repository DOI; anonymized link for review]" (186),
+  "[Companion paper.]" in the reference list (258).
+
+Figures (the text means five, the caption list has four):
+
+| The text cites | What it is | Caption list now | Image |
+|---|---|---|---|
+| Figure 1 | Design and the split-half comparison | Figure 1, earlier terms | in the Word file |
+| Figure 2 | The two measures | Figure 2 | in the Word file |
+| Figure 3 | The two sides of a dimension | no caption | display copy only |
+| Figure 4 | Learner weights | captioned as Figure 3, earlier terms | in the Word file, earlier labels |
+| Figure 4A to 4C | Consistency | captioned as Figure 4, earlier terms | in the Word file, earlier labels |
+
+- The consistency figure must become Figure 5 in the text and the caption list.
+- A stray second copy of the Figure 2 image sits at the end of the file.
+
+Earlier terms outside the body: Appendix A (line 276), Tables 2 and 3 with their notes (321 to
+339), every figure caption (408 to 424). The review of 14 December holds revised wording for
+Tables 2 and 3, their notes, and the captions of Figures 3 and 4
+(`probes/manuscript_review_2026-12-14/out/results.json`, paragraphs P153 to P189).
+
 ### Phase 3: The supplement map
 - [ ] List every pointer to an appendix, blog, supplement, "available online" or outside source.
 - [ ] Design the supplement's sections: everything promised, plus what moves out of the body to
