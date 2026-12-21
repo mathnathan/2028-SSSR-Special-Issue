@@ -35,7 +35,7 @@ Nathan Crock^1^, Nuria Gutierrez^1,2^, Jay G. Rueckl^4^, Laura M. Steacy^1,2,4^,
 
 **Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading**
 
-The English orthography is characterized by probabilistic rather than strictly rule-governed mappings between orthography and phonology across multiple grain sizes (see Venezky, 1999; Ziegler & Goswami, 2005). The complex interplay of morphological regularities, syllabic constraints, and sublexical spelling–sound correspondences has led Seidenberg (2005, 2017) and colleagues (e.g., Plaut et al., 1996; Rueckl & Seidenberg, 2011; Seidenberg et al., 2020; Seidenberg & McClelland, 1989) to characterize English as quasi-regular. Learning to read within such a system requires children to develop sensitivity to the statistical structure of the orthography through accumulated experience with spoken and written language. Not surprisingly, the acquisition of accurate and efficient word-reading skills in English is characterized by substantial variability both across words and across children.
+The English orthography is characterized by probabilistic rather than strictly rule-governed mappings between orthography and phonology across multiple grain sizes (see Venezky, 1999; Ziegler & Goswami, 2005). The complex interplay of morphological regularities, syllabic constraints, and sublexical spelling–sound correspondences has led Seidenberg (2005, 2017) and colleagues (e.g., Plaut et al., 1996; Rueckl & Seidenberg, 2009; Seidenberg et al., 2020; Seidenberg & McClelland, 1989) to characterize English as quasi-regular. Learning to read within such a system requires children to develop sensitivity to the statistical structure of the orthography through accumulated experience with spoken and written language. Not surprisingly, the acquisition of accurate and efficient word-reading skills in English is characterized by substantial variability both across words and across children.
 
 Some words are hard for every beginning reader (see Compton et al., 2026), whereas others are hard for some children and easy for others (e.g., Kearns et al., 2016; Kellenberger et al., 2024; Steacy et al., 2022). Developmental theories of word reading provide a theoretical basis for understanding this second source of variability by emphasizing the role of individual differences in linguistic experience and learning in the transition from novice to skilled word reading. In the accounts of Perfetti (2007) and Share (1995), the acquisition of word-specific knowledge reflects a learner’s history of experience with a particular word and with words that share its linguistic characteristics. Thus, the difficulty of a word should depend not only on its linguistic characteristics but also on the functional organization of the individual learner’s developing reading system. Consistent with this view, item-level studies that jointly model characteristics of readers and words have provided empirical evidence of systematic learner-by-word interactions in reading and spelling (e.g., de Jong & Molenaar, 2025; Rigobon et al., 2024). However, characterizing the nature and magnitude of these interactions has proven methodologically challenging. When each learner is observed only once on each word, systematic learner-by-word interactions cannot be distinguished from random variability associated with individual observations (Brennan, 2001; Cronbach et al., 1972). Disentangling these sources of variability requires independent replications of the same learner’s acquisition of the same word. Such replication is not possible with children because each learning experience alters the developing reading system, thereby changing the conditions under which subsequent learning occurs. Artificial learners, in contrast, can be repeatedly trained under identical initial conditions, providing a unique opportunity to isolate systematic learner-by-word interactions and investigate the mechanisms that give rise to them.
 
@@ -203,23 +203,31 @@ Baayen, R. H., Davidson, D. J., & Bates, D. M. (2008). Mixed-effects modeling wi
 
 Balota, D. A., Yap, M. J., Hutchison, K. A., Cortese, M. J., Kessler, B., Loftis, B., Neely, J. H., Nelson, D. L., Simpson, G. B., & Treiman, R. (2007). The English Lexicon Project. *Behavior Research Methods, 39*(3), 445–459. https://doi.org/10.3758/BF03193014
 
-Brennan, R. L. (2001). *Generalizability theory*. Springer.
+Brennan, R. L. (2001). *Generalizability theory*. Springer. https://doi.org/10.1007/978-1-4757-3456-0
 
 Brysbaert, M., & New, B. (2009). Moving beyond Kučera and Francis: A critical evaluation of current word frequency norms and the introduction of a new and improved word frequency measure for American English. *Behavior Research Methods, 41*(4), 977–990. https://doi.org/10.3758/BRM.41.4.977
 
-Compton, D. L., Rueckl, J. G., Steacy, L. M., Siegelman, N., Edwards, A. A., Petscher, Y., ... & Starke, C. (2026). The developmental English Lexicon Project (d-ELP): Continuous word reading difficulty estimates of the 9,961 most frequently printed English words for US children. *Behavior Research Methods, 58(12),* 342.
+Compton, D. L., Rueckl, J. G., Steacy, L. M., Siegelman, N., Edwards, A. A., Petscher, Y., Patton-Terry, N., Cooper Borkenhagen, M. J., & Starke, C. (2026). The developmental English Lexicon Project (d-ELP): Continuous word reading difficulty estimates of the 9,961 most frequently printed English words for US children. *Behavior Research Methods, 58*(12), Article 342. https://doi.org/10.3758/s13428-026-03222-7
 
 Crock, N. (2026). *BRIDGE* (Version 32b66a4) \[Computer software\]. GitHub. https://github.com/emelex-ai/BRIDGE
 
 Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N. (1972). *The dependability of behavioral measurements: Theory of generalizability for scores and profiles*. Wiley.
 
-De Boeck, P., & Wilson, M. (Eds.). (2004). *Explanatory item response models: A generalized linear and nonlinear approach*. Springer.
+De Boeck, P., & Wilson, M. (Eds.). (2004). *Explanatory item response models: A generalized linear and nonlinear approach*. Springer. https://doi.org/10.1007/978-1-4757-3990-9
 
 de Jong, P. F., & Molenaar, D. (2025). Shifting reading processes and the development of word reading fluency. *Scientific Studies of Reading, 29*(3), 328–349. https://doi.org/10.1080/10888438.2025.2481073
+
+Gollob, H. F. (1968). A statistical model which combines features of factor analytic and analysis of variance techniques. *Psychometrika, 33*(1), 73–115. https://doi.org/10.1007/BF02289676
+
+Harm, M. W., & Seidenberg, M. S. (1999). Phonology, reading acquisition, and dyslexia: Insights from connectionist models. *Psychological Review, 106*(3), 491–528. https://doi.org/10.1037/0033-295X.106.3.491
 
 Horn, J. L. (1965). A rationale and test for the number of factors in factor analysis. *Psychometrika, 30*(2), 179–185. https://doi.org/10.1007/BF02289447
 
 Jared, D., McRae, K., & Seidenberg, M. S. (1990). The basis of consistency effects in word naming. *Journal of Memory and Language, 29*(6), 687–715. https://doi.org/10.1016/0749-596X(90)90044-Z
+
+Kearns, D. M., Steacy, L. M., Compton, D. L., Gilbert, J. K., Goodwin, A. P., Cho, E., Lindstrom, E. R., & Collins, A. A. (2016). Modeling polymorphemic word recognition: Exploring differences among children with early-emerging and late-emerging word reading difficulty. *Journal of Learning Disabilities, 49*(4), 368–394. https://doi.org/10.1177/0022219414554229
+
+Kellenberger, M. G., Steacy, L. M., Cooper Borkenhagen, M. J., Dozier, J., & Compton, D. L. (2024). Modeling item-level variance of polysyllabic word reading in developing readers: Exploring semantically related child, word, and child-by-word predictors. *Journal of Experimental Child Psychology, 246*, Article 105998. https://doi.org/10.1016/j.jecp.2024.105998
 
 Kim, J., Harriott, E. M., Spencer, M., Gaab, N., Gabrieli, J. D. E., & Norton, E. S. (2026). Beyond total time measures of rapid automatized naming (RAN): Do pause time variability and alternate task lengths improve prediction of future reading? *Scientific Studies of Reading*. Advance online publication. https://doi.org/10.1080/10888438.2026.2754725
 
@@ -227,29 +235,47 @@ Korochkina, M., Marelli, M., Brysbaert, M., & Rastle, K. (2024). The Children an
 
 Perfetti, C. (2007). Reading ability: Lexical quality to comprehension. *Scientific Studies of Reading, 11*(4), 357–383. https://doi.org/10.1080/10888430701530730
 
-> Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H. (2020). Past perspectives and new opportunities for the explanatory item response model.. *Annals of Dyslexia, 70(2), 1*60-179.
+Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H. (2020). Past perspectives and new opportunities for the explanatory item response model. *Annals of Dyslexia, 70*(2), 160–179. https://doi.org/10.1007/s11881-020-00204-y
 
 Plaut, D. C., McClelland, J. L., Seidenberg, M. S., & Patterson, K. (1996). Understanding normal and impaired word reading: Computational principles in quasi-regular domains. *Psychological Review, 103*(1), 56–115. https://doi.org/10.1037/0033-295X.103.1.56
 
 Rigobon, V. M., Gutiérrez, N., Edwards, A. A., Marencin, N. C., Cooper Borkenhagen, M. J., Steacy, L. M., & Compton, D. L. (2024). Modeling item-level spelling variance in adults: Providing further insights into lexical quality. *Scientific Studies of Reading, 28*(2), 120–141. https://doi.org/10.1080/10888438.2023.2234519
 
+Rueckl, J. G., & Seidenberg, M. S. (2009). Computational modeling and the neural bases of reading and reading disorders. In K. Pugh & P. McCardle (Eds.), *How children learn to read: Current issues and new directions in the integration of cognition, neurobiology, and genetics of reading and dyslexia research and practice* (pp. 101–133). Psychology Press.
+
 Schmalz, X., Rueckl, J. G., & Siegelman, N. (2026). How we should measure orthographic depth: Or should we? *Psychonomic Bulletin & Review, 33*(1). https://doi.org/10.3758/s13423-025-02831-1
+
+Seidenberg, M. (2017). *Language at the speed of sight: How we read, why so many can’t, and what can be done about it*. Basic Books.
+
+Seidenberg, M. S. (2005). Connectionist models of word reading. *Current Directions in Psychological Science, 14*(5), 238–242. https://doi.org/10.1111/j.0963-7214.2005.00372.x
+
+Seidenberg, M. S., Cooper Borkenhagen, M., & Kearns, D. M. (2020). Lost in translation? Challenges in connecting reading science and educational practice. *Reading Research Quarterly, 55*(S1), S119–S130. https://doi.org/10.1002/rrq.341
 
 Seidenberg, M. S., & McClelland, J. L. (1989). A distributed, developmental model of word recognition and naming. *Psychological Review, 96*(4), 523–568. https://doi.org/10.1037/0033-295X.96.4.523
 
 Share, D. L. (1995). Phonological recoding and self-teaching: Sine qua non of reading acquisition. *Cognition, 55*(2), 151–218. https://doi.org/10.1016/0010-0277(94)00645-2
 
-[Steacy, L. M. (2020). Capitalizing on the promise of item-level analyses to inform new understandings of word reading development. *Annals of Dyslexia, 70(2),* 153-159.]{.underline}
+Steacy, L. M. (2020). Capitalizing on the promise of item-level analyses to inform new understandings of word reading development. *Annals of Dyslexia, 70*(2), 153–159. https://doi.org/10.1007/s11881-020-00203-z
 
-Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., ... & Compton, D. L. (2022). Modeling complex word reading: Examining influences at the level of the word and child on mono-and polymorphemic word reading. *Scientific Studies of Reading, 26(6),* 527-544.
+Steacy, L. M., Edwards, A. A., Rueckl, J. G., Petscher, Y., & Compton, D. L. (2021a). Modeling and visualizing the codevelopment of word and nonword reading in children from first through fourth grade: Informing developmental trajectories of children with dyslexia. *Child Development, 92*(3), e252–e269. https://doi.org/10.1111/cdev.13468
+
+Steacy, L. M., Petscher, Y., Elliott, J. D., Smith, K., Rigobon, V. M., Abes, D. R., Edwards, A. A., Himelhoch, A. C., Rueckl, J. G., & Compton, D. L. (2021b). The effect of facilitative versus inhibitory word training corpora on word reading accuracy growth in children with dyslexia. *Learning Disability Quarterly, 44*(3), 158–169. https://doi.org/10.1177/0731948720938684
+
+Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., Elliott, J. D., Wade-Woolley, L., & Compton, D. L. (2022). Modeling complex word reading: Examining influences at the level of the word and child on mono- and polymorphemic word reading. *Scientific Studies of Reading, 26*(6), 527–544. https://doi.org/10.1080/10888438.2022.2077109
 
 Treiman, R., Mullennix, J., Bijeljac-Babic, R., & Richmond-Welty, E. D. (1995). The special role of rimes in the description, use, and acquisition of English orthography. *Journal of Experimental Psychology: General, 124*(2), 107–136. https://doi.org/10.1037/0096-3445.124.2.107
 
+Tucker, L. R. (1951). *A method for synthesis of factor analysis studies* (Personnel Research Section Report No. 984). Department of the Army.
+
 Tukey, J. W. (1949). One degree of freedom for non-additivity. *Biometrics, 5*(3), 232–242. https://doi.org/10.2307/3001938
 
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In *Advances in Neural Information Processing Systems* (Vol. 30, pp. 5998–6008). Curran Associates.
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In I. Guyon, U. von Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, & R. Garnett (Eds.), *Advances in neural information processing systems* (Vol. 30, pp. 5998–6008). Curran Associates. https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html
+
+Venezky, R. L. (1999). *The American way of spelling: The structure and origins of American English orthography*. Guilford Press.
 
 Yarkoni, T., Balota, D., & Yap, M. (2008). Moving beyond Coltheart’s *N*: A new measure of orthographic similarity. *Psychonomic Bulletin & Review, 15*(5), 971–979. https://doi.org/10.3758/PBR.15.5.971
+
+Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages: A psycholinguistic grain size theory. *Psychological Bulletin, 131*(1), 3–29. https://doi.org/10.1037/0033-2909.131.1.3
 
 \[Companion paper.\]
 

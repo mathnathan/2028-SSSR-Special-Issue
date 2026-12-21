@@ -203,7 +203,22 @@ Tables 2 and 3, their notes, and the captions of Figures 3 and 4
       given; Table 2 where the typical effect and single-run reliability are given; Table 3
       where the correlations with the design factors are given; Figures 2B and 2C where the
       two cases are explained; Appendix A at the split-half comparison and the retention rule.
-- [ ] Step 4. References (lookup running).
+- [x] Step 4. References. Every citation has an entry and every entry is cited (39, plus the
+      "[Companion paper.]" placeholder). Thirteen entries added, each checked against a
+      publisher, Crossref, PubMed or ERIC record; two cut-short author lists completed; DOIs
+      added; link residue removed; Biemiller & Slonim (2001) removed as uncited; the list
+      sorted. In the text, Rueckl & Seidenberg is now 2009 (the book's year; 2011 is the
+      e-book) and Compton et al. is 2026 throughout.
+
+For the co-authors to confirm (none blocks the next phase):
+
+| Who | What |
+|---|---|
+| Jay | Rueckl & Seidenberg (2009): last page 133 or 134. Don gave 101 to 133; one source gives 134. |
+| Laura | Steacy et al. 2021a is taken to be the Child Development paper and 2021b the Learning Disability Quarterly paper. They are the only two first-author papers of 2021. Strict APA 7 would write "Steacy, Edwards, et al. (2021)" and "Steacy, Petscher, et al. (2021)" because the author lists differ. |
+| Don | Compton et al. (2026): the forms "Patton-Terry, N." and "Cooper Borkenhagen, M. J." (the publisher's index has the second as "Borkenhagen, M. J. C."). |
+| Nathan | Kim et al. (2026) is cited for item response models, but it uses mixed-effects location scale models of naming times. Reword the sentence or cite another source. |
+| Nathan | What "[Companion paper.]" should be; the "[link]" in the Discussion; the repository DOI. |
 - [x] Step 5. No figure needs redrawing from data. See the table below.
 
 Figure files after this pass (`paper/media/`):
