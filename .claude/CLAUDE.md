@@ -51,6 +51,12 @@ Every verb but `data` refuses a tree git calls dirty, untracked files included; 
 before the verb lets it run and the sidecar records it. `acquire` and `pilot` refuse runs trained
 under another config than the one they are given.
 
+## Writing
+
+`.claude/rules/writing.md` governs every sentence, in chat and in files. `.claude/rules/style.md`
+holds the owner's own rules for replies. `.claude/hooks/writing_check.py` warns when a reply or
+a prose file has something they never write.
+
 ## Changes
 
 **Nothing goes out of date.** A change updates, in the same commit, every file that describes

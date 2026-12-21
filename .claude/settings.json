@@ -38,6 +38,35 @@
             "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/drift_check.py",
             "timeout": 30,
             "statusMessage": "Checking docs against this turn's changes"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/writing_check.py",
+            "timeout": 10,
+            "statusMessage": "Checking the reply against the writing rules"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/writing_check.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/writing_check.py",
+            "timeout": 10
           }
         ]
       }
