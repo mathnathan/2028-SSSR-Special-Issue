@@ -33,8 +33,10 @@ htmlcov/
 # Throwaway measurement, written freely and deleted freely. Only the README is
 # committed. If something here became worth keeping, it belongs in src/lexlearn/
 # with a test, not in the index.
-probes/*
-!probes/README.md
+# On wip-paper-draft only, probes are committed so they are not lost (owner's call,
+# 2026-12-21). This branch never merges into main.
+# probes/*
+# !probes/README.md
 
 # --- External data ----------------------------------------------------------------
 # NOTHING here is committed except the text describing it. At least one source
