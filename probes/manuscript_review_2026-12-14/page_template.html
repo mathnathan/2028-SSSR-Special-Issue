@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review of the manuscript, 14 December 2026</title>
+<style>
+:root{
+  --bg:#faf9f6; --panel:#ffffff; --ink:#1f2328; --soft:#5b6470; --line:#e2dfd8; --accent:#1f5f8b;
+  --must:#a4262c; --should:#9a6700; --consider:#3d6e4a; --ms:#fbfaf3; --msline:#d9d2b8; --reply:#f2f6fb; --replyline:#c5d5e8;
+  --now:#f6f1f1; --said:#f3f0f7; --mark:#fff3b0;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#15171a; --panel:#1c1f23; --ink:#e6e3dc; --soft:#a0a7b1; --line:#30343a; --accent:#7db7e0;
+  --must:#ff8a80; --should:#e6b450; --consider:#8fca9f; --ms:#22231d; --msline:#4a4733; --reply:#1c2530; --replyline:#33485f;
+  --now:#2a2222; --said:#26222d; --mark:#5a4b00;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:16px}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.layout{display:grid; grid-template-columns:270px minmax(0,1fr); min-height:100vh}
+nav{position:sticky; top:0; align-self:start; height:100vh; overflow:auto; padding:22px 16px; border-right:1px solid var(--line); background:var(--panel); font-size:14px}
+nav h1{font-size:15px; margin:0 0 4px} nav .sub{color:var(--soft); font-size:12.5px; margin-bottom:14px}
+nav a{display:flex; justify-content:space-between; gap:8px; padding:5px 8px; border-radius:6px; color:var(--ink); text-decoration:none}
+nav a:hover{background:var(--bg)} nav .n{color:var(--soft); font-variant-numeric:tabular-nums}
+.navsep{margin:14px 8px 4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--soft)}
+.progress{margin:12px 8px 6px} .bar{height:7px; background:var(--line); border-radius:4px; overflow:hidden} .bar i{display:block; height:100%; width:0; background:var(--accent)}
+.progress small{color:var(--soft)}
+.filters{margin:10px 8px; display:flex; flex-wrap:wrap; gap:6px}
+.filters button{font:inherit; font-size:12.5px; padding:3px 9px; border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink); cursor:pointer}
+.filters button.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.filters label{font-size:12.5px; color:var(--soft); display:flex; align-items:center; gap:5px; width:100%}
+main{padding:34px 44px 120px; max-width:980px}
+main h1{font-size:30px; line-height:1.2; margin:0 0 6px} .dateline{color:var(--soft); margin-bottom:22px}
+main h2{font-size:23px; margin:56px 0 10px; padding-top:18px; border-top:2px solid var(--line)}
+main h3{font-size:18px; margin:30px 0 8px}
+main h4{font-size:16px; margin:20px 0 6px}
+p{margin:0 0 12px} a{color:var(--accent)}
+.lead p{font-size:16.5px}
+.callout{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px; padding:14px 18px; margin:16px 0}
+.callout h3{margin-top:0}
+table{border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14.5px; background:var(--panel)}
+th,td{border:1px solid var(--line); padding:7px 10px; vertical-align:top; text-align:left}
+th{background:var(--bg); font-weight:600}
+.item{background:var(--panel); border:1px solid var(--line); border-left:5px solid var(--soft); border-radius:8px; padding:14px 18px 8px; margin:18px 0}
+.item.p-must{border-left-color:var(--must)} .item.p-should{border-left-color:var(--should)} .item.p-consider{border-left-color:var(--consider)}
+.item header{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px}
+.item .iid{font:600 13px ui-monospace,Menlo,Consolas,monospace; color:var(--soft)}
+.badge{font-size:11.5px; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--soft)}
+.b-must{color:var(--must); border-color:var(--must)} .b-should{color:var(--should); border-color:var(--should)} .b-consider{color:var(--consider); border-color:var(--consider)}
+.b-who{background:var(--said)}
+.where{font-weight:600; flex-basis:100%}
+.done{display:flex; align-items:center; gap:5px; font-size:12.5px; color:var(--soft); cursor:pointer; margin-right:2px}
+.done input{width:17px; height:17px}
+.item.isdone{opacity:.5} .item.isdone .row,.item.isdone .box{display:none}
+body.hidedone .item.isdone{display:none}
+.row h5,.boxhead span{margin:0 0 3px; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--soft); font-weight:600}
+.row{margin-bottom:10px}
+blockquote{margin:0; padding:8px 12px; border-radius:6px; font-size:15px}
+blockquote p:last-child{margin-bottom:0}
+.now{background:var(--now)} .said{background:var(--said); font-style:italic}
+.do p{font-weight:500}
+.box{border:1px solid var(--msline); background:var(--ms); border-radius:8px; margin:0 0 12px}
+.box.reply{border-color:var(--replyline); background:var(--reply)}
+.boxhead{display:flex; justify-content:space-between; align-items:center; padding:6px 12px 0}
+.copytext{padding:4px 14px 6px; font-family:Georgia,"Times New Roman",serif; font-size:16.5px; line-height:1.62}
+.box.reply .copytext{font-family:inherit; font-size:15.5px}
+.copy{font:inherit; font-size:12px; padding:2px 10px; border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--ink); cursor:pointer}
+.copy.ok{background:var(--accent); color:#fff; border-color:var(--accent)}
+details.revised{margin:26px 0 8px} details.revised>summary{cursor:pointer; font-weight:600; padding:10px 14px; background:var(--panel); border:1px solid var(--line); border-radius:8px}
+.mshead{font-family:system-ui,sans-serif; margin:16px 0 4px}
+figure{margin:14px 0 6px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px}
+figure img{max-width:100%; display:block; margin:0 auto}
+code{font:13.5px ui-monospace,Menlo,Consolas,monospace; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:0 4px; word-break:break-all}
+ul,ol{margin:0 0 12px; padding-left:22px} li{margin-bottom:6px}
+.small{font-size:14px; color:var(--soft)}
+@media (max-width:900px){.layout{grid-template-columns:1fr} nav{position:static; height:auto; border-right:0; border-bottom:1px solid var(--line)} main{padding:22px 18px 80px}}
+@media print{nav{display:none} .layout{display:block} .copy,.done{display:none} details.revised{display:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <h1>Manuscript review</h1>
+  <div class="sub">Copy of 13 December, 22:41. <span id="count">{{TOTAL}}</span> items.</div>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><small id="ptext"></small></div>
+  <div class="filters" id="filters">
+    <button data-f="all" class="on" type="button">all</button>
+    <button data-f="must" type="button">must</button>
+    <button data-f="should" type="button">should</button>
+    <button data-f="consider" type="button">consider</button>
+    <button data-f="comment" type="button">co-authors' comments</button>
+    <label><input type="checkbox" id="hidedone"> hide items marked done</label>
+  </div>
+  {{NAV}}
+</nav>
+<main>
+{{TOP}}
+{{SECTIONS}}
+{{END}}
+</main>
+</div>
+<script>
+(function(){
+  var KEY='ssr-review-2026-12-14:';
+  var store={get:function(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}};
+  var boxes=[].slice.call(document.querySelectorAll('.done input'));
+  function refresh(){
+    var done=0;
+    boxes.forEach(function(b){var it=b.closest('.item'); it.classList.toggle('isdone',b.checked); if(b.checked)done++;});
+    document.getElementById('bar').style.width=(boxes.length?100*done/boxes.length:0)+'%';
+    document.getElementById('ptext').textContent=done+' of '+boxes.length+' done';
+    [].forEach.call(document.querySelectorAll('nav .n'),function(n){
+      var sec=document.getElementById(n.dataset.sec); if(!sec)return;
+      var all=sec.querySelectorAll('.done input'), left=0; [].forEach.call(all,function(b){if(!b.checked)left++});
+      n.textContent=left+' left';
+    });
+  }
+  boxes.forEach(function(b){b.checked=store.get(b.dataset.id)==='1'; b.addEventListener('change',function(){store.set(b.dataset.id,b.checked?'1':'0'); refresh();});});
+  refresh();
+  document.getElementById('filters').addEventListener('click',function(e){
+    var f=e.target.dataset&&e.target.dataset.f; if(!f)return;
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===e.target)});
+    [].forEach.call(document.querySelectorAll('.item'),function(it){
+      var show=f==='all'||it.dataset.prio===f||(f==='comment'&&it.dataset.kind==='comment'); it.style.display=show?'':'none';});
+  });
+  var hd=document.getElementById('hidedone'); hd.checked=store.get('hidedone')==='1'; document.body.classList.toggle('hidedone',hd.checked);
+  hd.addEventListener('change',function(){store.set('hidedone',hd.checked?'1':'0'); document.body.classList.toggle('hidedone',hd.checked);});
+  document.addEventListener('click',function(e){
+    if(!e.target.classList||!e.target.classList.contains('copy'))return;
+    var box=e.target.closest('.box').querySelector('.copytext');
+    var text=[].map.call(box.children,function(c){return c.innerText}).join('\n\n');
+    function ok(){e.target.textContent='Copied'; e.target.classList.add('ok'); setTimeout(function(){e.target.textContent=e.target.dataset.label||'Copy'; e.target.classList.remove('ok')},1400);}
+    e.target.dataset.label=e.target.dataset.label||e.target.textContent;
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fallback)}else{fallback()}
+    function fallback(){var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); try{document.execCommand('copy'); ok()}catch(err){} document.body.removeChild(t);}
+  });
+})();
+</script>
+</body>
+</html>
