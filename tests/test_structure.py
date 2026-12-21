@@ -14,7 +14,7 @@ and do not hide it:
 
 * the retention rule returns more than the true rank in a large share of arrays once one
   component is real (`test_the_rule_runs_past_the_true_rank_once_a_component_is_real`, slow);
-* the residual after a correct fit does not match the null in energy: it sits below it
+* the residual after a correct fit does not match the null in sum of squares: it sits below it
   (`test_residual_check_flags_a_component_left_behind_and_passes_a_fit`);
 * `cross_scale_learner` reads high for components that share nothing when learners are few
   or the other scale retained several
@@ -58,12 +58,12 @@ from lexlearn.variance import (
     AcquisitionArray,
     cell_means,
     double_centre,
-    energy,
     mean_squares,
     mp_edge,
     reliability,
     sigma_word,
     split_nulls,
+    sum_squares,
     to_scale,
 )
 
@@ -97,8 +97,8 @@ def _h_hat(values: np.ndarray) -> np.ndarray:
 def _noise_sd(nulls: np.ndarray) -> float:
     """Noise per free entry of `H-hat`, by the contract's formula, written out here."""
     n_learners, n_words = nulls.shape[1:]
-    mean_energy = sum(float(np.sum(null**2)) for null in nulls) / len(nulls)
-    return math.sqrt(mean_energy / ((n_learners - 1) * (n_words - 1)))
+    mean_sum_squares = sum(float(np.sum(null**2)) for null in nulls) / len(nulls)
+    return math.sqrt(mean_sum_squares / ((n_learners - 1) * (n_words - 1)))
 
 
 def _first_column_rank(s: np.ndarray, null_s: np.ndarray) -> int:
@@ -670,8 +670,9 @@ def test_pace_and_a_word_effect_on_one_learner_axis_split_along_beta() -> None:
     `cross_clock_word` is above 0.3, far above the 0.07 that unrelated word axes read,
     although much of its loading is pace. So the column does not read "near chance" for a
     component that is part pace. The part beyond `beta` lines up with `v_h` above 0.8: what
-    `level` matches is the word effect, and the part along `beta` is the pace. On level, component 1 is the word effect, at a cosine
-    above 0.7 with `v_h` and above 0.9 with `u_p`, and no retained component is on `beta`.
+    `level` matches is the word effect, and the part along `beta` is the pace. On level, component 1
+    is the word effect, at a cosine above 0.7 with `v_h` and above 0.9 with `u_p`, and no retained
+    component is on `beta`.
 
     Over arrays 3000 to 3099 the closest were 0.725 and 0.908 for `align_beta`, 0.432 for
     the column, 0.904 for the part beyond `beta`, 0.804
@@ -895,8 +896,8 @@ def test_shrinking_beats_truncation_and_debias_recovers_the_planted_size() -> No
         u, s, v = svd(h)
         plain.append(float(s[0] / d))
         corrected.append(float(debias(s, noise_sd, L, W)[0] / d))
-        error_shrunk.append(energy(denoise(h, 1, 0.0, noise_sd) - truth))
-        error_truncated.append(energy(s[0] * np.outer(u[:, 0], v[:, 0]) - truth))
+        error_shrunk.append(sum_squares(denoise(h, 1, 0.0, noise_sd) - truth))
+        error_truncated.append(sum_squares(s[0] * np.outer(u[:, 0], v[:, 0]) - truth))
 
     within = sum(abs(ratio - 1.0) < 0.10 for ratio in corrected)
     print(
@@ -950,8 +951,8 @@ def test_the_shrinker_fits_independent_noise_and_leaves_too_much_under_clusters(
         values = simulate(L, W, n_seeds, rng=rng, h=truth, **noise).values
         u, s, v = svd(_h_hat(values))
         best = float(u[:, 0] @ truth @ v[:, 0])
-        # 50 splits and not N_SPLITS: the nulls give one number here, their mean energy. With
-        # 200 each of the four medians reads within 0.002 of what it reads with 50.
+        # 50 splits and not N_SPLITS: the nulls give one number here, their mean sum of squares.
+        # With 200 each of the four medians reads within 0.002 of what it reads with 50.
         noise_sd = _noise_sd(split_nulls(values, 50, seed=i + 1))
         ratios.append(float(shrink(s[:1], noise_sd, L, W)[0] / best))
 
@@ -1004,9 +1005,9 @@ def test_denoise_keeps_the_leading_components_at_their_shrunk_weight() -> None:
 
 
 def test_residual_check_by_hand() -> None:
-    """Oracle: hand computation. The four nulls are 1, 2, 3 and 4 times one matrix of energy
-    1 whose largest singular value is 1, so their energies are 1, 4, 9, 16 and their largest
-    singular values 1, 2, 3, 4. A residual of 2.5 times that matrix has energy 6.25 and
+    """Oracle: hand computation. The four nulls are 1, 2, 3 and 4 times one matrix of sum of squares
+    1 whose largest singular value is 1, so their sums of squares are 1, 4, 9, 16 and their largest
+    singular values 1, 2, 3, 4. A residual of 2.5 times that matrix has sum of squares 6.25 and
     largest singular value 2.5: two of the four nulls are at or below it on both counts."""
     unit = np.outer([1.0, -1.0], [1.0, 0.0, -1.0]) / 2.0
     nulls = np.stack([k * unit for k in (1.0, 2.0, 3.0, 4.0)])
@@ -1016,14 +1017,14 @@ def test_residual_check_by_hand() -> None:
     check = residual_check(h, h_denoised, nulls)
 
     assert set(check) == {
-        "residual_energy",
-        "residual_energy_percentile",
+        "residual_sum_squares",
+        "residual_sum_squares_percentile",
         "residual_top_singular_value",
         "residual_top_percentile",
     }
-    assert check["residual_energy"] == pytest.approx(6.25, rel=1e-12)
+    assert check["residual_sum_squares"] == pytest.approx(6.25, rel=1e-12)
     assert check["residual_top_singular_value"] == pytest.approx(2.5, rel=1e-12)
-    assert check["residual_energy_percentile"] == 50.0
+    assert check["residual_sum_squares_percentile"] == 50.0
     assert check["residual_top_percentile"] == 50.0
     # A residual equal to a null counts that null as "at or below".
     assert residual_check(3.0 * unit, 0.0 * unit, nulls)["residual_top_percentile"] == 75.0
@@ -1040,48 +1041,49 @@ def test_residual_check_flags_a_component_left_behind_and_passes_a_fit() -> None
     * Fitted (rank 1): the largest singular value falls among the nulls. Its percentile has a
       median between 5 and 90.
 
-    The residual does NOT match the null in energy, and this test holds that to the code. A
-    fitted component takes about `(L + W - 2) / ((L - 1)(W - 1))` of the noise energy with
-    it, 5.8% here, and the null energies of one array spread by about 2%. So the residual
-    energy over the mean null energy averages near 0.94, and its percentile is low. The
-    bounds on that ratio are the analytic share give or take 0.03, several times the
-    standard error of a mean of ten."""
+    The residual does NOT match the null in sum of squares, and this test holds that to the code. A
+    fitted component takes about `(L + W - 2) / ((L - 1)(W - 1))` of the noise sum of squares with
+    it, 5.8% here, and the null sums of squares of one array spread by about 2%. So the residual
+    sum of squares over the mean null sum of squares averages near 0.94, and its percentile is low.
+    The bounds on that ratio are the analytic share give or take 0.03, several times the standard
+    error of a mean of ten."""
     n_seeds, n_arrays = 12, 10
     d = 6.0 * detection_threshold(1.0, n_seeds, L, W)
     rng = np.random.default_rng(8)
     left_top: list[float] = []
     fit_top: list[float] = []
-    fit_energy: list[float] = []
-    energy_ratio: list[float] = []
+    fit_sum_squares: list[float] = []
+    sum_squares_ratio: list[float] = []
     null_spread: list[float] = []
     for i in range(n_arrays):
         values = simulate(L, W, n_seeds, rng=rng, h=rank_one(L, W, d, rng)).values
         h = _h_hat(values)
         nulls = split_nulls(values, N_SPLITS, seed=i + 1)
-        null_energy = np.sum(nulls**2, axis=(1, 2))
-        null_spread.append(float(null_energy.std(ddof=1) / null_energy.mean()))
+        null_sum_squares = np.sum(nulls**2, axis=(1, 2))
+        null_spread.append(float(null_sum_squares.std(ddof=1) / null_sum_squares.mean()))
         noise_sd = _noise_sd(nulls)
         left = residual_check(h, denoise(h, 0, reliability(h, nulls), noise_sd), nulls)
         fitted = residual_check(h, denoise(h, 1, 0.0, noise_sd), nulls)
         left_top.append(left["residual_top_percentile"])
         fit_top.append(fitted["residual_top_percentile"])
-        fit_energy.append(fitted["residual_energy_percentile"])
-        energy_ratio.append(fitted["residual_energy"] / float(null_energy.mean()))
+        fit_sum_squares.append(fitted["residual_sum_squares_percentile"])
+        sum_squares_ratio.append(fitted["residual_sum_squares"] / float(null_sum_squares.mean()))
 
     taken = (L + W - 2) / ((L - 1) * (W - 1))
     print(
         f"\none component at 6 d*, {L}x{W}, S={n_seeds}, n={n_arrays}: left behind, top "
         f"percentile {min(left_top):.1f} to {max(left_top):.1f}; fitted, top percentile median "
-        f"{np.median(fit_top):.1f} (range {min(fit_top):.1f} to {max(fit_top):.1f}), energy "
-        f"percentile median {np.median(fit_energy):.1f} (max {max(fit_energy):.1f}), residual "
-        f"energy over mean null energy {np.mean(energy_ratio):.4f} (1 - share = {1 - taken:.4f});"
-        f" null energies spread by {min(null_spread):.4f} to {max(null_spread):.4f} of their mean"
+        f"{np.median(fit_top):.1f} (range {min(fit_top):.1f} to {max(fit_top):.1f}), "
+        f"sum of squares percentile median {np.median(fit_sum_squares):.1f} "
+        f"(max {max(fit_sum_squares):.1f}), residual sum of squares over the nulls' mean "
+        f"{np.mean(sum_squares_ratio):.4f} (1 - share = {1 - taken:.4f}); null sums of squares "
+        f"spread by {min(null_spread):.4f} to {max(null_spread):.4f} of their mean"
     )
     assert min(left_top) == 100.0
     assert 5.0 < np.median(fit_top) < 90.0
     assert max(fit_top) - min(fit_top) > 50.0
-    assert np.median(fit_energy) < 25.0
-    assert abs(np.mean(energy_ratio) - (1.0 - taken)) < 0.03
+    assert np.median(fit_sum_squares) < 25.0
+    assert abs(np.mean(sum_squares_ratio) - (1.0 - taken)) < 0.03
     assert max(null_spread) < 0.6 * taken
 
 
@@ -1579,7 +1581,7 @@ def test_analyse_writes_three_tables_that_agree_with_each_other() -> None:
             assert singular[rank] <= rows["null_p95"][rank]
 
         # columns that are zero or null exactly when the component is not retained
-        assert (rows.loc[~retained, ["shrunk_value", "energy_share"]] == 0.0).all().all()
+        assert (rows.loc[~retained, ["shrunk_value", "variance_share"]] == 0.0).all().all()
         for column in ("stability_learner", "stability_word"):
             assert rows.loc[~retained, column].isna().all()
             assert rows.loc[retained, column].between(0.0, 1.0 + 1e-12).all()
@@ -1587,9 +1589,9 @@ def test_analyse_writes_three_tables_that_agree_with_each_other() -> None:
             assert rows.loc[~retained, column].isna().all()
             assert rows.loc[retained, column].notna().all()
 
-        # the two planted components: found on both scales, with the planted energy shares
+        # the two planted components: found on both scales, with the planted variance shares
         print(
-            f"\n{scale}: rank {rank}; energy shares {rows.loc[:1, 'energy_share'].round(3).tolist()}"
+            f"\n{scale}: rank {rank}; shares {rows.loc[:1, 'variance_share'].round(3).tolist()}"
             f" (planted 0.719, 0.281); stability word "
             f"{rows.loc[: rank - 1, 'stability_word'].round(3).tolist()}; shrunk "
             f"{rows.loc[: rank - 1, 'shrunk_value'].round(4).tolist()}"
@@ -1599,17 +1601,19 @@ def test_analyse_writes_three_tables_that_agree_with_each_other() -> None:
         assert (rows.loc[:1, "shrunk_value"] > 0.0).all()
         assert (rows["shrunk_value"] < rows["singular_value"]).all()
         np.testing.assert_allclose(
-            rows.loc[:1, "energy_share"], [64.0 / 89.0, 25.0 / 89.0], rtol=0, atol=0.08
+            rows.loc[:1, "variance_share"], [64.0 / 89.0, 25.0 / 89.0], rtol=0, atol=0.08
         )
         # both corrections use the noise level of the nulls, by the contract's formula
         noise_sd = _noise_sd(nulls)
-        true_energy = energy(parts.h) - float(np.mean([energy(null) for null in nulls]))
+        true_sum_squares = sum_squares(parts.h) - float(
+            np.mean([sum_squares(null) for null in nulls])
+        )
         np.testing.assert_allclose(
             rows["shrunk_value"][:rank], shrink(singular[:rank], noise_sd, n_learners, n_words)
         )
         np.testing.assert_allclose(
-            rows["energy_share"][:rank],
-            debias(singular[:rank], noise_sd, n_learners, n_words) ** 2 / true_energy,
+            rows["variance_share"][:rank],
+            debias(singular[:rank], noise_sd, n_learners, n_words) ** 2 / true_sum_squares,
         )
         assert rows["align_alpha"].between(0.0, 1.0).all()
         assert rows["align_beta"].between(0.0, 1.0).all()
@@ -1695,12 +1699,14 @@ def test_analyse_writes_three_tables_that_agree_with_each_other() -> None:
         # report: the rank, and the residual numbers of this very fit
         assert set(report[scale]) == {
             "rank",
-            "residual_energy",
-            "residual_energy_percentile",
+            "residual_sum_squares",
+            "residual_sum_squares_percentile",
             "residual_top_singular_value",
             "residual_top_percentile",
         }
-        assert report[scale]["residual_energy"] == pytest.approx(energy(parts.h - fitted), rel=1e-9)
+        assert report[scale]["residual_sum_squares"] == pytest.approx(
+            sum_squares(parts.h - fitted), rel=1e-9
+        )
 
 
 def test_analyse_on_one_scale_has_nothing_to_compare_across() -> None:
@@ -2220,15 +2226,15 @@ def test_analyse_with_nothing_retained_shrinks_by_the_reliability() -> None:
     assert len(loadings) == 0
     schemas.validate(loadings, "loadings")
     assert not spectrum["retained"].any()
-    assert (spectrum[["shrunk_value", "energy_share"]] == 0.0).all().all()
+    assert (spectrum[["shrunk_value", "variance_share"]] == 0.0).all().all()
     nullable = ["stability_learner", "stability_word", "cross_scale_learner", "cross_scale_word"]
     assert spectrum[nullable].isna().all().all()
 
     h = _h_hat(sim.values)
     rho = reliability(h, nulls)
     np.testing.assert_allclose(_matrix(denoised, "h_denoised"), max(rho, 0.0) * h, atol=1e-12)
-    assert report["log2"]["residual_energy"] == pytest.approx(
-        (1.0 - max(rho, 0.0)) ** 2 * energy(h), rel=1e-9
+    assert report["log2"]["residual_sum_squares"] == pytest.approx(
+        (1.0 - max(rho, 0.0)) ** 2 * sum_squares(h), rel=1e-9
     )
 
 

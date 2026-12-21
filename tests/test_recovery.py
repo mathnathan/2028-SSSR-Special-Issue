@@ -1,6 +1,6 @@
 """`lexlearn.recovery`: the method run on arrays with a known answer, built from real noise.
 
-Three things are held here. The noise it makes holds no signal and all of the energy it
+Three things are held here. The noise it makes holds no signal and all of the variance it
 should. A plant holds exactly what its docstring says. And the whole check, run on a small
 array whose answer was planted, gives that answer back.
 """
@@ -76,13 +76,13 @@ def _setup(scales=("log2", "level"), **changes):
     )
 
 
-def test_noise_runs_hold_no_signal_and_all_the_energy_they_should() -> None:
+def test_noise_runs_hold_no_signal_and_all_the_variance_they_should() -> None:
     """Two invariants and a refusal.
 
     No signal: anything a cell's seeds share is removed before the mixing, so adding an
     interaction of any size to every seed leaves the new runs as they were, to rounding.
 
-    All the energy: with `S - 1` new runs the mixing columns span every direction the
+    All the variance: with `S - 1` new runs the mixing columns span every direction the
     residuals have, so the new runs hold the residuals' whole sum of squares, times the
     scale `(S - 1) / S`. Fewer new runs hold a share of it and never more.
 

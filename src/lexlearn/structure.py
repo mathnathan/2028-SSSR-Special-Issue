@@ -3,7 +3,7 @@
 Stage 4 earns `H-hat` and measures how much of it is noise. This module splits `H-hat` into
 singular components, `H-hat = sum_k s[k] * u[:, k] v[:, k]^T`, with `u` the learner loadings
 and `v` the word loadings, and asks which components stand above the seed-split null. The
-squared singular values sum to the energy of `H-hat`, so Stage 4's total is this spectrum's
+squared singular values sum to the sum of squares of `H-hat`, so Stage 4's total is this spectrum's
 total. Stage 5b names a component only after this module retains it.
 
 * **The seed-split null sets every bar.** Component `k` is judged against the `k`-th singular
@@ -57,9 +57,9 @@ from lexlearn.variance import (
     Decomposition,
     cell_means,
     double_centre,
-    energy,
     reliability,
     split_nulls,
+    sum_squares,
 )
 
 if TYPE_CHECKING:  # pragma: no cover - annotations only
@@ -190,14 +190,14 @@ def retained_rank(s: np.ndarray, null_s: np.ndarray) -> int:
 
 
 def _noise_sd(nulls: np.ndarray, n_learners: int, n_words: int) -> float:
-    """The noise level per entry of `H-hat`: `sqrt(mean null energy / ((L - 1)(W - 1)))`.
+    """The noise level per entry of `H-hat`: `sqrt(mean null sum of squares / ((L - 1)(W - 1)))`.
 
-    Double centring leaves `(L - 1)(W - 1)` free entries, and the mean null energy is the
-    noise energy of `H-hat`, so this is the standard deviation of one free entry. Under
+    Double centring leaves `(L - 1)(W - 1)` free entries, and the mean null sum of squares is the
+    noise sum of squares of `H-hat`, so this is the standard deviation of one free entry. Under
     independent noise it estimates `sigma / sqrt(S)`.
     """
-    mean_energy = float(np.sum(np.square(nulls), axis=(1, 2)).mean())
-    return math.sqrt(mean_energy / ((n_learners - 1) * (n_words - 1)))
+    mean_sum_squares = float(np.sum(np.square(nulls), axis=(1, 2)).mean())
+    return math.sqrt(mean_sum_squares / ((n_learners - 1) * (n_words - 1)))
 
 
 def _spiked(
@@ -240,8 +240,8 @@ def debias(s: np.ndarray, noise_sd: float, n_learners: int, n_words: int) -> np.
 
     and 0 at or below the edge, where the observed value is what noise alone gives.
 
-    `noise_sd` is the noise per entry of `H-hat`, `sqrt(mean null energy / ((L - 1)(W - 1)))`,
-    not the noise of one acquisition point.
+    `noise_sd` is the noise per entry of `H-hat`,
+    `sqrt(mean null sum of squares / ((L - 1)(W - 1)))`, not the noise of one acquisition point.
 
     At `3 d*` in a 20 by 200 array the observed value overstates `d` by 19% and this lands
     within 1% in the median. One array still scatters: it was within 5% of `d` in two arrays
@@ -249,7 +249,7 @@ def debias(s: np.ndarray, noise_sd: float, n_learners: int, n_words: int) -> np.
 
     **This is the size of the component, not the weight to rebuild `H` with.** The estimated
     vectors are off the true axes as well, and a component rebuilt at its full size carries
-    that error at full size. :func:`shrink` is the weight. This one feeds `energy_share`.
+    that error at full size. :func:`shrink` is the weight. This one feeds `variance_share`.
     """
     _, c, above, b, unit = _spiked(s, noise_sd, n_learners, n_words)
     root = np.sqrt(np.maximum(c**2 - 4.0 * b, 0.0))
@@ -314,32 +314,34 @@ def residual_check(h: np.ndarray, h_denoised: np.ndarray, nulls: np.ndarray) -> 
     The residual is `h - h_denoised`. Two statistics, each with the percentage of nulls at or
     below it:
 
-    =============================== ====================================================
-    ``residual_energy``             sum of squares of the residual
-    ``residual_energy_percentile``  0 to 100, among the null energies
+    =================================== ====================================================
+    ``residual_sum_squares``            sum of squares of the residual
+    ``residual_sum_squares_percentile`` 0 to 100, among the null sums of squares
     ``residual_top_singular_value`` largest singular value of the residual
-    ``residual_top_percentile``     0 to 100, among the largest null singular values
-    =============================== ====================================================
+    ``residual_top_percentile``         0 to 100, among the largest null singular values
+    =================================== ====================================================
 
     **High is the alarm. Low is expected.** A top percentile near 100 means a component was
-    left behind. An energy percentile near 100 means too little was removed.
+    left behind. A sum of squares percentile near 100 means too little was removed.
 
-    The residual does not match a null draw in energy, and should not be asked to. A fitted
-    component takes noise with it: about `(L + W - 2) / ((L - 1)(W - 1))` of the noise energy
-    each, 5.8% at 20 by 200. The null energies of one array spread by about 2%, less than
-    that. After a correct rank-one fit the energy percentile had a median of 3, and the top
-    percentile ran over most of the range, as a null draw's does. With rank 0 the residual is
-    `(1 - rho) * h`, whose energy is at or below the mean null energy whatever `rho` is, so
-    its percentile does not rise above the middle.
+    The residual does not match a null draw in sum of squares, and should not be asked to. A fitted
+    component takes noise with it: about `(L + W - 2) / ((L - 1)(W - 1))` of the noise sum of
+    squares each, 5.8% at 20 by 200. The null sums of squares of one array spread by about 2%, less
+    than that. After a correct rank-one fit the sum of squares percentile had a median of 3, and the
+    top percentile ran over most of the range, as a null draw's does. With rank 0 the residual is
+    `(1 - rho) * h`, whose sum of squares is at or below the mean null sum of squares whatever `rho`
+    is, so its percentile does not rise above the middle.
     """
     residual = np.asarray(h, dtype=np.float64) - h_denoised
-    residual_energy = energy(residual)
+    residual_sum_squares = sum_squares(residual)
     top = float(np.linalg.svd(residual, compute_uv=False)[0])
-    null_energy = np.sum(np.square(nulls), axis=(1, 2))
+    null_sum_squares = np.sum(np.square(nulls), axis=(1, 2))
     null_top = np.linalg.svd(nulls, compute_uv=False)[:, 0]
     return {
-        "residual_energy": residual_energy,
-        "residual_energy_percentile": float(100.0 * np.mean(null_energy <= residual_energy)),
+        "residual_sum_squares": residual_sum_squares,
+        "residual_sum_squares_percentile": float(
+            100.0 * np.mean(null_sum_squares <= residual_sum_squares)
+        ),
         "residual_top_singular_value": top,
         "residual_top_percentile": float(100.0 * np.mean(null_top <= top)),
     }
@@ -489,7 +491,7 @@ def varimax(loadings: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
     * **Why rotate at all.** For `r > 1` the SVD fixes the retained space, not the axes in
       it: any rotation of them rebuilds `H` equally well (outline 5a). The SVD's own choice
-      puts the most energy on axis one, which can mix two simple shapes into a sum and a
+      puts the most variance on axis one, which can mix two simple shapes into a sum and a
       difference. Naming an unrotated axis then names the mixture.
     * **No normalisation of rows** (no Kaiser weighting). The loadings are rotated as given.
     * **Columns come back in no promised order or sign.** The criterion does not change when
@@ -622,12 +624,12 @@ def analyse(
     Stages 4 and 5b do, so all three judge against the same draws.
 
     * `spectrum`: one row for **every** component of every scale, `K = min(L - 1, W - 1)` per
-      scale, retained or not. `shrunk_value` and `energy_share` are 0 and the stability
-      and cross columns null for a component that is not retained. `energy_share` is
-      `debias(s) ** 2 / (energy(H-hat) - mean null energy)`. Its denominator is the estimate
-      of the true interaction energy, which is not positive when reliability is at or below
-      zero. A share is then meaningless, so read `reliability` first. `align_beta` is filled
-      for every component, and so is `align_alpha`, except on `level`, where no learner's
+      scale, retained or not. `shrunk_value` and `variance_share` are 0 and the stability
+      and cross columns null for a component that is not retained. `variance_share` is
+      `debias(s) ** 2 / (sum_squares(H-hat) - mean null sum of squares)`. Its denominator is the
+      estimate of the true interaction's sum of squares, which is not positive when reliability is
+      at or below zero. A share is then meaningless, so read `reliability` first. `align_beta` is
+      filled for every component, and so is `align_alpha`, except on `level`, where no learner's
       mean differs from another's and it is null.
     * `loadings`: rows for retained components only, both sides. Empty, with the right
       columns, when no scale retained anything. `loading_rotated` turns the retained
@@ -744,7 +746,7 @@ def analyse(
         kept = slice(0, rank)
         retained = np.arange(n_components) < rank
 
-        null_energy = float(np.sum(np.square(fit.nulls), axis=(1, 2)).mean())
+        null_sum_squares = float(np.sum(np.square(fit.nulls), axis=(1, 2)).mean())
         debiased = debias(fit.s, fit.noise_sd, n_learners, n_words)
         shrunk = shrink(fit.s, fit.noise_sd, n_learners, n_words)
         stability = np.full((2, n_components), np.nan)
@@ -771,8 +773,8 @@ def analyse(
                     "null_p95": np.percentile(fit.null_s, RETENTION_PERCENTILE, axis=0),
                     "retained": retained,
                     "shrunk_value": np.where(retained, shrunk, 0.0),
-                    "energy_share": np.where(
-                        retained, debiased**2 / (energy(fit.parts.h) - null_energy), 0.0
+                    "variance_share": np.where(
+                        retained, debiased**2 / (sum_squares(fit.parts.h) - null_sum_squares), 0.0
                     ),
                     "stability_learner": stability[0],
                     "stability_word": stability[1],

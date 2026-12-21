@@ -19,7 +19,7 @@
 #      `sigma_cell` is the seed-to-seed spread of an acquisition point within a cell, run shifts
 #      included. It is reported beside `sigma_word` and sizes nothing.
 #   2. Are the seeds exchangeable? The one thing seeds share is their stack, so: does a
-#      learner's stack split hold more energy than its random seed splits do?
+#      learner's stack split hold a larger sum of squares than its random seed splits do?
 #   3. Is the checkpoint grid fine enough? Rounding variance under 5% of `sigma_word`
 #      squared on the grid the full array will train on, and, when the grid is thinned by two,
 #      a move of acquisition points whose mean square is under 5% of it as well.

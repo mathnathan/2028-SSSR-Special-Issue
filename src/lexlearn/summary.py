@@ -141,7 +141,7 @@ def variance_shares(cell_mean: np.ndarray) -> dict[str, float]:
 
     The four parts of a double-centred table stand at right angles, so their sums of squares
     add: the squared departures of the cells from the grand mean are `W` times the squared
-    learner effects, plus `L` times the squared word effects, plus the energy of `H-hat`.
+    learner effects, plus `L` times the squared word effects, plus the sum of squares of `H-hat`.
     Each share is one of those over their sum.
 
     `share_h` is the share of `H-hat`, the noise that survives averaging included. Read it
@@ -150,7 +150,7 @@ def variance_shares(cell_mean: np.ndarray) -> dict[str, float]:
     `ValueError` when every cell holds one value: nothing varies, and a share of nothing is
     not a number.
     """
-    from lexlearn.variance import double_centre, energy
+    from lexlearn.variance import double_centre, sum_squares
 
     table = np.asarray(cell_mean, dtype=np.float64)
     parts = double_centre(table)
@@ -158,7 +158,7 @@ def variance_shares(cell_mean: np.ndarray) -> dict[str, float]:
     pieces = {
         "share_alpha": n_words * float(parts.alpha @ parts.alpha),
         "share_beta": n_learners * float(parts.beta @ parts.beta),
-        "share_h": energy(parts.h),
+        "share_h": sum_squares(parts.h),
     }
     total = sum(pieces.values())
     if total <= 0.0:
@@ -167,26 +167,28 @@ def variance_shares(cell_mean: np.ndarray) -> dict[str, float]:
 
 
 def interaction_size(
-    energy_h: float, noise_energy: float, n_learners: int, n_words: int, n_seeds: int
+    sum_squares_h: float, noise_sum_squares: float, n_learners: int, n_words: int, n_seeds: int
 ) -> dict[str, float]:
     """The typical size of the real interaction in one cell, and what one seed would show.
 
-    * `interaction_rms`: `sqrt((energy_h - noise_energy) / (L * W))`, in the units of the
-      look. The energy of `H-hat` is the real interaction's plus the noise's, on average,
+    * `interaction_rms`: `sqrt((sum_squares_h - noise_sum_squares) / (L * W))`, in the units of the
+      look. The sum of squares of `H-hat` is the real interaction's plus the noise's, on average,
       so the difference estimates the real part. Floored at 0: with no real interaction the
       difference scatters around zero, and a size cannot be negative.
     * `reliability_one_seed`: the reliability of an `H-hat` built from one seed a learner.
-      One seed carries `S` times the noise energy of a mean of `S`, and the same real
-      interaction: `real / (real + S * noise_energy)`. This is the Spearman-Brown formula
+      One seed carries `S` times the noise sum of squares of a mean of `S`, and the same real
+      interaction: `real / (real + S * noise_sum_squares)`. This is the Spearman-Brown formula
       read backwards. Not floored, as `lexlearn.variance.reliability` is not.
 
-    `noise_energy` is the mean energy of the seed-split nulls, `energy_null_mean` in the
-    `variance` table.
+    `noise_sum_squares` is the mean sum of squares of the seed-split nulls, `sum_squares_null_mean`
+    in the `variance` table.
     """
-    real = energy_h - noise_energy
-    one_seed = real + n_seeds * noise_energy
+    real = sum_squares_h - noise_sum_squares
+    one_seed = real + n_seeds * noise_sum_squares
     if one_seed <= 0.0:
-        raise ValueError("no energy at all: an array of one repeated value has no reliability")
+        raise ValueError(
+            "the sum of squares is zero: an array of one repeated value has no reliability"
+        )
     return {
         "interaction_rms": math.sqrt(max(real, 0.0) / (n_learners * n_words)),
         "reliability_one_seed": real / one_seed,
@@ -247,10 +249,10 @@ def design_overlap(
     learners in another order and the overlap is taken again. With 8 learners or fewer
     every ordering is tried, the true one among them, and `design_overlap_p` is the share
     that reaches the true value, to within rounding: exact, and never under the count of
-    orderings that leave the design as it is. A full crossing of three two-level options has 48 of those among
-    40,320: the options can trade names and each can trade its levels. So its smallest
-    possible p is 1 in 840. With more learners, `n_shuffles` random orderings are drawn
-    from `seed` and the true order counts as one more.
+    orderings that leave the design as it is. A full crossing of three two-level options has 48 of
+    those among 40,320: the options can trade names and each can trade its levels. So its smallest
+    possible p is 1 in 840. With more learners, `n_shuffles` random orderings are drawn from `seed`
+    and the true order counts as one more.
 
     Returns `design_overlap`, `design_overlap_chance` (the mean over the orderings, which
     expects `k * m / (L - 1)`), `design_overlap_next` (the largest value among orderings
@@ -472,8 +474,8 @@ def summarise(
         found = dict(variance_shares(means.to_numpy()))
         found.update(
             interaction_size(
-                float(stats["energy_h"]),
-                float(stats["energy_null_mean"]),
+                float(stats["sum_squares_h"]),
+                float(stats["sum_squares_null_mean"]),
                 len(h.index),
                 len(h.columns),
                 int(stats["n_seeds"]),

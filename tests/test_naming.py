@@ -16,9 +16,9 @@ the learner side can do with.
 Five slow tests record where Stage 5b does not do what a reader would assume, and do not hide
 it:
 
-* the projected energy passes unrelated features more and more often as `H` grows
-  (`test_projected_energy_alone_passes_unrelated_features_once_h_is_strong`), and sooner on
-  the learner side (`test_projected_energy_passes_unrelated_learner_options_sooner`);
+* the projected sum of squares passes unrelated features more and more often as `H` grows
+  (`test_projected_sum_squares_alone_passes_unrelated_features_once_h_is_strong`), and sooner on
+  the learner side (`test_projected_sum_squares_passes_unrelated_learner_options_sooner`);
 * the coefficient interval sits nearer zero than its own coefficient and seldom holds the
   planted value (`test_the_coefficient_interval_sits_nearer_zero_than_the_planted_value`);
 * a test that assumes independent noise names a feature that follows the clusters of the
@@ -49,7 +49,7 @@ from lexlearn.naming import (
     name,
     name_side,
     partial_alignment,
-    projected_energy,
+    projected_sum_squares,
     shuffle_test,
 )
 from lexlearn.structure import bootstrap_loadings, svd
@@ -58,9 +58,9 @@ from lexlearn.variance import (
     AcquisitionArray,
     cell_means,
     double_centre,
-    energy,
     mean_squares,
     split_nulls,
+    sum_squares,
 )
 
 #: The outline's own anchor shape (Stage 3): 20 learners by 200 words. Twelve seeds.
@@ -366,12 +366,12 @@ def test_partial_alignment_with_missing_values_against_a_regression() -> None:
 
 
 # --------------------------------------------------------------------------
-# projected_energy: the interaction along a feature, with no SVD
+# projected_sum_squares: the interaction along a feature, with no SVD
 # --------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize("side", SIDES)
-def test_projected_energy_equals_a_loop_of_squared_projections(side: str) -> None:
+def test_projected_sum_squares_equals_a_loop_of_squared_projections(side: str) -> None:
     """Oracle: a reference written out as a loop. On the word side every learner's row of `h`
     is projected on the feature direction, and the squares are summed. On the learner side
     every word's column is. One feature value is missing."""
@@ -387,45 +387,46 @@ def test_projected_energy_equals_a_loop_of_squared_projections(side: str) -> Non
         expected += float(sum(x * f for x, f in zip(line, direction, strict=True))) ** 2
 
     assert expected > 0.0
-    assert projected_energy(h, feature, side) == pytest.approx(expected, rel=1e-12)
+    assert projected_sum_squares(h, feature, side) == pytest.approx(expected, rel=1e-12)
 
 
-def test_projected_energy_of_a_rank_one_matrix() -> None:
-    """Oracle: analytic. `h = d * u v^T` holds energy `d^2`, all of it along `v` on the word
+def test_projected_sum_squares_of_a_rank_one_matrix() -> None:
+    """Oracle: analytic. `h = d * u v^T` holds sum of squares `d^2`, all of it along `v` on the word
     side and along `u` on the learner side, none along a direction at right angles, and
     `0.49 d^2` along a direction with a cosine of 0.7 to `v`."""
     rng = np.random.default_rng(9)
     u, v = _unit(6, rng), _unit(11, rng)
     h = 3.0 * np.outer(u, v)
 
-    assert projected_energy(h, v, "word") == pytest.approx(9.0, rel=1e-12)
-    assert projected_energy(h, u, "learner") == pytest.approx(9.0, rel=1e-12)
-    assert projected_energy(h, _beside(v, 0.0, rng), "word") == pytest.approx(0.0, abs=1e-12)
-    assert projected_energy(h, _beside(v, 0.7, rng), "word") == pytest.approx(4.41, rel=1e-12)
+    assert projected_sum_squares(h, v, "word") == pytest.approx(9.0, rel=1e-12)
+    assert projected_sum_squares(h, u, "learner") == pytest.approx(9.0, rel=1e-12)
+    assert projected_sum_squares(h, _beside(v, 0.0, rng), "word") == pytest.approx(0.0, abs=1e-12)
+    assert projected_sum_squares(h, _beside(v, 0.7, rng), "word") == pytest.approx(4.41, rel=1e-12)
 
 
 @pytest.mark.parametrize("side", SIDES)
-def test_projected_energies_over_a_full_set_of_directions_sum_to_the_energy(side: str) -> None:
+def test_projected_sum_squares_over_a_full_set_of_directions_add_up_to_the_whole(side: str) -> None:
     """Oracle: invariant. Over a full set of centred directions at right angles the projected
-    energies add up to the energy of the matrix. One direction too few, and they fall short."""
+    sums of squares add up to the sum of squares of the matrix. One direction too few, and they fall
+    short."""
     rng = np.random.default_rng(10)
     h = double_centre(rng.standard_normal((7, 12))).h
     n_units = 12 if side == "word" else 7
     draw = rng.standard_normal((n_units, n_units - 1))
     directions = np.linalg.qr(draw - draw.mean(axis=0))[0]
 
-    parts = [projected_energy(h, direction, side) for direction in directions.T]
+    parts = [projected_sum_squares(h, direction, side) for direction in directions.T]
 
-    assert sum(parts) == pytest.approx(energy(h), rel=1e-12)
-    assert sum(parts[:-1]) < energy(h) * (1.0 - 1e-6)
+    assert sum(parts) == pytest.approx(sum_squares(h), rel=1e-12)
+    assert sum(parts[:-1]) < sum_squares(h) * (1.0 - 1e-6)
 
 
-def test_projected_energy_refuses_an_unknown_side() -> None:
+def test_projected_sum_squares_refuses_an_unknown_side() -> None:
     """Oracle: a planted defect. The sides are `word` and `learner`, and nothing else."""
     h = double_centre(np.random.default_rng(11).standard_normal((4, 6))).h
 
     with pytest.raises(ValueError, match="unknown side"):
-        projected_energy(h, np.arange(6.0), "words")
+        projected_sum_squares(h, np.arange(6.0), "words")
 
 
 # --------------------------------------------------------------------------
@@ -696,16 +697,16 @@ def test_statistics_and_p_values_match_a_loop_over_the_same_nulls(side: str) -> 
             observed = alignment(loading[:, k], column)
             null_loadings = [(nv if side == "word" else nu)[:, k] for nu, _, nv in null_parts]
             as_good = sum(alignment(null, column) >= observed for null in null_loadings)
-            along = projected_energy(parts.h, column, side)
-            as_much = sum(projected_energy(null, column, side) >= along for null in nulls)
+            along = projected_sum_squares(parts.h, column, side)
+            as_much = sum(projected_sum_squares(null, column, side) >= along for null in nulls)
 
             assert row["alignment"] == pytest.approx(observed, abs=1e-12)
             assert row["alignment_p"] == pytest.approx((1 + as_good) / (1 + n_splits), abs=1e-12)
             assert row["alignment_beyond_main"] == pytest.approx(
                 partial_alignment(loading[:, k], column, main), abs=1e-12
             )
-            assert row["projected_energy"] == pytest.approx(along, rel=1e-12)
-            assert row["projected_energy_p"] == pytest.approx(
+            assert row["projected_sum_squares"] == pytest.approx(along, rel=1e-12)
+            assert row["projected_sum_squares_p"] == pytest.approx(
                 (1 + as_much) / (1 + n_splits), abs=1e-12
             )
 
@@ -713,7 +714,7 @@ def test_statistics_and_p_values_match_a_loop_over_the_same_nulls(side: str) -> 
         array, frame, side, rank=rank, n_splits=n_splits, n_bootstrap=10, seed=seed + 1
     ).set_index(["component", "feature"])
     moved = (other["alignment_p"] != rows["alignment_p"]) | (
-        other["projected_energy_p"] != rows["projected_energy_p"]
+        other["projected_sum_squares_p"] != rows["projected_sum_squares_p"]
     )
     assert moved.any()
     np.testing.assert_allclose(other["alignment"], rows["alignment"], rtol=0, atol=1e-12)
@@ -836,7 +837,7 @@ def test_a_small_side_has_alignments_and_no_coefficients() -> None:
 
         schemas.validate(rows, "naming")
         assert len(rows) == 3
-        tested = ["alignment", "alignment_p", "alignment_beyond_main", "projected_energy_p"]
+        tested = ["alignment", "alignment_p", "alignment_beyond_main", "projected_sum_squares_p"]
         assert np.isfinite(rows[tested].to_numpy()).all()
         fitted[n_learners] = rows[["coefficient", "coefficient_lo", "coefficient_hi"]]
 
@@ -906,7 +907,7 @@ def test_two_learners_give_finite_rows_and_no_false_precision() -> None:
         assert row["alignment_p"] == 1.0
         assert row["alignment_beyond_main"] == 0.0
         assert math.isnan(row["coefficient"])
-        assert 0.0 < row["projected_energy_p"] <= 1.0
+        assert 0.0 < row["projected_sum_squares_p"] <= 1.0
 
 
 def test_only_component_one_of_a_pre_specified_feature_is_confirmatory() -> None:
@@ -970,7 +971,7 @@ def test_a_planted_name_is_found_and_an_unrelated_feature_is_not() -> None:
 
     The unrelated feature is counted as named when both tests pass, and separately on
     `alignment_p` alone. At the ceiling of 0.1 a count of three or more in six
-    has probability 0.016, so at most two are allowed. The projected energy alone is not
+    has probability 0.016, so at most two are allowed. The projected sum of squares alone is not
     counted here: it passes unrelated features at this strength, which the slow test below
     measures.
     """
@@ -981,10 +982,10 @@ def test_a_planted_name_is_found_and_an_unrelated_feature_is_not() -> None:
         rows = _word_side(array, features)
 
         planted, unrelated = rows.loc["planted"], rows.loc["unrelated"]
-        planted_found += planted["alignment_p"] < 0.05 and planted["projected_energy_p"] < 0.05
+        planted_found += planted["alignment_p"] < 0.05 and planted["projected_sum_squares_p"] < 0.05
         unrelated_aligned += unrelated["alignment_p"] < 0.05
         unrelated_named += (
-            unrelated["alignment_p"] < 0.05 and unrelated["projected_energy_p"] < 0.05
+            unrelated["alignment_p"] < 0.05 and unrelated["projected_sum_squares_p"] < 0.05
         )
         alignments.append(planted["alignment"])
         assert planted["alignment"] > 3.0 * unrelated["alignment"]
@@ -1013,8 +1014,8 @@ def test_false_name_rate_of_an_unrelated_feature() -> None:
         rows = _planted_word_side(3.0, seed, n_bootstrap=2, n_shuffles=1)
         planted, unrelated = rows.loc["planted"], rows.loc["unrelated"]
         aligned += unrelated["alignment_p"] < 0.05
-        named += unrelated["alignment_p"] < 0.05 and unrelated["projected_energy_p"] < 0.05
-        found += planted["alignment_p"] < 0.05 and planted["projected_energy_p"] < 0.05
+        named += unrelated["alignment_p"] < 0.05 and unrelated["projected_sum_squares_p"] < 0.05
+        found += planted["alignment_p"] < 0.05 and planted["projected_sum_squares_p"] < 0.05
 
     print(f"unrelated feature, 100 arrays at 3 d*: alignment_p under 0.05 in {aligned}")
     print(f"unrelated feature: both tests under 0.05 in {named}")
@@ -1025,17 +1026,17 @@ def test_false_name_rate_of_an_unrelated_feature() -> None:
 
 
 @pytest.mark.slow
-def test_projected_energy_alone_passes_unrelated_features_once_h_is_strong() -> None:
+def test_projected_sum_squares_alone_passes_unrelated_features_once_h_is_strong() -> None:
     """Oracle: planted signals, 100 arrays at each of three strengths. This records a
     property of the outline's second test, not a defect of the code.
 
-    The projected energy asks whether any interaction lies along the feature. A component of
+    The projected sum of squares asks whether any interaction lies along the feature. A component of
     size `d` puts `d^2 * cos^2` along a direction at cosine `cos`, and an unrelated direction
     over 200 words has `cos^2` near `1 / 199`, not 0. So the rate at which an unrelated
     feature passes must rise with `d`, while the rate for `alignment_p`, which sets one
     direction against another, must not.
 
-    Measured over 400 arrays: projected energy 0.07 with no interaction, 0.16 at `3 d*` and
+    Measured over 400 arrays: projected sum of squares 0.07 with no interaction, 0.16 at `3 d*` and
     0.39 at `6 d*`. `alignment_p` 0.07, 0.04 and 0.04. The bounds leave room around those.
     """
     rates = {}
@@ -1044,10 +1045,12 @@ def test_projected_energy_alone_passes_unrelated_features_once_h_is_strong() -> 
         for seed in range(1000, 1100):
             rows = _planted_word_side(ratio, seed, n_bootstrap=2, n_shuffles=1)
             unrelated = rows.loc["unrelated"]
-            along += unrelated["projected_energy_p"] < 0.05
+            along += unrelated["projected_sum_squares_p"] < 0.05
             aligned += unrelated["alignment_p"] < 0.05
         rates[ratio] = (along / 100, aligned / 100)
-        print(f"{ratio} d*: projected_energy_p under 0.05 in {along}, alignment_p in {aligned}")
+        print(
+            f"{ratio} d*: projected_sum_squares_p under 0.05 in {along}, alignment_p in {aligned}"
+        )
 
     assert rates[0.0][0] <= 0.15
     assert rates[6.0][0] >= 0.25
@@ -1057,17 +1060,17 @@ def test_projected_energy_alone_passes_unrelated_features_once_h_is_strong() -> 
 
 
 @pytest.mark.slow
-def test_projected_energy_passes_unrelated_learner_options_sooner() -> None:
+def test_projected_sum_squares_passes_unrelated_learner_options_sooner() -> None:
     """Oracle: planted signals on the learner side, 100 arrays at `3 d*`. The same property
     as the test above, on the short side of the array, where it is worse.
 
     An unrelated direction over 20 learners has `cos^2` near `1 / 19` with the learner axis,
-    ten times the word side's `1 / 199`, so the component leaks ten times the energy into it.
-    The projected energy must pass an unrelated option far more often than the 0.05 it is
-    read at, and `alignment_p` must not. A planted option, at a cosine of 0.7 to the learner
+    ten times the word side's `1 / 199`, so the component leaks ten times the sum of squares into
+    it. The projected sum of squares must pass an unrelated option far more often than the 0.05 it
+    is read at, and `alignment_p` must not. A planted option, at a cosine of 0.7 to the learner
     axis, must be found by both tests.
 
-    Measured over 400 arrays: projected energy 0.37, `alignment_p` 0.04, planted found 1.00.
+    Measured over 400 arrays: projected sum of squares 0.37, `alignment_p` 0.04, planted found 1.00.
     """
     along, aligned, found = 0, 0, 0
     for seed in range(5000, 5100):
@@ -1086,14 +1089,14 @@ def test_projected_energy_passes_unrelated_learner_options_sooner() -> None:
             n_bootstrap=10,
             seed=1,
         ).set_index("feature")
-        along += rows.loc["unrelated", "projected_energy_p"] < 0.05
+        along += rows.loc["unrelated", "projected_sum_squares_p"] < 0.05
         aligned += rows.loc["unrelated", "alignment_p"] < 0.05
         found += (
             rows.loc["planted", "alignment_p"] < 0.05
-            and rows.loc["planted", "projected_energy_p"] < 0.05
+            and rows.loc["planted", "projected_sum_squares_p"] < 0.05
         )
 
-    print(f"unrelated learner option, 100 arrays at 3 d*: projected_energy_p in {along}")
+    print(f"unrelated learner option, 100 arrays at 3 d*: projected_sum_squares_p in {along}")
     print(f"alignment_p in {aligned}. Planted option found by both tests in {found}")
     assert along >= 20
     assert aligned <= 100 * CEILING
@@ -1108,30 +1111,30 @@ def test_the_seed_split_null_holds_where_an_independent_noise_test_does_not() ->
     neighbourhood measure roughly is.
 
     The reference assumes independent noise: `S * |H-hat f|^2 / ms_error` is then chi-square
-    on `L - 1` degrees of freedom. Clustered noise puts more than its share of energy along
+    on `L - 1` degrees of freedom. Clustered noise puts more than its share of variance along
     any feature that follows the clusters, so the reference passes the feature in nearly
-    every array. The seed-split nulls carry the same clusters, so `projected_energy_p` and
+    every array. The seed-split nulls carry the same clusters, so `projected_sum_squares_p` and
     `alignment_p` must stay near their nominal rate. Measured over 100 arrays: 100, 8 and 5.
     """
     from scipy import stats
 
     cluster = np.arange(W) // 10
-    by_reference, by_energy, by_alignment = 0, 0, 0
+    by_reference, by_sum_squares, by_alignment = 0, 0, 0
     for seed in range(3000, 3100):
         rng = np.random.default_rng(seed)
         values = simulate(L, W, S, rng=rng, cluster_size=10, cluster_rho=0.6).values
         array = _array(values)
         follows = _frame(array.words, follows=rng.standard_normal(20)[cluster])
         row = _word_side(array, follows, n_bootstrap=2, n_shuffles=1).loc["follows"]
-        statistic = S * row["projected_energy"] / mean_squares(values)["ms_error"]
+        statistic = S * row["projected_sum_squares"] / mean_squares(values)["ms_error"]
         by_reference += stats.chi2.sf(statistic, L - 1) < 0.05
-        by_energy += row["projected_energy_p"] < 0.05
+        by_sum_squares += row["projected_sum_squares_p"] < 0.05
         by_alignment += row["alignment_p"] < 0.05
 
     print(f"feature that follows the noise clusters, no H, 100 arrays: chi-square {by_reference}")
-    print(f"seed-split projected_energy_p {by_energy}, alignment_p {by_alignment}")
+    print(f"seed-split projected_sum_squares_p {by_sum_squares}, alignment_p {by_alignment}")
     assert by_reference >= 80
-    assert by_energy <= 15
+    assert by_sum_squares <= 15
     assert by_alignment <= 15
 
 
@@ -1161,7 +1164,7 @@ def test_alignment_p_follows_the_shape_of_the_noise_once_a_component_is_real() -
       varies where the noise is weak. At `3 d*` it must pass at 0.05 in at least 20 arrays:
       at the ceiling of 0.1, 20 or more in 100 has probability 0.002. At `6 d*`
       it must pass BOTH tests in at least 25 (probability 0.00001), since the projected
-      energy passes most features once `H` is strong. Requiring both does not protect.
+      sum of squares passes most features once `H` is strong. Requiring both does not protect.
     * `between`, unrelated to the axis: constant within clusters, so it varies where the
       noise is strong. At most 3 arrays.
     * `tied`, truly tied to the axis: constant within clusters, at a cosine of 0.7 with the
@@ -1214,9 +1217,9 @@ def test_alignment_p_follows_the_shape_of_the_noise_once_a_component_is_real() -
             array = _array(simulate(L, W, S, rng=rng, h=h, **noise).values)
             rows = _word_side(array, _frame(array.words, **features), n_bootstrap=2, n_shuffles=1)
             passed = rows["alignment_p"] < 0.05
-            energy_passed = rows.loc["within", "projected_energy_p"] < 0.05
+            sum_squares_passed = rows.loc["within", "projected_sum_squares_p"] < 0.05
             tally["within"] += passed["within"]
-            tally["within_both"] += passed["within"] and energy_passed
+            tally["within_both"] += passed["within"] and sum_squares_passed
             tally["between"] += passed["between"]
             tally["tied"] += passed["tied"]
         counts[label] = tally
@@ -1325,7 +1328,7 @@ def test_alignment_beyond_main_separates_a_name_from_difficulty_in_disguise() ->
 
     assert on_raw["alignment"] > 0.7
     assert on_raw["alignment_p"] < 0.05
-    assert on_raw["projected_energy_p"] < 0.05
+    assert on_raw["projected_sum_squares_p"] < 0.05
 
     name_kept = on_additive.loc["genuine", ["alignment", "alignment_beyond_main"]]
     assert name_kept.min() > 0.45
@@ -1414,7 +1417,7 @@ def test_name_writes_a_valid_table_for_the_scales_that_retained_something() -> N
     assert "opc" in set(second["feature"]) and not second["confirmatory"].any()
     assert table["alignment"].between(0.0, 1.0).all()
     assert table["alignment_beyond_main"].between(0.0, 1.0).all()
-    for column in ("alignment_p", "projected_energy_p"):
+    for column in ("alignment_p", "projected_sum_squares_p"):
         assert (table[column] >= 1.0 / 41.0 - 1e-12).all() and (table[column] <= 1.0).all()
     assert table.loc[table["side"] == "word", "coefficient"].notna().all()
     assert table.loc[table["side"] == "learner", "coefficient"].notna().all()

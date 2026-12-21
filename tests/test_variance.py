@@ -41,7 +41,6 @@ from lexlearn.variance import (
     cell_means,
     decompose,
     double_centre,
-    energy,
     fit_mixed_model,
     load_array,
     mean_squares,
@@ -55,6 +54,7 @@ from lexlearn.variance import (
     split_nulls,
     stack_difference,
     stack_split,
+    sum_squares,
     to_scale,
     tukey_share,
 )
@@ -208,10 +208,10 @@ def _split_nulls_step_by_step(values: np.ndarray, n_splits: int, seed: int, cent
     return np.stack(draws)
 
 
-def _random_split_energy_moments(
+def _random_split_sum_squares_moments(
     n_learners: int, n_words: int, n_seeds: int, sigma: float, stack_sd: float
 ) -> tuple[float, float]:
-    """Mean and standard deviation of the energy of one seed-split null, from a planted
+    """Mean and standard deviation of the sum of squares of one seed-split null, from a planted
     stack effect: two stacks of `S / 2`, each adding noise of standard deviation `stack_sd`
     to its seeds, beside independent seed noise of standard deviation `sigma`.
 
@@ -221,7 +221,7 @@ def _random_split_energy_moments(
     since the two stacks' effects meet in `D` with weight `(4X/S - 1) / 2` each way.
 
     Double centring is the projection `(I - J/L) x (I - J/W)`. With `m1` and `m2` the first
-    two moments of `v`, the energy has mean `(L - 1)(W - 1) m1`. Its variance is the mean of
+    two moments of `v`, the sum of squares has mean `(L - 1)(W - 1) m1`. Its variance is the mean of
     the variance given the `X` of every learner,
     `2 (W - 1) ((1 - 1/L)^2 L m2 + ((L - 1) / L) m1^2)`, plus the variance of the mean given
     them, `((1 - 1/L)(W - 1))^2 L (m2 - m1^2)`.
@@ -254,12 +254,12 @@ def _monte_carlo(
 ) -> dict[str, np.ndarray]:
     """Per array, for `n_arrays` arrays that hold no interaction: four numbers.
 
-    `h_hat` is the energy of the estimated interaction, which is then all noise: the true
-    noise energy of `H-hat`, measured. `null` is the energy of one split null of the same
-    array. `ms_error` and `ms_pooled` are the two error terms.
+    `h_hat` is the sum of squares of the estimated interaction, which is then all noise: the true
+    noise sum of squares of `H-hat`, measured. `null` is the sum of squares of one split null of the
+    same array. `ms_error` and `ms_pooled` are the two error terms.
 
     One split per array, so the draws are independent and a standard error is the textbook
-    one. With normal noise and an even `S` the two energies of one array are independent too:
+    one. With normal noise and an even `S` the two sums of squares of one array are independent too:
     one is built from sums over seeds and the other from balanced differences.
     """
     rng = np.random.default_rng(seed)
@@ -267,17 +267,18 @@ def _monte_carlo(
     for i in range(n_arrays):
         values = draw(rng)
         squares = mean_squares(values)
-        out["h_hat"][i] = energy(double_centre(cell_means(values)).h)
-        out["null"][i] = energy(split_null(values, rng))
+        out["h_hat"][i] = sum_squares(double_centre(cell_means(values)).h)
+        out["null"][i] = sum_squares(split_null(values, rng))
         out["ms_error"][i] = squares["ms_error"]
         out["ms_pooled"][i] = squares["ms_pooled"]
     return out
 
 
-def _noise_energy_moments(
+def _noise_sum_squares_moments(
     n_learners: int, n_seeds: int, word_covariance: np.ndarray
 ) -> tuple[float, float]:
-    """Mean and standard deviation of the noise energy of `H-hat`, from a planted covariance.
+    """Mean and standard deviation of the noise sum of squares of `H-hat`, from a planted
+    covariance.
 
     `word_covariance` is the `(W, W)` covariance of one run's noise over the words. The noise
     in `H-hat` is the seed average of that, double centred. Row centring leaves `L - 1`
@@ -389,14 +390,14 @@ def test_double_centre_zeroes_a_main_effect_below_the_rounding_bar(side: str, si
         assert (found == 0.0).all()
 
 
-def test_energy_is_the_squared_frobenius_norm() -> None:
+def test_sum_squares_is_the_squared_frobenius_norm() -> None:
     """Oracle: hand computation, `9 + 16 + 0 + 144 = 169`, and the identity that squared
     singular values sum to the same number (outline 5a)."""
     matrix = np.array([[3.0, 4.0], [0.0, 12.0]])
 
-    assert energy(matrix) == 169.0
+    assert sum_squares(matrix) == 169.0
     singular = np.linalg.svd(matrix, compute_uv=False)
-    assert energy(matrix) == pytest.approx(float(np.sum(singular**2)), rel=1e-12)
+    assert sum_squares(matrix) == pytest.approx(float(np.sum(singular**2)), rel=1e-12)
 
 
 def test_to_scale_by_hand() -> None:
@@ -486,7 +487,7 @@ def test_the_signal_cancels_exactly(n_seeds: int, run_sd: float) -> None:
     nulls = split_nulls(sim.values, 50, seed=8)
 
     assert np.abs(nulls).max() <= 1e-12 * np.abs(sim.values).max()
-    assert energy(double_centre(cell_means(sim.values)).h) == pytest.approx(25.0, rel=1e-9)
+    assert sum_squares(double_centre(cell_means(sim.values)).h) == pytest.approx(25.0, rel=1e-9)
     noisy = simulate(6, 11, n_seeds, rng=rng, sigma=0.1, run_sd=run_sd, h=h)
     assert np.abs(split_nulls(noisy.values, 50, seed=8)).max() > 1e-3
 
@@ -600,7 +601,7 @@ def test_mean_over_every_split_is_the_error_formula(n_seeds: int) -> None:
     """Oracle: exhaustive enumeration with a reference written here. No Monte Carlo error.
 
     The outline's construction (4.2) is rebuilt by loops for every way of giving each of 3
-    learners a first and a second half: 6 ways per learner, 216 splits. The mean energy over
+    learners a first and a second half: 6 ways per learner, 216 splits. The mean sum of squares over
     all of them equals `(L - 1)(W - 1) * ms_error / S` exactly, for an even and an odd `S`,
     on an array with a planted `H`, run shifts and clustered noise. This pins `ms_error` as
     the error term that matches the null, and is why reliability tracks `1 - 1 / F`.
@@ -622,20 +623,22 @@ def test_mean_over_every_split_is_the_error_formula(n_seeds: int) -> None:
         for second in itertools.combinations(sorted(set(seeds) - set(first)), half)
     ]
     assert len(halves) == 6
-    energies = []
+    split_sum_squares = []
     for choice in itertools.product(halves, repeat=n_learners):
         difference = np.empty((n_learners, n_words))
         for learner, (first, second) in enumerate(choice):
             a1 = values[learner][:, list(first)].mean(axis=1)
             a2 = values[learner][:, list(second)].mean(axis=1)
             difference[learner] = scale * (a1 - a2) / 2.0
-        energies.append(float(np.sum(_reference_double_centre(difference) ** 2)))
+        split_sum_squares.append(float(np.sum(_reference_double_centre(difference) ** 2)))
 
     squares = mean_squares(values)
     df = (n_learners - 1) * (n_words - 1)
-    assert len(energies) == 216
-    assert np.mean(energies) == pytest.approx(df * squares["ms_error"] / n_seeds, rel=1e-12)
-    assert np.mean(energies) < 0.5 * df * squares["ms_pooled"] / n_seeds
+    assert len(split_sum_squares) == 216
+    assert np.mean(split_sum_squares) == pytest.approx(
+        df * squares["ms_error"] / n_seeds, rel=1e-12
+    )
+    assert np.mean(split_sum_squares) < 0.5 * df * squares["ms_pooled"] / n_seeds
 
 
 def test_too_few_seeds_or_splits_are_refused() -> None:
@@ -681,21 +684,21 @@ def test_cell_means_takes_three_axes_only(shape: tuple[int, ...]) -> None:
 
 
 # --------------------------------------------------------------------------
-# 4.2 The seed-split null: its energy is the noise energy of H-hat
+# 4.2 The seed-split null: its sum of squares is the noise sum of squares of H-hat
 # --------------------------------------------------------------------------
 
 
 @pytest.mark.parametrize(("n_learners", "n_words", "n_arrays"), SHAPES)
 @pytest.mark.parametrize("n_seeds", [6, 7])
-def test_null_energy_is_the_formula_under_independent_noise(
+def test_null_sum_squares_is_the_formula_under_independent_noise(
     n_learners: int, n_words: int, n_arrays: int, n_seeds: int
 ) -> None:
-    """Outline 4.1: "under independent noise, its expected noise energy is
-    `(L - 1)(W - 1) sigma^2 / S`". Oracle: that formula. The measured noise energy of `H-hat`
-    (arrays with no `H`) and the energy of a split null must both average to it, for an even
-    and an odd `S`.
+    """Outline 4.1: "under independent noise, its expected noise sum of squares is
+    `(L - 1)(W - 1) sigma^2 / S`". Oracle: that formula. The measured noise sum of squares of
+    `H-hat` (arrays with no `H`) and the sum of squares of a split null must both average to it, for
+    an even and an odd `S`.
 
-    An energy is `sigma^2 / S` times a chi-square on `df = (L - 1)(W - 1)` degrees of
+    A sum of squares is `sigma^2 / S` times a chi-square on `df = (L - 1)(W - 1)` degrees of
     freedom, so the standard error of a mean over `n` arrays is `expected * sqrt(2 / (df n))`.
     `sigma` is not 1, so `sigma` in place of `sigma^2` cannot pass. The tolerance is under 5%
     of the expectation: an odd `S` without its `sqrt(2m / S)` is 17% high and fails.
@@ -712,8 +715,13 @@ def test_null_energy_is_the_formula_under_independent_noise(
     se = expected * math.sqrt(2.0 / (df * n_arrays))
     label = f"independent noise, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}"
     assert Z * se < 0.05 * expected
-    assert abs(_report(f"{label}, H-hat noise energy", expected, draws["h_hat"].mean(), se)) < Z
-    assert abs(_report(f"{label}, split-null energy", expected, draws["null"].mean(), se)) < Z
+    assert (
+        abs(_report(f"{label}, H-hat noise sum of squares", expected, draws["h_hat"].mean(), se))
+        < Z
+    )
+    assert (
+        abs(_report(f"{label}, split-null sum of squares", expected, draws["null"].mean(), se)) < Z
+    )
 
 
 @pytest.mark.parametrize(("n_learners", "n_words", "n_arrays"), SHAPES)
@@ -721,10 +729,10 @@ def test_run_shifts_leave_the_null_right_and_inflate_the_pooled_error(
     n_learners: int, n_words: int, n_arrays: int
 ) -> None:
     """Outline 4.3: pooled within-cell variance "includes run shifts that row-centering
-    removes" and "overstated the noise energy by 70%". Run variance is `0.7 sigma^2` here.
+    removes" and "overstated the noise sum of squares by 70%". Run variance is `0.7 sigma^2` here.
 
     Oracles, all analytic. A run shift is the same for every word of a run, so it never
-    reaches `H-hat`: the noise energy of `H-hat` and of the split null both stay at
+    reaches `H-hat`: the noise sum of squares of `H-hat` and of the split null both stay at
     `(L - 1)(W - 1) sigma^2 / S`. `ms_error` expects `sigma^2` and `ms_pooled` expects
     `sigma^2 + run variance`, 70% more.
 
@@ -749,8 +757,13 @@ def test_run_shifts_leave_the_null_right_and_inflate_the_pooled_error(
     expected = df * sigma**2 / n_seeds
     se = expected * math.sqrt(2.0 / (df * n_arrays))
     label = f"run shifts, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}"
-    assert abs(_report(f"{label}, H-hat noise energy", expected, draws["h_hat"].mean(), se)) < Z
-    assert abs(_report(f"{label}, split-null energy", expected, draws["null"].mean(), se)) < Z
+    assert (
+        abs(_report(f"{label}, H-hat noise sum of squares", expected, draws["h_hat"].mean(), se))
+        < Z
+    )
+    assert (
+        abs(_report(f"{label}, split-null sum of squares", expected, draws["null"].mean(), se)) < Z
+    )
 
     df_error = n_learners * (n_words - 1) * (n_seeds - 1)
     df_run = n_learners * (n_seeds - 1)
@@ -788,11 +801,11 @@ def test_clustered_noise_reaches_the_null_as_it_reaches_h_hat(
     """Outline 4.2: the null "carries the same noise covariance as H-hat", correlation
     between related words within a run included. Words of a cluster correlate at 0.6 here.
 
-    Oracle: analytic, from the planted covariance (`_noise_energy_moments`). Its mean has the
+    Oracle: analytic, from the planted covariance (`_noise_sum_squares_moments`). Its mean has the
     closed form `(L - 1) sigma^2 ((W - 1) - rho (k - 1)) / S` for clusters of `k`. The
-    measured noise energy of `H-hat` and the split-null energy must both average to it, and
-    to each other: the paired gap has `sqrt(2)` times the standard error, since the two
-    energies of one array are independent.
+    measured noise sum of squares of `H-hat` and the split-null sum of squares must both average to
+    it, and to each other: the paired gap has `sqrt(2)` times the standard error, since the two sums
+    of squares of one array are independent.
 
     Control: the independent-noise formula sits further from the truth than the tolerance, so
     this test can tell the two apart."""
@@ -809,14 +822,19 @@ def test_clustered_noise_reaches_the_null_as_it_reaches_h_hat(
     cluster = np.arange(n_words) // cluster_size
     covariance = sigma**2 * np.where(cluster[:, None] == cluster[None, :], rho, 0.0)
     np.fill_diagonal(covariance, sigma**2)
-    expected, sd = _noise_energy_moments(n_learners, n_seeds, covariance)
+    expected, sd = _noise_sum_squares_moments(n_learners, n_seeds, covariance)
     closed_form = (n_learners - 1) * sigma**2 * ((n_words - 1) - rho * (cluster_size - 1)) / n_seeds
     assert expected == pytest.approx(closed_form, rel=1e-12)
 
     se = sd / math.sqrt(n_arrays)
     label = f"clustered noise, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}"
-    assert abs(_report(f"{label}, H-hat noise energy", expected, draws["h_hat"].mean(), se)) < Z
-    assert abs(_report(f"{label}, split-null energy", expected, draws["null"].mean(), se)) < Z
+    assert (
+        abs(_report(f"{label}, H-hat noise sum of squares", expected, draws["h_hat"].mean(), se))
+        < Z
+    )
+    assert (
+        abs(_report(f"{label}, split-null sum of squares", expected, draws["null"].mean(), se)) < Z
+    )
     gap = float((draws["null"] - draws["h_hat"]).mean())
     assert abs(_report(f"{label}, null minus H-hat", 0.0, gap, math.sqrt(2.0) * se)) < Z
 
@@ -830,7 +848,7 @@ def test_unequal_cell_variances_reach_the_null_as_they_reach_h_hat() -> None:
     own standard deviation, between 0.5 and 2, fixed across arrays.
 
     Oracle: analytic. Double centring is a projection `P`, so with independent noise of
-    variance `v[l, w] / S` the noise energy has mean `sum(diag(P) * v) / S`, which is
+    variance `v[l, w] / S` the noise sum of squares has mean `sum(diag(P) * v) / S`, which is
     `(1 - 1/L)(1 - 1/W) * sum(v) / S`, and variance `2 * sum(P_ij^2 v_i v_j) / S^2`."""
     n_learners, n_words, n_seeds, n_arrays = 8, 30, 6, 1000
     spread = np.random.default_rng(60).uniform(0.5, 2.0, size=(n_learners, n_words))
@@ -848,8 +866,13 @@ def test_unequal_cell_variances_reach_the_null_as_they_reach_h_hat() -> None:
     columns = (np.eye(n_words) - 1 / n_words) ** 2
     se = math.sqrt(2.0 * np.sum(variance * (rows @ variance @ columns)) / n_arrays)
     label = f"unequal cell variances, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}"
-    assert abs(_report(f"{label}, H-hat noise energy", expected, draws["h_hat"].mean(), se)) < Z
-    assert abs(_report(f"{label}, split-null energy", expected, draws["null"].mean(), se)) < Z
+    assert (
+        abs(_report(f"{label}, H-hat noise sum of squares", expected, draws["h_hat"].mean(), se))
+        < Z
+    )
+    assert (
+        abs(_report(f"{label}, split-null sum of squares", expected, draws["null"].mean(), se)) < Z
+    )
 
 
 @pytest.mark.slow
@@ -860,11 +883,11 @@ def test_unequal_cell_variances_reach_the_null_as_they_reach_h_hat() -> None:
 def test_a_percentile_bar_from_the_null_is_too_easy_at_few_seeds(
     n_seeds: int, n_arrays: int, low: float, high: float
 ) -> None:
-    """Outline 4.2 says the splits give "null distributions for the interaction energy". The
+    """Outline 4.2 says the splits give "null distributions for the interaction sum of squares". The
     mean of that distribution is exact (tests above). This measures its tail.
 
-    Oracle: a planted null. No `H` and independent noise, so each time the energy of `H-hat`
-    clears the 95th percentile of its own array's null energies is a false alarm, and a true
+    Oracle: a planted null. No `H` and independent noise, so each time the sum of squares of `H-hat`
+    clears the 95th percentile of its own array's null sums of squares is a false alarm, and a true
     5% bar gives 0.05 within binomial error. Control: the F test is exact for these arrays
     and must sit at 0.05 on the very same ones.
 
@@ -878,14 +901,16 @@ def test_a_percentile_bar_from_the_null_is_too_easy_at_few_seeds(
     cleared, rejected = np.empty(n_arrays, dtype=bool), np.empty(n_arrays, dtype=bool)
     for i in range(n_arrays):
         values = simulate(n_learners, n_words, n_seeds, rng=rng, sigma=1.0).values
-        null_energy = np.sum(split_nulls(values, n_splits, seed=i + 1) ** 2, axis=(1, 2))
-        cleared[i] = energy(double_centre(cell_means(values)).h) > np.percentile(null_energy, 95.0)
+        null_sum_squares = np.sum(split_nulls(values, n_splits, seed=i + 1) ** 2, axis=(1, 2))
+        cleared[i] = sum_squares(double_centre(cell_means(values)).h) > np.percentile(
+            null_sum_squares, 95.0
+        )
         rejected[i] = mean_squares(values)["p_value"] < 0.05
 
     se = math.sqrt(0.05 * 0.95 / n_arrays)
     rate, f_rate = float(cleared.mean()), float(rejected.mean())
     print(
-        f"\nno H, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}, {n_splits} splits: energy "
+        f"\nno H, {n_learners}x{n_words}, S={n_seeds}, n={n_arrays}, {n_splits} splits: `H-hat` "
         f"clears the null's 95th percentile in {rate:.4f} of arrays, F rejects in {f_rate:.4f}, "
         f"binomial SE at 5% {se:.4f}"
     )
@@ -912,7 +937,7 @@ def test_stack_split_by_hand() -> None:
     averages 0, so `D = 3`. Word 1 reads `1 5 1 9`: `D = (1 - 7) / 2 = -3`.
 
     `D = [[-2, 1], [3, -3]]` has grand mean -0.25, row means -0.5 and 0 and column means 0.5
-    and -1. Double centred it is `[[-2.25, 2.25], [2.25, -2.25]]`, of energy
+    and -1. Double centred it is `[[-2.25, 2.25], [2.25, -2.25]]`, of sum of squares
     `4 * 2.25 ** 2 = 20.25`.
 
     Catches: the second learner halved by the place of its seeds. Its row of `D` would then
@@ -925,7 +950,7 @@ def test_stack_split_by_hand() -> None:
     np.testing.assert_array_equal(stack_difference(values, stacks), [[-2.0, 1.0], [3.0, -3.0]])
     split = stack_split(values, stacks)
     np.testing.assert_array_equal(split, [[-2.25, 2.25], [2.25, -2.25]])
-    assert energy(split) == 20.25
+    assert sum_squares(split) == 20.25
 
 
 @pytest.mark.parametrize("layout", ["alternating", "dealt", "four stacks", "four stacks, dealt"])
@@ -985,7 +1010,7 @@ def test_the_signal_cancels_in_the_stack_split_and_a_stack_effect_does_not() -> 
     rng = np.random.default_rng(32)
     h = rank_one(6, 11, 5.0, rng)
     quiet = simulate(6, 11, 6, rng=rng, sigma=0.0, run_sd=2.0, h=h)
-    assert energy(double_centre(cell_means(quiet.values)).h) == pytest.approx(25.0, rel=1e-9)
+    assert sum_squares(double_centre(cell_means(quiet.values)).h) == pytest.approx(25.0, rel=1e-9)
 
     assert (
         np.abs(stack_split(quiet.values, quiet.stacks)).max() <= 1e-12 * np.abs(quiet.values).max()
@@ -1073,25 +1098,25 @@ def test_with_two_seeds_every_split_is_the_stack_split() -> None:
     """Oracle: a count, by hand. With one seed to a stack a learner has one split and its
     mirror image, so a random split is the stack split with each learner's row given a sign
     of its own. Three learners have 8 sign patterns. A pattern and its mirror image give one
-    matrix up to sign, so 4 energies are all a null of this array can take, and the stack
+    matrix up to sign, so 4 sums of squares are all a null of this array can take, and the stack
     split's is one of the four.
 
     That is why two seeds can show no mark, and it is also where rounding would bite: the
     draws that repeat the stack split must count as ties. They do, to the last bit, because
-    both go through one expression: of 200 draws every one equals one of the four energies
+    both go through one expression: of 200 draws every one equals one of the four sums of squares
     exactly, and those that repeat the stack split's are counted in its p."""
     values = simulate(3, 9, 2, rng=np.random.default_rng(35), sigma=1.0, stack_sd=2.0).values
     stacks = stack_labels(3, 2)
 
-    observed = energy(stack_split(values, stacks))
-    null_energy = np.sum(split_nulls(values, 200, seed=1) ** 2, axis=(1, 2))
+    observed = sum_squares(stack_split(values, stacks))
+    null_sum_squares = np.sum(split_nulls(values, 200, seed=1) ** 2, axis=(1, 2))
 
-    taken = np.unique(null_energy)
+    taken = np.unique(null_sum_squares)
     assert len(taken) == 4 and observed in taken.tolist()
-    repeats = int((null_energy == observed).sum())
+    repeats = int((null_sum_squares == observed).sum())
     assert 20 < repeats < 80, "about a quarter of the draws repeat the stack split"
-    larger = int((null_energy > observed).sum())
-    assert permutation_p(null_energy, observed) == (1 + repeats + larger) / 201
+    larger = int((null_sum_squares > observed).sum())
+    assert permutation_p(null_sum_squares, observed) == (1 + repeats + larger) / 201
 
 
 @pytest.mark.slow
@@ -1104,15 +1129,15 @@ def test_with_two_seeds_every_split_is_the_stack_split() -> None:
     ],
 )
 def test_the_stack_split_p_has_its_size_when_no_stack_left_a_mark(noise: dict) -> None:
-    """Outline 4.2: "If its noise energy lies inside their distribution, stacking has left no
-    mark". This is the instrument's control. No stack effect is planted, so every p at or
+    """Outline 4.2: "If its noise sum of squares lies inside their distribution, stacking has
+    left no mark". This is the instrument's control. No stack effect is planted, so every p at or
     under 0.05 is a false alarm.
 
     Oracle: exactness. With exchangeable seeds the stack split is one more even split, so
-    its energy and the 19 drawn are 20 values in no special order, and its energy is the
-    largest of them with chance `1 / 20`. `p <= 0.05` is that event: `(1 + c) / 20` is at
-    most 0.05 only when `c = 0`. So the share of arrays is 0.05, within the binomial
-    standard error of 1,000 arrays, 0.0069: between 0.022 and 0.078 at `Z` of them.
+    its sum of squares and the 19 drawn are 20 values in no special order, and its sum of squares is
+    the largest of them with chance `1 / 20`. `p <= 0.05` is that event: `(1 + c) / 20` is at most
+    0.05 only when `c = 0`. So the share of arrays is 0.05, within the binomial standard error of
+    1,000 arrays, 0.0069: between 0.022 and 0.078 at `Z` of them.
 
     A run shift and words that fluctuate together within a run are ordinary noise. They
     leave the seeds as exchangeable as they were, so each must leave the share where it is.
@@ -1129,8 +1154,11 @@ def test_the_stack_split_p_has_its_size_when_no_stack_left_a_mark(noise: dict) -
     alarm = np.empty(n_arrays, dtype=bool)
     for i in range(n_arrays):
         sim = simulate(n_learners, n_words, n_seeds, rng=rng, sigma=0.7, h=h, **noise)
-        null_energy = np.sum(split_nulls(sim.values, n_splits, seed=i + 1) ** 2, axis=(1, 2))
-        alarm[i] = permutation_p(null_energy, energy(stack_split(sim.values, sim.stacks))) <= 0.05
+        null_sum_squares = np.sum(split_nulls(sim.values, n_splits, seed=i + 1) ** 2, axis=(1, 2))
+        alarm[i] = (
+            permutation_p(null_sum_squares, sum_squares(stack_split(sim.values, sim.stacks)))
+            <= 0.05
+        )
 
     se = math.sqrt(0.05 * 0.95 / n_arrays)
     rate = float(alarm.mean())
@@ -1149,11 +1177,11 @@ def test_a_planted_stack_effect_shows_in_the_stack_split_by_the_formula() -> Non
     standard deviation `sc` beside seed noise of `sigma = 0.7`, in two stacks of `S / 2`.
 
     * The stack split's cells are independent normal with variance `sc^2 / 2 + sigma^2 / S`,
-      so its energy is that times a chi-square on `df = (L - 1)(W - 1)`: the standard error
+      so its sum of squares is that times a chi-square on `df = (L - 1)(W - 1)`: the standard error
       of a mean over `n` arrays is the expectation times `sqrt(2 / (df n))`.
-    * A random split's energy expects `df (sc^2 / (2 (S - 1)) + sigma^2 / S)`, with the
-      standard deviation of `_random_split_energy_moments`.
-    * So the gap between the two expects `df sc^2 (S - 2) / (2 (S - 1))`. The two energies
+    * A random split's sum of squares expects `df (sc^2 / (2 (S - 1)) + sigma^2 / S)`, with the
+      standard deviation of `_random_split_sum_squares_moments`.
+    * So the gap between the two expects `df sc^2 (S - 2) / (2 (S - 1))`. The two sums of squares
       of one array are not independent, and the standard error of their gap is at most the
       sum of the two standard errors. In every cell with more than two seeds the formula's
       gap is more than `Z` of those from zero, so a split that kept nothing would fail.
@@ -1161,7 +1189,7 @@ def test_a_planted_stack_effect_shows_in_the_stack_split_by_the_formula() -> Non
     Three sizes of `sc` at 4 and at 12 seeds. And `sc = 0.6` at 2 seeds, where every split
     is the stack split: the gap is 0 and no mark can show.
 
-    The p. `p <= 0.05` is the stack split's energy above all 19 drawn. Its share of arrays
+    The p. `p <= 0.05` is the stack split's sum of squares above all 19 drawn. Its share of arrays
     must rise with `sc`, reach 0.8 at 4 seeds and 0.99 at 12 for the largest, and stay at
     the size of the test, under 0.05 plus `Z` binomial standard errors, at 2 seeds.
     Measured over 1,000 arrays a cell before these bounds were set: 0.13, 0.47 and 0.93 at
@@ -1182,14 +1210,18 @@ def test_a_planted_stack_effect_shows_in_the_stack_split_by_the_formula() -> Non
         of_stack, of_random, found = np.empty(n_arrays), np.empty(n_arrays), np.empty(n_arrays)
         for i in range(n_arrays):
             sim = simulate(n_learners, n_words, n_seeds, rng=rng, sigma=sigma, stack_sd=stack_sd)
-            null_energy = np.sum(split_nulls(sim.values, n_splits, seed=i + 1) ** 2, axis=(1, 2))
-            of_stack[i] = energy(stack_split(sim.values, sim.stacks))
-            of_random[i] = null_energy[0]
-            found[i] = permutation_p(null_energy, of_stack[i]) <= 0.05
+            null_sum_squares = np.sum(
+                split_nulls(sim.values, n_splits, seed=i + 1) ** 2, axis=(1, 2)
+            )
+            of_stack[i] = sum_squares(stack_split(sim.values, sim.stacks))
+            of_random[i] = null_sum_squares[0]
+            found[i] = permutation_p(null_sum_squares, of_stack[i]) <= 0.05
 
         whole = df * (stack_sd**2 / 2 + sigma**2 / n_seeds)
         se_whole = whole * math.sqrt(2.0 / (df * n_arrays))
-        cancelled, sd = _random_split_energy_moments(n_learners, n_words, n_seeds, sigma, stack_sd)
+        cancelled, sd = _random_split_sum_squares_moments(
+            n_learners, n_words, n_seeds, sigma, stack_sd
+        )
         se_cancelled = sd / math.sqrt(n_arrays)
         gap = df * stack_sd**2 * (n_seeds - 2) / (2 * (n_seeds - 1))
         assert whole - cancelled == pytest.approx(gap, rel=1e-12, abs=1e-12)
@@ -1220,23 +1252,23 @@ def test_a_planted_stack_effect_shows_in_the_stack_split_by_the_formula() -> Non
 
 
 def test_reliability_by_hand_and_unclipped() -> None:
-    """Oracle: hand computation. `h` has energy 10 and the two nulls have energies 2 and 4,
-    so reliability is `1 - 3 / 10`. With `h` halved its energy is 2.5 and reliability is
+    """Oracle: hand computation. `h` has sum of squares 10 and the two nulls have 2 and 4, so
+    reliability is `1 - 3 / 10`. With `h` halved its sum of squares is 2.5 and reliability is
     `1 - 3 / 2.5 = -0.2`: below zero, and reported as it is."""
     h = math.sqrt(2.5) * np.array([[1.0, -1.0], [-1.0, 1.0]])
     nulls = np.stack([np.full((2, 2), math.sqrt(0.5)), np.ones((2, 2))])
 
-    assert energy(h) == pytest.approx(10.0)
+    assert sum_squares(h) == pytest.approx(10.0)
     assert reliability(h, nulls) == pytest.approx(0.7, abs=1e-12)
     assert reliability(h / 2.0, nulls) == pytest.approx(-0.2, abs=1e-12)
-    with pytest.raises(ValueError, match="no energy"):
+    with pytest.raises(ValueError, match="sum of squares is zero"):
         reliability(np.zeros((2, 2)), nulls)
 
 
 def test_reliability_tracks_one_minus_one_over_f() -> None:
     """Outline 4.3: `rho-hat` is about `1 - 1 / F`, with `F` on the run-adjusted error term.
 
-    Oracle: the split identity. Over every split of one array the mean null energy is
+    Oracle: the split identity. Over every split of one array the mean null sum of squares is
     exactly `(L - 1)(W - 1) * ms_error / S`, so the two agree up to the scatter of the 400
     splits drawn. Here the sample is the splits of one fixed array, so their own scatter is
     the standard error. The array has a planted `H`, run shifts, clustered noise and an odd
@@ -1254,8 +1286,8 @@ def test_reliability_tracks_one_minus_one_over_f() -> None:
     nulls = split_nulls(values, 400, seed=5)
     estimate = reliability(h_hat, nulls)
 
-    null_energy = np.sum(nulls**2, axis=(1, 2))
-    se = float(null_energy.std(ddof=1)) / math.sqrt(400) / energy(h_hat)
+    null_sum_squares = np.sum(nulls**2, axis=(1, 2))
+    se = float(null_sum_squares.std(ddof=1)) / math.sqrt(400) / sum_squares(h_hat)
     by_f = 1.0 - 1.0 / squares["f"]
     assert abs(_report("reliability against 1 - 1/F", by_f, estimate, se)) < Z
     by_pooled_f = 1.0 - squares["ms_pooled"] / squares["ms_interaction"]
@@ -1264,15 +1296,15 @@ def test_reliability_tracks_one_minus_one_over_f() -> None:
 
 @pytest.mark.parametrize("share", [0.0, 0.5, 0.8])
 def test_reliability_recovers_the_planted_share(share: float) -> None:
-    """Outline 4.3: reliability is "the share of observed interaction energy that is true
-    interaction". Oracle: a planted `H` whose energy is `share / (1 - share)` times the
-    expected noise energy `(L - 1)(W - 1) sigma^2 / S`, so the true share is `share`. With no
-    `H` it is 0. Run shifts are on: they must not move it.
+    """Outline 4.3: reliability is "the share of observed interaction variance that is true
+    interaction". Oracle: a planted `H` whose sum of squares is `share / (1 - share)` times the
+    expected noise sum of squares `(L - 1)(W - 1) sigma^2 / S`, so the true share is `share`. With
+    no `H` it is 0. Run shifts are on: they must not move it.
 
-    Tolerance, for the mean over 40 arrays. `rho-hat = 1 - N / X`. `X`, the energy of
-    `H-hat`, has variance `2 df (sigma^2 / S)^2 + 4 energy(H) sigma^2 / S`. `N`, the mean
-    null energy, scatters as `ms_error` does, plus the scatter of the 100 splits drawn, which
-    a chi-square bounds. A ratio of independent parts adds their relative variances. The mean
+    Tolerance, for the mean over 40 arrays. `rho-hat = 1 - N / X`. `X`, the sum of squares of
+    `H-hat`, has variance `2 df (sigma^2 / S)^2 + 4 sum_squares(H) sigma^2 / S`. `N`, the mean
+    null sum of squares, scatters as `ms_error` does, plus the scatter of the 100 splits drawn,
+    which a chi-square bounds. A ratio of independent parts adds their relative variances. The mean
     of `1 / X` sits above `1 / mean(X)` by the relative variance of `X`, which is allowed for.
 
     With no `H` some estimates must fall below zero: a clipped reliability fails here."""
@@ -1312,7 +1344,7 @@ def test_reliability_recovers_the_planted_share(share: float) -> None:
 def test_mean_squares_by_hand() -> None:
     """Oracle: hand computation on a 2 by 2 by 2 array.
 
-    Cell means are `[[2, 5], [5, 2]]`, so `H-hat` is `+-1.5` with energy 9 and
+    Cell means are `[[2, 5], [5, 2]]`, so `H-hat` is `+-1.5` with sum of squares 9 and
     `ms_interaction = 2 * 9 / 1`. Deviations from cell means are `+-1, +-3, 0, +-2`: sum of
     squares 28 over 4 gives `ms_pooled = 7`. Run means deviate from their learner's mean by
     `+-2` and `+-1`: `ms_run = 2 * 10 / 2`. Taking those out leaves `+-1` in all eight
@@ -1592,7 +1624,7 @@ def test_mp_edge_by_hand_and_against_d_star() -> None:
 
 def test_tukey_share_by_hand() -> None:
     """Oracle: hand computation. With unit vectors `a`, `b` along the main effects and `c`
-    centred and uncorrelated with `b`, the table `3 a b^T + 4 a c^T` has energy 25, of which
+    centred and uncorrelated with `b`, the table `3 a b^T + 4 a c^T` has sum of squares 25, of which
     9 lies along `alpha x beta`: a share of 0.36. The first term alone gives 1 and the second
     alone gives 0."""
     alpha = np.array([2.0, -2.0])
@@ -1695,8 +1727,8 @@ def test_tukey_share_flags_a_sum_on_the_log_scale_only(seed: int) -> None:
 
     Raw scale. `H-hat` is noise, and one direction among `(L - 1)(W - 1) = 531` holds about
     `1 / 531` of it: a share below 0.1. Its reliability is zero within `Z` standard errors:
-    the noise energy is a chi-square on 531 degrees of freedom, and the mean null energy
-    scatters as in `test_reliability_recovers_the_planted_share`.
+    the noise sum of squares is a chi-square on 531 degrees of freedom, and the mean null sum of
+    squares scatters as in `test_reliability_recovers_the_planted_share`.
 
     Log scale. The first term double centring cannot remove from `log(mean + a + b)` is
     `-a b / mean^2`, which lies along `alpha x beta`: a share above 0.5.
@@ -1758,7 +1790,7 @@ def test_a_sum_seen_through_the_log_is_high_but_not_one() -> None:
 
 def test_noise_dilutes_the_tukey_share() -> None:
     """Oracle: a planted product, with and without noise. The share is of the observed
-    energy, and noise does not lie along `alpha x beta`. So a noiseless product reads 1 to
+    sum of squares, and noise does not lie along `alpha x beta`. So a noiseless product reads 1 to
     rounding, and the same speeds and difficulties under noise read lower the fewer the
     seeds. The generator draws them before the noise, so one seed fixes them at every `S`.
 
@@ -2212,11 +2244,11 @@ def test_statistics_are_the_contracted_names() -> None:
     """Oracle: the names, typed out by hand. A renamed statistic breaks every reader
     of the `variance` table."""
     assert STATISTICS == (
-        "n_learners", "n_words", "n_seeds", "n_splits", "grand_mean", "energy_h",
-        "energy_null_mean", "energy_null_p95", "reliability", "f_interaction", "f_p_value",
-        "ms_interaction", "ms_error", "ms_pooled", "var_run", "sigma_word", "sigma_cell",
-        "d_star", "mp_edge", "tukey_share", "expected_noise_energy", "energy_stack_split",
-        "stack_split_p",
+        "n_learners", "n_words", "n_seeds", "n_splits", "grand_mean", "sum_squares_h",
+        "sum_squares_null_mean", "sum_squares_null_p95", "reliability", "f_interaction",
+        "f_p_value", "ms_interaction", "ms_error", "ms_pooled", "var_run", "sigma_word",
+        "sigma_cell", "d_star", "mp_edge", "tukey_share", "expected_noise_sum_squares",
+        "sum_squares_stack_split", "stack_split_p",
     )  # fmt: skip
     assert len(set(STATISTICS)) == len(STATISTICS)
 
@@ -2283,8 +2315,8 @@ def test_decompose_statistics_hang_together(scale: str) -> None:
     `ms_run` are four different numbers, and the test says so first.
 
     The null statistics are those of `split_nulls` at the same seed, the draws Stages 5a and
-    5b will use. And the mean null energy meets the formula `expected_noise_energy` within
-    the scatter of the 40 splits drawn, which is the split identity: here the sample is the
+    5b will use. And the mean null sum of squares meets the formula `expected_noise_sum_squares`
+    within the scatter of the 40 splits drawn, which is the split identity: here the sample is the
     splits of one array, so their scatter is the error.
 
     Counts are exact. On the log2 scale the planted interaction is strong, so reliability
@@ -2311,13 +2343,13 @@ def test_decompose_statistics_hang_together(scale: str) -> None:
     assert (stat["n_learners"], stat["n_words"], stat["n_seeds"]) == (4.0, 12.0, 6.0)
     assert stat["n_splits"] == float(N_SPLITS)
     df = 3 * 11
-    assert stat["ms_interaction"] == pytest.approx(6 * stat["energy_h"] / df, rel=1e-12)
+    assert stat["ms_interaction"] == pytest.approx(6 * stat["sum_squares_h"] / df, rel=1e-12)
     assert stat["f_interaction"] == pytest.approx(
         stat["ms_interaction"] / stat["ms_error"], rel=1e-12
     )
     assert stat["sigma_word"] ** 2 == pytest.approx(stat["ms_error"], rel=1e-12)
     assert stat["sigma_cell"] ** 2 == pytest.approx(stat["ms_pooled"], rel=1e-12)
-    assert stat["expected_noise_energy"] == pytest.approx(df * stat["ms_error"] / 6, rel=1e-12)
+    assert stat["expected_noise_sum_squares"] == pytest.approx(df * stat["ms_error"] / 6, rel=1e-12)
     assert stat["d_star"] == pytest.approx(
         detection_threshold(stat["sigma_word"], 6, 4, 12), rel=1e-12
     )
@@ -2325,16 +2357,18 @@ def test_decompose_statistics_hang_together(scale: str) -> None:
         stat["sigma_word"] / math.sqrt(6) * (math.sqrt(3) + math.sqrt(11)), rel=1e-12
     )
     assert stat["reliability"] == pytest.approx(
-        1.0 - stat["energy_null_mean"] / stat["energy_h"], rel=1e-12
+        1.0 - stat["sum_squares_null_mean"] / stat["sum_squares_h"], rel=1e-12
     )
     assert 0.0 <= stat["f_p_value"] <= 1.0 and 0.0 <= stat["tukey_share"] <= 1.0
     assert stat["ms_pooled"] > stat["ms_error"] and stat["var_run"] > 0.0
 
-    null_energy = np.sum(split_nulls(array.values, N_SPLITS, seed=3) ** 2, axis=(1, 2))
-    assert stat["energy_null_mean"] == pytest.approx(null_energy.mean(), rel=1e-12)
-    assert stat["energy_null_p95"] == pytest.approx(np.percentile(null_energy, 95.0), rel=1e-12)
-    se = float(null_energy.std(ddof=1)) / math.sqrt(N_SPLITS)
-    assert abs(stat["energy_null_mean"] - stat["expected_noise_energy"]) < Z * se
+    null_sum_squares = np.sum(split_nulls(array.values, N_SPLITS, seed=3) ** 2, axis=(1, 2))
+    assert stat["sum_squares_null_mean"] == pytest.approx(null_sum_squares.mean(), rel=1e-12)
+    assert stat["sum_squares_null_p95"] == pytest.approx(
+        np.percentile(null_sum_squares, 95.0), rel=1e-12
+    )
+    se = float(null_sum_squares.std(ddof=1)) / math.sqrt(N_SPLITS)
+    assert abs(stat["sum_squares_null_mean"] - stat["expected_noise_sum_squares"]) < Z * se
     if scale == "log2":
         assert stat["reliability"] > 0.8
 
@@ -2352,7 +2386,7 @@ def test_decompose_stack_rows_are_the_stack_split_against_the_very_same_nulls(sc
     """Oracle: a reference by loops, and a count made here over the draws every later stage
     uses, `split_nulls` at the same seed.
 
-    `energy_stack_split` is the sum of squares of `_reference_stack_split`.
+    `sum_squares_stack_split` is the sum of squares of `_reference_stack_split`.
     `stack_split_p` is `(1 + c) / (1 + n_splits)`, with `c` counted here one null at a
     time. It is a count, so it is compared exactly. The count over another seed's nulls is
     another number on this array, so a p taken from other draws than the stage's fails.
@@ -2361,7 +2395,7 @@ def test_decompose_stack_rows_are_the_stack_split_against_the_very_same_nulls(sc
     word noise, from the same generator state. No null reaches the stack split, so the p is
     the smallest there is, `1 / (1 + n_splits)`. Without the planted effect the stack split
     sits among the nulls. The effect is planted where the array is additive. On raw it is a
-    factor and the energies are skewed, and on level a stack effect is not additive either:
+    factor and the sums of squares are skewed, and on level a stack effect is not additive either:
     nothing is claimed of it on either.
 
     Catches: a p counted from the low side, which reads near 1 for a planted effect; and
@@ -2371,7 +2405,7 @@ def test_decompose_stack_rows_are_the_stack_split_against_the_very_same_nulls(sc
 
     by_loops = _reference_stack_split(array.values, array.stacks)
     observed = float(np.sum(by_loops**2))
-    assert stat["energy_stack_split"] == pytest.approx(observed, rel=1e-10)
+    assert stat["sum_squares_stack_split"] == pytest.approx(observed, rel=1e-10)
 
     def count(seed: int) -> int:
         nulls = split_nulls(array.values, N_SPLITS, seed)
@@ -2388,7 +2422,7 @@ def test_decompose_stack_rows_are_the_stack_split_against_the_very_same_nulls(sc
         marked = AcquisitionArray(sim.values, array.configs, array.words, scale, sim.stacks)
         found = _stat(decompose(marked, N_SPLITS, seed=3)[1])
         assert found["stack_split_p"] == 1 / (1 + N_SPLITS)
-        assert found["energy_stack_split"] > found["energy_null_p95"]
+        assert found["sum_squares_stack_split"] > found["sum_squares_null_p95"]
 
 
 def test_decompose_on_the_level_clock_has_no_learner_effect_and_no_run_shift() -> None:
