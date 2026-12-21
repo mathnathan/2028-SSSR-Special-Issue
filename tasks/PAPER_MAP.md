@@ -268,10 +268,30 @@ Noticed for later phases:
   Figure 1, shift the other five, and add its caption (about 130 words) to the count.
 
 ### Phase 3: The supplement map
-- [ ] List every pointer to an appendix, blog, supplement, "available online" or outside source.
-- [ ] Design the supplement's sections: everything promised, plus what moves out of the body to
+- [x] List every pointer to an appendix, blog, supplement, "available online" or outside source.
+- [x] Design the supplement's sections: everything promised, plus what moves out of the body to
       save words (probably the appendix).
-- [ ] Output: a map of what moves where. Nothing cut yet.
+- [x] Output: a map of what moves where. Nothing cut yet. **`tasks/SUPPLEMENT_MAP.md`**, written
+      21 December against the paper at `18c25bd`. Awaiting the owner's review.
+
+Owner's ruling of 21 December: the full supplements will be produced before submission, so the
+map weakens no pointer for want of the trained runs.
+
+What the map proposes (none of it applied to the paper yet):
+- One supplement document, seven sections in the order a reader meets them: S1 learners, words
+  and training; S2 how training runs differ (was S3); S3 the acquisition point and testing
+  occasions (was S2); S4 statistical details (was Appendix A); S5 checks on simulated data;
+  S6 full results on both measures (was S4); S7 exploratory analyses (was S6).
+- Appendix A moves to S4: 353 counted words fewer (8,823 to 8,470).
+- The pointer at line 114 to the exploratory supplement is dropped, so first citations run in
+  number order.
+- The supplement can receive about 1,100 words from the body, the appendix included. About
+  2,700 more must come from the prose in Phase 4.
+- Seven questions for the owner, in the map's section 7: the appendix; one document or several;
+  leave from the d-ELP rightsholder to share word-level files (line 172 offers the word scores);
+  whether S1 sets the two levels of exposure beside children's vocabularies; masking for review;
+  the terms of the Chee norms; the third scale.
+- Kept out of S7: the summary's comparison of the dimensions with children's item difficulty.
 
 ### Phase 4: Cut to 5,000 words
 - [ ] Count per the harness rule.
