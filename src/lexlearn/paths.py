@@ -28,6 +28,7 @@ __all__ = [
     "ENV_WEIGHTS_DIR",
     "EXTERNAL_DIR",
     "EXTERNAL_MANIFEST",
+    "FIGURES_DIR",
     "LOCKFILE",
     "PER_RUN_TABLES",
     "REPO_ROOT",
@@ -106,6 +107,8 @@ WEIGHTS_DIR: Path | None = _env_dir(ENV_WEIGHTS_DIR, None)
 #: ``loadings``    5a     one learner or word loading on a retained component
 #: ``denoised``    5a     one cell of the denoised interaction
 #: ``naming``      5b     one feature tested against one retained component
+#: ``summary``     4, 5b  one statistic the article reads off the stage tables
+#: ``recovery``    5a, 5b one statistic of the method run on arrays with a known answer
 #: ==============  =====  ==========================================================
 TABLE_PATHS: dict[str, Path] = {
     name: DERIVED_DIR / f"{name}.parquet"
@@ -122,8 +125,14 @@ TABLE_PATHS: dict[str, Path] = {
         "loadings",
         "denoised",
         "naming",
+        "summary",
+        "recovery",
     )
 }
+
+#: Where `lexlearn figures` saves the article's figures. Under `data/derived/`, since each is
+#: drawn from the tables there and can be drawn again.
+FIGURES_DIR: Path = DERIVED_DIR / "figures"
 
 #: Tables written once per run, inside the run's own directory, never under `data/derived/`.
 PER_RUN_TABLES: tuple[str, ...] = ("trajectory",)

@@ -1,7 +1,10 @@
-"""Typer CLI: ``data, words, design, train, acquire, pilot, decompose, structure, name``.
+"""Typer CLI: ``data, words, design, train, acquire, pilot, decompose, structure, name,
+summarise, recover, figures``.
 
-One verb per step of the outline, in that order. ``docs/architecture.md`` has the table this
-file must match.
+One verb per step of the outline, in that order, then three that serve the article:
+``summarise`` reads the stage tables, ``recover`` runs Stages 5a and 5b on arrays with a
+known answer, and ``figures`` draws the article's figures from the tables.
+``docs/architecture.md`` has the table this file must match.
 
 Global options precede the verb
 (``uv run --no-sync lexlearn --config configs/base.yaml design``).
@@ -712,6 +715,118 @@ def name(ctx: typer.Context) -> None:
         typer.echo(f"no component was retained on any scale, so there is nothing to name. {path}")
     else:
         typer.echo(f"wrote {path}: {len(frame)} rows, ranks {ranks}")
+
+
+# --------------------------------------------------------------------------
+# For the article: what it reads off the tables, and the method on a known answer
+# --------------------------------------------------------------------------
+
+
+@app.command(name="summarise")
+@_verb
+def summarise(ctx: typer.Context) -> None:
+    """What the article reads off the stage tables: summary.parquet, on every look.
+
+    How the cell means split into pace, difficulty and interaction; how large the
+    interaction is beside one run's noise; how each word feature lines up with the leading
+    components taken together; whether their learner side is the design itself; which way
+    the pre-specified link points; and whether it follows the change in each word's trained
+    neighbourhood. Reads the tables of `decompose`, `structure` and `words`, and trains
+    nothing.
+    """
+    from lexlearn import design as design_module
+    from lexlearn import summary
+    from lexlearn.paths import table_path
+    from lexlearn.provenance import read_table, write_table
+
+    cfg, digest, config_paths = _setup(ctx)
+    tables = ("interaction", "variance", "loadings", "words", "neighbours")
+    frame = summary.summarise(
+        *(read_table(table) for table in tables),
+        design_module.learner_features(cfg),
+        n_shuffles=cfg.analysis.n_shuffles,
+        seed=cfg.analysis.seed,
+    )
+    inputs = [*config_paths, *(table_path(table) for table in tables)]
+    path = write_table("summary", frame, stage="summarise", config_hash=digest, inputs=inputs)
+    typer.echo(f"wrote {path}: {len(frame)} rows")
+
+
+@app.command(name="recover")
+@_verb
+def recover(
+    ctx: typer.Context,
+    workers: Annotated[
+        int,
+        typer.Option(
+            "--workers",
+            min=1,
+            help="Test arrays analysed at a time, each in its own process. Changes no number.",
+        ),
+    ] = 1,
+) -> None:
+    """The method on a known answer: recovery.parquet.
+
+    Strips the signal from the trained runs, lays a known interaction over the noise that
+    is left, and runs Stages 5a and 5b on the result, under this config's own settings.
+    Six plants on 100 or 200 test arrays each: with the study's array that is some ten
+    hours of one processor. Give each worker one maths thread (OMP_NUM_THREADS=1).
+    """
+    import os
+
+    from lexlearn import design as design_module
+    from lexlearn import recovery, variance
+    from lexlearn import words as words_module
+    from lexlearn.paths import table_path
+    from lexlearn.provenance import read_table, write_table
+
+    cfg, digest, config_paths = _setup(ctx)
+    words_table = read_table("words")
+    core = words_table[words_table["role"] == "core"].set_index("word")
+    real = variance.load_array(read_table("acquisition"), read_table("runs"), "log2")
+    setup = recovery.prepare(
+        real,
+        core[list(words_module.FEATURES)],
+        design_module.learner_features(cfg),
+        {str(word): str(family) for word, family in core["family"].items()},
+        cfg.analysis.scales,
+        n_splits=cfg.analysis.n_splits,
+        n_bootstrap=cfg.analysis.n_bootstrap,
+        n_shuffles=cfg.analysis.n_shuffles,
+        seed=cfg.analysis.seed,
+    )
+    frame, notes = recovery.recover(setup, workers=workers, progress=typer.echo)
+    notes["threads"] = os.environ.get("OMP_NUM_THREADS", "not set")
+    inputs = [*config_paths, table_path("acquisition"), table_path("runs"), table_path("words")]
+    path = write_table(
+        "recovery", frame, stage="recover", config_hash=digest, inputs=inputs, notes=notes
+    )
+    typer.echo(f"wrote {path}: {len(frame)} rows")
+
+
+@app.command(name="figures")
+@_verb
+def figures(ctx: typer.Context) -> None:
+    """The article's figures, drawn from the tables: data/derived/figures/.
+
+    Figure 1 is a diagram of the design and of one seed split. Figure 2 shows the learners'
+    loadings on the leading components, and Figure 3 the pre-specified link. Each is saved
+    as EPS and as PNG. Needs matplotlib, which is in the `analysis` dependency group.
+    """
+    from lexlearn import design as design_module
+    from lexlearn import figures as figures_module
+    from lexlearn.paths import FIGURES_DIR
+    from lexlearn.provenance import read_table
+
+    cfg, _, _ = _setup(ctx)
+    names = ("interaction", "loadings", "naming", "words", "neighbours", "summary")
+    paths = figures_module.make(
+        {name: read_table(name) for name in names},
+        design_module.learner_features(cfg),
+        FIGURES_DIR,
+    )
+    for path in paths:
+        typer.echo(f"wrote {path}")
 
 
 def main() -> None:

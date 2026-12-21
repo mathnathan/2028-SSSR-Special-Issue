@@ -702,6 +702,55 @@ NAMING: tuple[ColumnSpec, ...] = (
 
 
 # --------------------------------------------------------------------------
+# What the article reads off the stage tables, and the method on a known answer
+# --------------------------------------------------------------------------
+
+SUMMARY: tuple[ColumnSpec, ...] = (
+    _SCALE,
+    _c("statistic", "string", "Name of the statistic. `lexlearn.summary.STATISTICS` lists them."),
+    _c(
+        "value",
+        "float64",
+        "Its value. Null only where the statistic has none: `design_overlap_next` when every "
+        "ordering reaches the true overlap, `contrast_top_<option>` when no word lies above "
+        "the feature's 75th percentile, `shift_first` when no word met its first neighbour, "
+        "and the three `shift_slope` rows when fewer than three words can be tested.",
+        nullable=True,
+    ),
+)
+
+RECOVERY: tuple[ColumnSpec, ...] = (
+    _c(
+        "plant",
+        "string",
+        "The known answer laid over the noise. `lexlearn.recovery.PLANTS` lists them.",
+    ),
+    _c(
+        "scale",
+        "string",
+        "`log2`, `raw` or `level`: the look the test arrays were analysed on. Every plant is "
+        "made on `log2`, and the other looks are taken from those values.",
+    ),
+    _c(
+        "component",
+        "int32",
+        "Rank of the singular component the statistic is about, 1-based, or 0 for a statistic "
+        "of the whole array.",
+    ),
+    _c("statistic", "string", "Name of the statistic. `lexlearn.recovery.STATISTICS` lists them."),
+    _c(
+        "value",
+        "float64",
+        "Its value over the plant's test arrays. Null where it does not exist: the link "
+        "statistics on a look where no array kept a component, the planted link when "
+        "nothing was planted, a spread over one array, and the stability of a component no "
+        "array kept.",
+        nullable=True,
+    ),
+)
+
+
+# --------------------------------------------------------------------------
 # Registry
 # --------------------------------------------------------------------------
 
@@ -720,6 +769,8 @@ SCHEMAS: dict[str, tuple[ColumnSpec, ...]] = {
     "loadings": LOADINGS,
     "denoised": DENOISED,
     "naming": NAMING,
+    "summary": SUMMARY,
+    "recovery": RECOVERY,
 }
 
 #: Table name -> the columns that jointly identify a row.
@@ -737,6 +788,8 @@ PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "loadings": ("scale", "component", "side", "label"),
     "denoised": ("scale", "config", "word"),
     "naming": ("scale", "side", "component", "feature"),
+    "summary": ("scale", "statistic"),
+    "recovery": ("plant", "scale", "component", "statistic"),
 }
 
 
