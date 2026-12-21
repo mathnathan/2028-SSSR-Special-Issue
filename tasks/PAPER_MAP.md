@@ -62,22 +62,69 @@ voice, and keeping the concerns raised by the co-authors.
             automated reading), and settles the open questions at the end of the guide.
       - [ ] New sessions should start in `~/Code/2028-SSSR-Special-Issue` and accept the trust
             dialog once, so the repo's hooks, rules and permissions load.
-- [ ] 0.2 Latest paper: local copy, starting word count recorded.
-- [ ] 0.3 `summary.md`: list every claim and number it asks the paper to carry, including X, the
-      share of the interaction that all word features tested together explain.
+- [x] 0.2 Latest paper. Exported from the Google Doc on 2026-12-21.
+      - Source: `paper/source/SSR_2028_manuscript_2026-12-21.docx`. Never edited.
+      - Working copy: `paper/manuscript.md` (pandoc 3.9). All edits happen here.
+      - Counter: `python3 -I probes/manuscript/word_count.py`. It follows the rule on the
+        paper's own title page: main text, appendix and figure captions count; abstract,
+        references and tables do not.
+      - **Starting count, 2026-12-21: 8,326 counted (main text 7,771, Appendix A 253, figure
+        captions 302). Limit 5,000. Over by 3,326.** The title page still says 7,496, which
+        is stale. The abstract has 262 words against a limit of 200.
+      - The Word export carries one comment only (the owner's open note of 15 December on
+        the cut). Resolved comments are not in it. The comments as of 14 December are in
+        `probes/manuscript_review_2026-12-14/comments.txt`. Later ones need the Google Doc:
+        the owner signs in with `/mcp`, claude.ai Google Drive, account nathan@emelex.ai.
+- [x] 0.3 `SUMMARY.md` read (`probes/rq3_joint_check/SUMMARY.md`). What it asks the paper to
+      carry is listed under Phase 1.
 - [ ] 0.4 Gaps: each figure, table or number in the paper that this repo cannot yet produce;
-      sort each figure into case 1, 2 or 3 above.
+      sort each figure into case 1, 2 or 3 above. First findings, from reading the paper:
+      - The text cites five figures (1 design, 2 measures, 3 the two sides of a dimension,
+        4 learner weights, and the consistency figure). The caption list has four, and
+        numbers them differently. Display copies of all five are in
+        `tasks/inputs/figures-display-copies/`.
+      - Results for research question 3, Table 2, Table 3, Appendix A and the captions still
+        use the earlier vocabulary (alignment, component, pattern, planted, null matrix,
+        examples) where the rest of the paper says correlation, dimension, word scores.
+      - One retired word is still in the paper, in the sentence after Equation 2.
+      - "Discussion" is bold text, not a heading. One heading is empty.
+      - Many works cited in the text are missing from the reference list. Detail in Phase 2.
 
 ### Phase 1: The variance story
-- [ ] Find every place the 6% OPC result appears (abstract, research questions, results,
-      discussion, conclusion).
-- [ ] Reframe it: across every word-level feature tested, only X% of the interaction is
-      explained. That raises questions about A: is a word-level acquisition point fine enough,
-      or do we need letter-sound pairs within specific words? Is the definition of acquisition
-      point itself in question?
-- [ ] Confident and honest, without explaining the analysis in detail (few words).
-- [ ] Done when X is the same everywhere, traces to a table or command, and the research
-      questions, results and discussion tell one story.
+
+What `SUMMARY.md` gives (all exploratory, from probe scripts, tables on the desktop):
+
+- Consistency: r = .25 with the first dimension on the acquisition point, 6% of the variance.
+- The paper's four characteristics together: R-squared .15, .15, .01 (acquisition point) and
+  .07, .01, .02 (relative acquisition point).
+- 172 standard word characteristics, flexible fit, families held out: 82% of overall word
+  difficulty; 30%, 17% and 19% of the three dimensions on the relative acquisition point.
+  No single characteristic above r = .25.
+- A total that no rotation changes: 24% of the interaction on the relative measure.
+- The rest is lawful: morphological relatives agree (.51, .45, .45); the ten most similar
+  words predict a word's score (r = .48, .38, .40).
+- Unit size: the vowel leads for dimension 1 (.19 against .11 for the whole word).
+- The acquisition point has two parts, first correct reading and later misreading, and
+  they carry different interactions (for background words, 48% against 10% explained).
+- Draft sentences for the research question, results, discussion and limitations are in
+  its section 10. Wording to avoid is in 10.5.
+
+**The fork to settle first.** Hard rule 2 says no manuscript number may come from a probe,
+and the summary's own section 11 says the same. The tables these numbers came from are on
+the desktop, so no verb can produce them now. The owner decides how the paper may carry
+them: labelled as exploratory with the scripts in the supplement, or held until the desktop
+is back.
+
+- [ ] Owner settles the fork above.
+- [ ] Find every place the 6% consistency result appears (abstract, research question 3,
+      Interpreting a Dimension, Results, Discussion, Limitations, Conclusion, Table 3).
+- [ ] Reframe: the characteristics that explain four fifths of overall word difficulty
+      explain a sixth to a third of the interaction. Then the open questions: is a
+      word-level acquisition point fine enough, or do we need letter-sound units within
+      specific words? Is the definition of the acquisition point itself in question?
+- [ ] Confident and honest, in few words. The full analysis goes to the supplement.
+- [ ] Done when the numbers are the same everywhere, each traces to a named source, and
+      the research questions, results and discussion tell one story.
 
 ### Phase 2: Tables, figures, citations
 - [ ] Every table and figure is complete, referred to, and supports the section referring to it.
@@ -138,8 +185,10 @@ From `comments.txt`. A cut must not undo the answer to any of these.
 
 - [x] Writing-rules harness instructions (arrived 2026-12-21)
 - [x] Rebuilt probe scripts (arrived 2026-12-21, in `probes/`, never run here)
-- [ ] The paper: Google Drive connector signed in, and a .docx upload
-- [ ] `SUMMARY.md` of the 20 December analysis (`probes/rq3_joint_check/`). Not on this Mac yet.
+- [x] The paper as .docx (arrived 2026-12-21)
+- [x] `SUMMARY.md` of the 20 December analysis (arrived 2026-12-21)
+- [ ] Google Drive sign-in through `/mcp`, account nathan@emelex.ai, for the comment history
+- [ ] The ruling on exploratory numbers (Phase 1, the fork)
 - [x] The word-count rule: 5,000 (editor), counted as in `SSR_guide.html` rules 1 to 3
 - [ ] Merge pull requests 13 and 14
 - [ ] The open questions at the end of `SSR_guide.html` (what the 5,000 counts; any other
