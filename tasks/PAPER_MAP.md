@@ -323,8 +323,8 @@ instructions page on the publisher's site in a browser (it refuses automated rea
       with its reason. The official document is untouched. The copy of the first version is
       renamed SUPERSEDED.
 - [x] The owner accepted the edits (21 December 2026). They are in `paper/manuscript.md`, with
-      the inline symbols as equations. The count was 4,995, and is 4,998 with the
-      new captions of Figures 2 and 5; the title page says so. `build.py`
+      the inline symbols as equations. The count was 4,995, and is 5,000 after the
+      final pass; the title page says so. `build.py`
       reads the text from before the cut, which is `paper/manuscript.md` at commit `cfb3a17`.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
       The 11 edits marked "Judgment cut" remove content and not repetition. The first two to
@@ -374,6 +374,18 @@ What the cut changes beyond length, for the phases after it:
       (ID 1Xk3cwL492tsdkVwyWvSAcFYfTWSyiJRk), the same bytes as
       `paper/drafts/official_with_changes.docx`, private until the owner shares it. From here on
       it is the current text: read it again before changing `paper/manuscript.md`.
+- [x] The owner accepted every suggestion in that file (21 December, late evening). Its text then
+      equalled `paper/manuscript.md`, with 22 equation objects and nothing left of the struck ones.
+- [x] Final pass on the live file. `probes/manuscript/final/last_pass.py` puts the corrections into
+      a copy of it, `paper/drafts/SSR_2028_manuscript_final.docx`, and `paper/manuscript.md` has the
+      same ones: the two Steacy et al. (2021) papers cited as APA has it for different co-authors,
+      the article number of Schmalz et al., one sentence in the note of Table 2, italics,
+      apostrophes, page breaks, indents, spacing. The count is exactly 5,000. All 30 references
+      with a DOI agree with Crossref; the seven without one were not checked again.
+- [ ] That corrected file has to go to Drive before the paper is shared.
+- [ ] For the authors: the DOI placeholder in the data availability statement; affiliations are
+      not numbered in order of appearance; "Gutierrez" on the title page, "Gutierrez" with an
+      accent in the references; the wording on AI use.
 - [ ] The owner's final pass in that file, then sharing it with the co-authors and asking them
       to stop editing the old one.
 - [ ] After accepting: look for leftover pieces of the five display equations that were struck
