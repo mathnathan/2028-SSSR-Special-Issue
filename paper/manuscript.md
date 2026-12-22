@@ -13,7 +13,7 @@ Nathan Crock^1^, Nuria Gutierrez^1,2^, Jay G. Rueckl^4^, Laura M. Steacy^1,2,4^,
 **Corresponding author.** Nathan Crock, Florida State University, 32306. Email: ncrock@fsu.edu.
 
 **Word count.** [\@nathan@emelex.ai work on a cut after the final pass of edits that you complete this week\
-\_Assigned to nathan@emelex.ai\_]{.comment-start id="0" author="Nathan Crock" date="2026-12-15T01:34:15Z"}[4,995]{.mark}[]{.comment-end id="0"} (main text and figure captions, excluding abstract, references and tables).
+\_Assigned to nathan@emelex.ai\_]{.comment-start id="0" author="Nathan Crock" date="2026-12-15T01:34:15Z"}[4,996]{.mark}[]{.comment-end id="0"} (main text and figure captions, excluding abstract, references and tables).
 
 **Disclosure statement.** The authors report there are no competing interests to declare.
 
@@ -396,9 +396,9 @@ Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexi
 
 **Figure 1.** Design of the study and the split-half comparison.
 
-![](paper/media/image3.png){width="6.5in" height="3.46in"}
+![](paper/media/figure2_measures.png){width="6.5in" height="3.46in"}
 
-**Figure 2.** The two measures of acquisition (schematic). (A) The acquisition point of one word in one training run. (B) The acquisition points of six words for two learners. (C) The same words as relative acquisition points; words 4 and 5 change places.
+**Figure 2.** The two measures of acquisition (schematic). (A) The acquisition point of one word in one training run. (B) Acquisition points of six words for two learners; word 4 is also harder for the second. (C) The same words as relative acquisition points.
 
 ![](paper/media/figure3_dimensions.png){width="6.5in" height="2.00in"}
 

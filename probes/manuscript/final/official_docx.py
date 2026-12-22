@@ -37,6 +37,7 @@ AUTHOR = "Nathan Crock"
 DATE = "2026-12-21T12:00:00Z"
 # The pictures that take the place of an earlier one, by the name of the earlier file.
 REDRAWN = {
+    "image3.png": "figure2_measures.png",
     "image4.png": "figure4_learner_weights.png",
     "image1.png": "figure5_consistency.png",
 }
@@ -636,7 +637,7 @@ def main() -> None:
     rels = etree.fromstring(parts["word/_rels/document.xml.rels"])
     media = {r.get("Id"): Path(r.get("Target")).name for r in rels}
     # A picture the manuscript also has keeps its name; the names are checked by content.
-    for name in ("image2.png", "image3.png"):
+    for name in ("image2.png",):
         ours = (ROOT / "paper" / "media" / name).read_bytes()
         if hashlib.sha256(ours).digest() != hashlib.sha256(parts[f"word/media/{name}"]).digest():
             raise SystemExit(f"{name} differs between the manuscript and the official file")
@@ -656,7 +657,7 @@ def main() -> None:
     news = [n for n in news if not (isinstance(n, New) and n.text == "Tables")]
     # In the official file the picture of Figure 2 and its caption are one paragraph.
     for place, new in enumerate(news):
-        if isinstance(new, New) and [a.text for a in new.atoms] == ["image3.png"]:
+        if isinstance(new, New) and [a.text for a in new.atoms] == ["figure2_measures.png"]:
             new.atoms += news[place + 1].atoms
             new.text = "".join(a.text for a in new.atoms)
             del news[place + 1]

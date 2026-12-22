@@ -226,12 +226,12 @@ Figure files after this pass (`paper/media/`):
 | Figure | File | Labels | In the Google Doc now? |
 |---|---|---|---|
 | 1 | `image2.png` (2,048 px wide) | current | yes |
-| 2 | `image3.png` (2,048 px) | current | yes |
+| 2 | `figure2_measures.png` (4,096 px) | current | **no, the Doc has the earlier drawing** |
 | 3 | `figure3_dimensions.png` (2,576 px) | current | **no, must be added** |
 | 4 | `figure4_learner_weights.png` (2,505 px) | current | **no, the Doc has the earlier labels** |
 | 5 | `figure5_consistency.png` (2,575 px) | current | **no, the Doc has the earlier labels** |
 
-At 6.5 inches wide these are 315 to 396 dots per inch: enough for the journal's 300 for
+At 6.5 inches wide these are 315 to 630 dots per inch: enough for the journal's 300 for
 greyscale, short of its 1,200 for line art. Vector files need the drawing scripts on the
 desktop, or a rebuild, and can wait for acceptance.
 
@@ -323,7 +323,8 @@ instructions page on the publisher's site in a browser (it refuses automated rea
       with its reason. The official document is untouched. The copy of the first version is
       renamed SUPERSEDED.
 - [x] The owner accepted the edits (21 December 2026). They are in `paper/manuscript.md`, with
-      the inline symbols as equations. The count is 4,995 and the title page says so. `build.py`
+      the inline symbols as equations. The count was 4,995, and is 4,996 with the
+      new caption of Figure 2; the title page says so. `build.py`
       reads the text from before the cut, which is `paper/manuscript.md` at commit `cfb3a17`.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
       The 11 edits marked "Judgment cut" remove content and not repetition. The first two to
@@ -337,8 +338,8 @@ What the cut changes beyond length, for the phases after it:
   for two measures follows the definition of the second measure in Outcome Measures; a
   laboratory and not a stand-in for children opens Implications for Research With Children.
 - Kim et al. (2026) and Tukey (1949) are no longer cited, and their reference entries are struck.
-- Three corrections come with it, for the owner to confirm: the caption of Figure 2C (words 4
-  and 5 change places, not one word), the reason for the blend on the acquisition point (the two
+- Three corrections come with it, for the owner to confirm: the caption of Figure 2 (settled on
+  21 December with the new drawing, below), the reason for the blend on the acquisition point (the two
   design factors account for similar variance, not the two dimensions), and BRIDGE described as
   built on the transformer, the architecture behind current language technologies.
 - The passages a supplement must now carry are listed at the end of `tasks/SUPPLEMENT_MAP.md`.
@@ -353,6 +354,15 @@ What the cut changes beyond length, for the phases after it:
       tracked changes by Nathan Crock. Checked: rejecting all gives the official file back,
       accepting all gives the manuscript, 22 equation objects, the tables keep their frames. The
       test copy in Drive is "DRY RUN 2 SSR_2028_manuscript (test copy, not the official file)".
+- [x] Figure 2 redrawn and accepted by the owner (21 December). It says that words 1 to 3 are
+      delayed by the slow start and that this is gone in panel C, while the real difference on
+      word 4 remains. `probes/figure_measures/draw_measures.py` draws it. It is in the
+      manuscript and in `official_with_changes.docx`; DRY RUN 2 in Drive still has the old one.
+- [ ] Figure 5: a new y-axis label, "Effect of broader exposure on relative difficulty
+      (doublings)", with "harder" and "easier" at the zero lines. The draft is
+      `paper/drafts/figure5_draft.png`, made by `probes/figure_measures/relabel_figure5.py`
+      from the picture, since the tables behind it are lost. If the owner accepts it: put it in
+      the manuscript with the matching caption, and rebuild the Word file.
 - [ ] Before the real step: download the official file again and compare it with
       `paper/source/`. If it changed, run the tool on the new copy.
 - [ ] Resolved comment threads are not in the Word file, and Google warns that they may be lost
