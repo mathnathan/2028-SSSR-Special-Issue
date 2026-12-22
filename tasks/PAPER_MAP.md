@@ -366,13 +366,16 @@ What the cut changes beyond length, for the phases after it:
       DRY RUN 2 there has the earlier Figures 2 and 5.
 - [ ] Before the real step: download the official file again and compare it with
       `paper/source/`. If it changed, run the tool on the new copy.
-- [ ] Uploading a new version removes every resolved comment from the live document (Google's
-      help page on Office editing, answer 9276408). They stay with the old version in Drive.
-      Keep an archive copy made in Google Docs first. The Google Docs API does not edit Word
-      files, so the only route that keeps the comments in place is typing the changes in the
-      browser. The official file was still identical to `paper/source/` late on 21 December.
-- [ ] The real step is the owner's: in Drive, Manage versions, upload the new file. The link and
-      the sharing stay. Try it on the test copy or a copy of the official file first.
+- [x] The official document is not overwritten (owner, 21 December). Uploading a new version
+      would remove every resolved comment from it (Google's help page on Office editing, answer
+      9276408), a copy made in Google Docs does not keep them, and the Word file holds only the
+      open one. So `SSR_2028_manuscript.docx` stays as it is, as the record of the comments.
+- [x] The finished version is a new file in the owner's Drive, `SSR_2028_manuscript_final.docx`
+      (ID 1Xk3cwL492tsdkVwyWvSAcFYfTWSyiJRk), the same bytes as
+      `paper/drafts/official_with_changes.docx`, private until the owner shares it. From here on
+      it is the current text: read it again before changing `paper/manuscript.md`.
+- [ ] The owner's final pass in that file, then sharing it with the co-authors and asking them
+      to stop editing the old one.
 - [ ] After accepting: look for leftover pieces of the five display equations that were struck
       (Equation 2 and A1 to A4). Google does not mark their subscripts when it saves to Word.
 - [ ] The title page says Claude Code ran Opus 5.5. Fable 5.2 and Opus 5.6 also edited the text:
