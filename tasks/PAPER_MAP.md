@@ -382,11 +382,13 @@ What the cut changes beyond length, for the phases after it:
       the article number of Schmalz et al., one sentence in the note of Table 2, italics,
       apostrophes, page breaks, indents, spacing. The count is exactly 5,000. All 30 references
       with a DOI agree with Crossref; the seven without one were not checked again.
-- [ ] That corrected file has to go to Drive before the paper is shared.
+- [x] That corrected file is in Drive as `SSR_2028_manuscript_final_v2.docx`
+      (ID 1-UJuSIh3_L0Xs4vBtb9ayzTBY18SvKCJ), private, with no pending suggestions. It is the
+      current text and the one to share; `SSR_2028_manuscript_final.docx` is superseded.
 - [ ] For the authors: the DOI placeholder in the data availability statement; affiliations are
       not numbered in order of appearance; "Gutierrez" on the title page, "Gutierrez" with an
       accent in the references; the wording on AI use.
-- [ ] The owner's final pass in that file, then sharing it with the co-authors and asking them
+- [ ] The owner shares the v2 file with the co-authors and asking them
       to stop editing the old one.
 - [ ] After accepting: look for leftover pieces of the five display equations that were struck
       (Equation 2 and A1 to A4). Google does not mark their subscripts when it saves to Word.
