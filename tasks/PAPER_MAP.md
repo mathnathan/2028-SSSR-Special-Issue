@@ -366,8 +366,11 @@ What the cut changes beyond length, for the phases after it:
       DRY RUN 2 there has the earlier Figures 2 and 5.
 - [ ] Before the real step: download the official file again and compare it with
       `paper/source/`. If it changed, run the tool on the new copy.
-- [ ] Resolved comment threads are not in the Word file, and Google warns that they may be lost
-      when a file is edited outside Google Docs. Keep an archive copy made in Google Docs first.
+- [ ] Uploading a new version removes every resolved comment from the live document (Google's
+      help page on Office editing, answer 9276408). They stay with the old version in Drive.
+      Keep an archive copy made in Google Docs first. The Google Docs API does not edit Word
+      files, so the only route that keeps the comments in place is typing the changes in the
+      browser. The official file was still identical to `paper/source/` late on 21 December.
 - [ ] The real step is the owner's: in Drive, Manage versions, upload the new file. The link and
       the sharing stay. Try it on the test copy or a copy of the official file first.
 - [ ] After accepting: look for leftover pieces of the five display equations that were struck
