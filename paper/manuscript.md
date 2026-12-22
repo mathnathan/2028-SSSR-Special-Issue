@@ -13,7 +13,7 @@ Nathan Crock^1^, Nuria Gutierrez^1,2^, Jay G. Rueckl^4^, Laura M. Steacy^1,2,4^,
 **Corresponding author.** Nathan Crock, Florida State University, 32306. Email: ncrock@fsu.edu.
 
 **Word count.** [\@nathan@emelex.ai work on a cut after the final pass of edits that you complete this week\
-\_Assigned to nathan@emelex.ai\_]{.comment-start id="0" author="Nathan Crock" date="2026-12-15T01:34:15Z"}[4,996]{.mark}[]{.comment-end id="0"} (main text and figure captions, excluding abstract, references and tables).
+\_Assigned to nathan@emelex.ai\_]{.comment-start id="0" author="Nathan Crock" date="2026-12-15T01:34:15Z"}[4,998]{.mark}[]{.comment-end id="0"} (main text and figure captions, excluding abstract, references and tables).
 
 **Disclosure statement.** The authors report there are no competing interests to declare.
 
@@ -408,6 +408,6 @@ Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexi
 
 **Figure 4.** Learner weights on the three dimensions for the acquisition point (top) and the relative acquisition point (bottom). E = encoder layers; D = decoder layers. Each panel names the design factor that correlates most highly with the learner weights. The sign of a dimension is arbitrary.
 
-![](paper/media/figure5_consistency.png){width="6.5in" height="2.38in"}
+![](paper/media/figure5_consistency.png){width="6.5in" height="2.09in"}
 
-**Figure 5.** Spelling–sound consistency and the learner-by-word interaction. (A) The contrast for breadth of exposure by OPC, in eight equal groups of core words. (B) The same contrast by the change in OPC, in five groups of the 1,523 words that already had a neighbor and gained more. Error bars are ±1 *SE*. (C) Multiple correlation of each word characteristic with the three dimensions taken together.
+**Figure 5.** Spelling–sound consistency and the learner-by-word interaction. (A) Effect of broader exposure on relative word difficulty by OPC, in eight equal groups of core words. (B) The same effect by the change in OPC, in five groups of the 1,523 words that already had a neighbor and gained more. Error bars are ±1 *SE*. (C) Multiple correlation of each word characteristic with the three dimensions taken together.

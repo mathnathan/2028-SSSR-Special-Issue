@@ -229,7 +229,7 @@ Figure files after this pass (`paper/media/`):
 | 2 | `figure2_measures.png` (4,096 px) | current | **no, the Doc has the earlier drawing** |
 | 3 | `figure3_dimensions.png` (2,576 px) | current | **no, must be added** |
 | 4 | `figure4_learner_weights.png` (2,505 px) | current | **no, the Doc has the earlier labels** |
-| 5 | `figure5_consistency.png` (2,575 px) | current | **no, the Doc has the earlier labels** |
+| 5 | `figure5_consistency.png` (2,637 px) | current | **no, the Doc has the earlier labels** |
 
 At 6.5 inches wide these are 315 to 630 dots per inch: enough for the journal's 300 for
 greyscale, short of its 1,200 for line art. Vector files need the drawing scripts on the
@@ -323,8 +323,8 @@ instructions page on the publisher's site in a browser (it refuses automated rea
       with its reason. The official document is untouched. The copy of the first version is
       renamed SUPERSEDED.
 - [x] The owner accepted the edits (21 December 2026). They are in `paper/manuscript.md`, with
-      the inline symbols as equations. The count was 4,995, and is 4,996 with the
-      new caption of Figure 2; the title page says so. `build.py`
+      the inline symbols as equations. The count was 4,995, and is 4,998 with the
+      new captions of Figures 2 and 5; the title page says so. `build.py`
       reads the text from before the cut, which is `paper/manuscript.md` at commit `cfb3a17`.
 - [ ] Nothing promised is lost; no co-author's point is dropped without the owner's say-so.
       The 11 edits marked "Judgment cut" remove content and not repetition. The first two to
@@ -357,12 +357,13 @@ What the cut changes beyond length, for the phases after it:
 - [x] Figure 2 redrawn and accepted by the owner (21 December). It says that words 1 to 3 are
       delayed by the slow start and that this is gone in panel C, while the real difference on
       word 4 remains. `probes/figure_measures/draw_measures.py` draws it. It is in the
-      manuscript and in `official_with_changes.docx`; DRY RUN 2 in Drive still has the old one.
-- [ ] Figure 5: a new y-axis label, "Effect of broader exposure on relative difficulty
-      (doublings)", with "harder" and "easier" at the zero lines. The draft is
-      `paper/drafts/figure5_draft.png`, made by `probes/figure_measures/relabel_figure5.py`
-      from the picture, since the tables behind it are lost. If the owner accepts it: put it in
-      the manuscript with the matching caption, and rebuild the Word file.
+      manuscript and in `official_with_changes.docx`.
+- [x] Figure 5, accepted by the owner (21 December): a new y-axis label, "Effect of broader exposure on relative difficulty
+      (doublings)", with "harder" and "easier" at the zero lines. Made by
+      `probes/figure_measures/relabel_figure5.py` from `figure5_consistency_old_label.png`,
+      since the tables behind it are lost. It is in the manuscript, with a matching caption, and
+      in `official_with_changes.docx`. The owner did not want another test copy in Drive, so
+      DRY RUN 2 there has the earlier Figures 2 and 5.
 - [ ] Before the real step: download the official file again and compare it with
       `paper/source/`. If it changed, run the tool on the new copy.
 - [ ] Resolved comment threads are not in the Word file, and Google warns that they may be lost
