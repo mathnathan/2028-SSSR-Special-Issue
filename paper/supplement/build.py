@@ -58,9 +58,14 @@ PREAMBLE = r"""
 \usepackage{unicode-math}
 \setmainfont{TeX Gyre Termes}
 \setmathfont{TeX Gyre Termes Math}
-\usepackage{titlesec}
-\titleformat{\section}{\large\bfseries}{}{0pt}{}
-\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+% Not titlesec: loaded after hyperref it leaves unnumbered headings without a link target, and
+% every entry of the contents then opens at the table before its section.
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex plus -1ex minus -.2ex}{1.5ex plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
 \setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -68,6 +73,7 @@ PREAMBLE = r"""
 \usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\small SUPPLEMENTAL MATERIAL: FOR REVIEW}\fancyhead[R]{\small\thepage}
+\urlstyle{same}
 \setcounter{tocdepth}{2}
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 """
@@ -295,7 +301,7 @@ def main() -> None:
                 [
                     "pandoc",
                     "-f",
-                    "markdown-implicit_figures",
+                    "markdown-implicit_figures+autolink_bare_uris",
                     "-o",
                     str(HERE / f"supplemental_material.{target}"),
                     "-M",

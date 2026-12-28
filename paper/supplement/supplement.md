@@ -354,7 +354,7 @@ Three limits should be kept in mind. All of them used a single set of random num
 
 # References
 
-Atkinson, K., & Titze, B. (2020). *VarCon: Variant conversion info* (Version 2020.12.07) [Data set]. http://wordlist.aspell.net/varcon
+Atkinson, K., & Titze, B. (2020). *VarCon: Variant conversion info* (Version 2020.12.07) [Data set]. https://wordlist.aspell.net/varcon-readme/
 
 Author. (2026). *BRIDGE* [Computer software]. Details withheld for review.
 
