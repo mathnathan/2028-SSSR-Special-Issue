@@ -33,6 +33,7 @@ __all__ = [
     "PER_RUN_TABLES",
     "REPO_ROOT",
     "RUNS_DIR",
+    "SUPPLEMENT_DIR",
     "TABLE_PATHS",
     "WEIGHTS_DIR",
     "run_dir",
@@ -133,6 +134,10 @@ TABLE_PATHS: dict[str, Path] = {
 #: Where `lexlearn figures` saves the article's figures. Under `data/derived/`, since each is
 #: drawn from the tables there and can be drawn again.
 FIGURES_DIR: Path = DERIVED_DIR / "figures"
+
+#: Where `lexlearn supplement` writes the supplement's printed tables, its figure and its
+#: data files, each beside a sidecar. CSV and not parquet: they are text for a reader.
+SUPPLEMENT_DIR: Path = DERIVED_DIR / "supplement"
 
 #: Tables written once per run, inside the run's own directory, never under `data/derived/`.
 PER_RUN_TABLES: tuple[str, ...] = ("trajectory",)

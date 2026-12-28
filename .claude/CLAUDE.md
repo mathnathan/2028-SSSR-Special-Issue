@@ -46,6 +46,7 @@ blocks. The paper and its supplement also follow the guide's section "The manusc
 | 4, 5b | What the article reads off the stage tables | `summary.py` | `summarise` | `summary` |
 | 5a, 5b | The method run on arrays with a known answer | `recovery.py` | `recover` | `recovery` |
 | | The article's figures, drawn from the tables | `figures.py` | `figures` | |
+| | The supplement's tables, its figure and its data files | `supplement.py` | `supplement` | |
 
 `synthetic.py` makes arrays with a known answer. Every claim in Stages 3 to 5 is tested against
 it before it is read off real runs. `recovery.py` makes them from the trained runs' own noise. `external.py` and `uv run --no-sync lexlearn data` check the

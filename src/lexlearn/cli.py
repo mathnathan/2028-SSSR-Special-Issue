@@ -1,9 +1,10 @@
 """Typer CLI: ``data, words, design, train, acquire, pilot, decompose, structure, name,
-summarise, recover, figures``.
+summarise, recover, figures, supplement``.
 
-One verb per step of the outline, in that order, then three that serve the article:
+One verb per step of the outline, in that order, then four that serve the article:
 ``summarise`` reads the stage tables, ``recover`` runs Stages 5a and 5b on arrays with a
-known answer, and ``figures`` draws the article's figures from the tables.
+known answer, ``figures`` draws the article's figures from the tables, and ``supplement``
+writes the supplement's printed tables, its figure and its data files.
 ``docs/architecture.md`` has the table this file must match.
 
 Global options precede the verb
@@ -827,6 +828,104 @@ def figures(ctx: typer.Context) -> None:
     )
     for path in paths:
         typer.echo(f"wrote {path}")
+
+
+@app.command(name="supplement")
+@_verb
+def supplement(
+    ctx: typer.Context,
+    reread: Annotated[
+        bool,
+        typer.Option(
+            "--definitions/--no-definitions",
+            help="Read every run again to compare definitions of the acquisition point. "
+            "Without it that table is left as it is on disk.",
+        ),
+    ] = True,
+    workers: Annotated[
+        int,
+        typer.Option("--workers", min=1, help="Runs read at a time. Changes no number."),
+    ] = 1,
+) -> None:
+    """The article's supplement: data/derived/supplement/, each file beside its sidecar.
+
+    One CSV for each printed table, holding print-ready text under the article's headings,
+    the figure of all the dimensions, and the data files the article offers: the word
+    list, and the word scores, learner weights and sizes of the three dimensions. Needs matplotlib, which is in the
+    `analysis` dependency group.
+    """
+    import json
+    import math
+
+    import numpy as np
+
+    from lexlearn import design as design_module
+    from lexlearn import figures as figures_module
+    from lexlearn import supplement as supplement_module
+    from lexlearn import variance
+    from lexlearn.paths import SUPPLEMENT_DIR, table_path
+    from lexlearn.provenance import read_table, sidecar_path, write_sidecar
+
+    cfg, digest, config_paths = _setup(ctx)
+    names = (
+        "acquisition",
+        "interaction",
+        "loadings",
+        "naming",
+        "pilot",
+        "recovery",
+        "runs",
+        "spectrum",
+        "summary",
+        "words",
+    )
+    stage = {name: read_table(name) for name in names}
+    notes = json.loads(sidecar_path(table_path("words")).read_text(encoding="utf-8"))["notes"]
+    factors = design_module.learner_features(cfg)
+    inputs = [
+        *config_paths,
+        *(table_path(name) for name in names),
+        sidecar_path(table_path("words")),
+    ]
+    SUPPLEMENT_DIR.mkdir(parents=True, exist_ok=True)
+
+    def keep(path: Path, rows: int | None = None) -> None:
+        write_sidecar(
+            path, stage="supplement", config_hash=digest, inputs=inputs, table=path.stem, rows=rows
+        )
+        typer.echo(f"wrote {path}")
+
+    frames = supplement_module.tables(stage, notes, cfg, factors)
+    if reread:
+        design_table = read_table("design")
+        _check_runs(cfg, ctx.obj, design_table, stage["words"])
+        array = variance.load_array(stage["acquisition"], stage["runs"], "log2")
+        points, learners = supplement_module.read_definitions(stage["runs"], array.words, workers)
+        if learners != array.configs or not np.array_equal(points[0], array.values):
+            raise LexlearnError(
+                "the acquisition points read from the runs are not those of the acquisition "
+                "table. Run `lexlearn acquire` again"
+            )
+        frames["definitions"] = supplement_module.definitions(
+            points,
+            math.log2(cfg.schedule.plan_examples),
+            cfg.analysis.n_splits,
+            cfg.analysis.seed,
+        )
+    frames["word_list"] = supplement_module.word_list(stage["words"])
+    frames["word_scores"] = supplement_module.word_scores(
+        stage["loadings"], stage["interaction"], factors
+    )
+    frames["learner_weights_and_sizes"] = supplement_module.learner_weights_and_sizes(
+        stage["loadings"], stage["spectrum"], factors
+    )
+    for name, frame in frames.items():
+        path = SUPPLEMENT_DIR / f"{name}.csv"
+        frame.to_csv(path, index=False)
+        keep(path, len(frame))
+    figure = supplement_module.spectrum_figure(stage["spectrum"])
+    for path in figures_module.save(figure, SUPPLEMENT_DIR, "figure_dimensions"):
+        keep(path)
 
 
 def main() -> None:
