@@ -12,7 +12,7 @@ register is the first paragraph under "The manuscript". The em dash has no row i
 because code type does not exempt it.
 
 `file` checks only the text the tool call wrote, not the rest of the file, and only prose
-files inside the repo. Text in code type is never checked, so identifiers stay nameable.
+files inside the repo. A listed word in code type is not reported, so identifiers stay nameable.
 Every mode warns and none blocks (Nathan's ruling, 21 December 2026). Standard library only.
 """
 
