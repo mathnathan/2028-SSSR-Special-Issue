@@ -1,0 +1,26 @@
+{
+  "bridge_sha": "32b66a459500c2decc55bd308502f848021f3526",
+  "config_hash": "8791a4d39869041e784aa6c858688ec2838dbbb8aa2cba78a9d7d6e461a6c7f9",
+  "dirty": false,
+  "git_sha": "3ba811c3ab81cc1185c519347daad0b98615ef7f",
+  "input_hashes": {
+    "configs/base.yaml": "654d853b2b81c9d00b17fe28dfa72d57738a0f6dc0aec96a4dfdcc317cd76685",
+    "data/derived/acquisition.parquet": "be2359652b31970604d01e498deb27dd836e7a92ce56270d9bcd2922abab9102",
+    "data/derived/interaction.parquet": "1ae557b9dce185cc8cd0db678e0a3c668cd5d3eb9d8fe7300c565b4c4a217a57",
+    "data/derived/loadings.parquet": "0d695e6c6b32585371fb39b21e4d0f02fbd0fe0af92b0554de7fa7799dc07b58",
+    "data/derived/naming.parquet": "79568850e01603219a49b376d42b3344c676e6cfc255b137866c9fda5de27327",
+    "data/derived/pilot.parquet": "a271b12b3a047304e0673a799c69d584e87a6092bf6d16a91da9566c961dfe0b",
+    "data/derived/recovery.parquet": "1ffb7fae52b16b1cc2f338a72301d76bdc1562d051a1d7b0dc00856253594ffe",
+    "data/derived/runs.parquet": "782c6f94a1454bc53ab9439de89988b22ba92a139751777177e48abc3b969a94",
+    "data/derived/spectrum.parquet": "8176506a5346a9d7b37d74bc128f75d8069142468fb3f92fb9e5e85e51873635",
+    "data/derived/summary.parquet": "ee066a17d0468dfd8c42c4a96d623c1936deef2bc4f8ad08fe580d217c68f47a",
+    "data/derived/words.parquet": "bb4c641c6fcdce33a110484e99da522a3bb38c5eb2fe894872e7348f8c9e1dac",
+    "data/derived/words.parquet.prov.json": "146268f1073e5ba21afc6d0154b8a39795610fbd22c9195fe2083b3117a7d474"
+  },
+  "lexlearn_version": "0.1.0",
+  "notes": {},
+  "rows": 7,
+  "stage": "supplement",
+  "table": "contrasts",
+  "timestamp": "2026-12-28T16:34:16+00:00"
+}

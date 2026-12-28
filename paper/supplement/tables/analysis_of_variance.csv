@@ -1,0 +1,11 @@
+Measure,Source,df,Sum of squares,Mean square,F
+Acquisition point,Learner,7,"41,182.9","5,883.266",
+Acquisition point,Word,"6,308","8,612,293.6","1,365.297",
+Acquisition point,Learner × word,"44,156","152,025.3",3.443,36.99
+Acquisition point,Training run within learner,376,"6,495.6",17.276,
+Acquisition point,Residual,"2,371,808","220,751.6",0.09307,
+Relative acquisition point,Learner,7,0.0,0,
+Relative acquisition point,Word,"6,308","195,084.8",30.927,
+Relative acquisition point,Learner × word,"44,156","1,878.9",0.04255,20.49
+Relative acquisition point,Training run within learner,376,0.0,0,
+Relative acquisition point,Residual,"2,371,808","4,924.4",0.00208,

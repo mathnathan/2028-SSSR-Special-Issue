@@ -1,0 +1,12 @@
+Setting,Value
+Width of every layer (units),128
+Attention heads in every layer,4
+Layers in the mixing component,1
+Vectors in the embedding between print and sound,4
+Words read between two updates of the weights,32
+Presentations in a training run,"16,777,216"
+Learning rate at the start,0.0005
+Learning rate at the end,0.0001
+Presentations over which the learning rate fell,"8,388,608"
+Training runs of each learner,48
+Groups in which a learner's runs were trained,4 groups of 12

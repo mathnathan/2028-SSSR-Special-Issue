@@ -1,0 +1,10 @@
+Quantity,Acquisition point,Relative acquisition point
+Correlation of the contrast with OPC,.172,.100
+"Mean contrast, least consistent quarter of words",0.108,0.007
+Words that gained a neighbor,"1,784","1,784"
+Words that gained their first neighbor,261,261
+"Mean contrast, words that gained their first neighbor",−0.084,−0.012
+Words that had a neighbor and gained more,"1,523","1,523"
+Slope of the contrast on the change in OPC,0.172,0.024
+"p, change in OPC permuted over words",< .001,< .001
+"Slope with OPC, presentations, and length held constant",0.136,0.022

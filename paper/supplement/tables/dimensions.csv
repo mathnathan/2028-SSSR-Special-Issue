@@ -1,0 +1,15 @@
+Measure,Dimension,Size,95th percentile from chance,Share of systematic interaction variance,Agreement between halves: word scores,Agreement between halves: learner weights,Correlation of word scores with overall word difficulty,Highest agreement of word scores with a dimension of the other measure
+Acquisition point,1,41.23,5.03,.548,.98,1.00,.64,.64
+Acquisition point,2,32.58,4.13,.340,.97,1.00,.44,.57
+Acquisition point,3,16.81,3.75,.088,.92,1.00,.07,.88
+Acquisition point,4,6.82,3.53,.011,.56,.90,.09,.82
+Acquisition point,5,5.83,3.34,.007,.38,.83,.07,.79
+Acquisition point,6,5.42,3.18,.006,.39,.86,.02,.81
+Acquisition point,7,3.63,3.02,.000,.14,.98,.01,.86
+Relative acquisition point,1,4.66,0.75,.575,.97,1.00,.01,.64
+Relative acquisition point,2,3.17,0.62,.263,.95,.99,.01,.48
+Relative acquisition point,3,2.24,0.55,.128,.90,.99,.03,.88
+Relative acquisition point,4,0.97,0.52,.018,.52,.91,.03,.82
+Relative acquisition point,5,0.79,0.50,.009,.32,.81,.00,.79
+Relative acquisition point,6,0.71,0.48,.006,.29,.83,.01,.81
+Relative acquisition point,7,0.54,0.46,.000,.08,.94,.00,.86

@@ -1,0 +1,33 @@
+Measure,Dimension,Characteristic,r,"p, chance tables","p, permuted families",r with word difficulty partialled out
+Acquisition point,1,OPC,.249,.001,< .001,.122
+Acquisition point,1,Neighborhood density,−.248,.010,< .001,.078
+Acquisition point,1,Frequency,−.005,.963,.057,.226
+Acquisition point,1,Length,.256,.054,< .001,−.137
+Acquisition point,2,OPC,−.089,.070,< .001,.022
+Acquisition point,2,Neighborhood density,.330,.001,< .001,.157
+Acquisition point,2,Frequency,.203,.001,< .001,.099
+Acquisition point,2,Length,−.342,.001,< .001,−.141
+Acquisition point,3,OPC,.047,.343,< .001,.066
+Acquisition point,3,Neighborhood density,−.045,.601,.044,−.089
+Acquisition point,3,Frequency,.015,.718,.234,−.004
+Acquisition point,3,Length,.025,.810,.108,.076
+Acquisition point,1 to 3 together,OPC,.269,,,
+Acquisition point,1 to 3 together,Neighborhood density,.415,,,
+Acquisition point,1 to 3 together,Frequency,.204,,,
+Acquisition point,1 to 3 together,Length,.428,,,
+Relative acquisition point,1,OPC,.101,.001,< .001,.102
+Relative acquisition point,1,Neighborhood density,.134,.208,< .001,.162
+Relative acquisition point,1,Frequency,.235,.001,< .001,.246
+Relative acquisition point,1,Length,−.145,.264,< .001,−.178
+Relative acquisition point,2,OPC,−.016,.545,.815,−.020
+Relative acquisition point,2,Neighborhood density,−.040,.604,.043,−.038
+Relative acquisition point,2,Frequency,−.077,.153,< .001,−.076
+Relative acquisition point,2,Length,−.020,.791,.329,−.033
+Relative acquisition point,3,OPC,.057,.008,< .001,.052
+Relative acquisition point,3,Neighborhood density,−.106,.061,< .001,−.108
+Relative acquisition point,3,Frequency,.006,.886,.091,.013
+Relative acquisition point,3,Length,.064,.210,< .001,.059
+Relative acquisition point,1 to 3 together,OPC,.117,,,
+Relative acquisition point,1 to 3 together,Neighborhood density,.176,,,
+Relative acquisition point,1 to 3 together,Frequency,.247,,,
+Relative acquisition point,1 to 3 together,Length,.160,,,

@@ -32,7 +32,9 @@ Where a line below says something is lost, this section holds instead.
 - **The writing guide:** pull request 15 brings in the original with the rulings of 21 December
   and replaces pull request 13.
 
-**Next: the supplement**, from `tasks/SUPPLEMENT_MAP.md`.
+**The supplement is written and built** in `paper/supplement/`, from `tasks/SUPPLEMENT_MAP.md`:
+seven sections, 20 tables and two figures. The verb `lexlearn supplement` writes its computed
+tables.
 
 ## Why this exists
 
@@ -287,7 +289,7 @@ Noticed for later phases:
   **Phase 3 must leave any such comparison out of the supplements.**
 - An architecture figure, in the paper or a supplement. Done as Figure S1 of Supplement S1:
   `paper/supplement/figureS1_architecture.{png,pdf,eps}` with its caption in
-  `paper/supplement/S1_architecture.md`, drawn by
+  S1.1 of `paper/supplement/supplement.md`, drawn by
   `probes/figure_architecture/draw_architecture.py`. The Method points to it. Facts come from
   `docs/bridge.md` (BRIDGE at the commit the study used), not from the BRIDGE repository's
   main branch, which has since changed (position coding and the output reader). The website
@@ -301,7 +303,7 @@ Noticed for later phases:
 - [x] Output: a map of what moves where. Nothing cut yet. **`tasks/SUPPLEMENT_MAP.md`**, written
       21 December against the paper at `18c25bd`. **Approved by the owner on 21 December and
       applied to the local paper**: appendix to Supplement S4
-      (`paper/supplement/S4_statistical_details.md`), supplements renumbered S1 to S7 in order of
+      (`paper/supplement/supplement.md`), supplements renumbered S1 to S7 in order of
       first mention, new titles, one pointer dropped. Count now 8,468 (3,468 over).
 
 Owner's ruling of 21 December: the full supplements will be produced before submission, so the

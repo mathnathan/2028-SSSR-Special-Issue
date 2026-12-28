@@ -1,0 +1,12 @@
+Learner,Acquisition point: 1,Acquisition point: 2,Acquisition point: 3,Relative acquisition point: 1,Relative acquisition point: 2,Relative acquisition point: 3
+e2d2,−.07,−.60,−.29,−.36,−.48,−.26
+e2d4,−.14,−.37,.50,−.33,−.21,.47
+e4d2,−.46,.03,−.30,−.36,.23,−.40
+e4d4,−.48,.12,.19,−.37,.44,.22
+e2d2b,.55,−.16,−.37,.35,−.41,−.26
+e2d4b,.47,.01,.48,.36,−.25,.45
+e4d2b,.07,.44,−.38,.34,.26,−.43
+e4d4b,.06,.53,.17,.36,.43,.21
+r with breadth of word exposure,.81,.58,−.07,1.00,.01,−.02
+r with encoder depth,−.58,.78,−.22,−.02,.96,−.28
+r with decoder depth,−.07,.21,.95,.02,.28,.96

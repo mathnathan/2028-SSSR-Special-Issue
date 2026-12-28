@@ -1,0 +1,9 @@
+Group,Number,Examples
+Length,7,"Letters, phonemes, syllables"
+Frequency and exposure,31,"Frequency in films and television, in adult and children’s books, and by school grade; number of films and programs in which a word occurs"
+Orthographic similarity and letter patterns,22,"Neighborhood density, mean distance to the 20 closest words in spelling, frequency of two-letter and three-letter sequences"
+Phonological similarity and sound patterns,30,"Phonological neighbors, mean distance to the 20 closest words in sound, first phoneme, position of stress, consonant clusters"
+Spelling–sound consistency,50,"OPC; consistency of the opening consonants, vowel, closing consonants, and rime, in both directions"
+Morphology,4,"Number of morphemes, size of the morphological family, consistency between spelling and meaning"
+Meaning and ratings by people,28,"Age of acquisition, concreteness, imageability, familiarity, number of meanings"
+Total,172,

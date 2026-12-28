@@ -1,0 +1,9 @@
+Correlation built in,Measure,Median correlation found,5th to 95th percentile,Median with word difficulty partialled out,Share of data sets passing every test
+.00,Acquisition point,.00,.00 to .01,.15,.00
+.00,Relative acquisition point,.11,.10 to .11,.11,1.00
+.10,Acquisition point,.10,.10 to .11,.04,1.00
+.10,Relative acquisition point,.02,.02 to .02,.02,.00
+.20,Acquisition point,.20,.20 to .21,.08,1.00
+.20,Relative acquisition point,.07,.07 to .07,.07,1.00
+.25,Acquisition point,.25,.24 to .25,.12,1.00
+.25,Relative acquisition point,.10,.10 to .10,.10,1.00
