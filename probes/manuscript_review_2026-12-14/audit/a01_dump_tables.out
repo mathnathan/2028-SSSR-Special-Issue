@@ -1,0 +1,1691 @@
+
+===== summary  rows=93  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T21:23:34+00:00 notes={}
+    scale                      statistic      value
+0    log2                    share_alpha 0.00467695
+1    log2                     share_beta   0.978058
+2    log2                        share_h  0.0172648
+3    log2                interaction_rms   0.247091
+4    log2           reliability_one_seed   0.428368
+5    log2               space_components          3
+6    log2               space_cosine_opc   0.268954
+7    log2      space_cosine_n_neighbours    0.41524
+8    log2          space_cosine_log_freq   0.203694
+9    log2            space_cosine_length   0.428196
+10   log2    space_cosine_encoder_layers   0.998364
+11   log2    space_cosine_decoder_layers   0.973145
+12   log2  space_cosine_background_words   0.998696
+13   log2                 design_overlap    2.94114
+14   log2          design_overlap_chance    1.28571
+15   log2            design_overlap_next    2.38092
+16   log2               design_overlap_p 0.00119048
+17   log2               design_orderings      40320
+18   log2      contrast_r_encoder_layers  -0.239157
+19   log2    contrast_top_encoder_layers  -0.154942
+20   log2      contrast_r_decoder_layers  -0.030972
+21   log2    contrast_top_decoder_layers -0.0130377
+22   log2    contrast_r_background_words   0.172023
+23   log2  contrast_top_background_words   0.108074
+24   log2             shift_words_gained       1784
+25   log2              shift_words_first        261
+26   log2             shift_words_tested       1523
+27   log2                    shift_first -0.0838136
+28   log2                    shift_slope   0.171914
+29   log2                  shift_slope_p 0.00049975
+30   log2               shift_slope_held   0.135866
+31    raw                    share_alpha 0.00443637
+32    raw                     share_beta   0.920036
+33    raw                        share_h  0.0755273
+34    raw                interaction_rms     140501
+35    raw           reliability_one_seed   0.523712
+36    raw               space_components          3
+37    raw               space_cosine_opc   0.156007
+38    raw      space_cosine_n_neighbours   0.161614
+39    raw          space_cosine_log_freq   0.136416
+40    raw            space_cosine_length   0.224247
+41    raw    space_cosine_encoder_layers   0.923126
+42    raw    space_cosine_decoder_layers    0.88967
+43    raw  space_cosine_background_words   0.993256
+44    raw                 design_overlap    2.63023
+45    raw          design_overlap_chance    1.28571
+46    raw            design_overlap_next    2.35716
+47    raw               design_overlap_p 0.00119048
+48    raw               design_orderings      40320
+49    raw      contrast_r_encoder_layers  -0.107874
+50    raw    contrast_top_encoder_layers   -16938.9
+51    raw      contrast_r_decoder_layers -0.0423022
+52    raw    contrast_top_decoder_layers   -8194.99
+53    raw    contrast_r_background_words   0.144945
+54    raw  contrast_top_background_words      58808
+55    raw             shift_words_gained       1784
+56    raw              shift_words_first        261
+57    raw             shift_words_tested       1523
+58    raw                    shift_first   -34450.5
+59    raw                    shift_slope    31763.6
+60    raw                  shift_slope_p 0.00249875
+61    raw               shift_slope_held    22241.3
+62  level                    share_alpha          0
+63  level                     share_beta   0.990461
+64  level                        share_h  0.0095392
+65  level                interaction_rms  0.0271608
+66  level           reliability_one_seed   0.288877
+67  level               space_components          3
+68  level               space_cosine_opc   0.117187
+69  level      space_cosine_n_neighbours   0.175827
+70  level          space_cosine_log_freq   0.247373
+71  level            space_cosine_length   0.159533
+72  level    space_cosine_encoder_layers   0.998673
+73  level    space_cosine_decoder_layers    0.99767
+74  level  space_cosine_background_words   0.999831
+75  level                 design_overlap    2.99235
+76  level          design_overlap_chance    1.28571
+77  level            design_overlap_next    2.28005
+78  level               design_overlap_p 0.00119048
+79  level               design_orderings      40320
+80  level      contrast_r_encoder_layers -0.0295414
+81  level    contrast_top_encoder_layers -0.0010211
+82  level      contrast_r_decoder_layers  0.0498926
+83  level    contrast_top_decoder_layers 0.00232413
+84  level    contrast_r_background_words   0.100131
+85  level  contrast_top_background_words 0.00690221
+86  level             shift_words_gained       1784
+87  level              shift_words_first        261
+88  level             shift_words_tested       1523
+89  level                    shift_first  -0.012269
+90  level                    shift_slope  0.0244187
+91  level                  shift_slope_p 0.00049975
+92  level               shift_slope_held  0.0215358
+
+===== variance  rows=69  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:09:36+00:00 notes={}
+    scale                   statistic       value
+0    log2                  n_learners           8
+1    log2                     n_words        6309
+2    log2                     n_seeds          48
+3    log2                    n_splits        1000
+4    log2                  grand_mean     16.2774
+5    log2               sum_squares_h     3167.19
+6    log2       sum_squares_null_mean     85.6691
+7    log2        sum_squares_null_p95     94.2462
+8    log2                 reliability    0.972951
+9    log2               f_interaction     36.9915
+10   log2                   f_p_value           0
+11   log2              ms_interaction     3.44291
+12   log2                    ms_error   0.0930731
+13   log2                   ms_pooled   0.0957966
+14   log2                     var_run   0.0027235
+15   log2                  sigma_word    0.305079
+16   log2                  sigma_cell     0.30951
+17   log2                      d_star    0.638321
+18   log2                     mp_edge     3.61384
+19   log2                 tukey_share   0.0157485
+20   log2  expected_noise_sum_squares     85.6195
+21   log2     sum_squares_stack_split     87.9253
+22   log2               stack_split_p    0.276723
+23    raw                  n_learners           8
+24    raw                     n_words        6309
+25    raw                     n_seeds          48
+26    raw                    n_splits        1000
+27    raw                  grand_mean      233845
+28    raw               sum_squares_h 1.01522e+15
+29    raw       sum_squares_null_mean 1.88774e+13
+30    raw        sum_squares_null_p95 2.06622e+13
+31    raw                 reliability    0.981405
+32    raw               f_interaction     53.7841
+33    raw                   f_p_value           0
+34    raw              ms_interaction  1.1036e+12
+35    raw                    ms_error  2.0519e+10
+36    raw                   ms_pooled 2.05622e+10
+37    raw                     var_run  4.3236e+07
+38    raw                  sigma_word      143245
+39    raw                  sigma_cell      143395
+40    raw                      d_star      299713
+41    raw                     mp_edge 1.69682e+06
+42    raw                 tukey_share    0.482326
+43    raw  expected_noise_sum_squares 1.88758e+13
+44    raw     sum_squares_stack_split 2.02573e+13
+45    raw               stack_split_p   0.0959041
+46  level                  n_learners           8
+47  level                     n_words        6309
+48  level                     n_seeds          48
+49  level                    n_splits        1000
+50  level                  grand_mean    0.500079
+51  level               sum_squares_h     39.1432
+52  level       sum_squares_null_mean     1.90953
+53  level        sum_squares_null_p95     2.11662
+54  level                 reliability    0.951217
+55  level               f_interaction     20.4945
+56  level                   f_p_value           0
+57  level              ms_interaction   0.0425508
+58  level                    ms_error  0.00207621
+59  level                   ms_pooled  0.00207588
+60  level                     var_run           0
+61  level                  sigma_word   0.0455654
+62  level                  sigma_cell   0.0455618
+63  level                      d_star   0.0953371
+64  level                     mp_edge    0.539749
+65  level                 tukey_share         NaN
+66  level  expected_noise_sum_squares     1.90994
+67  level     sum_squares_stack_split     1.97482
+68  level               stack_split_p    0.256743
+
+===== spectrum  rows=21  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:10:00+00:00 notes={"level": {"rank": 7, "residual_sum_squares": 0.6616543625950201, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.3, "residual_top_singular_value": 0.5375493495251072}, "log2": {"rank": 7, "residual_sum_squares": 25.89526118132421, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 3.512824866933999}, "raw": {"rank": 7, "residual_sum_squares": 4734189730559.988, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 1613318.1955999339}}
+    scale  component  singular_value   null_mean    null_p95  retained  shrunk_value  variance_share  stability_learner  stability_word  align_alpha  align_beta  cross_scale_learner  cross_scale_word  cross_clock_learner  cross_clock_word
+0    log2          1         41.2326     4.32982     5.03432      True       40.9354        0.547739           0.997677        0.984573     0.225591    0.643221             0.885457          0.554491             0.819218          0.641644
+1    log2          2         32.5785     3.82241     4.13127      True       32.2024        0.340451           0.995815        0.974924     0.936504    0.439327             0.736484          0.428326             0.819736          0.570293
+2    log2          3         16.8148     3.56222     3.75147      True       16.0861       0.0877766           0.997343        0.917386     0.191087   0.0718494             0.767615          0.490831             0.984681          0.875974
+3    log2          4         6.81672     3.37448     3.53481      True       5.01795       0.0111019           0.899449          0.5566      0.17113   0.0949908             0.883418          0.460516             0.966792          0.819051
+4    log2          5         5.82884     3.21483     3.33688      True       3.72425      0.00704706           0.833186        0.377941    0.0497583   0.0718497             0.681619          0.335977             0.946491          0.791732
+5    log2          6         5.41817     3.05525     3.17923      True       3.15329      0.00554751           0.863719         0.38525    0.0100284   0.0165226             0.703034          0.405037             0.949009          0.806433
+6    log2          7         3.62906      2.8933     3.02097      True      0.116232     0.000217398           0.979765        0.144468    0.0607662   0.0148924              0.96132          0.528601             0.979168          0.855323
+7     raw          1     2.76437e+07 2.39015e+06 2.65562e+06      True   2.75461e+07        0.764275           0.999426        0.991057     0.990527    0.785876             0.885457          0.554491             0.949125          0.195122
+8     raw          2     1.21554e+07 1.85224e+06 2.03867e+06      True   1.19333e+07        0.145588           0.993926        0.950043     0.126733    0.377775             0.736484          0.428326             0.682134          0.162746
+9     raw          3     8.11388e+06 1.67497e+06 1.78837e+06      True   7.78111e+06       0.0633671           0.994336        0.924136   0.00423489  0.00873694             0.767615          0.490831             0.800263          0.254085
+10    raw          4     3.65987e+06 1.53529e+06 1.63932e+06      True   2.92179e+06       0.0107335           0.893791        0.594662    0.0180548     0.11311             0.883418          0.460516             0.797266          0.137199
+11    raw          5      3.4873e+06 1.36919e+06 1.47247e+06      True   2.71264e+06       0.0094954           0.898442        0.592152    0.0360916    0.113567             0.703034          0.405037             0.822375           0.15706
+12    raw          6     2.98987e+06 1.20264e+06 1.29887e+06      True   2.08603e+06      0.00626116           0.944935        0.637275    0.0227491  0.00659264             0.639391          0.375213             0.738559          0.131412
+13    raw          7     1.71915e+06 1.09358e+06 1.17621e+06      True        105831     0.000219624           0.989379        0.305141    0.0251119    0.133247              0.96132          0.528601             0.902139          0.206085
+14  level          1         4.65705    0.646135    0.747366      True        4.5984         0.57515           0.998465         0.97497          NaN  0.00924929                  NaN               NaN             0.949125          0.641644
+15  level          2         3.17329    0.562235    0.621744      True       3.08723        0.263113           0.991278        0.945091          NaN   0.0135689                  NaN               NaN             0.819736          0.475481
+16  level          3         2.24082    0.521737    0.548108      True       2.11893        0.127523           0.994951        0.898903          NaN   0.0258487                  NaN               NaN             0.984681          0.875974
+17  level          4        0.972886    0.499205    0.516055      True      0.691931       0.0180829           0.907981        0.522842          NaN   0.0298464                  NaN               NaN             0.966792          0.819051
+18  level          5         0.78718    0.481866    0.497539      True      0.439648      0.00930127           0.810187        0.323979          NaN 0.000917103                  NaN               NaN             0.946491          0.791732
+19  level          6        0.713435    0.465714    0.480556      True      0.329667      0.00632616           0.828157        0.292898          NaN  0.00925254                  NaN               NaN             0.949009          0.806433
+20  level          7        0.537549    0.448177    0.463924      True             0               0           0.944179       0.0841828          NaN  0.00225489                  NaN               NaN             0.979168          0.855323
+
+===== naming  rows=147  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:10:16+00:00 notes={"ranks": {"level": 7, "log2": 7, "raw": 7}}
+     scale     side  component           feature  confirmatory   alignment  alignment_p  shuffle_p  best_of_all_p  alignment_beyond_main  coefficient  coefficient_lo  coefficient_hi  projected_sum_squares  projected_sum_squares_p
+0     log2     word          1               opc          True    0.249413  0.000999001 0.00049975            NaN               0.122372     0.248981        0.241082        0.254613                 114.88              0.000999001
+1     log2     word          1      n_neighbours         False    0.248013   0.00999001 0.00049975     0.00049975               0.078431    -0.141401       -0.153601       -0.128405                221.452              0.000999001
+2     log2     word          1          log_freq         False  0.00495869     0.963037   0.023988      0.0574713               0.226081     0.118795        0.112765        0.124229                43.9734              0.000999001
+3     log2     word          1            length         False    0.256118    0.0539461 0.00049975     0.00049975               0.137327     0.209485        0.186881        0.230752                236.343              0.000999001
+4     log2     word          2               opc         False   0.0892344    0.0699301 0.00049975     0.00049975              0.0219355    0.0928307       0.0732164        0.110625                 114.88              0.000999001
+5     log2     word          2      n_neighbours         False    0.330023  0.000999001 0.00049975     0.00049975               0.156683    -0.156467       -0.172861       -0.139572                221.452              0.000999001
+6     log2     word          2          log_freq         False    0.203078  0.000999001 0.00049975     0.00049975              0.0990552   -0.0694406      -0.0782743       -0.059905                43.9734              0.000999001
+7     log2     word          2            length         False     0.34224  0.000999001 0.00049975     0.00049975               0.140694     0.211424        0.193154        0.228202                236.343              0.000999001
+8     log2     word          3               opc         False   0.0465484     0.342657 0.00049975     0.00049975              0.0664848   -0.0443616       -0.055099       -0.032817                 114.88              0.000999001
+9     log2     word          3      n_neighbours         False   0.0447035     0.601399   0.013993       0.043978              0.0888756    0.0561625       0.0323526       0.0778077                221.452              0.000999001
+10    log2     word          3          log_freq         False   0.0150396     0.718282  0.0694653       0.233883             0.00431586   -0.0349237      -0.0418114      -0.0257497                43.9734              0.000999001
+11    log2     word          3            length         False   0.0250431      0.81019  0.0349825       0.108446               0.075501 -0.000481595      -0.0244024       0.0227044                236.343              0.000999001
+12    log2     word          4               opc         False  0.00209015     0.955045   0.227886       0.577211              0.0221128  -0.00319067      -0.0232512       0.0183232                 114.88              0.000999001
+13    log2     word          4      n_neighbours         False    0.115519     0.112887 0.00049975     0.00049975              0.0807733    -0.152965       -0.180024      -0.0766202                221.452              0.000999001
+14    log2     word          4          log_freq         False   0.0386232     0.280719  0.0964518       0.325837              0.0138172  -0.00262752      -0.0230392       0.0170964                43.9734              0.000999001
+15    log2     word          4            length         False   0.0507537     0.504496  0.0009995       0.003998            0.000211176   -0.0556612       -0.111065      0.00769133                236.343              0.000999001
+16    log2     word          5               opc         False   0.0301681     0.431568    0.03998       0.145927              0.0495389   -0.0283259      -0.0462182      0.00603172                 114.88              0.000999001
+17    log2     word          5      n_neighbours         False  0.00831403     0.903097   0.927036              1              0.0287243    0.0216684      -0.0757385       0.0992324                221.452              0.000999001
+18    log2     word          5          log_freq         False   0.0156294     0.657343   0.441779       0.869565             0.00370238  -0.00814227      -0.0370535        0.018686                43.9734              0.000999001
+19    log2     word          5            length         False   0.0290551     0.695305  0.0494753       0.166917              0.0112461    0.0401876      -0.0629404        0.110036                236.343              0.000999001
+20    log2     word          6               opc         False   0.0175042     0.612388   0.914043              1               0.022269    0.0162323      -0.0148511       0.0433685                 114.88              0.000999001
+21    log2     word          6      n_neighbours         False   0.0174033     0.773227  0.0424788       0.136432              0.0109436   -0.0131532      -0.0825383       0.0566451                221.452              0.000999001
+22    log2     word          6          log_freq         False   0.0175171     0.581419   0.922039              1              0.0227592   -0.0369293      -0.0491895     -0.00521492                43.9734              0.000999001
+23    log2     word          6            length         False   0.0425036     0.492507 0.00049975     0.00049975              0.0398636   -0.0647407       -0.128207       0.0392949                236.343              0.000999001
+24    log2     word          7               opc         False   0.0356229     0.212787 0.00049975     0.00249875              0.0329724   -0.0343562      -0.0512246     0.000632935                 114.88              0.000999001
+25    log2     word          7      n_neighbours         False   0.0791007      0.13986 0.00049975     0.00049975              0.0974116   -0.0282326      -0.0940559       0.0521977                221.452              0.000999001
+26    log2     word          7          log_freq         False   0.0272835     0.376623   0.367816       0.797101              0.0324424    0.0145149      -0.0164854       0.0372461                43.9734              0.000999001
+27    log2     word          7            length         False   0.0979144    0.0869131 0.00049975     0.00049975                0.12547     0.082871      -0.0176491        0.133747                236.343              0.000999001
+28    log2  learner          1    encoder_layers         False    0.577515    0.0929071   0.171429       0.485714               0.979799    -0.577515       -0.627417        -0.52367                1233.15              0.000999001
+29    log2  learner          1    decoder_layers         False   0.0652884     0.887113   0.771429       0.986905              0.0763809   -0.0652884      -0.0907628      -0.0420585                309.859              0.000999001
+30    log2  learner          1  background_words         False     0.81057     0.003996  0.0285714      0.0857143               0.977865      0.81057        0.770898        0.847683                1474.69              0.000999001
+31    log2  learner          2    encoder_layers         False    0.783927   0.00899101  0.0285714      0.0857143               0.654169    -0.783927       -0.819563       -0.742063                1233.15              0.000999001
+32    log2  learner          2    decoder_layers         False    0.207948     0.685315   0.657143       0.959524               0.486118    -0.207948       -0.246104       -0.170026                309.859              0.000999001
+33    log2  learner          2  background_words         False    0.579359     0.126873   0.171429       0.485714               0.465286    -0.579359       -0.629732       -0.523786                1474.69              0.000999001
+34    log2  learner          3    encoder_layers         False    0.220602     0.631369   0.542857        0.92381               0.129097     0.220602        0.182447        0.263721                1233.15              0.000999001
+35    log2  learner          3    decoder_layers         False    0.948423  0.000999001  0.0285714      0.0857143               0.974836    -0.948423       -0.959382       -0.932027                309.859              0.000999001
+36    log2  learner          3  background_words         False    0.068658     0.876124   0.685714       0.978571                0.10855     0.068658       0.0491774       0.0879207                1474.69              0.000999001
+37    log2  learner          4    encoder_layers         False   0.0269634     0.955045   0.942857              1               0.112976    0.0269634     -0.00563051       0.0584437                1233.15              0.000999001
+38    log2  learner          4    decoder_layers         False    0.221352     0.615385        0.6       0.954762               0.217864     0.221352        0.157276        0.262878                309.859              0.000999001
+39    log2  learner          4  background_words         False    0.001073            1          1              1               0.190718    -0.001073      -0.0311116       0.0387081                1474.69              0.000999001
+40    log2  learner          5    encoder_layers         False   0.0182855     0.985015          1              1              0.0186239    0.0182855      -0.0332042         0.05894                1233.15              0.000999001
+41    log2  learner          5    decoder_layers         False   0.0447592     0.904096   0.971429              1              0.0428477    0.0447592      -0.0912297        0.151052                309.859              0.000999001
+42    log2  learner          5  background_words         False    0.049885     0.912088   0.942857              1               0.128079    -0.049885      -0.0631047      -0.0305054                1474.69              0.000999001
+43    log2  learner          6    encoder_layers         False   0.0469511     0.906094   0.942857              1              0.0704743   -0.0469511      -0.0721837     -0.00700462                1233.15              0.000999001
+44    log2  learner          6    decoder_layers         False    0.035495     0.944056   0.971429              1              0.0359288    -0.035495      -0.0993888       0.0217684                309.859              0.000999001
+45    log2  learner          6  background_words         False  0.00596528     0.989011          1              1             0.00210007   0.00596528      -0.0237496       0.0362319                1474.69              0.000999001
+46    log2  learner          7    encoder_layers         False  0.00183628     0.994006          1              1              0.0498128   0.00183628      -0.0307986       0.0327251                1233.15              0.000999001
+47    log2  learner          7    decoder_layers         False   0.0270034     0.959041   0.914286              1              0.0246273    0.0270034     -0.00683897       0.0702197                309.859              0.000999001
+48    log2  learner          7  background_words         False  0.00899478     0.995005   0.971429              1              0.0529605   0.00899478     -0.00665271       0.0207097                1474.69              0.000999001
+49     raw     word          1               opc          True    0.147553  0.000999001 0.00049975            NaN              0.0423071     0.154952        0.152556        0.157019            1.68383e+13              0.000999001
+50     raw     word          1      n_neighbours         False    0.146601  0.000999001 0.00049975     0.00049975              0.0649152    0.0184683       0.0158567       0.0210689             1.7119e+13              0.000999001
+51     raw     word          1          log_freq         False    0.118788  0.000999001 0.00049975     0.00049975              0.0784212   -0.0533493      -0.0549587      -0.0517624            1.14672e+13              0.000999001
+52     raw     word          1            length         False    0.208151  0.000999001 0.00049975     0.00049975              0.0953672     0.205488        0.199527        0.210756            3.39891e+13              0.000999001
+53     raw     word          2               opc         False    0.010041     0.735265   0.796602       0.996002              0.0529816    0.0114525      0.00217465       0.0190085            1.68383e+13              0.000999001
+54     raw     word          2      n_neighbours         False   0.0639349    0.0599401 0.00049975     0.00049975              0.0281067   -0.0235143      -0.0289566      -0.0172024             1.7119e+13              0.000999001
+55     raw     word          2          log_freq         False   0.0666383   0.00999001 0.00049975     0.00049975              0.0146392     -0.04577      -0.0482026      -0.0415898            1.14672e+13              0.000999001
+56     raw     word          2            length         False   0.0665128     0.294705   0.001999       0.007996               0.069079     0.033744       0.0181616       0.0467133            3.39891e+13              0.000999001
+57     raw     word          3               opc         False   0.0496551    0.0629371 0.00049975     0.00049975               0.051633     0.052048       0.0425468       0.0590342            1.68383e+13              0.000999001
+58     raw     word          3      n_neighbours         False   0.0232338     0.430569   0.071964       0.226887              0.0260348    0.0242398       0.0147368       0.0318951             1.7119e+13              0.000999001
+59     raw     word          3          log_freq         False  0.00762463     0.731269   0.645177       0.976512             0.00969172   0.00868926      0.00219285       0.0148897            1.14672e+13              0.000999001
+60     raw     word          3            length         False   0.0503599     0.282717 0.00049975      0.0009995              0.0565738    0.0717082       0.0513822       0.0870425            3.39891e+13              0.000999001
+61     raw     word          4               opc         False   0.0264194     0.278721   0.250875       0.637181              0.0447602   -0.0262571      -0.0415306      0.00106822            1.68383e+13              0.000999001
+62     raw     word          4      n_neighbours         False  0.00625764     0.816184   0.787106       0.997001              0.0341509   0.00567592      -0.0292829       0.0366626             1.7119e+13              0.000999001
+63     raw     word          4          log_freq         False 0.000377466     0.992008   0.255872       0.634683              0.0242416  -0.00227957      -0.0146879       0.0114294            1.14672e+13              0.000999001
+64     raw     word          4            length         False  0.00345904     0.939061   0.253873       0.634683              0.0442466  -0.00112047      -0.0416319       0.0307706            3.39891e+13              0.000999001
+65     raw     word          5               opc         False   0.0203198     0.385614 0.00949525      0.0254873             0.00278342   -0.0194014      -0.0406746         0.00959            1.68383e+13              0.000999001
+66     raw     word          5      n_neighbours         False   0.0489769    0.0699301 0.00049975     0.00049975              0.0229482    0.0449986       0.0195711       0.0538436             1.7119e+13              0.000999001
+67     raw     word          5          log_freq         False   0.0235936     0.291708   0.021989      0.0804598            0.000434462   0.00692812     -0.00382155       0.0199259            1.14672e+13              0.000999001
+68     raw     word          5            length         False   0.0343753     0.426573 0.00249875       0.015992              0.0039884  -0.00136428      -0.0466363       0.0339936            3.39891e+13              0.000999001
+69     raw     word          6               opc         False     0.02906     0.195804   0.053973       0.184408              0.0283821   -0.0292413      -0.0469875     -0.00932389            1.68383e+13              0.000999001
+70     raw     word          6      n_neighbours         False   0.0444439     0.135864 0.00049975     0.00149925              0.0441364    0.0272765    -0.000484397       0.0430451             1.7119e+13              0.000999001
+71     raw     word          6          log_freq         False   0.0372287      0.13986 0.00149925       0.007996              0.0366645    0.0237165       0.0113953       0.0311479            1.14672e+13              0.000999001
+72     raw     word          6            length         False   0.0378885     0.406593  0.0029985      0.0104948              0.0378729   -0.0111614      -0.0491338        0.024187            3.39891e+13              0.000999001
+73     raw     word          7               opc         False   0.0238442     0.291708  0.0454773       0.151924              0.0454281   -0.0194175      -0.0424179      0.00874917            1.68383e+13              0.000999001
+74     raw     word          7      n_neighbours         False   0.0541644     0.027972 0.00049975     0.00049975               0.023565    0.0330959     0.000180212       0.0540158             1.7119e+13              0.000999001
+75     raw     word          7          log_freq         False   0.0417165     0.045954   0.001999     0.00549725              0.0139772  -0.00806641      -0.0212056      0.00628493            1.14672e+13              0.000999001
+76     raw     word          7            length         False    0.103789     0.011988 0.00049975     0.00049975              0.0632779     0.123068       0.0493153        0.151716            3.39891e+13              0.000999001
+77     raw  learner          1    encoder_layers         False     0.15841     0.949051   0.571429       0.939286               0.501046     -0.15841       -0.173655        -0.14415            9.74396e+13              0.000999001
+78     raw  learner          1    decoder_layers         False     0.13326     0.979021   0.742857       0.992857               0.493328     -0.13326       -0.150482       -0.118236            1.00028e+14              0.000999001
+79     raw  learner          1  background_words         False    0.951405  0.000999001  0.0285714      0.0857143                0.88119     0.951405        0.943721         0.95661            7.03778e+14              0.000999001
+80     raw  learner          2    encoder_layers         False    0.520541     0.253746   0.285714       0.695238               0.509054    -0.520541       -0.576582       -0.459769            9.74396e+13              0.000999001
+81     raw  learner          2    decoder_layers         False    0.634391    0.0579421   0.114286       0.333333               0.626657    -0.634391       -0.679242       -0.581796            1.00028e+14              0.000999001
+82     raw  learner          2  background_words         False    0.282711     0.446553   0.485714            0.9               0.966768    -0.282711       -0.307529       -0.264087            7.03778e+14              0.000999001
+83     raw  learner          3    encoder_layers         False    0.745725     0.011988  0.0285714      0.0857143               0.764835    -0.745725       -0.792739       -0.694993            9.74396e+13              0.000999001
+84     raw  learner          3    decoder_layers         False    0.609346    0.0949051   0.171429       0.485714               0.622986     0.609346        0.545104         0.66143            1.00028e+14              0.000999001
+85     raw  learner          3  background_words         False   0.0382079     0.933067   0.942857              1               0.101342   -0.0382079      -0.0581297      -0.0183113            7.03778e+14              0.000999001
+86     raw  learner          4    encoder_layers         False    0.263758     0.646354   0.485714       0.897619               0.275129     0.263758        0.123493        0.331304            9.74396e+13              0.000999001
+87     raw  learner          4    decoder_layers         False    0.411822     0.366633   0.342857       0.759524               0.424231     0.411822        0.228738        0.454788            1.00028e+14              0.000999001
+88     raw  learner          4  background_words         False   0.0441767     0.958042   0.914286              1                0.14604   -0.0441767       -0.103072        0.033866            7.03778e+14              0.000999001
+89     raw  learner          5    encoder_layers         False   0.0472642     0.855145   0.971429              1              0.0401294    0.0472642        -0.15542         0.24008            9.74396e+13              0.000999001
+90     raw  learner          5    decoder_layers         False    0.119119     0.794206   0.742857       0.983333               0.114263     0.119119        -0.19865        0.354463            1.00028e+14              0.000999001
+91     raw  learner          5  background_words         False    0.102739     0.947053        0.8       0.988095               0.168533    -0.102739       -0.123384      -0.0454004            7.03778e+14              0.000999001
+92     raw  learner          6    encoder_layers         False    0.268884     0.755245   0.514286       0.909524               0.270882     0.268884        0.195385        0.337501            9.74396e+13              0.000999001
+93     raw  learner          6    decoder_layers         False   0.0732099     0.873127   0.857143              1              0.0794443   -0.0732099       -0.179183       0.0351465            1.00028e+14              0.000999001
+94     raw  learner          6  background_words         False   0.0296929      0.88012   0.971429              1              0.0216797   -0.0296929      -0.0558372       0.0091597            7.03778e+14              0.000999001
+95     raw  learner          7    encoder_layers         False   0.0611321     0.898102   0.885714        0.99881              0.0686694    0.0611321       0.0224488        0.124544            9.74396e+13              0.000999001
+96     raw  learner          7    decoder_layers         False    0.139074     0.868132   0.771429       0.991667                 0.1472     0.139074        0.113662        0.204875            1.00028e+14              0.000999001
+97     raw  learner          7  background_words         False  0.00737816     0.943057   0.971429              1              0.0728471  -0.00737816      -0.0223435     -0.00072962            7.03778e+14              0.000999001
+98   level     word          1               opc          True    0.101043  0.000999001 0.00049975            NaN               0.102126   -0.0957284      -0.0993302       -0.091217               0.241803              0.000999001
+99   level     word          1      n_neighbours         False    0.134192     0.207792 0.00049975     0.00049975               0.161525   -0.0288206      -0.0407976      -0.0151258               0.479771              0.000999001
+100  level     word          1          log_freq         False    0.235072  0.000999001 0.00049975     0.00049975               0.245589    -0.205044       -0.210484       -0.196336                1.25874              0.000999001
+101  level     word          1            length         False    0.144728     0.263736 0.00049975     0.00049975               0.177531    0.0465464       0.0295807       0.0613878               0.485748              0.000999001
+102  level     word          2               opc         False   0.0155171     0.545455   0.378311       0.815092              0.0196942   -0.0187464      -0.0266189     -0.00960808               0.241803              0.000999001
+103  level     word          2      n_neighbours         False   0.0398327     0.604396   0.009995      0.0429785              0.0382687   -0.0853594       -0.103206      -0.0597808               0.479771              0.000999001
+104  level     word          2          log_freq         False   0.0767934     0.152847 0.00049975     0.00049975              0.0758501   -0.0860074      -0.0987942      -0.0700079                1.25874              0.000999001
+105  level     word          2            length         False   0.0204641     0.791209   0.108946       0.328836              0.0329197    -0.111518       -0.126214      -0.0935692               0.485748              0.000999001
+106  level     word          3               opc         False   0.0572919   0.00799201 0.00049975     0.00049975              0.0524092   -0.0529597      -0.0596126      -0.0448842               0.241803              0.000999001
+107  level     word          3      n_neighbours         False    0.106401    0.0609391 0.00049975     0.00049975               0.108417     0.125231       0.0974974        0.148309               0.479771              0.000999001
+108  level     word          3          log_freq         False  0.00610684     0.886114   0.027986      0.0914543              0.0131487   -0.0502556      -0.0596966      -0.0374039                1.25874              0.000999001
+109  level     word          3            length         False   0.0639219      0.20979 0.00049975     0.00049975              0.0593468   0.00231442      -0.0177148       0.0240491               0.485748              0.000999001
+110  level     word          4               opc         False   0.0114541     0.586414   0.723638       0.993503             0.00387445   -0.0180443      -0.0347397      0.00243568               0.241803              0.000999001
+111  level     word          4      n_neighbours         False    0.119724     0.011988 0.00049975     0.00049975               0.156985    -0.170022       -0.191475      -0.0906244               0.479771              0.000999001
+112  level     word          4          log_freq         False  0.00118161     0.972028   0.148426       0.436282             0.00911026    0.0439834       0.0112759       0.0587601                1.25874              0.000999001
+113  level     word          4            length         False   0.0525682     0.208791 0.00149925       0.001999              0.0813996   -0.0488059      -0.0987083        0.017964               0.485748              0.000999001
+114  level     word          5               opc         False   0.0385402     0.037962  0.0214893      0.0709645              0.0401407   -0.0407295      -0.0494837     -0.00849904               0.241803              0.000999001
+115  level     word          5      n_neighbours         False    0.046724      0.25974  0.0124938        0.03998              0.0537839   -0.0632713       -0.121759       0.0200253               0.479771              0.000999001
+116  level     word          5          log_freq         False   0.0166704     0.558442   0.764618       0.996002              0.0169999 -0.000871618      -0.0358992       0.0393841                1.25874              0.000999001
+117  level     word          5            length         False   0.0220073     0.542458   0.110445        0.33933              0.0255132   -0.0230248       -0.101832       0.0521791               0.485748              0.000999001
+118  level     word          6               opc         False   0.0116539     0.555445   0.185907       0.504248              0.0145394   -0.0126616       -0.039106       0.0225408               0.241803              0.000999001
+119  level     word          6      n_neighbours         False   0.0194651       0.6004  0.0234883       0.101449              0.0281233  -0.00623017      -0.0703067       0.0605113               0.479771              0.000999001
+120  level     word          6          log_freq         False  0.00567003     0.832168   0.413793       0.843078             0.00342057   -0.0207891      -0.0465849        0.013328                1.25874              0.000999001
+121  level     word          6            length         False   0.0356768     0.301698 0.00249875     0.00849575              0.0482077   -0.0479919       -0.101288        0.043343               0.485748              0.000999001
+122  level     word          7               opc         False   0.0350032     0.038961 0.00249875       0.009995              0.0356309   -0.0316605      -0.0464175      0.00189452               0.241803              0.000999001
+123  level     word          7      n_neighbours         False   0.0666838    0.0669331 0.00049975     0.00049975               0.078874   0.00886891      -0.0583675       0.0752851               0.479771              0.000999001
+124  level     word          7          log_freq         False   0.0425954    0.0999001  0.0244878      0.0724638              0.0446522  -0.00527872      -0.0373849       0.0362371                1.25874              0.000999001
+125  level     word          7            length         False    0.104724     0.001998 0.00049975     0.00049975               0.125627     0.108005      0.00721492        0.137608               0.485748              0.000999001
+126  level  learner          1    encoder_layers         False   0.0192842     0.975025   0.571429       0.939286              0.0192842    0.0192842      -0.0287943       0.0631604                9.64568              0.000999001
+127  level  learner          1    decoder_layers         False   0.0169133     0.971029        0.6       0.954762              0.0169133   -0.0169133      -0.0416846      0.00656112                5.40767              0.000999001
+128  level  learner          1  background_words         False    0.999487  0.000999001  0.0285714      0.0857143               0.999487    -0.999487       -0.999765       -0.997519                21.6704              0.000999001
+129  level  learner          2    encoder_layers         False    0.957672  0.000999001  0.0285714      0.0857143               0.957672     0.957672        0.928779        0.977842                9.64568              0.000999001
+130  level  learner          2    decoder_layers         False      0.2818     0.493506   0.514286       0.904762                 0.2818       0.2818         0.19716         0.36319                5.40767              0.000999001
+131  level  learner          2  background_words         False   0.0135278     0.974026   0.942857              1              0.0135278    0.0135278      -0.0357891        0.057675                21.6704              0.000999001
+132  level  learner          3    encoder_layers         False    0.282559     0.509491   0.514286       0.904762               0.282559     0.282559        0.199419        0.364422                9.64568              0.000999001
+133  level  learner          3    decoder_layers         False    0.956895  0.000999001  0.0285714      0.0857143               0.956895    -0.956895       -0.977271       -0.928259                5.40767              0.000999001
+134  level  learner          3  background_words         False   0.0224477     0.955045        0.8       0.994048              0.0224477    0.0224477    -0.000750932       0.0442275                21.6704              0.000999001
+135  level  learner          4    encoder_layers         False  0.00348643     0.996004          1              1             0.00348643  -0.00348643      -0.0496298       0.0648751                9.64568              0.000999001
+136  level  learner          4    decoder_layers         False   0.0628573      0.88012   0.857143              1              0.0628573    0.0628573       0.0170883        0.118022                5.40767              0.000999001
+137  level  learner          4  background_words         False  0.00837572     0.982018   0.971429              1             0.00837572   0.00837572      -0.0109348       0.0302262                21.6704              0.000999001
+138  level  learner          5    encoder_layers         False   0.0173129     0.973027   0.885714              1              0.0173129   -0.0173129      -0.0815252       0.0426676                9.64568              0.000999001
+139  level  learner          5    decoder_layers         False  0.00887333     0.988012          1              1             0.00887333   0.00887333      -0.0334877       0.0509605                5.40767              0.000999001
+140  level  learner          5  background_words         False   0.0120849     0.973027   0.942857              1              0.0120849    0.0120849     -0.00967437       0.0269875                21.6704              0.000999001
+141  level  learner          6    encoder_layers         False   0.0472065     0.914086   0.914286              1              0.0472065   -0.0472065      -0.0871087      0.00867738                9.64568              0.000999001
+142  level  learner          6    decoder_layers         False   0.0239289     0.956044   0.971429              1              0.0239289   -0.0239289      -0.0596755        0.013541                5.40767              0.000999001
+143  level  learner          6  background_words         False  0.00211215     0.997003          1              1             0.00211215  -0.00211215      -0.0196529       0.0170903                21.6704              0.000999001
+144  level  learner          7    encoder_layers         False   0.0105919     0.984016   0.942857              1              0.0105919    0.0105919      -0.0282243       0.0451627                9.64568              0.000999001
+145  level  learner          7    decoder_layers         False  0.00727292     0.984016   0.971429              1             0.00727292   0.00727292      -0.0324976       0.0423487                5.40767              0.000999001
+146  level  learner          7  background_words         False   0.0108656      0.98002   0.914286              1              0.0108656    0.0108656      -0.0050267       0.0242587                21.6704              0.000999001
+
+===== recovery  rows=945  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T22:01:51+00:00 notes={"new_runs": 44, "planted_sizes": [41.08372890401066, 32.38994947396855, 16.44644730894646, 5.849003578992005, 4.6600112680271035, 4.1345849090710916, 0.8184846239687836], "seconds": {"components_3": 1577.4, "components_6": 1367.6, "link_0": 542.9, "link_0.1": 538.2, "link_0.2": 538.5, "none": 1784.2}, "stacks": 4, "threads": "1", "workers": 4}
+            plant  scale  component               statistic       value
+0            none   log2          0                  arrays         200
+1            none   log2          0            planted_rank           0
+2            none   log2          0           retained_rate       0.035
+3            none   log2          0      over_retained_rate       0.035
+4            none   log2          0        reliability_mean  -0.0113502
+5            none   log2          0          reliability_sd   0.0564528
+6            none   log2          0         reliability_p05  -0.0958325
+7            none   log2          0         reliability_p95   0.0900487
+8            none   log2          0  noise_sum_squares_mean     85.6498
+9            none   log2          0            link_planted         NaN
+10           none   log2          0             link_tested           7
+11           none   log2          0                link_p05   0.0091776
+12           none   log2          0             link_median   0.0148303
+13           none   log2          0                link_p95   0.0582518
+14           none   log2          0      link_beyond_median   0.0109297
+15           none   log2          0         link_beyond_max   0.0279658
+16           none   log2          0          link_null_rate           0
+17           none   log2          0       link_shuffle_rate       0.015
+18           none   log2          0   link_sum_squares_rate       0.005
+19           none   log2          0           link_all_rate           0
+20           none   log2          0        exploratory_rate       0.035
+21           none   log2          0   exploratory_null_rate           0
+22           none   log2          1      singular_value_p05      3.8365
+23           none   log2          1   singular_value_median     4.20995
+24           none   log2          1      singular_value_p95     4.89888
+25           none   log2          1   stability_word_median    0.327875
+26           none   log2          2      singular_value_p05     3.58761
+27           none   log2          2   singular_value_median     3.77506
+28           none   log2          2      singular_value_p95     4.09227
+29           none   log2          2   stability_word_median     0.14066
+30           none   log2          3      singular_value_p05     3.38264
+31           none   log2          3   singular_value_median      3.5372
+32           none   log2          3      singular_value_p95     3.73793
+33           none   log2          3   stability_word_median    0.110603
+34           none   log2          4      singular_value_p05     3.20037
+35           none   log2          4   singular_value_median     3.36286
+36           none   log2          4      singular_value_p95     3.56038
+37           none   log2          4   stability_word_median         NaN
+38           none   log2          5      singular_value_p05     3.06946
+39           none   log2          5   singular_value_median     3.20739
+40           none   log2          5      singular_value_p95     3.35806
+41           none   log2          5   stability_word_median         NaN
+42           none   log2          6      singular_value_p05      2.9224
+43           none   log2          6   singular_value_median     3.05379
+44           none   log2          6      singular_value_p95     3.19922
+45           none   log2          6   stability_word_median         NaN
+46           none   log2          7      singular_value_p05     2.78652
+47           none   log2          7   singular_value_median     2.89224
+48           none   log2          7      singular_value_p95     3.00841
+49           none   log2          7   stability_word_median         NaN
+50           none    raw          0                  arrays         200
+51           none    raw          0            planted_rank           0
+52           none    raw          0           retained_rate           1
+53           none    raw          0      over_retained_rate           1
+54           none    raw          0        reliability_mean    0.847427
+55           none    raw          0          reliability_sd  0.00671667
+56           none    raw          0         reliability_p05    0.836047
+57           none    raw          0         reliability_p95    0.857679
+58           none    raw          0  noise_sum_squares_mean 1.70059e+13
+59           none    raw          0            link_planted         NaN
+60           none    raw          0             link_tested         200
+61           none    raw          0                link_p05    0.143295
+62           none    raw          0             link_median    0.149675
+63           none    raw          0                link_p95    0.155957
+64           none    raw          0      link_beyond_median   0.0204707
+65           none    raw          0         link_beyond_max    0.087359
+66           none    raw          0          link_null_rate           1
+67           none    raw          0       link_shuffle_rate           1
+68           none    raw          0   link_sum_squares_rate           1
+69           none    raw          0           link_all_rate           1
+70           none    raw          0        exploratory_rate           1
+71           none    raw          0   exploratory_null_rate           1
+72           none    raw          1      singular_value_p05 9.43192e+06
+73           none    raw          1   singular_value_median 9.84604e+06
+74           none    raw          1      singular_value_p95 1.01891e+07
+75           none    raw          1   stability_word_median    0.952893
+76           none    raw          2      singular_value_p05 1.76698e+06
+77           none    raw          2   singular_value_median  1.9175e+06
+78           none    raw          2      singular_value_p95 2.12488e+06
+79           none    raw          2   stability_word_median    0.124863
+80           none    raw          3      singular_value_p05 1.61064e+06
+81           none    raw          3   singular_value_median 1.73653e+06
+82           none    raw          3      singular_value_p95 1.89226e+06
+83           none    raw          3   stability_word_median    0.110872
+84           none    raw          4      singular_value_p05  1.4805e+06
+85           none    raw          4   singular_value_median 1.58208e+06
+86           none    raw          4      singular_value_p95 1.69204e+06
+87           none    raw          4   stability_word_median    0.105708
+88           none    raw          5      singular_value_p05 1.36422e+06
+89           none    raw          5   singular_value_median  1.4607e+06
+90           none    raw          5      singular_value_p95 1.57062e+06
+91           none    raw          5   stability_word_median    0.109113
+92           none    raw          6      singular_value_p05 1.27838e+06
+93           none    raw          6   singular_value_median 1.35326e+06
+94           none    raw          6      singular_value_p95  1.4422e+06
+95           none    raw          6   stability_word_median    0.102807
+96           none    raw          7      singular_value_p05 1.17024e+06
+97           none    raw          7   singular_value_median 1.25018e+06
+98           none    raw          7      singular_value_p95 1.33053e+06
+99           none    raw          7   stability_word_median   0.0995264
+100          none  level          0                  arrays         200
+101          none  level          0            planted_rank           0
+102          none  level          0           retained_rate       0.045
+103          none  level          0      over_retained_rate       0.045
+104          none  level          0        reliability_mean   0.0207927
+105          none  level          0          reliability_sd   0.0589373
+106          none  level          0         reliability_p05  -0.0669791
+107          none  level          0         reliability_p95    0.122979
+108          none  level          0  noise_sum_squares_mean     1.98438
+109          none  level          0            link_planted         NaN
+110          none  level          0             link_tested           9
+111          none  level          0                link_p05  0.00804739
+112          none  level          0             link_median    0.039921
+113          none  level          0                link_p95   0.0741597
+114          none  level          0      link_beyond_median   0.0198498
+115          none  level          0         link_beyond_max    0.045381
+116          none  level          0          link_null_rate       0.025
+117          none  level          0       link_shuffle_rate        0.02
+118          none  level          0   link_sum_squares_rate        0.04
+119          none  level          0           link_all_rate        0.02
+120          none  level          0        exploratory_rate       0.045
+121          none  level          0   exploratory_null_rate       0.025
+122          none  level          1      singular_value_p05    0.606105
+123          none  level          1   singular_value_median    0.669364
+124          none  level          1      singular_value_p95    0.789044
+125          none  level          1   stability_word_median     0.37295
+126          none  level          2      singular_value_p05    0.565092
+127          none  level          2   singular_value_median    0.598937
+128          none  level          2      singular_value_p95    0.657773
+129          none  level          2   stability_word_median    0.216914
+130          none  level          3      singular_value_p05    0.517041
+131          none  level          3   singular_value_median    0.546478
+132          none  level          3      singular_value_p95      0.5808
+133          none  level          3   stability_word_median         NaN
+134          none  level          4      singular_value_p05    0.490225
+135          none  level          4   singular_value_median    0.513003
+136          none  level          4      singular_value_p95    0.542764
+137          none  level          4   stability_word_median         NaN
+138          none  level          5      singular_value_p05    0.461354
+139          none  level          5   singular_value_median    0.486224
+140          none  level          5      singular_value_p95    0.511462
+141          none  level          5   stability_word_median         NaN
+142          none  level          6      singular_value_p05    0.436503
+143          none  level          6   singular_value_median    0.457864
+144          none  level          6      singular_value_p95    0.481346
+145          none  level          6   stability_word_median         NaN
+146          none  level          7      singular_value_p05    0.413121
+147          none  level          7   singular_value_median    0.430953
+148          none  level          7      singular_value_p95    0.448691
+149          none  level          7   stability_word_median         NaN
+150  components_3   log2          0                  arrays         100
+151  components_3   log2          0            planted_rank           3
+152  components_3   log2          0           retained_rate           1
+153  components_3   log2          0      over_retained_rate           1
+154  components_3   log2          0        reliability_mean    0.972262
+155  components_3   log2          0          reliability_sd 0.000371576
+156  components_3   log2          0         reliability_p05    0.971746
+157  components_3   log2          0         reliability_p95    0.972867
+158  components_3   log2          0  noise_sum_squares_mean     85.5902
+159  components_3   log2          0            link_planted    0.249413
+160  components_3   log2          0             link_tested         100
+161  components_3   log2          0                link_p05    0.244312
+162  components_3   log2          0             link_median    0.248226
+163  components_3   log2          0                link_p95    0.253095
+164  components_3   log2          0      link_beyond_median    0.121812
+165  components_3   log2          0         link_beyond_max    0.127604
+166  components_3   log2          0          link_null_rate           1
+167  components_3   log2          0       link_shuffle_rate           1
+168  components_3   log2          0   link_sum_squares_rate           1
+169  components_3   log2          0           link_all_rate           1
+170  components_3   log2          0        exploratory_rate           1
+171  components_3   log2          0   exploratory_null_rate           1
+172  components_3   log2          1      singular_value_p05     40.6229
+173  components_3   log2          1   singular_value_median     41.1476
+174  components_3   log2          1      singular_value_p95     41.8777
+175  components_3   log2          1   stability_word_median    0.984401
+176  components_3   log2          1            recovery_p05    0.993921
+177  components_3   log2          1         recovery_median    0.996104
+178  components_3   log2          2      singular_value_p05     31.7217
+179  components_3   log2          2   singular_value_median     32.5235
+180  components_3   log2          2      singular_value_p95     33.2451
+181  components_3   log2          2   stability_word_median    0.975183
+182  components_3   log2          2            recovery_p05    0.991699
+183  components_3   log2          2         recovery_median    0.993663
+184  components_3   log2          3      singular_value_p05     16.5234
+185  components_3   log2          3   singular_value_median     16.8213
+186  components_3   log2          3      singular_value_p95     17.1728
+187  components_3   log2          3   stability_word_median    0.917495
+188  components_3   log2          3            recovery_p05    0.973411
+189  components_3   log2          3         recovery_median    0.977945
+190  components_3   log2          4      singular_value_p05     3.59038
+191  components_3   log2          4   singular_value_median     3.85283
+192  components_3   log2          4      singular_value_p95     4.50111
+193  components_3   log2          4   stability_word_median    0.110588
+194  components_3   log2          5      singular_value_p05     3.20937
+195  components_3   log2          5   singular_value_median     3.47113
+196  components_3   log2          5      singular_value_p95     3.76732
+197  components_3   log2          5   stability_word_median   0.0760771
+198  components_3   log2          6      singular_value_p05     3.09625
+199  components_3   log2          6   singular_value_median     3.20292
+200  components_3   log2          6      singular_value_p95     3.37192
+201  components_3   log2          6   stability_word_median   0.0553952
+202  components_3   log2          7      singular_value_p05     2.88963
+203  components_3   log2          7   singular_value_median     3.01314
+204  components_3   log2          7      singular_value_p95     3.19126
+205  components_3   log2          7   stability_word_median   0.0485049
+206  components_3    raw          0                  arrays         100
+207  components_3    raw          0            planted_rank           3
+208  components_3    raw          0           retained_rate           1
+209  components_3    raw          0      over_retained_rate           1
+210  components_3    raw          0        reliability_mean    0.979384
+211  components_3    raw          0          reliability_sd 0.000238728
+212  components_3    raw          0         reliability_p05    0.978988
+213  components_3    raw          0         reliability_p95    0.979789
+214  components_3    raw          0  noise_sum_squares_mean 1.95176e+13
+215  components_3    raw          0            link_planted    0.249413
+216  components_3    raw          0             link_tested         100
+217  components_3    raw          0                link_p05    0.146577
+218  components_3    raw          0             link_median    0.148409
+219  components_3    raw          0                link_p95    0.150366
+220  components_3    raw          0      link_beyond_median   0.0466328
+221  components_3    raw          0         link_beyond_max   0.0513701
+222  components_3    raw          0          link_null_rate           1
+223  components_3    raw          0       link_shuffle_rate           1
+224  components_3    raw          0   link_sum_squares_rate           1
+225  components_3    raw          0           link_all_rate           1
+226  components_3    raw          0        exploratory_rate           1
+227  components_3    raw          0   exploratory_null_rate           1
+228  components_3    raw          1      singular_value_p05 2.68583e+07
+229  components_3    raw          1   singular_value_median 2.71411e+07
+230  components_3    raw          1      singular_value_p95  2.7365e+07
+231  components_3    raw          1   stability_word_median    0.991206
+232  components_3    raw          1            recovery_p05    0.554772
+233  components_3    raw          1         recovery_median     0.55787
+234  components_3    raw          2      singular_value_p05 1.08795e+07
+235  components_3    raw          2   singular_value_median 1.14095e+07
+236  components_3    raw          2      singular_value_p95 1.18776e+07
+237  components_3    raw          2   stability_word_median    0.946612
+238  components_3    raw          2            recovery_p05    0.403661
+239  components_3    raw          2         recovery_median    0.418718
+240  components_3    raw          3      singular_value_p05 7.91062e+06
+241  components_3    raw          3   singular_value_median 8.10846e+06
+242  components_3    raw          3      singular_value_p95 8.35805e+06
+243  components_3    raw          3   stability_word_median    0.918091
+244  components_3    raw          3            recovery_p05    0.428212
+245  components_3    raw          3         recovery_median    0.458133
+246  components_3    raw          4      singular_value_p05 2.22088e+06
+247  components_3    raw          4   singular_value_median 2.43936e+06
+248  components_3    raw          4      singular_value_p95 2.67235e+06
+249  components_3    raw          4   stability_word_median    0.286398
+250  components_3    raw          5      singular_value_p05 1.81369e+06
+251  components_3    raw          5   singular_value_median 1.92453e+06
+252  components_3    raw          5      singular_value_p95 2.12559e+06
+253  components_3    raw          5   stability_word_median    0.142265
+254  components_3    raw          6      singular_value_p05 1.64857e+06
+255  components_3    raw          6   singular_value_median 1.76657e+06
+256  components_3    raw          6      singular_value_p95 1.86772e+06
+257  components_3    raw          6   stability_word_median    0.230563
+258  components_3    raw          7      singular_value_p05 1.20904e+06
+259  components_3    raw          7   singular_value_median 1.29507e+06
+260  components_3    raw          7      singular_value_p95 1.40652e+06
+261  components_3    raw          7   stability_word_median    0.120778
+262  components_3  level          0                  arrays         100
+263  components_3  level          0            planted_rank           3
+264  components_3  level          0           retained_rate           1
+265  components_3  level          0      over_retained_rate           1
+266  components_3  level          0        reliability_mean    0.949284
+267  components_3  level          0          reliability_sd 0.000832273
+268  components_3  level          0         reliability_p05    0.948044
+269  components_3  level          0         reliability_p95    0.950629
+270  components_3  level          0  noise_sum_squares_mean     1.94474
+271  components_3  level          0            link_planted    0.249413
+272  components_3  level          0             link_tested         100
+273  components_3  level          0                link_p05   0.0963294
+274  components_3  level          0             link_median     0.09901
+275  components_3  level          0                link_p95    0.102202
+276  components_3  level          0      link_beyond_median    0.100553
+277  components_3  level          0         link_beyond_max    0.104605
+278  components_3  level          0          link_null_rate           1
+279  components_3  level          0       link_shuffle_rate           1
+280  components_3  level          0   link_sum_squares_rate           1
+281  components_3  level          0           link_all_rate           1
+282  components_3  level          0        exploratory_rate           1
+283  components_3  level          0   exploratory_null_rate           1
+284  components_3  level          1      singular_value_p05     4.63821
+285  components_3  level          1   singular_value_median      4.6974
+286  components_3  level          1      singular_value_p95     4.75791
+287  components_3  level          1   stability_word_median    0.974989
+288  components_3  level          1            recovery_p05    0.620096
+289  components_3  level          1         recovery_median    0.633404
+290  components_3  level          2      singular_value_p05     3.07274
+291  components_3  level          2   singular_value_median     3.17153
+292  components_3  level          2      singular_value_p95     3.27737
+293  components_3  level          2   stability_word_median    0.943959
+294  components_3  level          2            recovery_p05    0.547181
+295  components_3  level          2         recovery_median    0.570401
+296  components_3  level          3      singular_value_p05      2.1963
+297  components_3  level          3   singular_value_median      2.2389
+298  components_3  level          3      singular_value_p95     2.29205
+299  components_3  level          3   stability_word_median    0.897925
+300  components_3  level          3            recovery_p05    0.850331
+301  components_3  level          3         recovery_median    0.859046
+302  components_3  level          4      singular_value_p05    0.561844
+303  components_3  level          4   singular_value_median    0.608718
+304  components_3  level          4      singular_value_p95    0.695106
+305  components_3  level          4   stability_word_median    0.150919
+306  components_3  level          5      singular_value_p05    0.522732
+307  components_3  level          5   singular_value_median    0.548744
+308  components_3  level          5      singular_value_p95    0.586415
+309  components_3  level          5   stability_word_median   0.0878671
+310  components_3  level          6      singular_value_p05    0.501025
+311  components_3  level          6   singular_value_median     0.51612
+312  components_3  level          6      singular_value_p95    0.539486
+313  components_3  level          6   stability_word_median   0.0614701
+314  components_3  level          7      singular_value_p05     0.47039
+315  components_3  level          7   singular_value_median    0.489384
+316  components_3  level          7      singular_value_p95    0.509238
+317  components_3  level          7   stability_word_median   0.0498742
+318  components_6   log2          0                  arrays         100
+319  components_6   log2          0            planted_rank           6
+320  components_6   log2          0           retained_rate           1
+321  components_6   log2          0      over_retained_rate        0.85
+322  components_6   log2          0        reliability_mean    0.973001
+323  components_6   log2          0          reliability_sd 0.000380659
+324  components_6   log2          0         reliability_p05    0.972366
+325  components_6   log2          0         reliability_p95     0.97362
+326  components_6   log2          0  noise_sum_squares_mean     85.5903
+327  components_6   log2          0            link_planted    0.249413
+328  components_6   log2          0             link_tested         100
+329  components_6   log2          0                link_p05    0.243236
+330  components_6   log2          0             link_median    0.248992
+331  components_6   log2          0                link_p95    0.253306
+332  components_6   log2          0      link_beyond_median    0.121347
+333  components_6   log2          0         link_beyond_max      0.1261
+334  components_6   log2          0          link_null_rate           1
+335  components_6   log2          0       link_shuffle_rate           1
+336  components_6   log2          0   link_sum_squares_rate           1
+337  components_6   log2          0           link_all_rate           1
+338  components_6   log2          0        exploratory_rate           1
+339  components_6   log2          0   exploratory_null_rate        0.98
+340  components_6   log2          1      singular_value_p05     40.6868
+341  components_6   log2          1   singular_value_median     41.2153
+342  components_6   log2          1      singular_value_p95     41.9526
+343  components_6   log2          1   stability_word_median    0.984446
+344  components_6   log2          1            recovery_p05    0.993679
+345  components_6   log2          1         recovery_median     0.99605
+346  components_6   log2          2      singular_value_p05     31.9108
+347  components_6   log2          2   singular_value_median     32.6054
+348  components_6   log2          2      singular_value_p95     33.4097
+349  components_6   log2          2   stability_word_median    0.975159
+350  components_6   log2          2            recovery_p05     0.99089
+351  components_6   log2          2         recovery_median    0.993655
+352  components_6   log2          3      singular_value_p05     16.5063
+353  components_6   log2          3   singular_value_median     16.8183
+354  components_6   log2          3      singular_value_p95     17.1612
+355  components_6   log2          3   stability_word_median    0.917325
+356  components_6   log2          3            recovery_p05    0.973233
+357  components_6   log2          3         recovery_median    0.977831
+358  components_6   log2          4      singular_value_p05     6.40321
+359  components_6   log2          4   singular_value_median      6.7636
+360  components_6   log2          4      singular_value_p95     7.10028
+361  components_6   log2          4   stability_word_median    0.537639
+362  components_6   log2          4            recovery_p05    0.784963
+363  components_6   log2          4         recovery_median    0.855683
+364  components_6   log2          5      singular_value_p05     5.56423
+365  components_6   log2          5   singular_value_median     5.88355
+366  components_6   log2          5      singular_value_p95      6.3838
+367  components_6   log2          5   stability_word_median    0.400865
+368  components_6   log2          5            recovery_p05    0.571536
+369  components_6   log2          5         recovery_median    0.749539
+370  components_6   log2          6      singular_value_p05     5.11011
+371  components_6   log2          6   singular_value_median     5.28296
+372  components_6   log2          6      singular_value_p95     5.56331
+373  components_6   log2          6   stability_word_median    0.393846
+374  components_6   log2          6            recovery_p05    0.619623
+375  components_6   log2          6         recovery_median    0.746633
+376  components_6   log2          7      singular_value_p05     2.96811
+377  components_6   log2          7   singular_value_median     3.13642
+378  components_6   log2          7      singular_value_p95      3.4703
+379  components_6   log2          7   stability_word_median   0.0349914
+380  components_6    raw          0                  arrays         100
+381  components_6    raw          0            planted_rank           6
+382  components_6    raw          0           retained_rate           1
+383  components_6    raw          0      over_retained_rate           1
+384  components_6    raw          0        reliability_mean    0.980195
+385  components_6    raw          0          reliability_sd  0.00024042
+386  components_6    raw          0         reliability_p05    0.979803
+387  components_6    raw          0         reliability_p95     0.98053
+388  components_6    raw          0  noise_sum_squares_mean 1.97465e+13
+389  components_6    raw          0            link_planted    0.249413
+390  components_6    raw          0             link_tested         100
+391  components_6    raw          0                link_p05    0.145561
+392  components_6    raw          0             link_median    0.147567
+393  components_6    raw          0                link_p95     0.14932
+394  components_6    raw          0      link_beyond_median    0.043134
+395  components_6    raw          0         link_beyond_max     0.04812
+396  components_6    raw          0          link_null_rate           1
+397  components_6    raw          0       link_shuffle_rate           1
+398  components_6    raw          0   link_sum_squares_rate           1
+399  components_6    raw          0           link_all_rate           1
+400  components_6    raw          0        exploratory_rate           1
+401  components_6    raw          0   exploratory_null_rate           1
+402  components_6    raw          1      singular_value_p05 2.71568e+07
+403  components_6    raw          1   singular_value_median 2.74591e+07
+404  components_6    raw          1      singular_value_p95 2.77591e+07
+405  components_6    raw          1   stability_word_median    0.990719
+406  components_6    raw          1            recovery_p05    0.551502
+407  components_6    raw          1         recovery_median    0.554063
+408  components_6    raw          2      singular_value_p05 1.15304e+07
+409  components_6    raw          2   singular_value_median 1.19897e+07
+410  components_6    raw          2      singular_value_p95 1.24874e+07
+411  components_6    raw          2   stability_word_median    0.947158
+412  components_6    raw          2            recovery_p05    0.409816
+413  components_6    raw          2         recovery_median     0.42491
+414  components_6    raw          3      singular_value_p05 7.88828e+06
+415  components_6    raw          3   singular_value_median 8.12161e+06
+416  components_6    raw          3      singular_value_p95 8.31312e+06
+417  components_6    raw          3   stability_word_median    0.919631
+418  components_6    raw          3            recovery_p05    0.448858
+419  components_6    raw          3         recovery_median    0.478289
+420  components_6    raw          4      singular_value_p05 3.33045e+06
+421  components_6    raw          4   singular_value_median 3.54923e+06
+422  components_6    raw          4      singular_value_p95 3.80249e+06
+423  components_6    raw          4   stability_word_median    0.559856
+424  components_6    raw          4            recovery_p05    0.329989
+425  components_6    raw          4         recovery_median    0.403551
+426  components_6    raw          5      singular_value_p05 3.10115e+06
+427  components_6    raw          5   singular_value_median  3.2546e+06
+428  components_6    raw          5      singular_value_p95 3.42317e+06
+429  components_6    raw          5   stability_word_median    0.527113
+430  components_6    raw          5            recovery_p05    0.231701
+431  components_6    raw          5         recovery_median    0.291722
+432  components_6    raw          6      singular_value_p05 2.60352e+06
+433  components_6    raw          6   singular_value_median 2.75247e+06
+434  components_6    raw          6      singular_value_p95 2.90729e+06
+435  components_6    raw          6   stability_word_median    0.576712
+436  components_6    raw          6            recovery_p05      0.3342
+437  components_6    raw          6         recovery_median    0.393077
+438  components_6    raw          7      singular_value_p05 1.39982e+06
+439  components_6    raw          7   singular_value_median 1.51383e+06
+440  components_6    raw          7      singular_value_p95 1.66773e+06
+441  components_6    raw          7   stability_word_median    0.155977
+442  components_6  level          0                  arrays         100
+443  components_6  level          0            planted_rank           6
+444  components_6  level          0           retained_rate           1
+445  components_6  level          0      over_retained_rate        0.99
+446  components_6  level          0        reliability_mean    0.951059
+447  components_6  level          0          reliability_sd 0.000814017
+448  components_6  level          0         reliability_p05    0.949828
+449  components_6  level          0         reliability_p95    0.952412
+450  components_6  level          0  noise_sum_squares_mean     1.94337
+451  components_6  level          0            link_planted    0.249413
+452  components_6  level          0             link_tested         100
+453  components_6  level          0                link_p05   0.0965714
+454  components_6  level          0             link_median   0.0997166
+455  components_6  level          0                link_p95    0.103484
+456  components_6  level          0      link_beyond_median    0.101026
+457  components_6  level          0         link_beyond_max    0.106346
+458  components_6  level          0          link_null_rate           1
+459  components_6  level          0       link_shuffle_rate           1
+460  components_6  level          0   link_sum_squares_rate           1
+461  components_6  level          0           link_all_rate           1
+462  components_6  level          0        exploratory_rate           1
+463  components_6  level          0   exploratory_null_rate           1
+464  components_6  level          1      singular_value_p05     4.62208
+465  components_6  level          1   singular_value_median     4.67466
+466  components_6  level          1      singular_value_p95     4.74437
+467  components_6  level          1   stability_word_median    0.974634
+468  components_6  level          1            recovery_p05    0.624532
+469  components_6  level          1         recovery_median    0.636454
+470  components_6  level          2      singular_value_p05     3.09148
+471  components_6  level          2   singular_value_median     3.20839
+472  components_6  level          2      singular_value_p95     3.33646
+473  components_6  level          2   stability_word_median    0.945077
+474  components_6  level          2            recovery_p05    0.544271
+475  components_6  level          2         recovery_median    0.567155
+476  components_6  level          3      singular_value_p05     2.21172
+477  components_6  level          3   singular_value_median     2.24754
+478  components_6  level          3      singular_value_p95     2.30034
+479  components_6  level          3   stability_word_median    0.898313
+480  components_6  level          3            recovery_p05    0.845251
+481  components_6  level          3         recovery_median    0.853592
+482  components_6  level          4      singular_value_p05     0.92071
+483  components_6  level          4   singular_value_median    0.978271
+484  components_6  level          4      singular_value_p95     1.05589
+485  components_6  level          4   stability_word_median    0.513174
+486  components_6  level          4            recovery_p05    0.621489
+487  components_6  level          4         recovery_median    0.690923
+488  components_6  level          5      singular_value_p05     0.78263
+489  components_6  level          5   singular_value_median    0.818253
+490  components_6  level          5      singular_value_p95    0.876781
+491  components_6  level          5   stability_word_median    0.360921
+492  components_6  level          5            recovery_p05    0.453995
+493  components_6  level          5         recovery_median    0.586675
+494  components_6  level          6      singular_value_p05    0.702626
+495  components_6  level          6   singular_value_median    0.737914
+496  components_6  level          6      singular_value_p95    0.788959
+497  components_6  level          6   stability_word_median    0.321095
+498  components_6  level          6            recovery_p05    0.473666
+499  components_6  level          6         recovery_median    0.576681
+500  components_6  level          7      singular_value_p05    0.477188
+501  components_6  level          7   singular_value_median     0.50671
+502  components_6  level          7      singular_value_p95    0.560713
+503  components_6  level          7   stability_word_median   0.0374433
+504        link_0   log2          0                  arrays         100
+505        link_0   log2          0            planted_rank           3
+506        link_0   log2          0           retained_rate           1
+507        link_0   log2          0      over_retained_rate        0.92
+508        link_0   log2          0        reliability_mean    0.972301
+509        link_0   log2          0          reliability_sd  0.00040249
+510        link_0   log2          0         reliability_p05    0.971693
+511        link_0   log2          0         reliability_p95    0.972946
+512        link_0   log2          0  noise_sum_squares_mean     85.6325
+513        link_0   log2          0            link_planted    1.97e-16
+514        link_0   log2          0             link_tested         100
+515        link_0   log2          0                link_p05 0.000113346
+516        link_0   log2          0             link_median  0.00318929
+517        link_0   log2          0                link_p95  0.00797376
+518        link_0   log2          0      link_beyond_median    0.148477
+519        link_0   log2          0         link_beyond_max    0.158379
+520        link_0   log2          0          link_null_rate           0
+521        link_0   log2          0       link_shuffle_rate           0
+522        link_0   log2          0   link_sum_squares_rate           1
+523        link_0   log2          0           link_all_rate           0
+524        link_0   log2          0        exploratory_rate         0.1
+525        link_0   log2          0   exploratory_null_rate           0
+526        link_0   log2          1      singular_value_p05     40.7562
+527        link_0   log2          1   singular_value_median      41.274
+528        link_0   log2          1      singular_value_p95     41.7233
+529        link_0   log2          1            recovery_p05    0.994093
+530        link_0   log2          1         recovery_median    0.996177
+531        link_0   log2          2      singular_value_p05     31.8232
+532        link_0   log2          2   singular_value_median     32.5017
+533        link_0   log2          2      singular_value_p95     33.4785
+534        link_0   log2          2            recovery_p05    0.991538
+535        link_0   log2          2         recovery_median    0.993664
+536        link_0   log2          3      singular_value_p05     16.4951
+537        link_0   log2          3   singular_value_median     16.8514
+538        link_0   log2          3      singular_value_p95     17.1702
+539        link_0   log2          3            recovery_p05    0.972988
+540        link_0   log2          3         recovery_median    0.978079
+541        link_0   log2          4      singular_value_p05     3.51448
+542        link_0   log2          4   singular_value_median      3.8329
+543        link_0   log2          4      singular_value_p95     4.29479
+544        link_0   log2          5      singular_value_p05     3.24801
+545        link_0   log2          5   singular_value_median     3.44372
+546        link_0   log2          5      singular_value_p95     3.72039
+547        link_0   log2          6      singular_value_p05     3.09134
+548        link_0   log2          6   singular_value_median     3.19767
+549        link_0   log2          6      singular_value_p95     3.39631
+550        link_0   log2          7      singular_value_p05     2.88017
+551        link_0   log2          7   singular_value_median     3.00943
+552        link_0   log2          7      singular_value_p95      3.1625
+553        link_0    raw          0                  arrays         100
+554        link_0    raw          0            planted_rank           3
+555        link_0    raw          0           retained_rate           1
+556        link_0    raw          0      over_retained_rate           1
+557        link_0    raw          0        reliability_mean    0.976511
+558        link_0    raw          0          reliability_sd 0.000275979
+559        link_0    raw          0         reliability_p05    0.976094
+560        link_0    raw          0         reliability_p95    0.976979
+561        link_0    raw          0  noise_sum_squares_mean 1.91377e+13
+562        link_0    raw          0            link_planted    1.97e-16
+563        link_0    raw          0             link_tested         100
+564        link_0    raw          0                link_p05   0.0311056
+565        link_0    raw          0             link_median   0.0341803
+566        link_0    raw          0                link_p95    0.036088
+567        link_0    raw          0      link_beyond_median    0.102832
+568        link_0    raw          0         link_beyond_max    0.110997
+569        link_0    raw          0          link_null_rate           0
+570        link_0    raw          0       link_shuffle_rate        0.22
+571        link_0    raw          0   link_sum_squares_rate           1
+572        link_0    raw          0           link_all_rate           0
+573        link_0    raw          0        exploratory_rate           1
+574        link_0    raw          0   exploratory_null_rate           1
+575        link_0    raw          1      singular_value_p05 2.37169e+07
+576        link_0    raw          1   singular_value_median 2.39674e+07
+577        link_0    raw          1      singular_value_p95 2.42446e+07
+578        link_0    raw          1            recovery_p05    0.539167
+579        link_0    raw          1         recovery_median    0.542212
+580        link_0    raw          2      singular_value_p05 1.13633e+07
+581        link_0    raw          2   singular_value_median 1.18472e+07
+582        link_0    raw          2      singular_value_p95 1.23334e+07
+583        link_0    raw          2            recovery_p05    0.428194
+584        link_0    raw          2         recovery_median    0.437308
+585        link_0    raw          3      singular_value_p05 8.98324e+06
+586        link_0    raw          3   singular_value_median 9.24407e+06
+587        link_0    raw          3      singular_value_p95 9.46958e+06
+588        link_0    raw          3            recovery_p05    0.491386
+589        link_0    raw          3         recovery_median    0.515923
+590        link_0    raw          4      singular_value_p05 2.21615e+06
+591        link_0    raw          4   singular_value_median 2.40676e+06
+592        link_0    raw          4      singular_value_p95 2.57697e+06
+593        link_0    raw          5      singular_value_p05 1.90702e+06
+594        link_0    raw          5   singular_value_median 1.99792e+06
+595        link_0    raw          5      singular_value_p95 2.14027e+06
+596        link_0    raw          6      singular_value_p05 1.75551e+06
+597        link_0    raw          6   singular_value_median 1.86297e+06
+598        link_0    raw          6      singular_value_p95 1.96758e+06
+599        link_0    raw          7      singular_value_p05 1.29825e+06
+600        link_0    raw          7   singular_value_median 1.44746e+06
+601        link_0    raw          7      singular_value_p95 1.58052e+06
+602        link_0  level          0                  arrays         100
+603        link_0  level          0            planted_rank           3
+604        link_0  level          0           retained_rate           1
+605        link_0  level          0      over_retained_rate           1
+606        link_0  level          0        reliability_mean    0.958015
+607        link_0  level          0          reliability_sd 0.000703068
+608        link_0  level          0         reliability_p05    0.956868
+609        link_0  level          0         reliability_p95    0.959145
+610        link_0  level          0  noise_sum_squares_mean     1.93606
+611        link_0  level          0            link_planted    1.97e-16
+612        link_0  level          0             link_tested         100
+613        link_0  level          0                link_p05    0.102124
+614        link_0  level          0             link_median    0.108477
+615        link_0  level          0                link_p95    0.113369
+616        link_0  level          0      link_beyond_median    0.112274
+617        link_0  level          0         link_beyond_max    0.123332
+618        link_0  level          0          link_null_rate           1
+619        link_0  level          0       link_shuffle_rate           1
+620        link_0  level          0   link_sum_squares_rate           1
+621        link_0  level          0           link_all_rate           1
+622        link_0  level          0        exploratory_rate           1
+623        link_0  level          0   exploratory_null_rate           1
+624        link_0  level          1      singular_value_p05      5.1229
+625        link_0  level          1   singular_value_median     5.20839
+626        link_0  level          1      singular_value_p95     5.27212
+627        link_0  level          1            recovery_p05    0.755939
+628        link_0  level          1         recovery_median    0.762216
+629        link_0  level          2      singular_value_p05     3.46922
+630        link_0  level          2   singular_value_median     3.57544
+631        link_0  level          2      singular_value_p95     3.70717
+632        link_0  level          2            recovery_p05    0.635678
+633        link_0  level          2         recovery_median    0.648778
+634        link_0  level          3      singular_value_p05     2.18776
+635        link_0  level          3   singular_value_median     2.23853
+636        link_0  level          3      singular_value_p95     2.28997
+637        link_0  level          3            recovery_p05    0.850451
+638        link_0  level          3         recovery_median    0.859479
+639        link_0  level          4      singular_value_p05    0.584829
+640        link_0  level          4   singular_value_median    0.623584
+641        link_0  level          4      singular_value_p95    0.682561
+642        link_0  level          5      singular_value_p05    0.527277
+643        link_0  level          5   singular_value_median    0.558544
+644        link_0  level          5      singular_value_p95    0.602091
+645        link_0  level          6      singular_value_p05    0.496599
+646        link_0  level          6   singular_value_median    0.517144
+647        link_0  level          6      singular_value_p95    0.550642
+648        link_0  level          7      singular_value_p05    0.471463
+649        link_0  level          7   singular_value_median    0.488827
+650        link_0  level          7      singular_value_p95    0.511421
+651      link_0.1   log2          0                  arrays         100
+652      link_0.1   log2          0            planted_rank           3
+653      link_0.1   log2          0           retained_rate           1
+654      link_0.1   log2          0      over_retained_rate        0.95
+655      link_0.1   log2          0        reliability_mean    0.972386
+656      link_0.1   log2          0          reliability_sd 0.000446196
+657      link_0.1   log2          0         reliability_p05    0.971677
+658      link_0.1   log2          0         reliability_p95    0.973136
+659      link_0.1   log2          0  noise_sum_squares_mean     85.6064
+660      link_0.1   log2          0            link_planted    0.101324
+661      link_0.1   log2          0             link_tested         100
+662      link_0.1   log2          0                link_p05   0.0956868
+663      link_0.1   log2          0             link_median    0.101104
+664      link_0.1   log2          0                link_p95    0.107537
+665      link_0.1   log2          0      link_beyond_median   0.0364427
+666      link_0.1   log2          0         link_beyond_max   0.0421154
+667      link_0.1   log2          0          link_null_rate           1
+668      link_0.1   log2          0       link_shuffle_rate           1
+669      link_0.1   log2          0   link_sum_squares_rate           1
+670      link_0.1   log2          0           link_all_rate           1
+671      link_0.1   log2          0        exploratory_rate        0.14
+672      link_0.1   log2          0   exploratory_null_rate           0
+673      link_0.1   log2          1      singular_value_p05     40.7811
+674      link_0.1   log2          1   singular_value_median     41.1769
+675      link_0.1   log2          1      singular_value_p95      41.867
+676      link_0.1   log2          1            recovery_p05    0.994481
+677      link_0.1   log2          1         recovery_median    0.996054
+678      link_0.1   log2          2      singular_value_p05     31.8361
+679      link_0.1   log2          2   singular_value_median     32.7137
+680      link_0.1   log2          2      singular_value_p95      33.584
+681      link_0.1   log2          2            recovery_p05    0.991631
+682      link_0.1   log2          2         recovery_median    0.993727
+683      link_0.1   log2          3      singular_value_p05     16.4497
+684      link_0.1   log2          3   singular_value_median     16.8194
+685      link_0.1   log2          3      singular_value_p95     17.1441
+686      link_0.1   log2          3            recovery_p05    0.971765
+687      link_0.1   log2          3         recovery_median    0.978095
+688      link_0.1   log2          4      singular_value_p05     3.54454
+689      link_0.1   log2          4   singular_value_median     3.80606
+690      link_0.1   log2          4      singular_value_p95     4.47648
+691      link_0.1   log2          5      singular_value_p05     3.27716
+692      link_0.1   log2          5   singular_value_median       3.422
+693      link_0.1   log2          5      singular_value_p95     3.60476
+694      link_0.1   log2          6      singular_value_p05     3.08722
+695      link_0.1   log2          6   singular_value_median     3.20996
+696      link_0.1   log2          6      singular_value_p95     3.37613
+697      link_0.1   log2          7      singular_value_p05     2.87729
+698      link_0.1   log2          7   singular_value_median     2.99947
+699      link_0.1   log2          7      singular_value_p95     3.14145
+700      link_0.1    raw          0                  arrays         100
+701      link_0.1    raw          0            planted_rank           3
+702      link_0.1    raw          0           retained_rate           1
+703      link_0.1    raw          0      over_retained_rate           1
+704      link_0.1    raw          0        reliability_mean    0.976716
+705      link_0.1    raw          0          reliability_sd 0.000318361
+706      link_0.1    raw          0         reliability_p05    0.976168
+707      link_0.1    raw          0         reliability_p95    0.977137
+708      link_0.1    raw          0  noise_sum_squares_mean 1.91799e+13
+709      link_0.1    raw          0            link_planted    0.101324
+710      link_0.1    raw          0             link_tested         100
+711      link_0.1    raw          0                link_p05   0.0808733
+712      link_0.1    raw          0             link_median   0.0828166
+713      link_0.1    raw          0                link_p95   0.0852071
+714      link_0.1    raw          0      link_beyond_median   0.0400437
+715      link_0.1    raw          0         link_beyond_max   0.0469754
+716      link_0.1    raw          0          link_null_rate           1
+717      link_0.1    raw          0       link_shuffle_rate           1
+718      link_0.1    raw          0   link_sum_squares_rate           1
+719      link_0.1    raw          0           link_all_rate           1
+720      link_0.1    raw          0        exploratory_rate           1
+721      link_0.1    raw          0   exploratory_null_rate           1
+722      link_0.1    raw          1      singular_value_p05 2.39603e+07
+723      link_0.1    raw          1   singular_value_median 2.42926e+07
+724      link_0.1    raw          1      singular_value_p95 2.46189e+07
+725      link_0.1    raw          1            recovery_p05    0.531384
+726      link_0.1    raw          1         recovery_median    0.534787
+727      link_0.1    raw          2      singular_value_p05 1.12546e+07
+728      link_0.1    raw          2   singular_value_median 1.17828e+07
+729      link_0.1    raw          2      singular_value_p95 1.21896e+07
+730      link_0.1    raw          2            recovery_p05    0.424966
+731      link_0.1    raw          2         recovery_median    0.437272
+732      link_0.1    raw          3      singular_value_p05 8.71974e+06
+733      link_0.1    raw          3   singular_value_median 8.98794e+06
+734      link_0.1    raw          3      singular_value_p95 9.19465e+06
+735      link_0.1    raw          3            recovery_p05    0.486573
+736      link_0.1    raw          3         recovery_median    0.510432
+737      link_0.1    raw          4      singular_value_p05 2.25554e+06
+738      link_0.1    raw          4   singular_value_median 2.38626e+06
+739      link_0.1    raw          4      singular_value_p95  2.5853e+06
+740      link_0.1    raw          5      singular_value_p05 1.87132e+06
+741      link_0.1    raw          5   singular_value_median  2.0057e+06
+742      link_0.1    raw          5      singular_value_p95 2.15478e+06
+743      link_0.1    raw          6      singular_value_p05 1.72227e+06
+744      link_0.1    raw          6   singular_value_median 1.82651e+06
+745      link_0.1    raw          6      singular_value_p95 1.94025e+06
+746      link_0.1    raw          7      singular_value_p05 1.31214e+06
+747      link_0.1    raw          7   singular_value_median 1.40019e+06
+748      link_0.1    raw          7      singular_value_p95 1.56972e+06
+749      link_0.1  level          0                  arrays         100
+750      link_0.1  level          0            planted_rank           3
+751      link_0.1  level          0           retained_rate           1
+752      link_0.1  level          0      over_retained_rate           1
+753      link_0.1  level          0        reliability_mean    0.957482
+754      link_0.1  level          0          reliability_sd 0.000721796
+755      link_0.1  level          0         reliability_p05    0.956447
+756      link_0.1  level          0         reliability_p95    0.958644
+757      link_0.1  level          0  noise_sum_squares_mean     1.93688
+758      link_0.1  level          0            link_planted    0.101324
+759      link_0.1  level          0             link_tested         100
+760      link_0.1  level          0                link_p05   0.0157244
+761      link_0.1  level          0             link_median   0.0199212
+762      link_0.1  level          0                link_p95   0.0247967
+763      link_0.1  level          0      link_beyond_median   0.0211332
+764      link_0.1  level          0         link_beyond_max   0.0277803
+765      link_0.1  level          0          link_null_rate           0
+766      link_0.1  level          0       link_shuffle_rate           0
+767      link_0.1  level          0   link_sum_squares_rate           1
+768      link_0.1  level          0           link_all_rate           0
+769      link_0.1  level          0        exploratory_rate           1
+770      link_0.1  level          0   exploratory_null_rate           1
+771      link_0.1  level          1      singular_value_p05     5.09198
+772      link_0.1  level          1   singular_value_median     5.15382
+773      link_0.1  level          1      singular_value_p95     5.22734
+774      link_0.1  level          1            recovery_p05    0.734789
+775      link_0.1  level          1         recovery_median    0.742195
+776      link_0.1  level          2      singular_value_p05     3.46496
+777      link_0.1  level          2   singular_value_median     3.57598
+778      link_0.1  level          2      singular_value_p95     3.68116
+779      link_0.1  level          2            recovery_p05    0.619076
+780      link_0.1  level          2         recovery_median    0.637155
+781      link_0.1  level          3      singular_value_p05     2.18858
+782      link_0.1  level          3   singular_value_median      2.2281
+783      link_0.1  level          3      singular_value_p95     2.27611
+784      link_0.1  level          3            recovery_p05    0.850353
+785      link_0.1  level          3         recovery_median    0.859677
+786      link_0.1  level          4      singular_value_p05    0.584076
+787      link_0.1  level          4   singular_value_median    0.624547
+788      link_0.1  level          4      singular_value_p95      0.7337
+789      link_0.1  level          5      singular_value_p05    0.525915
+790      link_0.1  level          5   singular_value_median    0.552418
+791      link_0.1  level          5      singular_value_p95    0.594528
+792      link_0.1  level          6      singular_value_p05    0.497988
+793      link_0.1  level          6   singular_value_median    0.515575
+794      link_0.1  level          6      singular_value_p95    0.540317
+795      link_0.1  level          7      singular_value_p05    0.471555
+796      link_0.1  level          7   singular_value_median    0.490097
+797      link_0.1  level          7      singular_value_p95    0.509046
+798      link_0.2   log2          0                  arrays         100
+799      link_0.2   log2          0            planted_rank           3
+800      link_0.2   log2          0           retained_rate           1
+801      link_0.2   log2          0      over_retained_rate        0.96
+802      link_0.2   log2          0        reliability_mean     0.97232
+803      link_0.2   log2          0          reliability_sd 0.000352011
+804      link_0.2   log2          0         reliability_p05    0.971732
+805      link_0.2   log2          0         reliability_p95    0.972937
+806      link_0.2   log2          0  noise_sum_squares_mean     85.6487
+807      link_0.2   log2          0            link_planted    0.202498
+808      link_0.2   log2          0             link_tested         100
+809      link_0.2   log2          0                link_p05    0.196024
+810      link_0.2   log2          0             link_median    0.201809
+811      link_0.2   log2          0                link_p95    0.205745
+812      link_0.2   log2          0      link_beyond_median   0.0805072
+813      link_0.2   log2          0         link_beyond_max   0.0848222
+814      link_0.2   log2          0          link_null_rate           1
+815      link_0.2   log2          0       link_shuffle_rate           1
+816      link_0.2   log2          0   link_sum_squares_rate           1
+817      link_0.2   log2          0           link_all_rate           1
+818      link_0.2   log2          0        exploratory_rate        0.21
+819      link_0.2   log2          0   exploratory_null_rate           0
+820      link_0.2   log2          1      singular_value_p05     40.7629
+821      link_0.2   log2          1   singular_value_median     41.2693
+822      link_0.2   log2          1      singular_value_p95     41.7217
+823      link_0.2   log2          1            recovery_p05    0.994248
+824      link_0.2   log2          1         recovery_median    0.996268
+825      link_0.2   log2          2      singular_value_p05     31.8791
+826      link_0.2   log2          2   singular_value_median     32.5963
+827      link_0.2   log2          2      singular_value_p95     33.3057
+828      link_0.2   log2          2            recovery_p05     0.99205
+829      link_0.2   log2          2         recovery_median    0.993816
+830      link_0.2   log2          3      singular_value_p05     16.5467
+831      link_0.2   log2          3   singular_value_median     16.7979
+832      link_0.2   log2          3      singular_value_p95     17.1899
+833      link_0.2   log2          3            recovery_p05    0.973077
+834      link_0.2   log2          3         recovery_median    0.978589
+835      link_0.2   log2          4      singular_value_p05     3.56019
+836      link_0.2   log2          4   singular_value_median     3.84124
+837      link_0.2   log2          4      singular_value_p95     4.32241
+838      link_0.2   log2          5      singular_value_p05     3.21722
+839      link_0.2   log2          5   singular_value_median     3.38783
+840      link_0.2   log2          5      singular_value_p95     3.63687
+841      link_0.2   log2          6      singular_value_p05     3.08998
+842      link_0.2   log2          6   singular_value_median     3.18791
+843      link_0.2   log2          6      singular_value_p95     3.33011
+844      link_0.2   log2          7      singular_value_p05     2.88016
+845      link_0.2   log2          7   singular_value_median     2.98444
+846      link_0.2   log2          7      singular_value_p95     3.13106
+847      link_0.2    raw          0                  arrays         100
+848      link_0.2    raw          0            planted_rank           3
+849      link_0.2    raw          0           retained_rate           1
+850      link_0.2    raw          0      over_retained_rate           1
+851      link_0.2    raw          0        reliability_mean    0.977114
+852      link_0.2    raw          0          reliability_sd 0.000303098
+853      link_0.2    raw          0         reliability_p05    0.976653
+854      link_0.2    raw          0         reliability_p95    0.977668
+855      link_0.2    raw          0  noise_sum_squares_mean 1.92065e+13
+856      link_0.2    raw          0            link_planted    0.202498
+857      link_0.2    raw          0             link_tested         100
+858      link_0.2    raw          0                link_p05     0.12879
+859      link_0.2    raw          0             link_median     0.13072
+860      link_0.2    raw          0                link_p95    0.134143
+861      link_0.2    raw          0      link_beyond_median   0.0248393
+862      link_0.2    raw          0         link_beyond_max   0.0317732
+863      link_0.2    raw          0          link_null_rate           1
+864      link_0.2    raw          0       link_shuffle_rate           1
+865      link_0.2    raw          0   link_sum_squares_rate           1
+866      link_0.2    raw          0           link_all_rate           1
+867      link_0.2    raw          0        exploratory_rate           1
+868      link_0.2    raw          0   exploratory_null_rate           1
+869      link_0.2    raw          1      singular_value_p05  2.4414e+07
+870      link_0.2    raw          1   singular_value_median 2.46767e+07
+871      link_0.2    raw          1      singular_value_p95 2.49247e+07
+872      link_0.2    raw          1            recovery_p05    0.523501
+873      link_0.2    raw          1         recovery_median    0.526905
+874      link_0.2    raw          2      singular_value_p05 1.13181e+07
+875      link_0.2    raw          2   singular_value_median 1.17391e+07
+876      link_0.2    raw          2      singular_value_p95  1.2174e+07
+877      link_0.2    raw          2            recovery_p05    0.425242
+878      link_0.2    raw          2         recovery_median     0.43605
+879      link_0.2    raw          3      singular_value_p05 8.57247e+06
+880      link_0.2    raw          3   singular_value_median 8.79901e+06
+881      link_0.2    raw          3      singular_value_p95 9.00753e+06
+882      link_0.2    raw          3            recovery_p05    0.476575
+883      link_0.2    raw          3         recovery_median    0.503512
+884      link_0.2    raw          4      singular_value_p05 2.26008e+06
+885      link_0.2    raw          4   singular_value_median  2.3957e+06
+886      link_0.2    raw          4      singular_value_p95 2.61588e+06
+887      link_0.2    raw          5      singular_value_p05 1.86693e+06
+888      link_0.2    raw          5   singular_value_median 1.96603e+06
+889      link_0.2    raw          5      singular_value_p95 2.10288e+06
+890      link_0.2    raw          6      singular_value_p05  1.7099e+06
+891      link_0.2    raw          6   singular_value_median 1.81283e+06
+892      link_0.2    raw          6      singular_value_p95 1.92731e+06
+893      link_0.2    raw          7      singular_value_p05 1.28474e+06
+894      link_0.2    raw          7   singular_value_median 1.38067e+06
+895      link_0.2    raw          7      singular_value_p95 1.53774e+06
+896      link_0.2  level          0                  arrays         100
+897      link_0.2  level          0            planted_rank           3
+898      link_0.2  level          0           retained_rate           1
+899      link_0.2  level          0      over_retained_rate           1
+900      link_0.2  level          0        reliability_mean    0.956737
+901      link_0.2  level          0          reliability_sd 0.000583198
+902      link_0.2  level          0         reliability_p05    0.955803
+903      link_0.2  level          0         reliability_p95    0.957845
+904      link_0.2  level          0  noise_sum_squares_mean     1.93853
+905      link_0.2  level          0            link_planted    0.202498
+906      link_0.2  level          0             link_tested         100
+907      link_0.2  level          0                link_p05   0.0659868
+908      link_0.2  level          0             link_median   0.0693735
+909      link_0.2  level          0                link_p95   0.0722528
+910      link_0.2  level          0      link_beyond_median   0.0712002
+911      link_0.2  level          0         link_beyond_max   0.0748952
+912      link_0.2  level          0          link_null_rate           1
+913      link_0.2  level          0       link_shuffle_rate           1
+914      link_0.2  level          0   link_sum_squares_rate           1
+915      link_0.2  level          0           link_all_rate           1
+916      link_0.2  level          0        exploratory_rate           1
+917      link_0.2  level          0   exploratory_null_rate           1
+918      link_0.2  level          1      singular_value_p05     5.03857
+919      link_0.2  level          1   singular_value_median     5.10389
+920      link_0.2  level          1      singular_value_p95     5.15275
+921      link_0.2  level          1            recovery_p05    0.717553
+922      link_0.2  level          1         recovery_median    0.724501
+923      link_0.2  level          2      singular_value_p05     3.43329
+924      link_0.2  level          2   singular_value_median     3.53622
+925      link_0.2  level          2      singular_value_p95     3.65579
+926      link_0.2  level          2            recovery_p05    0.606576
+927      link_0.2  level          2         recovery_median    0.626615
+928      link_0.2  level          3      singular_value_p05     2.19676
+929      link_0.2  level          3   singular_value_median     2.23784
+930      link_0.2  level          3      singular_value_p95     2.29504
+931      link_0.2  level          3            recovery_p05    0.849753
+932      link_0.2  level          3         recovery_median    0.859419
+933      link_0.2  level          4      singular_value_p05    0.579885
+934      link_0.2  level          4   singular_value_median    0.622096
+935      link_0.2  level          4      singular_value_p95     0.71065
+936      link_0.2  level          5      singular_value_p05    0.520176
+937      link_0.2  level          5   singular_value_median    0.552863
+938      link_0.2  level          5      singular_value_p95    0.586952
+939      link_0.2  level          6      singular_value_p05    0.498828
+940      link_0.2  level          6   singular_value_median    0.515521
+941      link_0.2  level          6      singular_value_p95    0.546008
+942      link_0.2  level          7      singular_value_p05    0.464625
+943      link_0.2  level          7   singular_value_median    0.485256
+944      link_0.2  level          7      singular_value_p95    0.511769
+
+===== pilot  rows=248  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:48:24+00:00 notes={}
+     scale     config                statistic       value
+0     log2       e2d2               sigma_cell    0.345922
+1     log2       e2d2               sigma_word     0.34272
+2     log2       e2d2                  var_run  0.00220483
+3     log2       e2d2              cell_sd_p10    0.172197
+4     log2       e2d2              cell_sd_p50     0.29805
+5     log2       e2d2              cell_sd_p90    0.496585
+6     log2       e2d2  stack_sum_squares_ratio     1.15068
+7     log2       e2d2            stack_split_p    0.132867
+8     log2       e2d4               sigma_cell    0.309802
+9     log2       e2d4               sigma_word    0.306757
+10    log2       e2d4                  var_run  0.00187727
+11    log2       e2d4              cell_sd_p10    0.158731
+12    log2       e2d4              cell_sd_p50    0.264407
+13    log2       e2d4              cell_sd_p90    0.449195
+14    log2       e2d4  stack_sum_squares_ratio    0.926171
+15    log2       e2d4            stack_split_p    0.676324
+16    log2       e4d2               sigma_cell    0.292059
+17    log2       e4d2               sigma_word    0.286662
+18    log2       e4d2                  var_run  0.00312339
+19    log2       e4d2              cell_sd_p10    0.161888
+20    log2       e4d2              cell_sd_p50    0.250566
+21    log2       e4d2              cell_sd_p90    0.412287
+22    log2       e4d2  stack_sum_squares_ratio    0.873542
+23    log2       e4d2            stack_split_p    0.825175
+24    log2       e4d4               sigma_cell    0.274021
+25    log2       e4d4               sigma_word    0.266734
+26    log2       e4d4                  var_run  0.00394035
+27    log2       e4d4              cell_sd_p10    0.156886
+28    log2       e4d4              cell_sd_p50    0.232476
+29    log2       e4d4              cell_sd_p90    0.390138
+30    log2       e4d4  stack_sum_squares_ratio     1.06789
+31    log2       e4d4            stack_split_p    0.242757
+32    log2  e2d2b4174               sigma_cell    0.351912
+33    log2  e2d2b4174               sigma_word    0.348731
+34    log2  e2d2b4174                  var_run   0.0022289
+35    log2  e2d2b4174              cell_sd_p10    0.175982
+36    log2  e2d2b4174              cell_sd_p50    0.299411
+37    log2  e2d2b4174              cell_sd_p90    0.508246
+38    log2  e2d2b4174  stack_sum_squares_ratio    0.943839
+39    log2  e2d2b4174            stack_split_p    0.522478
+40    log2  e2d4b4174               sigma_cell     0.31034
+41    log2  e2d4b4174               sigma_word    0.307869
+42    log2  e2d4b4174                  var_run  0.00152777
+43    log2  e2d4b4174              cell_sd_p10    0.154961
+44    log2  e2d4b4174              cell_sd_p50    0.262148
+45    log2  e2d4b4174              cell_sd_p90    0.450513
+46    log2  e2d4b4174  stack_sum_squares_ratio     1.00488
+47    log2  e2d4b4174            stack_split_p    0.401598
+48    log2  e4d2b4174               sigma_cell    0.301424
+49    log2  e4d2b4174               sigma_word    0.295625
+50    log2  e4d2b4174                  var_run  0.00346247
+51    log2  e4d2b4174              cell_sd_p10    0.164374
+52    log2  e4d2b4174              cell_sd_p50    0.253084
+53    log2  e4d2b4174              cell_sd_p90    0.431496
+54    log2  e4d2b4174  stack_sum_squares_ratio    0.866782
+55    log2  e4d2b4174            stack_split_p    0.805195
+56    log2  e4d4b4174               sigma_cell    0.281672
+57    log2  e4d4b4174               sigma_word    0.275528
+58    log2  e4d4b4174                  var_run  0.00342302
+59    log2  e4d4b4174              cell_sd_p10    0.153551
+60    log2  e4d4b4174              cell_sd_p50    0.232907
+61    log2  e4d4b4174              cell_sd_p90    0.405808
+62    log2  e4d4b4174  stack_sum_squares_ratio     1.17483
+63    log2  e4d4b4174            stack_split_p    0.110889
+64    log2        all               n_learners           8
+65    log2        all                  n_words        6309
+66    log2        all                  n_seeds          48
+67    log2        all               sigma_cell     0.30951
+68    log2        all               sigma_word    0.305079
+69    log2        all                  var_run   0.0027235
+70    log2        all              cell_sd_p10    0.161059
+71    log2        all              cell_sd_p50    0.260758
+72    log2        all              cell_sd_p90    0.446921
+73    log2        all  stack_sum_squares_ratio     1.02634
+74    log2        all            stack_split_p    0.276723
+75    log2        all        rounding_variance 5.08626e-06
+76    log2        all           rounding_share  5.4648e-05
+77    log2        all   rounding_share_thinned 0.000218556
+78    log2        all             thinning_rms   0.0535501
+79    log2        all             thinning_max    0.395785
+80    log2        all    thinning_expected_rms  0.00390625
+81    log2        all           thinning_ratio     13.7088
+82    log2        all           thinning_share   0.0308103
+83    log2        all                   d_star    0.638321
+84    log2        all        seeds_to_detect_1         211
+85    log2        all          seeds_to_name_1        1314
+86    log2        all        seeds_to_detect_2          53
+87    log2        all          seeds_to_name_2         329
+88     raw       e2d2               sigma_cell      136291
+89     raw       e2d2               sigma_word      136181
+90     raw       e2d2                  var_run 2.97884e+07
+91     raw       e2d2              cell_sd_p10      1798.7
+92     raw       e2d2              cell_sd_p50     13798.3
+93     raw       e2d2              cell_sd_p90      145094
+94     raw       e2d2  stack_sum_squares_ratio     1.06968
+95     raw       e2d2            stack_split_p    0.244755
+96     raw       e2d4               sigma_cell      107760
+97     raw       e2d4               sigma_word      107650
+98     raw       e2d4                  var_run 2.36145e+07
+99     raw       e2d4              cell_sd_p10     1848.54
+100    raw       e2d4              cell_sd_p50     11625.2
+101    raw       e2d4              cell_sd_p90      126296
+102    raw       e2d4  stack_sum_squares_ratio    0.854688
+103    raw       e2d4            stack_split_p    0.889111
+104    raw       e4d2               sigma_cell      103580
+105    raw       e4d2               sigma_word      103385
+106    raw       e4d2                  var_run  4.0238e+07
+107    raw       e4d2              cell_sd_p10     2408.78
+108    raw       e4d2              cell_sd_p50     11595.4
+109    raw       e4d2              cell_sd_p90      116354
+110    raw       e4d2  stack_sum_squares_ratio     0.89904
+111    raw       e4d2            stack_split_p    0.733267
+112    raw       e4d4               sigma_cell      102863
+113    raw       e4d4               sigma_word      102702
+114    raw       e4d4                  var_run 3.29443e+07
+115    raw       e4d4              cell_sd_p10     2705.59
+116    raw       e4d4              cell_sd_p50     10743.5
+117    raw       e4d4              cell_sd_p90      117066
+118    raw       e4d4  stack_sum_squares_ratio     1.07561
+119    raw       e4d4            stack_split_p     0.26973
+120    raw  e2d2b4174               sigma_cell      214532
+121    raw  e2d2b4174               sigma_word      214390
+122    raw  e2d2b4174                  var_run 6.09387e+07
+123    raw  e2d2b4174              cell_sd_p10     1989.36
+124    raw  e2d2b4174              cell_sd_p50     14808.4
+125    raw  e2d2b4174              cell_sd_p90      221935
+126    raw  e2d2b4174  stack_sum_squares_ratio     1.01284
+127    raw  e2d2b4174            stack_split_p    0.430569
+128    raw  e2d4b4174               sigma_cell      157137
+129    raw  e2d4b4174               sigma_word      157005
+130    raw  e2d4b4174                  var_run 4.16435e+07
+131    raw  e2d4b4174              cell_sd_p10     1816.45
+132    raw  e2d4b4174              cell_sd_p50     12134.2
+133    raw  e2d4b4174              cell_sd_p90      176404
+134    raw  e2d4b4174  stack_sum_squares_ratio     1.27018
+135    raw  e2d4b4174            stack_split_p    0.044955
+136    raw  e4d2b4174               sigma_cell      147098
+137    raw  e4d2b4174               sigma_word      146863
+138    raw  e4d2b4174                  var_run 6.90873e+07
+139    raw  e4d2b4174              cell_sd_p10     2739.13
+140    raw  e4d2b4174              cell_sd_p50     13052.7
+141    raw  e4d2b4174              cell_sd_p90      162179
+142    raw  e4d2b4174  stack_sum_squares_ratio     1.03291
+143    raw  e4d2b4174            stack_split_p    0.340659
+144    raw  e4d4b4174               sigma_cell      143691
+145    raw  e4d4b4174               sigma_word      143525
+146    raw  e4d4b4174                  var_run 4.76336e+07
+147    raw  e4d4b4174              cell_sd_p10     2789.91
+148    raw  e4d4b4174              cell_sd_p50     11626.1
+149    raw  e4d4b4174              cell_sd_p90      160856
+150    raw  e4d4b4174  stack_sum_squares_ratio     1.04037
+151    raw  e4d4b4174            stack_split_p    0.326673
+152    raw        all               n_learners           8
+153    raw        all                  n_words        6309
+154    raw        all                  n_seeds          48
+155    raw        all               sigma_cell      143395
+156    raw        all               sigma_word      143245
+157    raw        all                  var_run  4.3236e+07
+158    raw        all              cell_sd_p10      2289.8
+159    raw        all              cell_sd_p50     12386.5
+160    raw        all              cell_sd_p90      149783
+161    raw        all  stack_sum_squares_ratio      1.0731
+162    raw        all            stack_split_p   0.0959041
+163    raw        all                   d_star      299713
+164    raw        all        seeds_to_detect_1         211
+165    raw        all          seeds_to_name_1        1314
+166    raw        all        seeds_to_detect_2          53
+167    raw        all          seeds_to_name_2         329
+168  level       e2d2               sigma_cell   0.0492952
+169  level       e2d2               sigma_word   0.0492991
+170  level       e2d2                  var_run           0
+171  level       e2d2              cell_sd_p10   0.0190186
+172  level       e2d2              cell_sd_p50   0.0417777
+173  level       e2d2              cell_sd_p90   0.0719648
+174  level       e2d2  stack_sum_squares_ratio      1.1546
+175  level       e2d2            stack_split_p    0.152847
+176  level       e2d4               sigma_cell   0.0456451
+177  level       e2d4               sigma_word   0.0456487
+178  level       e2d4                  var_run           0
+179  level       e2d4              cell_sd_p10   0.0184124
+180  level       e2d4              cell_sd_p50   0.0389738
+181  level       e2d4              cell_sd_p90   0.0666477
+182  level       e2d4  stack_sum_squares_ratio    0.936978
+183  level       e2d4            stack_split_p    0.607393
+184  level       e4d2               sigma_cell   0.0473776
+185  level       e4d2               sigma_word   0.0473814
+186  level       e4d2                  var_run           0
+187  level       e4d2              cell_sd_p10   0.0183969
+188  level       e4d2              cell_sd_p50   0.0411893
+189  level       e4d2              cell_sd_p90   0.0685856
+190  level       e4d2  stack_sum_squares_ratio    0.857336
+191  level       e4d2            stack_split_p      0.9001
+192  level       e4d4               sigma_cell   0.0440347
+193  level       e4d4               sigma_word   0.0440382
+194  level       e4d4                  var_run           0
+195  level       e4d4              cell_sd_p10   0.0178783
+196  level       e4d4              cell_sd_p50   0.0380246
+197  level       e4d4              cell_sd_p90   0.0634603
+198  level       e4d4  stack_sum_squares_ratio     1.11595
+199  level       e4d4            stack_split_p    0.152847
+200  level  e2d2b4174               sigma_cell   0.0470701
+201  level  e2d2b4174               sigma_word   0.0470738
+202  level  e2d2b4174                  var_run           0
+203  level  e2d2b4174              cell_sd_p10   0.0186007
+204  level  e2d2b4174              cell_sd_p50   0.0392365
+205  level  e2d2b4174              cell_sd_p90   0.0696008
+206  level  e2d2b4174  stack_sum_squares_ratio    0.896536
+207  level  e2d2b4174            stack_split_p     0.63037
+208  level  e2d4b4174               sigma_cell   0.0424252
+209  level  e2d4b4174               sigma_word   0.0424285
+210  level  e2d4b4174                  var_run           0
+211  level  e2d4b4174              cell_sd_p10   0.0176493
+212  level  e2d4b4174              cell_sd_p50   0.0358554
+213  level  e2d4b4174              cell_sd_p90   0.0622284
+214  level  e2d4b4174  stack_sum_squares_ratio    0.997681
+215  level  e2d4b4174            stack_split_p    0.413586
+216  level  e4d2b4174               sigma_cell   0.0457811
+217  level  e4d2b4174               sigma_word   0.0457848
+218  level  e4d2b4174                  var_run           0
+219  level  e4d2b4174              cell_sd_p10    0.018447
+220  level  e4d2b4174              cell_sd_p50   0.0393402
+221  level  e4d2b4174              cell_sd_p90   0.0667108
+222  level  e4d2b4174  stack_sum_squares_ratio    0.864615
+223  level  e4d2b4174            stack_split_p    0.788212
+224  level  e4d4b4174               sigma_cell   0.0424079
+225  level  e4d4b4174               sigma_word   0.0424113
+226  level  e4d4b4174                  var_run           0
+227  level  e4d4b4174              cell_sd_p10   0.0175631
+228  level  e4d4b4174              cell_sd_p50   0.0363944
+229  level  e4d4b4174              cell_sd_p90   0.0613218
+230  level  e4d4b4174  stack_sum_squares_ratio      1.3131
+231  level  e4d4b4174            stack_split_p    0.044955
+232  level        all               n_learners           8
+233  level        all                  n_words        6309
+234  level        all                  n_seeds          48
+235  level        all               sigma_cell   0.0455618
+236  level        all               sigma_word   0.0455654
+237  level        all                  var_run           0
+238  level        all              cell_sd_p10   0.0181879
+239  level        all              cell_sd_p50   0.0388083
+240  level        all              cell_sd_p90   0.0666214
+241  level        all  stack_sum_squares_ratio     1.03419
+242  level        all            stack_split_p    0.256743
+243  level        all                   d_star   0.0953371
+244  level        all        seeds_to_detect_1         211
+245  level        all          seeds_to_name_1        1314
+246  level        all        seeds_to_detect_2          53
+247  level        all          seeds_to_name_2         329
+
+===== words  rows=10983  git_sha=2a1aaeef4b8fb415a2ead6730179009c6d5fea17 dirty=False ts=2026-11-02T17:56:54+00:00 notes={"background": {"dropped": {"core_source_word": 8063, "family_already_listed": 1709, "form_of_core_source_word": 5220, "name_or_interjection": 89, "not_in_morphology_source": 3992, "not_in_pool": 14759, "not_lowercase_in_frequency_source": 6377, "root_of_core_source_word": 4027, "several_pronunciations": 4440}, "n_listed": 4174, "n_word_forms": 52850, "source": "cyplex_7to9"}, "british_preferred": {"background": 13, "core": 8, "holdout": 1}, "core_families": 4189, "core_opc_share": 1.0, "dropped": {"no_frequency": 16, "no_opc": 1337, "no_pronunciation": 27, "not_alphabetic": 1, "several_pronunciations": 1771, "too_long": 0, "unknown_phoneme": 0}, "entries": {"background": 6259, "core": 22009, "holdout": 1659}, "feature_correlations": {"length": {"length": 1.0, "log_freq": -0.3640969257265468, "n_neighbours": -0.8132257171185342, "opc": -0.17978658149375615}, "log_freq": {"length": -0.3640969257265468, "log_freq": 1.0, "n_neighbours": 0.33605732082933304, "opc": 0.07407012057157988}, "n_neighbours": {"length": -0.8132257171185342, "log_freq": 0.33605732082933304, "n_neighbours": 1.0, "opc": 0.2041662069941946}, "opc": {"length": -0.17978658149375615, "log_freq": 0.07407012057157988, "n_neighbours": 0.2041662069941946, "opc": 1.0}}, "n_candidates": 6809, "n_pool": 115552, "n_source_words": 9961, "roles": {"background": 4174, "core": 6309, "holdout": 500}}
+word               string[python]
+role               string[python]
+family             string[python]
+length                      int32
+n_phonemes                  int32
+log_freq                  float64
+opc                       float64
+n_neighbours                int32
+opc_2                     float64
+n_neighbours_2              int32
+opc_3                     float64
+n_neighbours_3              int32
+background_rank             Int32
+books                       Int32
+copies                      int32
+        word  role   family  length  n_phonemes  log_freq     opc  n_neighbours   opc_2  n_neighbours_2   opc_3  n_neighbours_3  background_rank  books  copies
+0    abandon  core  abandon       7           7  0.959041       1             1 2.81818              22 3.75581             258             <NA>   <NA>       3
+1      abide  core    abide       5           4  0.569374    1.75             8 2.86667             105 3.59227            1398             <NA>   <NA>       2
+2    ability  core     able       7           7   1.30578       1             1     2.4              10 3.66667              72             <NA>   <NA>       4
+3       able  core     able       4           4   2.20656 1.59091            22 2.93634             377 3.73571            3867             <NA>   <NA>       7
+4     aboard  core   aboard       6           5   1.44138       1             1 2.36585              41 3.52588             483             <NA>   <NA>       5
+5  abolished  core  abolish       9           7  0.143015       2             1     1.5               2     2.9              10             <NA>   <NA>       1
+
+===== runs  rows=384  git_sha=9af05ff81b3ee52a293219a6bdead0e516b7c9a2 dirty=False ts=2026-11-05T17:30:49+00:00 notes={"cells_forgotten": 2422515, "runs": 384, "runs_diverged": 0, "runs_not_ended": 0}
+run_id              string[python]
+config              string[python]
+seed                         int32
+stack_id            string[python]
+status              string[python]
+ended                         bool
+examples_seen                int64
+n_checkpoints                int32
+core_read_at                 Int64
+holdout_accuracy           float64
+n_forgotten                  int32
+wall_seconds               float64
+       run_id config  seed  stack_id status  ended  examples_seen  n_checkpoints  core_read_at  holdout_accuracy  n_forgotten  wall_seconds
+0  e2d2-s0001   e2d2     1  e2d2-k01  ended   True       16777216           1638       6194272          0.779391         6309       5954.97
+1  e2d2-s0002   e2d2     2  e2d2-k01  ended   True       16777216           1638       3432768          0.774141         6307       5962.42
+2  e2d2-s0003   e2d2     3  e2d2-k01  ended   True       16777216           1638       6902784          0.776375         6309       5969.26
+3  e2d2-s0004   e2d2     4  e2d2-k01  ended   True       16777216           1638       5618976          0.772672         6308       5976.04
+4  e2d2-s0005   e2d2     5  e2d2-k01  ended   True       16777216           1638       6610144          0.763094         6309       5982.32
+5  e2d2-s0006   e2d2     6  e2d2-k01  ended   True       16777216           1638       5124800          0.780062         6308       5989.26
+
+===== design  rows=384  git_sha=bda9048a772e62dd85e0eb1a3b367c14f09381fd dirty=False ts=2026-11-03T23:46:07+00:00 notes={}
+run_id              string[python]
+config              string[python]
+config_idx                   int32
+seed                         int32
+d_model                      int32
+nhead                        int32
+encoder_layers               int32
+decoder_layers               int32
+mixing_layers                int32
+d_embedding                  int32
+background_words             int32
+init_seed                    int64
+order_seed                   int64
+stack                        int32
+stack_position               int32
+dropout_seed                 int64
+       run_id config  config_idx  seed  d_model  nhead  encoder_layers  decoder_layers  mixing_layers  d_embedding  background_words   init_seed  order_seed  stack  stack_position  dropout_seed
+0  e2d2-s0001   e2d2           0     1      128      4               2               2              1            4                 0  1295109105  1114181510      1               1    1810526674
+1  e2d2-s0002   e2d2           0     2      128      4               2               2              1            4                 0   227542858   901934733      1               2    1810526674
+2  e2d2-s0003   e2d2           0     3      128      4               2               2              1            4                 0  1701864475   947993588      1               3    1810526674
+3  e2d2-s0004   e2d2           0     4      128      4               2               2              1            4                 0   597763363  1775261999      1               4    1810526674
+4  e2d2-s0005   e2d2           0     5      128      4               2               2              1            4                 0  1866022912  2051548454      1               5    1810526674
+5  e2d2-s0006   e2d2           0     6      128      4               2               2              1            4                 0  1656651809  1575610263      1               6    1810526674
+
+===== acquisition  rows=2422656  git_sha=9af05ff81b3ee52a293219a6bdead0e516b7c9a2 dirty=False ts=2026-11-05T17:30:49+00:00 notes={"cells_forgotten": 2422515, "runs": 384, "runs_diverged": 0, "runs_not_ended": 0}
+run_id               string[python]
+config               string[python]
+seed                          int32
+word                 string[python]
+acquisition_point           float64
+first_correct               float64
+flips                         int32
+forgotten                      bool
+       run_id config  seed       word  acquisition_point  first_correct  flips  forgotten
+0  e2d2-s0001   e2d2     1    abandon            14.7322        13.5157    117       True
+1  e2d2-s0001   e2d2     1      abide            15.9485        14.7262    101       True
+2  e2d2-s0001   e2d2     1    ability            16.9497        15.6564     97       True
+3  e2d2-s0001   e2d2     1       able            16.0282        15.5392     35       True
+4  e2d2-s0001   e2d2     1     aboard            15.8313        14.7582     95       True
+5  e2d2-s0001   e2d2     1  abolished            16.4881        15.8122     85       True
+
+===== interaction  rows=151416  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:09:36+00:00 notes={}
+scale        string[python]
+config       string[python]
+word         string[python]
+cell_mean           float64
+cell_sd             float64
+alpha               float64
+beta                float64
+h                   float64
+  scale config       word  cell_mean  cell_sd     alpha      beta          h
+0  log2   e2d2    abandon    14.8264 0.274732 -0.182109  -1.30444   0.035532
+1  log2   e2d2      abide     15.561 0.305332 -0.182109 -0.626705  0.0924379
+2  log2   e2d2    ability    16.2233 0.247117 -0.182109 -0.200111   0.328078
+3  log2   e2d2       able    16.0079  0.34275 -0.182109  0.154141  -0.241545
+4  log2   e2d2     aboard    14.5162  0.44822 -0.182109  -1.53938 -0.0397235
+5  log2   e2d2  abolished    17.0741  0.35628 -0.182109  0.456853   0.521924
+
+===== loadings  rows=132657  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:10:00+00:00 notes={"level": {"rank": 7, "residual_sum_squares": 0.6616543625950201, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.3, "residual_top_singular_value": 0.5375493495251072}, "log2": {"rank": 7, "residual_sum_squares": 25.89526118132421, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 3.512824866933999}, "raw": {"rank": 7, "residual_sum_squares": 4734189730559.988, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 1613318.1955999339}}
+scale              string[python]
+component                   int32
+side               string[python]
+label              string[python]
+loading                   float64
+loading_rotated           float64
+loading_sd                float64
+  scale  component     side      label    loading  loading_rotated  loading_sd
+0  log2          1  learner       e2d2 -0.0657545        -0.425285   0.0205765
+1  log2          1  learner       e2d4  -0.137405        -0.340322   0.0151068
+2  log2          1  learner       e4d2  -0.460487        -0.339108  0.00766787
+3  log2          1  learner       e4d4  -0.482672        -0.301992  0.00890973
+4  log2          1  learner  e2d2b4174    0.55286         0.322489  0.00830294
+5  log2          1  learner  e2d4b4174    0.46703         0.367335  0.00716855
+
+===== denoised  rows=151416  git_sha=3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False ts=2026-12-07T20:10:00+00:00 notes={"level": {"rank": 7, "residual_sum_squares": 0.6616543625950201, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.3, "residual_top_singular_value": 0.5375493495251072}, "log2": {"rank": 7, "residual_sum_squares": 25.89526118132421, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 3.512824866933999}, "raw": {"rank": 7, "residual_sum_squares": 4734189730559.988, "residual_sum_squares_percentile": 0.0, "residual_top_percentile": 0.0, "residual_top_singular_value": 1613318.1955999339}}
+scale         string[python]
+config        string[python]
+word          string[python]
+h_denoised           float64
+  scale config       word  h_denoised
+0  log2   e2d2    abandon  0.00146979
+1  log2   e2d2      abide   0.0707478
+2  log2   e2d2    ability    0.309546
+3  log2   e2d2       able   -0.227096
+4  log2   e2d2     aboard  -0.0629665
+5  log2   e2d2  abolished    0.489353
+
+===== neighbours  rows=13618  git_sha=2a1aaeef4b8fb415a2ead6730179009c6d5fea17 dirty=False ts=2026-11-02T17:56:54+00:00 notes={"background_words": [0, 4174]}
+background_words             int32
+word                string[python]
+n_trained_1                  int32
+opc_trained_1              float64
+n_trained_2                  int32
+opc_trained_2              float64
+n_trained_3                  int32
+opc_trained_3              float64
+   background_words       word  n_trained_1  opc_trained_1  n_trained_2  opc_trained_2  n_trained_3  opc_trained_3
+0                 0    abandon            0            NaN            0            NaN           10            3.6
+1                 0      abide            2              2           21        2.14286          178        3.30899
+2                 0    ability            0            NaN            2              3            3              3
+3                 0       able            4            1.5           47        2.87234          471        3.66454
+4                 0     aboard            1              1            4           1.75           60        3.01667
+5                 0  abolished            0            NaN            0            NaN            2            2.5

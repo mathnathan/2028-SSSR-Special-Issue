@@ -1,0 +1,425 @@
+recovery rows used:
+   ('link_0', 'log2', 'arrays') 100.0
+   ('link_0', 'log2', 'link_planted') 1.9699953474061623e-16
+   ('link_0', 'log2', 'link_tested') 100.0
+   ('link_0', 'log2', 'link_p05') 0.00011334607614161174
+   ('link_0', 'log2', 'link_median') 0.003189289050808798
+   ('link_0', 'log2', 'link_p95') 0.007973756649521796
+   ('link_0', 'log2', 'link_beyond_median') 0.1484766066725186
+   ('link_0', 'log2', 'link_beyond_max') 0.1583793994401991
+   ('link_0', 'log2', 'retained_rate') 1.0
+   ('link_0', 'log2', 'over_retained_rate') 0.92
+   ('link_0', 'log2', 'link_all_rate') 0.0
+   ('link_0', 'log2', 'link_null_rate') 0.0
+   ('link_0', 'log2', 'link_shuffle_rate') 0.0
+   ('link_0', 'level', 'arrays') 100.0
+   ('link_0', 'level', 'link_planted') 1.9699953474061623e-16
+   ('link_0', 'level', 'link_tested') 100.0
+   ('link_0', 'level', 'link_p05') 0.10212403024518432
+   ('link_0', 'level', 'link_median') 0.1084765511123299
+   ('link_0', 'level', 'link_p95') 0.11336914073336787
+   ('link_0', 'level', 'link_beyond_median') 0.11227447844622722
+   ('link_0', 'level', 'link_beyond_max') 0.12333164995344537
+   ('link_0', 'level', 'retained_rate') 1.0
+   ('link_0', 'level', 'over_retained_rate') 1.0
+   ('link_0', 'level', 'link_all_rate') 1.0
+   ('link_0', 'level', 'link_null_rate') 1.0
+   ('link_0', 'level', 'link_shuffle_rate') 1.0
+   ('link_0.1', 'log2', 'arrays') 100.0
+   ('link_0.1', 'log2', 'link_planted') 0.10132410943573013
+   ('link_0.1', 'log2', 'link_tested') 100.0
+   ('link_0.1', 'log2', 'link_p05') 0.09568677568548724
+   ('link_0.1', 'log2', 'link_median') 0.10110411565865175
+   ('link_0.1', 'log2', 'link_p95') 0.10753663702724216
+   ('link_0.1', 'log2', 'link_beyond_median') 0.03644274289418524
+   ('link_0.1', 'log2', 'link_beyond_max') 0.042115425575271724
+   ('link_0.1', 'log2', 'retained_rate') 1.0
+   ('link_0.1', 'log2', 'over_retained_rate') 0.95
+   ('link_0.1', 'log2', 'link_all_rate') 1.0
+   ('link_0.1', 'log2', 'link_null_rate') 1.0
+   ('link_0.1', 'log2', 'link_shuffle_rate') 1.0
+   ('link_0.1', 'level', 'arrays') 100.0
+   ('link_0.1', 'level', 'link_planted') 0.10132410943573013
+   ('link_0.1', 'level', 'link_tested') 100.0
+   ('link_0.1', 'level', 'link_p05') 0.01572437163890795
+   ('link_0.1', 'level', 'link_median') 0.01992124635820896
+   ('link_0.1', 'level', 'link_p95') 0.024796724491144805
+   ('link_0.1', 'level', 'link_beyond_median') 0.02113319344944365
+   ('link_0.1', 'level', 'link_beyond_max') 0.027780262155237427
+   ('link_0.1', 'level', 'retained_rate') 1.0
+   ('link_0.1', 'level', 'over_retained_rate') 1.0
+   ('link_0.1', 'level', 'link_all_rate') 0.0
+   ('link_0.1', 'level', 'link_null_rate') 0.0
+   ('link_0.1', 'level', 'link_shuffle_rate') 0.0
+   ('link_0.2', 'log2', 'arrays') 100.0
+   ('link_0.2', 'log2', 'link_planted') 0.20249844819534502
+   ('link_0.2', 'log2', 'link_tested') 100.0
+   ('link_0.2', 'log2', 'link_p05') 0.1960239654447968
+   ('link_0.2', 'log2', 'link_median') 0.20180854666945014
+   ('link_0.2', 'log2', 'link_p95') 0.205745109776658
+   ('link_0.2', 'log2', 'link_beyond_median') 0.08050724150332184
+   ('link_0.2', 'log2', 'link_beyond_max') 0.0848222453128102
+   ('link_0.2', 'log2', 'retained_rate') 1.0
+   ('link_0.2', 'log2', 'over_retained_rate') 0.96
+   ('link_0.2', 'log2', 'link_all_rate') 1.0
+   ('link_0.2', 'log2', 'link_null_rate') 1.0
+   ('link_0.2', 'log2', 'link_shuffle_rate') 1.0
+   ('link_0.2', 'level', 'arrays') 100.0
+   ('link_0.2', 'level', 'link_planted') 0.20249844819534502
+   ('link_0.2', 'level', 'link_tested') 100.0
+   ('link_0.2', 'level', 'link_p05') 0.06598680322226916
+   ('link_0.2', 'level', 'link_median') 0.06937353005371152
+   ('link_0.2', 'level', 'link_p95') 0.07225279413932381
+   ('link_0.2', 'level', 'link_beyond_median') 0.07120019406573866
+   ('link_0.2', 'level', 'link_beyond_max') 0.07489516597808277
+   ('link_0.2', 'level', 'retained_rate') 1.0
+   ('link_0.2', 'level', 'over_retained_rate') 1.0
+   ('link_0.2', 'level', 'link_all_rate') 1.0
+   ('link_0.2', 'level', 'link_null_rate') 1.0
+   ('link_0.2', 'level', 'link_shuffle_rate') 1.0
+   ('components_3', 'log2', 'arrays') 100.0
+   ('components_3', 'log2', 'link_planted') 0.24941271293689252
+   ('components_3', 'log2', 'link_tested') 100.0
+   ('components_3', 'log2', 'link_p05') 0.24431168445491488
+   ('components_3', 'log2', 'link_median') 0.24822620770607107
+   ('components_3', 'log2', 'link_p95') 0.25309464166207796
+   ('components_3', 'log2', 'link_beyond_median') 0.12181172114464606
+   ('components_3', 'log2', 'link_beyond_max') 0.12760439174593488
+   ('components_3', 'log2', 'retained_rate') 1.0
+   ('components_3', 'log2', 'over_retained_rate') 1.0
+   ('components_3', 'log2', 'link_all_rate') 1.0
+   ('components_3', 'log2', 'link_null_rate') 1.0
+   ('components_3', 'log2', 'link_shuffle_rate') 1.0
+   ('components_3', 'level', 'arrays') 100.0
+   ('components_3', 'level', 'link_planted') 0.24941271293689252
+   ('components_3', 'level', 'link_tested') 100.0
+   ('components_3', 'level', 'link_p05') 0.096329391551499
+   ('components_3', 'level', 'link_median') 0.09900999552194795
+   ('components_3', 'level', 'link_p95') 0.10220226302096307
+   ('components_3', 'level', 'link_beyond_median') 0.10055266852263062
+   ('components_3', 'level', 'link_beyond_max') 0.10460473156834336
+   ('components_3', 'level', 'retained_rate') 1.0
+   ('components_3', 'level', 'over_retained_rate') 1.0
+   ('components_3', 'level', 'link_all_rate') 1.0
+   ('components_3', 'level', 'link_null_rate') 1.0
+   ('components_3', 'level', 'link_shuffle_rate') 1.0
+   ('none', 'log2', 'arrays') 200.0
+   ('none', 'log2', 'link_planted') nan
+   ('none', 'log2', 'link_tested') 7.0
+   ('none', 'log2', 'link_p05') 0.009177596050355988
+   ('none', 'log2', 'link_median') 0.014830256369957719
+   ('none', 'log2', 'link_p95') 0.05825178232985889
+   ('none', 'log2', 'link_beyond_median') 0.010929728688223742
+   ('none', 'log2', 'link_beyond_max') 0.02796579727585664
+   ('none', 'log2', 'retained_rate') 0.035
+   ('none', 'log2', 'over_retained_rate') 0.035
+   ('none', 'log2', 'link_all_rate') 0.0
+   ('none', 'log2', 'link_null_rate') 0.0
+   ('none', 'log2', 'link_shuffle_rate') 0.015
+   ('none', 'level', 'arrays') 200.0
+   ('none', 'level', 'link_planted') nan
+   ('none', 'level', 'link_tested') 9.0
+   ('none', 'level', 'link_p05') 0.008047390570058762
+   ('none', 'level', 'link_median') 0.03992102415727855
+   ('none', 'level', 'link_p95') 0.07415966497595429
+   ('none', 'level', 'link_beyond_median') 0.019849823553092324
+   ('none', 'level', 'link_beyond_max') 0.04538102192287238
+   ('none', 'level', 'retained_rate') 0.045
+   ('none', 'level', 'over_retained_rate') 0.045
+   ('none', 'level', 'link_all_rate') 0.02
+   ('none', 'level', 'link_null_rate') 0.025
+   ('none', 'level', 'link_shuffle_rate') 0.02
+match      P014            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P028            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P031            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P045            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P077            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P089            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P139            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P187            number of learners                                                     printed 8            table 8.0                    rounds 8          | design: distinct config
+match      P014            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P028            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P045            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P051            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P061            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P075            training runs per learner                                              printed 48           table 48.0                   rounds 48         | design: rows per config (min = max)
+match      P014            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P028            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P033            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P045            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P152            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P168            core words                                                             printed 6309         table 6309.0                 rounds 6309       | words: role == core
+match      P045            training runs in all                                                   printed 384          table 384.0                  rounds 384        | runs: rows
+match      P045            acquisition points                                                     printed 2422656      table 2422656.0              rounds 2422656    | acquisition.prov.json rows (= 8 x 6,309 x 48 = 2422656)
+match      P045            stacks per learner                                                     printed 4            table 4.0                    rounds 4          | design: distinct stack per config
+match      P045            runs per stack                                                         printed 12           table 12.0                   rounds 12         | design: rows per config and stack
+match      P031            background words                                                       printed 4174         table 4174.0                 rounds 4174       | words: role == background
+match      P034            background words                                                       printed 4174         table 4174.0                 rounds 4174       | words: role == background
+match      P152            background words                                                       printed 4174         table 4174.0                 rounds 4174       | words: role == background
+match      P033            d-ELP words                                                            printed 9961         table 9961.0                 rounds 9961       | words.prov.json notes.n_source_words
+match      P038            d-ELP words                                                            printed 9961         table 9961.0                 rounds 9961       | words.prov.json notes.n_source_words
+match      P033            words retained                                                         printed 6809         table 6809.0                 rounds 6809       | words.prov.json notes.n_candidates
+match      P033            withheld words                                                         printed 500          table 500.0                  rounds 500        | words: role == holdout
+match      P036            model dictionary                                                       printed 115552       table 115552.0               rounds 115552     | words.prov.json notes.n_pool
+match      P031            encoder and decoder depths                                             printed two or four layers table [2, 4] [2, 4]          rounds            | design: encoder_layers, decoder_layers
+match      P035            presentations per pass, core alone                                     printed 22009        table 22009.0                rounds 22009      | words: sum of copies over core
+match      P035            presentations per pass, with background                                printed 28268        table 28268.0                rounds 28268      | words: sum of copies over core and background
+match      P152            presentations per pass, core alone                                     printed 22009        table 22009.0                rounds 22009      | words: sum of copies over core
+match      P152            presentations per pass, with background                                printed 28268        table 28268.0                rounds 28268      | words: sum of copies over core and background
+match      P035            total presentations per run                                            printed 16777216     table 16777216.0             rounds 16777216   | runs: examples_seen (min = max)
+match      P152            total presentations per run                                            printed 16777216     table 16777216.0             rounds 16777216   | runs: examples_seen (min = max)
+match      P035            2^24 in millions                                                       printed 16.8         table 16.777216              rounds 16.8       | arithmetic
+match      P035            share fewer meetings of a core word                                    printed 22           table 0.2214164426206311     rounds 22         | 1 - 22,009 / 28,268
+match      P152            copies of a word in one pass                                           printed from 1 to 15 table min 1 max 15 (core alone: 1 to 15) rounds            | words: copies
+match      P144            Table 1 e2d2 encoder layers                                            printed 2            table 2.0                    rounds 2          | design.encoder_layers
+match      P144            Table 1 e2d2 decoder layers                                            printed 2            table 2.0                    rounds 2          | design.decoder_layers
+match      P144            Table 1 e2d2 background words                                          printed 0            table 0.0                    rounds 0          | design.background_words
+match      P144            Table 1 e2d2 words trained                                             printed 6309         table 6309.0                 rounds 6309       | 6,309 + design.background_words
+match      P144            Table 1 e2d2 passes through the list                                   printed 762          table 762.2888818210732      rounds 762        | 2^24 / presentations per pass
+match      P144            Table 1 e2d2 training runs                                             printed 48           table 48.0                   rounds 48         | design rows
+match      P144            Table 1 learner label e2d2                                             printed e2d2         table e2d2                   rounds            | design.config (the tables name the learner 'e2d2')
+match      P145            Table 1 e2d4 encoder layers                                            printed 2            table 2.0                    rounds 2          | design.encoder_layers
+match      P145            Table 1 e2d4 decoder layers                                            printed 4            table 4.0                    rounds 4          | design.decoder_layers
+match      P145            Table 1 e2d4 background words                                          printed 0            table 0.0                    rounds 0          | design.background_words
+match      P145            Table 1 e2d4 words trained                                             printed 6309         table 6309.0                 rounds 6309       | 6,309 + design.background_words
+match      P145            Table 1 e2d4 passes through the list                                   printed 762          table 762.2888818210732      rounds 762        | 2^24 / presentations per pass
+match      P145            Table 1 e2d4 training runs                                             printed 48           table 48.0                   rounds 48         | design rows
+match      P145            Table 1 learner label e2d4                                             printed e2d4         table e2d4                   rounds            | design.config (the tables name the learner 'e2d4')
+match      P146            Table 1 e4d2 encoder layers                                            printed 4            table 4.0                    rounds 4          | design.encoder_layers
+match      P146            Table 1 e4d2 decoder layers                                            printed 2            table 2.0                    rounds 2          | design.decoder_layers
+match      P146            Table 1 e4d2 background words                                          printed 0            table 0.0                    rounds 0          | design.background_words
+match      P146            Table 1 e4d2 words trained                                             printed 6309         table 6309.0                 rounds 6309       | 6,309 + design.background_words
+match      P146            Table 1 e4d2 passes through the list                                   printed 762          table 762.2888818210732      rounds 762        | 2^24 / presentations per pass
+match      P146            Table 1 e4d2 training runs                                             printed 48           table 48.0                   rounds 48         | design rows
+match      P146            Table 1 learner label e4d2                                             printed e4d2         table e4d2                   rounds            | design.config (the tables name the learner 'e4d2')
+match      P147            Table 1 e4d4 encoder layers                                            printed 4            table 4.0                    rounds 4          | design.encoder_layers
+match      P147            Table 1 e4d4 decoder layers                                            printed 4            table 4.0                    rounds 4          | design.decoder_layers
+match      P147            Table 1 e4d4 background words                                          printed 0            table 0.0                    rounds 0          | design.background_words
+match      P147            Table 1 e4d4 words trained                                             printed 6309         table 6309.0                 rounds 6309       | 6,309 + design.background_words
+match      P147            Table 1 e4d4 passes through the list                                   printed 762          table 762.2888818210732      rounds 762        | 2^24 / presentations per pass
+match      P147            Table 1 e4d4 training runs                                             printed 48           table 48.0                   rounds 48         | design rows
+match      P147            Table 1 learner label e4d4                                             printed e4d4         table e4d4                   rounds            | design.config (the tables name the learner 'e4d4')
+match      P148            Table 1 e2d2b encoder layers                                           printed 2            table 2.0                    rounds 2          | design.encoder_layers
+match      P148            Table 1 e2d2b decoder layers                                           printed 2            table 2.0                    rounds 2          | design.decoder_layers
+match      P148            Table 1 e2d2b background words                                         printed 4174         table 4174.0                 rounds 4174       | design.background_words
+match      P148            Table 1 e2d2b words trained                                            printed 10483        table 10483.0                rounds 10483      | 6,309 + design.background_words
+match      P148            Table 1 e2d2b passes through the list                                  printed 594          table 593.5055893589926      rounds 594        | 2^24 / presentations per pass
+match      P148            Table 1 e2d2b training runs                                            printed 48           table 48.0                   rounds 48         | design rows
+label differs P148            Table 1 learner label e2d2b                                            printed e2d2b        table e2d2b4174              rounds            | design.config (the tables name the learner 'e2d2b4174')
+match      P149            Table 1 e2d4b encoder layers                                           printed 2            table 2.0                    rounds 2          | design.encoder_layers
+match      P149            Table 1 e2d4b decoder layers                                           printed 4            table 4.0                    rounds 4          | design.decoder_layers
+match      P149            Table 1 e2d4b background words                                         printed 4174         table 4174.0                 rounds 4174       | design.background_words
+match      P149            Table 1 e2d4b words trained                                            printed 10483        table 10483.0                rounds 10483      | 6,309 + design.background_words
+match      P149            Table 1 e2d4b passes through the list                                  printed 594          table 593.5055893589926      rounds 594        | 2^24 / presentations per pass
+match      P149            Table 1 e2d4b training runs                                            printed 48           table 48.0                   rounds 48         | design rows
+label differs P149            Table 1 learner label e2d4b                                            printed e2d4b        table e2d4b4174              rounds            | design.config (the tables name the learner 'e2d4b4174')
+match      P150            Table 1 e4d2b encoder layers                                           printed 4            table 4.0                    rounds 4          | design.encoder_layers
+match      P150            Table 1 e4d2b decoder layers                                           printed 2            table 2.0                    rounds 2          | design.decoder_layers
+match      P150            Table 1 e4d2b background words                                         printed 4174         table 4174.0                 rounds 4174       | design.background_words
+match      P150            Table 1 e4d2b words trained                                            printed 10483        table 10483.0                rounds 10483      | 6,309 + design.background_words
+match      P150            Table 1 e4d2b passes through the list                                  printed 594          table 593.5055893589926      rounds 594        | 2^24 / presentations per pass
+match      P150            Table 1 e4d2b training runs                                            printed 48           table 48.0                   rounds 48         | design rows
+label differs P150            Table 1 learner label e4d2b                                            printed e4d2b        table e4d2b4174              rounds            | design.config (the tables name the learner 'e4d2b4174')
+match      P151            Table 1 e4d4b encoder layers                                           printed 4            table 4.0                    rounds 4          | design.encoder_layers
+match      P151            Table 1 e4d4b decoder layers                                           printed 4            table 4.0                    rounds 4          | design.decoder_layers
+match      P151            Table 1 e4d4b background words                                         printed 4174         table 4174.0                 rounds 4174       | design.background_words
+match      P151            Table 1 e4d4b words trained                                            printed 10483        table 10483.0                rounds 10483      | 6,309 + design.background_words
+match      P151            Table 1 e4d4b passes through the list                                  printed 594          table 593.5055893589926      rounds 594        | 2^24 / presentations per pass
+match      P151            Table 1 e4d4b training runs                                            printed 48           table 48.0                   rounds 48         | design rows
+label differs P151            Table 1 learner label e4d4b                                            printed e4d4b        table e4d4b4174              rounds            | design.config (the tables name the learner 'e4d4b4174')
+match      P152            Table 1 note: model width                                              printed 128          table 128.0                  rounds 128        | design.d_model (one value over 384 runs)
+match      P152            Table 1 note: attention heads                                          printed 4            table 4.0                    rounds 4          | design.nhead (one value over 384 runs)
+match      P152            Table 1 note: mixing layers                                            printed 1            table 1.0                    rounds 1          | design.mixing_layers (one value over 384 runs)
+match      P152            Table 1 note: vectors between print and sound                          printed 4            table 4.0                    rounds 4          | design.d_embedding (one value over 384 runs)
+match      P040            records with a later lapse                                             printed 99.99        table 0.9999417994135362     rounds 99.99      | acquisition.prov.json notes.cells_forgotten / rows = 2422515 / 2422656; also runs.n_forgotten sum = 2422515
+match      P043            withheld-word accuracy, lowest run                                     printed .76          table 0.76203125             rounds 0.76       | runs.holdout_accuracy min over 384 runs
+match      P043            withheld-word accuracy, highest run                                    printed .83          table 0.834625               rounds 0.83       | runs.holdout_accuracy max over 384 runs
+match      P043            all runs completed, every core word read                               printed no runs excluded table status ended 384/384; latest core_read_at 2^23.773 rounds            | runs.status, runs.core_read_at
+match      P015            interaction share of cell-mean variance, acquisition point             printed 1.7          table 0.017264809054974923   rounds 1.7        | summary log2 share_h
+match      P061            interaction share of cell-mean variance, acquisition point             printed 1.7          table 0.017264809054974923   rounds 1.7        | summary log2 share_h
+match      P061 (second)   interaction share of cell-mean variance, acquisition point             printed 1.7          table 0.017264809054974923   rounds 1.7        | summary log2 share_h
+match      P061            word difficulty share                                                  printed 97.8         table 0.9780582443581224     rounds 97.8       | summary log2 share_beta
+match      P061            learner share                                                          printed 0.5          table 0.004676946586902627   rounds 0.5        | summary log2 share_alpha
+MISMATCH   P061            interaction share of what remains without word difficulty              printed 77           table 0.7868472029660055     rounds 79         | summary log2 share_h / (share_h + share_alpha); from the printed 1.7 / (1.7 + 0.5) = 0.7727
+match      P157            Table 2 learner share, acquisition point                               printed .005         table 0.004676946586902627   rounds 0.005      | summary log2 share_alpha
+match      P157            Table 2 learner share, relative                                        printed .000         table 0.0                    rounds 0.000      | summary level share_alpha
+match      P158            Table 2 word share, acquisition point                                  printed .978         table 0.9780582443581224     rounds 0.978      | summary log2 share_beta
+match      P158            Table 2 word share, relative                                           printed .990         table 0.9904608018396259     rounds 0.990      | summary level share_beta
+match      P159            Table 2 interaction share, acquisition point                           printed .017         table 0.017264809054974923   rounds 0.017      | summary log2 share_h
+match      P159            Table 2 interaction share, relative                                    printed .010         table 0.009539198160374112   rounds 0.010      | summary level share_h
+match      P160            Table 2 interaction sum of squares, acquisition point                  printed 3167         table 3167.1938950423073     rounds 3167       | variance log2 sum_squares_h
+match      P160            Table 2 interaction sum of squares, relative                           printed 39.14        table 39.143231263168026     rounds 39.14      | variance level sum_squares_h
+match      P161            Table 2 null mean, acquisition point                                   printed 85.67        table 85.66912087848206      rounds 85.67      | variance log2 sum_squares_null_mean
+match      P161            Table 2 null 95th, acquisition point                                   printed 94.25        table 94.24624988546762      rounds 94.25      | variance log2 sum_squares_null_p95
+match      P161            Table 2 null mean, relative                                            printed 1.91         table 1.9095301724114548     rounds 1.91       | variance level sum_squares_null_mean
+match      P161            Table 2 null 95th, relative                                            printed 2.12         table 2.1166171446157978     rounds 2.12       | variance level sum_squares_null_p95
+match      P062            reliability, acquisition point                                         printed .973         table 0.9729510968644571     rounds 0.973      | variance log2 reliability
+match      P062            reliability, relative                                                  printed .951         table 0.951216848717131      rounds 0.951      | variance level reliability
+match      P162            reliability, acquisition point                                         printed .973         table 0.9729510968644571     rounds 0.973      | variance log2 reliability
+match      P162            reliability, relative                                                  printed .951         table 0.951216848717131      rounds 0.951      | variance level reliability
+match      P015            reliability (abstract)                                                 printed .97          table 0.9729510968644571     rounds 0.97       | variance log2 reliability (level: 0.9512)
+match      P056            equation 2 reproduces the reliability                                  printed .973         table 0.9729510968644571     rounds 0.973      | 1 - variance log2 sum_squares_null_mean / sum_squares_h
+match      P062            F, acquisition point                                                   printed 36.99        table 36.99148903644561      rounds 36.99      | variance log2 f_interaction
+match      P062            F, relative                                                            printed 20.49        table 20.494509134152537     rounds 20.49      | variance level f_interaction
+match      P163            F, acquisition point                                                   printed 36.99        table 36.99148903644561      rounds 36.99      | variance log2 f_interaction
+match      P163            F, relative                                                            printed 20.49        table 20.494509134152537     rounds 20.49      | variance level f_interaction
+match      P062            stack-split p, acquisition point                                       printed .28          table 0.27672327672327673    rounds 0.28       | variance log2 stack_split_p
+match      P062            stack-split p, relative                                                printed .26          table 0.25674325674325676    rounds 0.26       | variance level stack_split_p
+match      P164            stack-split p, acquisition point                                       printed .28          table 0.27672327672327673    rounds 0.28       | variance log2 stack_split_p
+match      P164            stack-split p, relative                                                printed .26          table 0.25674325674325676    rounds 0.26       | variance level stack_split_p
+match      P168            F numerator df                                                         printed 44156        table 44156.0                rounds 44156      | (L-1)(W-1) with variance n_learners, n_words; variance.py line 898
+match      P168            F denominator df                                                       printed 2371808      table 2371808.0              rounds 2371808    | L(W-1)(S-1); variance.py line 899
+match      P168            F = MS interaction / MS error                                          printed 36.99        table 36.99148903644561      rounds 36.99      | variance log2 ms_interaction / ms_error
+match      P168            null splits                                                            printed 1000         table 1000.0                 rounds 1000.0     | variance n_splits
+match      P051            null splits                                                            printed 1000         table 1000.0                 rounds 1000.0     | variance n_splits
+match      P135            null splits                                                            printed 1000         table 1000.0                 rounds 1000.0     | variance n_splits
+match      P051            runs per half                                                          printed 24           table 24.0                   rounds 24         | variance n_seeds / 2
+match      P165            Table 2 sd of one run on one word, acquisition point                   printed 0.305        table 0.3050789025122172     rounds 0.305      | variance log2 sigma_word
+match      P165            Table 2 sd of one run on one word, relative                            printed 0.046        table 0.04556541527653123    rounds 0.046      | variance level sigma_word
+match      P063            chance variation of a single observation                               printed 0.31         table 0.3050789025122172     rounds 0.31       | variance log2 sigma_word (sigma_cell = 0.3095 also rounds to 0.31)
+match      P166            Table 2 root mean square interaction, acquisition point                printed 0.247        table 0.24709136844599258    rounds 0.247      | summary log2 interaction_rms
+match      P166            Table 2 root mean square interaction, relative                         printed 0.027        table 0.02716081808500127    rounds 0.027      | summary level interaction_rms
+match      P063            typical interaction effect                                             printed 0.25         table 0.24709136844599258    rounds 0.25       | summary log2 interaction_rms
+match      P063            more presentations than predicted                                      printed 19           table 0.1868119581911878     rounds 19         | 2^interaction_rms - 1
+asymmetric P063            fewer presentations than predicted                                     printed 19% ... or fewer table 15.74                  rounds            | 1 - 2^-interaction_rms: a word earlier by 0.247 doublings needs 15.7% fewer, not 19%
+MISMATCH   P075            typical interaction effect as a percentage (Discussion)                printed 20           table 0.1868119581911878     rounds 19         | 2^interaction_rms - 1 (Results print 19)
+match      P063            reliability with one run per learner, acquisition point                printed .43          table 0.42836779023507204    rounds 0.43       | summary log2 reliability_one_seed
+match      P167            reliability with one run per learner, acquisition point                printed .43          table 0.42836779023507204    rounds 0.43       | summary log2 reliability_one_seed
+match      P167            reliability with one run per learner, relative                         printed .29          table 0.2888770972542208     rounds 0.29       | summary level reliability_one_seed
+match      P167            one-run reliability recomputed                                         printed .43          table 0.42836779023507204    rounds 0.43       | real / (real + 48 x null mean), variance log2
+match      P085            share of chance with one run                                           printed more than half table 0.5716                 rounds            | 1 - summary log2 reliability_one_seed (relative: 0.711)
+match      P075            interaction share                                                      printed less than 2% table 0.01726                rounds            | summary share_h log2 and level (0.00954)
+match      P061            interaction exceeds the learner main effect                            printed exceeding    table 3.69                   rounds            | summary log2 share_h / share_alpha
+match with the word-by-run error term; not with the plain within-cell variance P133            (L-1)(W-1)sigma^2/S reproduces the chance sum of squares               printed formula, no number printed table formula with ms_error (sigma = 0.305, Table 2): 85.62; with ms_pooled (sigma_cell = 0.3095): 88.12; split halves: 85.67 (95th percentile 94.25) rounds            | variance log2 ms_error, ms_pooled, sum_squares_null_mean, expected_noise_sum_squares
+match      P035            copies = round(log2(f + 2)), f per million                             printed round(log2(f + 2)) table agrees for 10983 of 10983 words with f = 10^log_freq - 1 rounds            | words.copies against words.log_freq (log10 of frequency per million + 1, schemas.py line 128)
+match      P036            OPC of pint                                                            printed 1.75         table 1.75                   rounds 1.75       | words: word == pint, opc
+match      P036            OPC of mint                                                            printed 1.38         table 1.375                  rounds 1.38       | words: word == mint, opc
+match      P036            length with density, Spearman                                          printed -.81         table -0.8132257171185342    rounds -0.81      | words.prov.json notes.feature_correlations; recomputed in a03_identities_and_words.out
+MISMATCH   P036            largest |rho| of OPC with the other three                              printed .21          table 0.2041662069941946     rounds 0.20       | words.prov.json notes.feature_correlations opc row (density 0.2042, length -0.1798, frequency 0.0741); the bound holds, the rounded value is .20
+match      P036            word characteristics                                                   printed 4            table 4.0                    rounds 4          | naming: distinct word features = 4
+not found  P036            mint's neighbors: hint, mist, mints                                    printed mint has hint, mist, and mints table words.n_neighbours for mint = 32 rounds            | searched words and neighbours: they hold counts of neighbors, not the neighbors themselves; mints is not a study word. The three are one letter from mint by the stated rule, but mint has 32 neighbors in the dictionary, not three
+match      P034            background words from books for ages 7 to 9                            printed 7 to 9       table cyplex_7to9            rounds            | words.prov.json notes.background.source
+not found  P038            children in the d-ELP sample                                           printed 1,907        table data/external/MANIFEST.toml line 129 states 1,907 rounds            | searched every derived table and sidecar; the only record is the manifest's description (text, not a measurement). The child-level file was not opened
+not found; disagrees with the manifest P038            grades of the d-ELP sample                                             printed Grades 1 through 5 table data/external/MANIFEST.toml line 129: 'grades 1 to 6, aged 6 to 13' rounds            | searched every derived table and sidecar; manifest text only
+not found  P038            ages of the d-ELP sample                                               printed 6 to 13 years table data/external/MANIFEST.toml line 129 states aged 6 to 13 rounds            | manifest text only
+not found  P045            reliability target behind 48 runs                                      printed .90          table LexLearn Research Outline.md line 110 states the aim of 0.90; line 112 gives .947 and .905 at 24 runs rounds            | searched pilot, variance, summary for a .90 row: none. The pilot table holds no reliability at all
+not found  P010            model named in the AI statement                                        printed Opus 5.5     table None                   rounds            | no table or sidecar records which model was used
+MISMATCH   P008            word count                                                             printed 3,993        table 6,912 main text + 279 appendix + 302 captions = 7,493 rounds            | a04_refs_xrefs_wordcount.out (whitespace-separated tokens of numbered.txt, P018-P091, P129-P139, P184-P189)
+match      P040            first checkpoint                                                       printed 512          table 512                    rounds            | configs/base.yaml checkpoints.first_examples; grid rebuilt in a03_identities_and_words.out starts at 512
+match      P040            checkpoints per doubling                                               printed 128          table 128 in each of the 11 doublings from 8,192 on rounds            | a03_identities_and_words.out: grid rebuilt from acquisition.checkpoint_steps gives 1,638 checkpoints = runs.n_checkpoints for all 384 runs
+match      P040            first four doublings held fewer                                        printed first four   table 16, 32, 64, 117        rounds            | a03_identities_and_words.out
+match      P040            batch                                                                  printed 32           table 32                     rounds            | configs/base.yaml schedule.batch_size; the rebuilt grid matches runs.n_checkpoints only with 32
+match      P058            nominal rate                                                           printed 5%           table 0.05                   rounds            | article-verbs:src/lexlearn/recovery.py line 91 (_BAR); spectrum.null_p95
+match      P057            percentile of the null                                                 printed 95th         table null_p95               rounds            | spectrum column null_p95; P137 the same
+match      P077            independent contrasts among eight learners                             printed seven; three and four table 8 - 1 = 7 = 3 main effects + 3 two-way + 1 three-way rounds            | arithmetic; spectrum holds 7 dimensions per measure
+match      P185            Figure 2: six words, two learners                                      printed six words for two learners table 6 words, 2 learners    rounds            | data/derived/figures/figure_measures.png, read by eye
+MISMATCH   P185            Figure 2C: one word changed its place                                  printed except on word 4, the one word that changed its place table words 4 and 5 trade places in panel C: two words change rank rounds            | data/derived/figures/figure_measures.png, read by eye
+match      P189            Figure 4A bins                                                         printed eight equal bins table _BINS = 8              rounds            | scratchpad/v3/figures_branch.py line 68
+match      P189            Figure 4 error bars                                                    printed ±1 SE        table std(ddof=1)/sqrt(n) per group rounds            | scratchpad/v3/figures_branch.py lines 333-346; panel B uses five groups (two below zero, zero, two above), which the caption does not say
+match      P189            Figure 4C characteristics and dimensions                               printed four word features, three components table 4 and 3                rounds            | summary space_cosine_* rows; space_components = 3
+match      P187            Figure 3 panels                                                        printed three components, eight learners table 3 and 8                rounds            | loadings: learner side, components 1 to 3
+match      P174            Table 3 acquisition point dimension 1 singular value                   printed 41.2         table 41.232570936080236     rounds 41.2       | spectrum log2 component 1 singular_value
+match      P174            Table 3 acquisition point dimension 1 null 95th                        printed 5.0          table 5.034315120207272      rounds 5.0        | spectrum log2 component 1 null_p95
+match      P174            Table 3 acquisition point dimension 1 share of real variance           printed .548         table 0.5477394810548774     rounds 0.548      | spectrum log2 component 1 variance_share
+match      P174            Table 3 acquisition point dimension 1 agreement between halves         printed .98          table 0.9845728053996778     rounds 0.98       | spectrum log2 component 1 stability_word
+match      P175            Table 3 acquisition point dimension 2 singular value                   printed 32.6         table 32.57853606630853      rounds 32.6       | spectrum log2 component 2 singular_value
+match      P175            Table 3 acquisition point dimension 2 null 95th                        printed 4.1          table 4.131273877115599      rounds 4.1        | spectrum log2 component 2 null_p95
+match      P175            Table 3 acquisition point dimension 2 share of real variance           printed .340         table 0.3404512064034639     rounds 0.340      | spectrum log2 component 2 variance_share
+match      P175            Table 3 acquisition point dimension 2 agreement between halves         printed .97          table 0.9749241876763735     rounds 0.97       | spectrum log2 component 2 stability_word
+match      P176            Table 3 acquisition point dimension 3 singular value                   printed 16.8         table 16.814822938198656     rounds 16.8       | spectrum log2 component 3 singular_value
+match      P176            Table 3 acquisition point dimension 3 null 95th                        printed 3.8          table 3.7514694132962427     rounds 3.8        | spectrum log2 component 3 null_p95
+match      P176            Table 3 acquisition point dimension 3 share of real variance           printed .088         table 0.08777655508524947    rounds 0.088      | spectrum log2 component 3 variance_share
+match      P176            Table 3 acquisition point dimension 3 agreement between halves         printed .92          table 0.9173860943080967     rounds 0.92       | spectrum log2 component 3 stability_word
+match      P178            Table 3 relative dimension 1 singular value                            printed 4.66         table 4.657045170764574      rounds 4.66       | spectrum level component 1 singular_value
+match      P178            Table 3 relative dimension 1 null 95th                                 printed 0.75         table 0.7473655247218307     rounds 0.75       | spectrum level component 1 null_p95
+match      P178            Table 3 relative dimension 1 share of real variance                    printed .575         table 0.5751502670660746     rounds 0.575      | spectrum level component 1 variance_share
+match      P178            Table 3 relative dimension 1 agreement between halves                  printed .97          table 0.974969600108534      rounds 0.97       | spectrum level component 1 stability_word
+match      P179            Table 3 relative dimension 2 singular value                            printed 3.17         table 3.1732906193112154     rounds 3.17       | spectrum level component 2 singular_value
+match      P179            Table 3 relative dimension 2 null 95th                                 printed 0.62         table 0.6217439341872812     rounds 0.62       | spectrum level component 2 null_p95
+match      P179            Table 3 relative dimension 2 share of real variance                    printed .263         table 0.2631130373342089     rounds 0.263      | spectrum level component 2 variance_share
+match      P179            Table 3 relative dimension 2 agreement between halves                  printed .95          table 0.9450910619083532     rounds 0.95       | spectrum level component 2 stability_word
+match      P180            Table 3 relative dimension 3 singular value                            printed 2.24         table 2.2408211715506323     rounds 2.24       | spectrum level component 3 singular_value
+match      P180            Table 3 relative dimension 3 null 95th                                 printed 0.55         table 0.5481080440045624     rounds 0.55       | spectrum level component 3 null_p95
+match      P180            Table 3 relative dimension 3 share of real variance                    printed .128         table 0.1275234331267785     rounds 0.128      | spectrum level component 3 variance_share
+match      P180            Table 3 relative dimension 3 agreement between halves                  printed .90          table 0.8989031853570091     rounds 0.90       | spectrum level component 3 stability_word
+match      P174            Table 3 log2 dimension 1 design factor correlation (background_words)  printed .81          table 0.8105696313321141     rounds 0.81       | naming log2 learner component 1 background_words alignment
+match      P174            Table 3 log2 dimension 1: factor named is the best-correlated          printed background_words table background_words       rounds            | naming log2 learner component 1: argmax alignment
+match      P175            Table 3 log2 dimension 2 design factor correlation (encoder_layers)    printed .78          table 0.7839268732092389     rounds 0.78       | naming log2 learner component 2 encoder_layers alignment
+match      P175            Table 3 log2 dimension 2: factor named is the best-correlated          printed encoder_layers table encoder_layers         rounds            | naming log2 learner component 2: argmax alignment
+match      P176            Table 3 log2 dimension 3 design factor correlation (decoder_layers)    printed .95          table 0.948422759989886      rounds 0.95       | naming log2 learner component 3 decoder_layers alignment
+match      P176            Table 3 log2 dimension 3: factor named is the best-correlated          printed decoder_layers table decoder_layers         rounds            | naming log2 learner component 3: argmax alignment
+match      P178            Table 3 level dimension 1 design factor correlation (background_words) printed 1.00         table 0.9994870585782808     rounds 1.00       | naming level learner component 1 background_words alignment
+match      P178            Table 3 level dimension 1: factor named is the best-correlated         printed background_words table background_words       rounds            | naming level learner component 1: argmax alignment
+match      P179            Table 3 level dimension 2 design factor correlation (encoder_layers)   printed .96          table 0.957672107139901      rounds 0.96       | naming level learner component 2 encoder_layers alignment
+match      P179            Table 3 level dimension 2: factor named is the best-correlated         printed encoder_layers table encoder_layers         rounds            | naming level learner component 2: argmax alignment
+match      P180            Table 3 level dimension 3 design factor correlation (decoder_layers)   printed .96          table 0.9568947631439715     rounds 0.96       | naming level learner component 3 decoder_layers alignment
+match      P180            Table 3 level dimension 3: factor named is the best-correlated         printed decoder_layers table decoder_layers         rounds            | naming level learner component 3: argmax alignment
+match      P174            Table 3 consistency, acquisition point                                 printed .249         table 0.2494127129368926     rounds 0.249      | naming log2 word component 1 opc alignment
+match      P178            Table 3 consistency, relative                                          printed .101         table 0.10104313516413573    rounds 0.101      | naming level word component 1 opc alignment
+match      P065            three dimensions' share, acquisition point                             printed 97.6         table 0.9759672425435907     rounds 97.6       | spectrum log2 variance_share, components 1 to 3 summed
+match      P065            three dimensions' share, relative                                      printed 96.6         table 0.965786737527062      rounds 96.6       | spectrum level variance_share, components 1 to 3 summed
+MISMATCH   P015            three dimensions' share (abstract), against acquisition point          printed 97           table 0.9759672425435907     rounds 98         | spectrum log2 variance_share 1 to 3 summed (rounds to 98)
+match      P015            three dimensions' share (abstract), against relative                   printed 97           table 0.965786737527062      rounds 97         | spectrum level variance_share 1 to 3 summed
+match      P065            each exceeded its null at least fourfold                               printed at least fourfold table 4.088                  rounds            | spectrum singular_value / null_p95, least of six: log21 8.19, log22 7.89, log23 4.48, level1 6.23, level2 5.10, level3 4.09
+match      P065            agreement between halves, lowest, log2                                 printed .92          table 0.9173860943080967     rounds 0.92       | spectrum log2 stability_word components 1 to 3, min
+match      P065            agreement between halves, highest, log2                                printed .98          table 0.9845728053996778     rounds 0.98       | spectrum log2 stability_word components 1 to 3, max
+match      P065            agreement between halves, lowest, level                                printed .90          table 0.8989031853570091     rounds 0.90       | spectrum level stability_word components 1 to 3, min
+match      P065            agreement between halves, highest, level                               printed .97          table 0.974969600108534      rounds 0.97       | spectrum level stability_word components 1 to 3, max
+match      P065            remaining dimensions each under 2%                                     printed under 2%     table 0.01808                rounds            | spectrum variance_share components 4 to 7, both measures, max
+match      P065            remaining dimensions' agreement, highest                               printed .56          table 0.556599995832733      rounds 0.56       | spectrum stability_word components 4 to 7, both measures, max
+context    P065            all seven dimensions exceed the null                                   printed three components carried the interaction table {'log2': 7, 'level': 7} rounds            | spectrum.retained: every one of the 7 is flagged retained on both measures; the paper keeps 3 on the second criterion (agreement between halves)
+match      P065            relative measure dimension 1 with background_words                     printed 1.00         table 0.9994870585782808     rounds 1.00       | naming level learner component 1 background_words alignment
+match      P065            relative measure dimension 2 with encoder_layers                       printed .96          table 0.957672107139901      rounds 0.96       | naming level learner component 2 encoder_layers alignment
+match      P065            relative measure dimension 3 with decoder_layers                       printed .96          table 0.9568947631439715     rounds 0.96       | naming level learner component 3 decoder_layers alignment
+match      P065            acquisition point dimension 3 with decoder depth                       printed .95          table 0.948422759989886      rounds 0.95       | naming log2 learner component 3 decoder_layers alignment
+match      P065            dimensions 1 and 2 share exposure and encoder depth                    printed divided ... between them table c1: exposure 0.81 encoder 0.58; c2: encoder 0.78 exposure 0.58 rounds            | naming log2 learner components 1, 2
+match      P066            overlap, relative                                                      printed 2.99         table 2.992353485525601      rounds 2.99       | summary level design_overlap
+match      P066            overlap, acquisition point                                             printed 2.94         table 2.9411354821754996     rounds 2.94       | summary log2 design_overlap
+match      P066            overlap by chance                                                      printed 1.29         table 1.2857142857142858     rounds 1.29       | summary design_overlap_chance (same on both)
+match      P066            reassignments                                                          printed 40320        table 40320.0                rounds 40320.0    | summary design_orderings
+match      P066            reassignments that reach the observed overlap, acquisition point       printed 48           table 48.0                   rounds 48.0       | summary log2 design_overlap_p x design_orderings
+match      P066            reassignments that reach the observed overlap, relative                printed 48           table 48.0                   rounds 48.0       | summary level design_overlap_p x design_orderings
+match      P066            p of the overlap                                                       printed .001         table 0.0011904761904761906  rounds 0.001      | summary design_overlap_p
+match      P066            possible overlap                                                       printed 3            table 3.0                    rounds 3.0        | summary space_components
+match      P066            dimension 1 with word difficulty, acquisition point                    printed .64          table 0.6432212988268081     rounds 0.64       | spectrum log2 component 1 align_beta
+match      P066            dimension 2 with word difficulty, acquisition point                    printed .44          table 0.43932709640771567    rounds 0.44       | spectrum log2 component 2 align_beta
+match      P066            relative measure, relation to difficulty                               printed |r| <= .03   table 0.0258                 rounds            | spectrum level align_beta components 1 to 3, max (components 1, 2: 0.0092, 0.0136)
+match (no number printed) P066            dimension 3 unrelated to difficulty on both measures                   printed unrelated    table log2 0.072, level 0.026 rounds            | spectrum align_beta component 3
+match      P066            dimension 3 agreement across the two measures                          printed .88          table 0.875974129971465      rounds 0.88       | spectrum log2 component 3 cross_clock_word
+match      P069            consistency with dimension 1, acquisition point                        printed .249         table 0.2494127129368926     rounds 0.249      | naming log2 word 1 opc alignment
+match      P069            split-half null p                                                      printed .001         table 0.000999000999000999   rounds 0.001      | naming log2 word 1 opc alignment_p (= 1/1001)
+match      P069            permutation of families p                                              printed < .001       table 0.0004997501249375312  rounds            | naming log2 word 1 opc shuffle_p (= 1/2001)
+match      P069            variance accounted for                                                 printed 6            table 0.06220670137454079    rounds 6          | naming alignment squared
+match      P069            with word difficulty removed                                           printed .122         table 0.12237182612726469    rounds 0.122      | naming log2 word 1 opc alignment_beyond_main
+match      P015            r (abstract)                                                           printed .25          table 0.2494127129368926     rounds 0.25       | naming log2 word 1 opc alignment
+match      P070            consistency with dimension 1, relative                                 printed .101         table 0.10104313516413573    rounds 0.101      | naming level word 1 opc alignment
+match      P070            same p: split-half null                                                printed .001         table 0.000999000999000999   rounds 0.001      | naming level word 1 opc alignment_p
+match      P070            same p: permutation of families                                        printed < .001       table 0.0004997501249375312  rounds            | naming level word 1 opc shuffle_p
+match      P181            Table 3 note p values on both measures                                 printed null p = .001; permutation p < .001 table None                   rounds            | as P069, P070
+match      P139            reassignments of morphological families                                printed 2000         table 2000.0                 rounds 2000       | naming shuffle_p = 1 / (n + 1); configs/base.yaml analysis.n_shuffles
+match      P069            planted dimension with no relation read .15 after difficulty removed   printed .15          table {"link_beyond_median": 0.1484766066725186, "link_beyond_max": 0.1583793994401991, "link_median": 0.003189289050808798, "link_p95": 0.007973756649521796} rounds            | recovery link_0 log2 component 0: rows rounding to .15 = ['link_beyond_median']
+match      P070            relative measure read .11 with no planted relation                     printed .11          table {"link_median": 0.1084765511123299, "link_p05": 0.10212403024518432, "link_p95": 0.11336914073336787, "link_beyond_median": 0.11227447844622722, "link_beyond_max": 0.12333164995344537} rounds            | recovery link_0 level component 0: rows rounding to .11 = ['link_median', 'link_p95', 'link_beyond_median']
+match      P058            false-positive rate with nothing planted                               printed close to the nominal 5% table log2 0.035, level 0.045 of 200 arrays rounds            | recovery none component 0 retained_rate
+match      P071            exposure contrast with OPC, acquisition point                          printed .17          table 0.17202320218471195    rounds 0.17       | summary log2 contrast_r_background_words
+match      P071            exposure contrast with OPC, relative                                   printed .10          table 0.10013137499071882    rounds 0.10       | summary level contrast_r_background_words
+match      P071            least consistent quarter, later by                                     printed 0.11         table 0.1080738310286717     rounds 0.11       | summary log2 contrast_top_background_words
+match      P071            as a percentage                                                        printed 8            table 0.07778830027782879    rounds 8          | 2^contrast_top - 1
+match      P071            learners with background words                                         printed 4            table 4.0                    rounds 4          | design
+match      P072            words that gained neighbors                                            printed 1784         table 1784.0                 rounds 1784.0     | summary shift_words_gained
+match      P072            of them their first                                                    printed 261          table 261.0                  rounds 261.0      | summary shift_words_first
+match      P072            had a neighbor and gained more                                         printed 1523         table 1523.0                 rounds 1523.0     | summary shift_words_tested
+match      P189            Figure 4B words                                                        printed 1523         table 1523.0                 rounds 1523.0     | summary shift_words_tested
+match      P072            slope                                                                  printed 0.17         table 0.1719136038330419     rounds 0.17       | summary log2 shift_slope
+match      P072            permutation p                                                          printed < .001       table 0.0004997501249375312  rounds            | summary log2 shift_slope_p (= 1/2001)
+match      P072            slope with covariates                                                  printed 0.14         table 0.13586566766618052    rounds 0.14       | summary log2 shift_slope_held
+match      P072            relative measure p                                                     printed < .001       table 0.0004997501249375312  rounds            | summary level shift_slope_p
+match      P072            first neighbor: earlier by                                             printed 0.08         table 0.08381361206447796    rounds 0.08       | summary log2 shift_first (sign: negative = earlier)
+match      P073            length with the three dimensions together, log2                        printed .43          table 0.42819608837808576    rounds 0.43       | summary log2 space_cosine_length
+match      P073            n_neighbours with the three dimensions together, log2                  printed .42          table 0.41523961316700725    rounds 0.42       | summary log2 space_cosine_n_neighbours
+match      P073            opc with the three dimensions together, log2                           printed .27          table 0.2689539478400708     rounds 0.27       | summary log2 space_cosine_opc
+match      P073            log_freq with the three dimensions together, level                     printed .25          table 0.24737289262902554    rounds 0.25       | summary level space_cosine_log_freq
+match      P073            opc with the three dimensions together, level                          printed .12          table 0.11718727026900082    rounds 0.12       | summary level space_cosine_opc
+match      P073            ordering claims                                                        printed length, density > consistency (acq.); frequency > consistency (rel.) table {"log2": {"length": 0.428, "n_neighbours": 0.415, "opc": 0.269, "log_freq": 0.204}, "level": {"length": 0.16, "n_neighbours": 0.176, "opc": 0.117, "log_freq": 0.247}} rounds            | summary space_cosine_*: on the relative measure density (.18) and length (.16) also exceed consistency (.12)
+match on the relative measure; shared on the acquisition point P078            word exposure accounted for the largest dimension                      printed largest dimension table {"log2": {"background_words": 0.466, "encoder_layers": 0.389, "decoder_layers": 0.098}, "level": {"background_words": 0.554, "encoder_layers": 0.246, "decoder_layers": 0.138}} rounds            | naming learner projected_sum_squares / variance sum_squares_h: share of interaction sum of squares along each factor. Dimension 1 correlates with exposure 1.00 (relative) but .81 with exposure and .58 with encoder depth (acquisition point)
+Counter({'match': 271, 'MISMATCH': 6, 'not found': 5, 'label differs': 4, 'asymmetric': 1, 'match with the word-by-run error term; not with the plain within-cell variance': 1, 'not found; disagrees with the manifest': 1, 'context': 1, 'match (no number printed)': 1, 'match on the relative measure; shared on the acquisition point': 1})
+conditions: tables at {'summary': ('3cce0f0', '2026-12-07T21:23:34+00:00'), 'variance': ('3cce0f0', '2026-12-07T20:09:36+00:00'), 'spectrum': ('3cce0f0', '2026-12-07T20:10:00+00:00'), 'naming': ('3cce0f0', '2026-12-07T20:10:16+00:00'), 'recovery': ('3cce0f0', '2026-12-07T22:01:51+00:00'), 'runs': ('9af05ff', '2026-11-05T17:30:49+00:00'), 'design': ('bda9048', '2026-11-03T23:46:07+00:00'), 'words': ('2a1aaee', '2026-11-02T17:56:54+00:00'), 'acquisition': ('9af05ff', '2026-11-05T17:30:49+00:00'), 'neighbours': ('2a1aaee', '2026-11-02T17:56:54+00:00'), 'interaction': ('3cce0f0', '2026-12-07T20:09:36+00:00'), 'loadings': ('3cce0f0', '2026-12-07T20:10:00+00:00'), 'pilot': ('3cce0f0', '2026-12-07T20:48:24+00:00')}

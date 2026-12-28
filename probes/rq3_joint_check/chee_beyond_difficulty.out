@@ -1,0 +1,2 @@
+level {'word difficulty (curved)': -0.001, 'word difficulty + four': 0.077, 'word difficulty + four + feedforward norms': 0.109, 'word difficulty itself on the four': 0.395, 'word difficulty itself on four + feedforward norms': 0.559}
+log2 {'word difficulty (curved)': 0.437, 'word difficulty + four': 0.473, 'word difficulty + four + feedforward norms': 0.491, 'word difficulty itself on the four': 0.372, 'word difficulty itself on four + feedforward norms': 0.522}

@@ -1,0 +1,176 @@
+
+Stated before the run. Each line names the result that would contradict the figure.
+ P1  log2, dimension 1, single r: opc .249, n_neighbours .248, log_freq .005, length .256 in
+     absolute value. Contradicted by any |r| that differs from naming.parquet `alignment`
+     by more than 1e-9 (same quantity) or from the quoted figure by more than .0005 (rounding).
+ P2  log2 R-squared, all four: dim 1 .150, dim 2 .146, dim 3 .005; dim 1 without opc .089.
+     level: dim 1 .068, dim 2 .013, dim 3 .017. Contradicted by a value outside +-.0005.
+ P3  Planted signal: a response built to have R-squared .300 on the four characteristics
+     must be read as .300 +- .02. Otherwise the instrument is wrong and nothing below counts.
+ P4  Single-word permutation floor: mean R-squared near 4 / 6308 = .00063 (analytic value for
+     four unrelated predictors). Far from that, the permutation is wrong.
+ P5  The claim "mostly unexplained by the four characteristics" is contradicted if (a) the
+     observed R-squared does not exceed the 95th percentile of the family floor, so even the
+     .15 is chance; or (b) the rotation-free share or the cross-validated curved fit puts the
+     explained share above one half; or (c) the ceiling (`stability_word`) is far below 1.
+
+CONDITIONS
+ commit 7ce518b9d85d520bb42cbef2c3fbb247bc60cf4a | untracked or changed: ?? "SSR_2028_manuscript (1).docx"; ?? SSR_2028_manuscript.docx; ?? SSR_guide.html; ?? SSR_review.html; 
+ python 3.12.13 numpy 1.26.4 pandas 2.3.3
+ threads 4, float64, CPU, seed 20261220 , permutations 1000
+ loadings.parquet made at 3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False rows=132657
+ words.parquet made at 2a1aaeef4b8fb415a2ead6730179009c6d5fea17 dirty=False rows=10983
+ naming.parquet made at 3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False rows=147
+ spectrum.parquet made at 3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False rows=21
+ interaction.parquet made at 3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False rows=151416
+ variance.parquet made at 3cce0f09f45588a5566a4f737787717e5f6e9d63 dirty=False rows=69
+
+ core words 6309, families 4189, missing values 0
+ family permutation: 0.999 of words moved per ordering; family 0 stays whole: True
+
+P3 PLANTED SIGNAL (instrument check)
+  built R2 0.00: read 0.0000 (exact construction), 0.0003 (free noise), cross-validated -0.0005
+  built R2 0.05: read 0.0500 (exact construction), 0.0484 (free noise), cross-validated 0.0467
+  built R2 0.30: read 0.3000 (exact construction), 0.2985 (free noise), cross-validated 0.2970
+
+====================================================================================================
+SCALE log2
+====================================================================================================
+
+STEP 1  single correlations with dimension 1, against naming.parquet `alignment`
+characteristic             r        abs_r  table_alignment    difference
+           opc  0.2494127129 0.2494127129     0.2494127129 -0.0000000000
+  n_neighbours -0.2480130312 0.2480130312     0.2480130312 -0.0000000000
+      log_freq -0.0049586862 0.0049586862     0.0049586862 -0.0000000000
+        length  0.2561181174 0.2561181174     0.2561181174 -0.0000000000
+  largest difference 1.11e-16
+
+STEP 2  R-squared of the word scores on the four characteristics (6,309 core words)
+           all_four  without_opc  gain_from_opc  variance_share_of_dim  STEP4_ceiling_stability_word
+dimension                                                                                           
+1            0.1502       0.0886         0.0617                 0.5477                        0.9846
+2            0.1464       0.1378         0.0086                 0.3405                        0.9749
+3            0.0051       0.0032         0.0020                 0.0878                        0.9174
+
+STEP 3  chance floors for the all-four R-squared, 1,000 orderings each
+ (a) whole families trade places, words kept at word level
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.1502      0.0007     0.0017     0.0040 0.0010
+2    0.1464      0.0008     0.0020     0.0044 0.0010
+3    0.0051      0.0008     0.0019     0.0043 0.0010
+ (b) single words permuted (analytic mean 4/6308 = 0.00063)
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.1502      0.0006     0.0015     0.0028 0.0010
+2    0.1464      0.0006     0.0015     0.0033 0.0010
+3    0.0051      0.0006     0.0015     0.0036 0.0010
+ (c) the project's way (`naming.shuffle_test`): 4189 family means, families shuffled
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.1600      0.0009     0.0021     0.0042 0.0010
+2    0.1510      0.0010     0.0022     0.0045 0.0010
+3    0.0091      0.0010     0.0023     0.0043 0.0010
+ without opc, floor (a)
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.0886      0.0006     0.0014     0.0030 0.0010
+2    0.1378      0.0006     0.0017     0.0039 0.0010
+3    0.0032      0.0007     0.0016     0.0041 0.0040
+
+STEP 5  rotation-free: share of the whole interaction sum of squares in the span of the characteristics
+  table of interaction effects (8, 6309); sum of squares 3167.1939 (variance.parquet 3167.1939); largest row mean 2.7e-15, largest column mean 5.8e-15
+  instrument check, opc alone: 114.879996 against `projected_sum_squares` 114.879996
+  in the span of all four: 413.2318 of 3167.1939 = 0.1305
+  chance part expected in a 4-dimensional span: 0.0543 (sum_squares_null_mean 85.6691 x 4 / 6308, assumes chance is spread evenly over words)
+  share of the systematic sum of squares: (413.2318 - 0.0543) / (3167.1939 - 85.6691) = 0.1341
+  without opc: 0.0943
+  floor, whole families trade places
+ observed  floor_mean  floor_p95  floor_max      p
+   0.1305      0.0008     0.0015     0.0025 0.0010
+  floor, single words permuted
+ observed  floor_mean  floor_p95  floor_max      p
+   0.1305      0.0006     0.0012     0.0019 0.0010
+  the same share within the three kept dimensions only: 0.1354 (they hold 0.9612 of the sum of squares); per learner: 0.104 0.171 0.038 0.134 0.167 0.095 0.164 0.098
+
+STEP 6  dimension 1: does a straight-line fit understate? Whole families held out, 5 folds, 10 divisions
+                                                          in_sample  cv_median  cv_min  cv_max
+straight lines (4 terms)                                     0.1502     0.1491  0.1477  0.1499
+with squares and products (14 terms)                         0.1928     0.1884  0.1872  0.1901
+all products to the third degree (34 terms, extra)           0.2116     0.2019  0.1998  0.2029
+each characteristic cut at its deciles (30 terms, extra)     0.1762     0.1676  0.1660  0.1698
+
+STEP 7  dimension 1 and overall word difficulty (`beta`)
+  beta: sd 1.8854; r with dimension 1 0.6432 (spectrum.parquet align_beta 0.6432)
+word difficulty alone                                  0.4137
+four characteristics alone                             0.1502
+word difficulty plus four characteristics              0.4525
+four characteristics, of what word difficulty leaves   0.0661
+word difficulty itself on the four characteristics     0.3738
+
+====================================================================================================
+SCALE level
+====================================================================================================
+
+STEP 1  single correlations with dimension 1, against naming.parquet `alignment`
+characteristic             r        abs_r  table_alignment    difference
+           opc -0.1010431352 0.1010431352     0.1010431352  0.0000000000
+  n_neighbours -0.1341923402 0.1341923402     0.1341923402  0.0000000000
+      log_freq -0.2350719793 0.2350719793     0.2350719793 -0.0000000000
+        length  0.1447277924 0.1447277924     0.1447277924  0.0000000000
+  largest difference 1.11e-16
+
+STEP 2  R-squared of the word scores on the four characteristics (6,309 core words)
+           all_four  without_opc  gain_from_opc  variance_share_of_dim  STEP4_ceiling_stability_word
+dimension                                                                                           
+1            0.0685       0.0594         0.0091                 0.5752                        0.9750
+2            0.0126       0.0122         0.0003                 0.2631                        0.9451
+3            0.0165       0.0137         0.0028                 0.1275                        0.8989
+
+STEP 3  chance floors for the all-four R-squared, 1,000 orderings each
+ (a) whole families trade places, words kept at word level
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.0685      0.0012     0.0028     0.0051 0.0010
+2    0.0126      0.0008     0.0020     0.0033 0.0010
+3    0.0165      0.0008     0.0018     0.0040 0.0010
+ (b) single words permuted (analytic mean 4/6308 = 0.00063)
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.0685      0.0006     0.0015     0.0027 0.0010
+2    0.0126      0.0006     0.0014     0.0031 0.0010
+3    0.0165      0.0006     0.0015     0.0030 0.0010
+ (c) the project's way (`naming.shuffle_test`): 4189 family means, families shuffled
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.0763      0.0010     0.0023     0.0054 0.0010
+2    0.0124      0.0009     0.0021     0.0048 0.0010
+3    0.0192      0.0009     0.0021     0.0040 0.0010
+ without opc, floor (a)
+   observed  floor_mean  floor_p95  floor_max      p
+1    0.0594      0.0010     0.0025     0.0050 0.0010
+2    0.0122      0.0006     0.0016     0.0032 0.0010
+3    0.0137      0.0006     0.0015     0.0039 0.0010
+
+STEP 5  rotation-free: share of the whole interaction sum of squares in the span of the characteristics
+  table of interaction effects (8, 6309); sum of squares 39.1432 (variance.parquet 39.1432); largest row mean 1.9e-18, largest column mean 2.1e-16
+  instrument check, opc alone: 0.241803 against `projected_sum_squares` 0.241803
+  in the span of all four: 1.7186 of 39.1432 = 0.0439
+  chance part expected in a 4-dimensional span: 0.0012 (sum_squares_null_mean 1.9095 x 4 / 6308, assumes chance is spread evenly over words)
+  share of the systematic sum of squares: (1.7186 - 0.0012) / (39.1432 - 1.9095) = 0.0461
+  without opc: 0.0384
+  floor, whole families trade places
+ observed  floor_mean  floor_p95  floor_max      p
+   0.0439      0.0010     0.0019     0.0033 0.0010
+  floor, single words permuted
+ observed  floor_mean  floor_p95  floor_max      p
+   0.0439      0.0006     0.0012     0.0020 0.0010
+  the same share within the three kept dimensions only: 0.0461 (they hold 0.9396 of the sum of squares); per learner: 0.025 0.053 0.028 0.055 0.055 0.036 0.067 0.031
+
+STEP 6  dimension 1: does a straight-line fit understate? Whole families held out, 5 folds, 10 divisions
+                                                          in_sample  cv_median  cv_min  cv_max
+straight lines (4 terms)                                     0.0685     0.0671  0.0667  0.0680
+with squares and products (14 terms)                         0.0867     0.0821  0.0807  0.0834
+all products to the third degree (34 terms, extra)           0.0986     0.0882  0.0848  0.0897
+each characteristic cut at its deciles (30 terms, extra)     0.0907     0.0815  0.0790  0.0829
+
+STEP 7  dimension 1 and overall word difficulty (`beta`)
+  beta: sd 0.2838; r with dimension 1 -0.0092 (spectrum.parquet align_beta 0.0092)
+word difficulty alone                                  0.0001
+four characteristics alone                             0.0685
+word difficulty plus four characteristics              0.0782
+four characteristics, of what word difficulty leaves   0.0781
+word difficulty itself on the four characteristics     0.3962

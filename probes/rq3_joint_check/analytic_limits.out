@@ -1,0 +1,75 @@
+
+Stated before the run.
+ S1 Instrument. The table of interaction effects rebuilt here from the per-run records must
+    equal the project's (`interaction.parquet`) to rounding, on both measures. If not, stop.
+ S2 Rotation. The learner side has exactly 7 degrees of freedom: three design factors, their
+    three two-way combinations and one three-way. If the principal components analysis had
+    mixed or hidden a learner contrast, the three main-effect contrasts would hold clearly
+    less of the interaction sum of squares than the three retained dimensions do (.94 to .96).
+ S3 Spread over dimensions. Predicting all 7 contrasts and adding up gives a figure that no
+    rotation can change. If characteristics were spread across dimensions in a way that hid
+    them, this total would be far above the weighted average of the per-dimension figures
+    (about .25 on the relative acquisition point). Expected: about .25.
+ S4 Extreme words. If a few words with very large scores dominated, the fit to ranked scores
+    would differ from the fit to raw scores by more than .10.
+ S5 Reliability on the R-squared scale. If the ceiling quoted so far (agreement between
+    halves, a congruence coefficient) overstated what is explainable, the reliability of each
+    contrast's word effects, from random halves of the runs, would be far below .90.
+ S6 The measure. The acquisition point adds, to the first correct reading, the time a word
+    was later read wrongly. If that later instability carried the pattern, word effects built
+    from the first correct reading alone would correlate weakly (under .50) with those from
+    the acquisition point.
+
+8 learners x 48 runs x 6309 words; first correct reading missing in 0.0000% of records
+S1 relative (rank within run): largest difference from the project's table 0.00e+00 (largest effect 0.216); r = 1.000000
+S1 acquisition point (log2): largest difference from the project's table 1.78e-14 (largest effect 1.619); r = 1.000000
+
+====================================================================================================
+relative (rank within run)
+====================================================================================================
+                      share of interaction SS  r between halves of runs  reliability of full (S5)  r with first-correct effects (S6)  kurtosis (normal = 3)  SS held by top 1% of words
+background words                        0.554                     0.975                     0.987                              0.573                  5.253                       0.146
+encoder layers                          0.246                     0.946                     0.972                              0.458                  5.887                       0.161
+decoder layers                          0.138                     0.906                     0.951                              0.450                  5.091                       0.151
+background x encoder                    0.016                     0.399                     0.570                              0.222                  5.336                       0.151
+background x decoder                    0.014                     0.332                     0.498                              0.231                  5.427                       0.153
+encoder x decoder                       0.024                     0.550                     0.710                              0.273                  5.783                       0.153
+all three                               0.008                     0.075                     0.140                              0.222                  4.579                       0.131
+S2 three main-effect contrasts hold 0.938; the three retained dimensions hold 0.966 of the systematic part (0.940 of the whole table)
+   interaction built from the first correct reading alone: sum of squares 51.67 against 39.14
+
+held-out R-squared of each contrast's word effects on the 172 standard characteristics
+                      straight-line fit  flexible fit  flexible fit to ranked scores (S4)  reliability
+background words                  0.208         0.300                               0.343        0.987
+encoder layers                    0.067         0.185                               0.187        0.972
+decoder layers                    0.068         0.175                               0.177        0.951
+background x encoder              0.011         0.047                                 NaN        0.570
+background x decoder              0.026         0.068                                 NaN        0.498
+encoder x decoder                 0.053         0.121                                 NaN        0.710
+all three                         0.029         0.044                                 NaN        0.140
+S3 rotation-free total, share of the whole interaction explained: straight-line 0.143, flexible 0.241; share of the reliable part (flexible): 0.253
+
+====================================================================================================
+acquisition point (log2)
+====================================================================================================
+                      share of interaction SS  r between halves of runs  reliability of full (S5)  r with first-correct effects (S6)  kurtosis (normal = 3)  SS held by top 1% of words
+background words                        0.466                     0.984                     0.992                              0.540                  5.531                       0.154
+encoder layers                          0.389                     0.981                     0.990                              0.678                  2.430                       0.071
+decoder layers                          0.098                     0.927                     0.962                              0.505                  5.874                       0.172
+background x encoder                    0.012                     0.522                     0.686                              0.296                  5.441                       0.157
+background x decoder                    0.009                     0.407                     0.578                              0.230                  6.601                       0.182
+encoder x decoder                       0.021                     0.688                     0.815                              0.416                  8.258                       0.208
+all three                               0.005                     0.148                     0.257                              0.220                  4.976                       0.137
+S2 three main-effect contrasts hold 0.953; the three retained dimensions hold 0.976 of the systematic part (0.961 of the whole table)
+   interaction built from the first correct reading alone: sum of squares 2130.60 against 3167.19
+
+held-out R-squared of each contrast's word effects on the 172 standard characteristics
+                      straight-line fit  flexible fit  flexible fit to ranked scores (S4)  reliability
+background words                  0.186         0.232                               0.329        0.992
+encoder layers                    0.477         0.585                               0.610        0.990
+decoder layers                    0.129         0.211                               0.238        0.962
+background x encoder              0.060         0.086                                 NaN        0.686
+background x decoder              0.015         0.032                                 NaN        0.578
+encoder x decoder                 0.132         0.206                                 NaN        0.815
+all three                         0.024         0.031                                 NaN        0.257
+S3 rotation-free total, share of the whole interaction explained: straight-line 0.289, flexible 0.362; share of the reliable part (flexible): 0.372

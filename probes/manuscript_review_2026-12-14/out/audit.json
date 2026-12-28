@@ -1,472 +1,473 @@
 {
- "section": "audit",
+ "section": "Checking: numbers, references, cross-references",
+ "summary": "I checked 293 printed numbers against the tables: 272 match outright, 4 match with a qualification, 6 do not match, 6 have no table row, 4 learner labels in Table 1 are shortened from the names in the data, and 1 percentage holds in one direction only. The mismatches are 77% in P061 (the tables give 79%), 20% in P075 (19%), 97% in the Abstract (97.6% and 96.6%), the bound .21 in P036 (.20), the word count of 3,993 (about 7,500 as counted), and the last sentence of the Figure 2 caption (two words change place, not one). Two results in the consistency section need a decision and not only a correction: the recovery table shows that the check 'with word difficulty removed' reads .15 when there is no relation at all, so the observed .122 cannot count as a check passed (AUDIT-10), and that on the relative acquisition point the test is passed in 100 of 100 arrays whether or not the first dimension is related to consistency (AUDIT-11). Both identities are confirmed by the code and by recomputation: the figure for one characteristic and one dimension is the absolute Pearson correlation, and the figure against three dimensions together is the multiple correlation R. Not found in any table: the neighbors of mint, the size, grades and ages of the d-ELP sample (the repository's manifest says grades 1 to 6, the manuscript 1 through 5), the aim of .90 behind the 48 runs, and the name of the AI model. References: 11 works are cited and missing, 1 is listed and not cited, one work carries two years, and three placeholders remain. Cross-references: 9 faults, all among the supplements, Figure 2's caption, one panel citation and the placeholders; figures and tables are cited in order and all are cited.",
  "items": [
   {
    "id": "AUDIT-01",
    "paragraph": "P061",
+   "where": "Results, Reliability of the Interaction, last sentence of the first paragraph",
    "kind": "error",
    "priority": "must",
-   "where": "Results, Reliability of the Interaction, last sentence of the first paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The tables give 78.7%, which rounds to 79%. With overall word difficulty set aside, what remains is the learner main effect (`share_alpha` = .00468) and the interaction (`share_h` = .01726), and .01726 / (.01726 + .00468) = .7868. The printed 77% is what the rounded figures give, 1.7 / (1.7 + 0.5) = .773. Measured by /tmp/claude [... cut off in the log]",
+   "now": "approximately 77% of the variance remaining after overall word difficulty was removed",
+   "problem": "The tables give 78.7%, which rounds to 79%. With overall word difficulty set aside, what remains is the learner main effect (`share_alpha` = .00468) and the interaction (`share_h` = .01726), and .01726 / (.01726 + .00468) = .7868. The printed 77% is what the rounded figures give, 1.7 / (1.7 + 0.5) = .773. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (row P061, summary table, acquisition point). Conditions: tables in data/derived as they stood on 13 December 2026 (analysis tables written at commit 3cce0f0 on 7 December, acquisition and runs at 9af05ff, words at 2a1aaee, all sidecars clean); read only, one thread, CPU.",
    "do": "Change 77% to 79%.",
    "replacement": "it accounted for approximately 79% of the variance remaining after overall word difficulty was removed",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-02",
    "paragraph": "P075",
+   "where": "Discussion, opening paragraph, the sentence beginning 'Nevertheless'",
    "kind": "error",
    "priority": "must",
-   "where": "Discussion, opening paragraph, the sentence beginning 'Nevertheless'",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The Results (P063) give 19% for the same quantity, and the table supports 19%: the root-mean-square interaction effect is 0.2471 doublings (`interaction_rms`, summary table), and 2 to that power is 1.187, so 18.7% more. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429 [... cut off in the log]",
+   "now": "a difference of approximately 20% in the amount of training experience",
+   "problem": "The Results (P063) give 19% for the same quantity, and the table supports 19%: the root-mean-square interaction effect is 0.2471 doublings (`interaction_rms`, summary table), and 2 to that power is 1.187, so 18.7% more. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P063 and P075).",
    "do": "Change 20% to 19%, so that the Discussion repeats the Results.",
    "replacement": "a difference of approximately 19% in the amount of training experience",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-03",
    "paragraph": "P063",
+   "where": "Results, Reliability of the Interaction, second sentence of the last paragraph",
    "kind": "clarity",
    "priority": "should",
-   "where": "Results, Reliability of the Interaction, second sentence of the last paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The percentage holds in one direction only. An interaction effect of 0.247 doublings is a factor of 1.187: a word acquired late by that much needed 18.7% more presentations than predicted, and a word acquired early by that much needed 15.7% fewer (1 minus 1/1.187), not 19% fewer. Measured by /tmp/claude-1000/s/003509429840/scrat [... cut off in the log]",
+   "now": "approximately 19% more or fewer training examples than predicted",
+   "problem": "The percentage holds in one direction only. An interaction effect of 0.247 doublings is a factor of 1.187: a word acquired late by that much needed 18.7% more presentations than predicted, and a word acquired early by that much needed 15.7% fewer (1 minus 1/1.187), not 19% fewer. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (row P063, 'fewer presentations than predicted'). The 16% is new to the paper and comes from that script.",
    "do": "State the factor, or give both percentages. Also change 'training examples' to 'presentations', the word the Method uses for the same unit.",
    "replacement": "corresponding to approximately 19% more presentations than predicted for a word acquired late, or 16% fewer for a word acquired early",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-04",
    "paragraph": "P015",
+   "where": "Abstract, Results, second sentence",
    "kind": "error",
    "priority": "should",
-   "where": "Abstract, Results, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The Results give two values, 97.6% for the acquisition point and 96.6% for the relative acquisition point, and the spectrum table confirms both (the `variance_share` of components 1 to 3 sums to .97597 and .96579). Rounded to a whole number these are 98% and 97%, so the single figure 97% matches only the relative acquisition poi [... cut off in the log]",
+   "now": "Three dimensions carried 97% of it",
+   "problem": "The Results give two values, 97.6% for the acquisition point and 96.6% for the relative acquisition point, and the spectrum table confirms both (the `variance_share` of components 1 to 3 sums to .97597 and .96579). Rounded to a whole number these are 98% and 97%, so the single figure 97% matches only the relative acquisition point. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P015 and P065).",
    "do": "Write 'about 97%', which is true of both measures, or give both values.",
    "replacement": "Three dimensions carried about 97% of it",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-05",
    "paragraph": "P015",
+   "where": "Abstract, Results, first sentence",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Abstract, Results, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The value is the acquisition point's, .97295 in the variance table (.973 in P062 and Table 2). The relative acquisition point's reliability is .95122 (.951). The Abstract gives the higher of the two and does not say that there are two measures. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tm [... cut off in the log]",
+   "now": "(reliability .97)",
+   "problem": "The value is the acquisition point's, .97295 in the variance table (.973 in P062 and Table 2). The relative acquisition point's reliability is .95122 (.951). The Abstract gives the higher of the two and does not say that there are two measures. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P015, P062, P162).",
    "do": "Leave .97 if the Abstract is to report the acquisition point only, and say so. Otherwise give both.",
    "replacement": "(reliability .97 on the acquisition point and .95 on the relative acquisition point)",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-06",
    "paragraph": "P036",
+   "where": "Method, Words and Training, last sentence of the fourth paragraph",
    "kind": "error",
    "priority": "should",
-   "where": "Method, Words and Training, last sentence of the fourth paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The largest of the three Spearman correlations of OPC with the other characteristics is .2042 (density); the others are .1798 in size (length) and .0741 (frequency). The bound as printed is true, but the value rounds to .20, and the facts measured today give .20. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a0 [... cut off in the log]",
+   "now": "(|ρ| ≤ .21)",
+   "problem": "The largest of the three Spearman correlations of OPC with the other characteristics is .2042 (density); the others are .1798 in size (length) and .0741 (frequency). The bound as printed is true, but the value rounds to .20, and the facts measured today give .20. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (section 'P036 word facts') and by the sidecar of the words table (`feature_correlations`).",
    "do": "Change .21 to .20.",
    "replacement": "(|ρ| ≤ .20)",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-07",
    "paragraph": "P036",
+   "where": "Method, Words and Training, the example in parentheses in the second sentence",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Method, Words and Training, the example in parentheses in the second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Not found: the words and neighbours tables hold the number of each word's neighbors, not which words they are, and mints is not one of the study's words, so the three examples could not be checked against a table. Each is one letter from mint by the rule stated. The words table gives mint 32 neighbors in the model's dictionary,  [... cut off in the log]",
+   "now": "(mint has hint, mist, and mints)",
+   "problem": "Not found: the words and neighbours tables hold the number of each word's neighbors, not which words they are, and mints is not one of the study's words, so the three examples could not be checked against a table. Each is one letter from mint by the rule stated. The words table gives mint 32 neighbors in the model's dictionary, so the sentence as written undercounts. The two OPC values are confirmed: pint 1.75, mint 1.375. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (section 'P036 word facts').",
    "do": "Mark the three words as examples.",
    "replacement": "(the neighbors of mint include hint, mist, and mints)",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-08",
    "paragraph": "P038",
+   "where": "Method, Human Data and Ethics, second sentence",
    "kind": "error",
    "priority": "should",
-   "where": "Method, Human Data and Ethics, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Not found in any derived table: I searched every table and sidecar in data/derived for the size, grades and ages of the d-ELP sample. The only record in the repository is a line of text, data/external/MANIFEST.toml line 129, which reads '1,907 US children in grades 1 to 6, aged 6 to 13'. It agrees with the manuscript on 1,907 an [... cut off in the log]",
+   "now": "1,907 U.S. children in Grades 1 through 5, ranging in age from 6 to 13 years",
+   "problem": "Not found in any derived table: I searched every table and sidecar in data/derived for the size, grades and ages of the d-ELP sample. The only record in the repository is a line of text, data/external/MANIFEST.toml line 129, which reads '1,907 US children in grades 1 to 6, aged 6 to 13'. It agrees with the manuscript on 1,907 and on the ages and disagrees on the grades (1 to 6 against 1 through 5). This is a hypothesis, not a measurement: the manifest is a description, and I did not open the children's file.",
    "do": "Check the grade range against Compton et al. (2026) and correct whichever is wrong. If the manifest is the one in error, correct it in the same change.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-09",
    "paragraph": "P045",
+   "where": "Method, Design, second sentence",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Method, Design, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Not found in a table: the pilot, variance and summary tables hold no row for a target of .90, and the pilot table holds no reliability at all. The figure is in the research outline (line 110, the aim; line 112, reliabilities of .947 and .905 after 24 runs per learner). The final reliabilities, .973 and .951, meet it. The rest of [... cut off in the log]",
+   "now": "to give the interaction a reliability of at least .90 on both measures",
+   "problem": "Not found in a table: the pilot, variance and summary tables hold no row for a target of .90, and the pilot table holds no reliability at all. The figure is in the research outline (line 110, the aim; line 112, reliabilities of .947 and .905 after 24 runs per learner). The final reliabilities, .973 and .951, meet it. The rest of the paragraph is confirmed by the design table: 8 learners, 48 runs each, 384 runs, four groups of 12 per learner, and 8 x 6,309 x 48 = 2,422,656 acquisition points. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P045).",
    "do": "No change to the number. The Data Availability Statement says every statistic is a row of a table; this one is a design aim, so that sentence still holds.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-10",
    "paragraph": "P069",
+   "where": "Results, RQ3, third and fourth sentences",
    "kind": "error",
    "priority": "must",
-   "where": "Results, RQ3, third and fourth sentences",
-   "comment_ids": [],
-   "now": null,
+   "now": "With word difficulty removed, an alignment of .122 remained. Because a planted component with no relation to consistency read .15 after the same step (Supplement S5), we take the remaining alignment as a check passed, not as an estimate of size.",
    "problem": "Both numbers are confirmed (.1224 in the naming table; .1485 as the median of 100 test arrays in the recovery table, plant `link_0`, with a largest value of .158). But the recovery table shows that this check could not have failed. After word difficulty is removed, a first dimension built to have no relation to consistency reads .148, one built with a relation of .10 reads .036, one built with .20 reads .081, and the real dimensions planted as they are read .122. The figure does not rise with the size of the true relation, and the observed .122 is lower than what no relation at all produces. So it cannot support the claim in P028 that consistency is related to the first dimension 'independent of overall word difficulty'. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (block 'recovery rows used', statistic `link_beyond_median`, acquisition point). The plain correlation behaves as it should: with no relation planted it reads .003 and the test passes in 0 of 100 arrays, and with .10 planted it passes in 100 of 100.",
    "do": "Do not call the check passed. Say what the recovery check showed, and remove 'independent of overall word difficulty' from the hypothesis in P028 and from any sentence that leans on it, or replace this check with one that can fail. The replacement below keeps both numbers.",
    "replacement": "With word difficulty removed, a correlation of .122 remained. This figure cannot be interpreted: in the recovery checks, a first dimension built to have no relation to consistency gave .15 after the same step (Supplement S5), because that dimension is itself related to word difficulty.",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-11",
    "paragraph": "P070",
+   "where": "Results, RQ3, first three sentences; and the note to Table 3 (P181)",
    "kind": "error",
    "priority": "should",
-   "where": "Results, RQ3, first three sentences; and the note to Table 3 (P181)",
-   "comment_ids": [],
-   "now": null,
+   "now": "For the relative acquisition point the alignment was .101 (same p values).",
    "problem": "The value .101 and its two p values are confirmed in the naming table. The recovery table shows what they are worth. With a first dimension built to have no relation to consistency, the relative acquisition point read .108 (5th to 95th percentile over 100 arrays: .102 to .113), and both tests were passed in 100 of 100 arrays. With the real dimensions planted it read .099 (.096 to .102). The observed .101 lies between the two, so on this measure neither the value nor its p values distinguish a relation from none. The paragraph says as much in its second sentence, yet '(same p values)' and the note to Table 3 ('on both measures') still present the p values as evidence. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (block 'recovery rows used': plants `link_0` and `components_3`, relative measure, statistics `link_p05`, `link_median`, `link_p95`, `link_null_rate`, `link_shuffle_rate`).",
    "do": "Delete '(same p values)' in P070. In the note to Table 3, give the p values for the acquisition point only and say that on the relative acquisition point the same test passes whether or not the first dimension is related to consistency (Supplement S5). The evidence that consistency matters on the relative measure is then the contrast in P071 (r = .10) and the multiple correlation in P073 (.12), and the sentence beginning 'Taken together' should rest on those.",
    "replacement": "For the relative acquisition point the correlation was .101.",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-12",
    "paragraph": "P058",
+   "where": "Method, last sentence of the Analytic Approach",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Method, last sentence of the Analytic Approach",
-   "comment_ids": [],
-   "now": null,
+   "now": "it reports a dimension where none exists at close to the nominal 5% rate and recovers the dimensions that were built in",
    "problem": "The first half is confirmed: with nothing planted, a dimension exceeded chance in 3.5% of 200 test arrays on the acquisition point and 4.5% on the relative acquisition point. The second half holds for the acquisition point (the three planted dimensions came back with median agreement .996, .994 and .978) and less well for the relative acquisition point (.63, .57 and .86), because the dimensions were planted on the acquisition point. One more row belongs in Supplement S5: with three dimensions planted, more than three exceeded the 95th percentile of chance in 100 of 100 arrays on both measures, and the extra ones agreed between halves at .05 to .15. The first criterion alone therefore keeps too many once real dimensions are present, and the second criterion is what holds the number at three. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (section 'P058 / S5 recovery').",
    "do": "Keep the sentence if the lead editor's new Analytic Approach names both criteria. In Supplement S5 report the three rows above. In the sentence, limit 'recovers the dimensions' to the acquisition point or give the range.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-13",
    "paragraph": "P065",
+   "where": "Results, RQ2, third sentence",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Results, RQ2, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Confirmed: the six ratios of a dimension's singular value to the 95th percentile of chance are 8.19, 7.89 and 4.48 (acquisition point) and 6.23, 5.10 and 4.09 (relative acquisition point). The reader should also know that dimensions 4 to 7 exceed that percentile too, by 1.2 to 1.9 times, on both measures: the spectrum table mark [... cut off in the log]",
+   "now": "Each exceeded its null at least fourfold",
+   "problem": "Confirmed: the six ratios of a dimension's singular value to the 95th percentile of chance are 8.19, 7.89 and 4.48 (acquisition point) and 6.23, 5.10 and 4.09 (relative acquisition point). The reader should also know that dimensions 4 to 7 exceed that percentile too, by 1.2 to 1.9 times, on both measures: the spectrum table marks all seven as larger than chance. What sets the first three apart is their size and their agreement between halves (.90 to .98, against .56 or less), which the paragraph reports correctly. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P065) and /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (last lines).",
    "do": "Leave the numbers. Make sure the sentence on the remaining dimensions does not imply that they failed the comparison with chance; they failed the second criterion.",
-   "replacement": "The remaining dimensions also exceeded chance, but they were small, each under 2% of the systematic interaction variance, and agreed only partly between halves (.56 or less). We do not interpret them. [... cut off in the log]",
+   "replacement": "The remaining dimensions also exceeded chance, but they were small, each under 2% of the systematic interaction variance, and agreed only partly between halves (.56 or less). We do not interpret them.",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-14",
    "paragraph": "P078",
+   "where": "Discussion, Learner Differences and Word Difficulty, first sentence of the second paragraph",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Discussion, Learner Differences and Word Difficulty, first sentence of the second paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": "This holds cleanly for the relative acquisition point, where the first dimension correlates 1.00 with exposure. For the acquisition point the first dimension correlates .81 with exposure and .58 with encoder depth, as P065 says. The claim survives in a form that does not depend on single dimensions: the share of the interaction  [... cut off in the log]",
+   "now": "differences in word exposure ... accounted for the largest dimension of systematic learner-by-word interaction variance",
+   "problem": "This holds cleanly for the relative acquisition point, where the first dimension correlates 1.00 with exposure. For the acquisition point the first dimension correlates .81 with exposure and .58 with encoder depth, as P065 says. The claim survives in a form that does not depend on single dimensions: the share of the interaction sum of squares that lies along each design factor is .47 for exposure, .39 for encoder depth and .10 for decoder depth on the acquisition point, and .55, .25 and .14 on the relative acquisition point. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (row P078; naming table, `projected_sum_squares` over the variance table's `sum_squares_h`).",
    "do": "Say 'the largest share' in place of 'the largest dimension'. The shares above are not in the manuscript; add them only if the authors want the claim quantified.",
    "replacement": "differences in word exposure, rather than differences in the computational architecture of the artificial learners, accounted for the largest share of systematic learner-by-word interaction variance",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-15",
    "paragraph": "P133",
+   "where": "Appendix A, sentence after equation A1",
    "kind": "clarity",
    "priority": "should",
-   "where": "Appendix A, sentence after equation A1",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The formula reproduces the split halves only for one reading of σ². With the word-by-run term within learner (σ = 0.305, the value in Table 2) it gives 85.62, against 85.67 from the 1,000 split halves. With the plain variance among a cell's 48 runs (σ = 0.3095) it gives 88.12. The sentence does not say which is meant, and the qu [... cut off in the log]",
+   "now": "its expected noise variance is (L − 1)(W − 1)σ²/S, with σ² the training run variance of an acquisition point",
+   "problem": "The formula reproduces the split halves only for one reading of σ². With the word-by-run term within learner (σ = 0.305, the value in Table 2) it gives 85.62, against 85.67 from the 1,000 split halves. With the plain variance among a cell's 48 runs (σ = 0.3095) it gives 88.12. The sentence does not say which is meant, and the quantity is a sum of squares, not a variance. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (row P133; variance table, `ms_error`, `ms_pooled`, `sum_squares_null_mean`).",
    "do": "For the lead editor, who is rewriting Appendix A: define σ² as the variance of one run on one word after the run's own mean is removed, the same σ as in Table 2, and call the quantity a sum of squares.",
-   "replacement": "under independent chance variation the sum of squares it owes to chance is expected to be (L − 1)(W − 1)σ²/S, where σ² is the variance of one training run on one word after that run's own mean is remo [... cut off in the log]",
+   "replacement": "under independent chance variation the sum of squares it owes to chance is expected to be (L − 1)(W − 1)σ²/S, where σ² is the variance of one training run on one word after that run's own mean is removed (Table 2)",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-16",
    "paragraph": "P008",
+   "where": "Title page, word count",
    "kind": "error",
    "priority": "must",
-   "where": "Title page, word count",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Counting whitespace-separated words in the numbered manuscript gives 6,912 for the main text (P018 to P091, headings included), 279 for Appendix A and 302 for the figure captions: 7,493 in all, against the 3,993 printed. The Abstract holds 302 words. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_ [... cut off in the log]",
+   "now": "Word count. 3,993",
+   "problem": "Counting whitespace-separated words in the numbered manuscript gives 6,912 for the main text (P018 to P091, headings included), 279 for Appendix A and 302 for the figure captions: 7,493 in all, against the 3,993 printed. The Abstract holds 302 words. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'WORD COUNT').",
    "do": "Recount after the revision and replace the figure. As it stands the paper is well over the journal's limit.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-17",
    "paragraph": "P185",
+   "where": "Figure 2 caption, last sentence",
    "kind": "error",
    "priority": "must",
-   "where": "Figure 2 caption, last sentence",
-   "comment_ids": [],
-   "now": null,
+   "now": "The learners now agree except on word 4, the one word that changed its place in the order.",
    "problem": "In panel C of the figure two words change place, not one: word 4 moves up to fifth and word 5 moves down to fourth. Read from data/derived/figures/figure_measures.png. The rest of the caption matches the figure (six words, two learners, later lapses moving the acquisition point later).",
-   "do": "Correct the sentence, or redraw panel C so that only one word moves (which a rank cannot do: when one word moves, at least one other must).",
+   "do": "Correct the sentence. Redrawing the panel cannot rescue it: when one word changes its rank, at least one other must.",
    "replacement": "The learners now agree except on words 4 and 5, which trade places.",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-18",
    "paragraph": "P144",
+   "where": "Table 1, the learner labels in the last four rows (P148 to P151)",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Table 1, the learner labels in the last four rows (P148 to P151)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The tables name these four learners e2d2b4174, e2d4b4174, e4d2b4174 and e4d4b4174. Every other cell of Table 1 matches the design table: layers, background words, words trained (6,309 and 10,483), passes (762.3 and 593.5, printed as 762 and 594), runs, and the shared settings in the note (width 128, 4 attention heads, one mixing [... cut off in the log]",
+   "now": "e2d2b",
+   "problem": "The tables name these four learners e2d2b4174, e2d4b4174, e4d2b4174 and e4d4b4174. Every other cell of Table 1 matches the design table: layers, background words, words trained (6,309 and 10,483), passes (762.3 and 593.5, printed as 762 and 594), runs, and the shared settings in the note (width 128, 4 attention heads, one mixing layer, four vectors). Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P144 to P152).",
    "do": "Keep the short labels, and say in the note that the shared data name these learners with the number of background words appended, so that a reader of the data can match them.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-19",
    "paragraph": "P040",
+   "where": "Method and Results, every number not listed in another item",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Method and Results, every number not listed in another item",
-   "comment_ids": [],
    "now": null,
-   "problem": "Record of what matched. Of 293 printed numbers checked, 272 match their table row outright; each is listed under `checks` in this file with its paragraph, the table and row, the table's value and the verdict. Among them, the statements the brief named: 512 and 128 per doubling (the grid rebuilt from the code has 1,638 checkpoint [... cut off in the log]",
+   "problem": "Record of what matched. Of 293 printed numbers checked, 272 match their table row outright; each is listed under `checks` in this file with its paragraph, the table and row, the table's value and the verdict. Among them, the statements the brief named: 512 and 128 per doubling (the grid rebuilt from the code has 1,638 checkpoints, the number every run recorded, with 16, 32, 64 and 117 in the first four doublings and 128 in each of the other eleven); 99.99% (2,422,515 of 2,422,656 records show a later lapse); .76 to .83 (.762 to .835 over the 384 runs); F = 36.99 and 20.49 with 44,156 and 2,371,808 degrees of freedom; .43 and .29 with one run per learner; 'at least fourfold' (least ratio 4.09); 6% (.249 squared is .062); 48 of 40,320 (p = .00119); 1,784, 261 and 1,523; about 8% (0.108 doublings is a factor of 1.078). Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out and /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out. Conditions: tables in data/derived as they stood on 13 December 2026 (analysis tables written at commit 3cce0f0 on 7 December, acquisition and runs at 9af05ff, words at 2a1aaee, all sidecars clean); read only, one thread, CPU.",
    "do": "No change.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-20",
    "paragraph": "P073",
+   "where": "Results, RQ3, second sentence of the last paragraph; and P058, P069, P137 to P139",
    "kind": "clarity",
    "priority": "should",
-   "where": "Results, RQ3, second sentence of the last paragraph; and P058, P069, P137 to P139",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Two identities, both confirmed. (a) The figure reported for one characteristic and one dimension is the absolute Pearson correlation between the characteristic and the dimension's word scores: src/lexlearn/naming.py lines 191 to 238 (`centred_unit`, `alignment`), and recomputed from the loadings and words tables, where the large [... cut off in the log]",
+   "now": "Measured against the three components together, which does not depend on how they rotate, length (.43) and density (.42) aligned more closely than consistency (.27)",
+   "problem": "Two identities, both confirmed. (a) The figure reported for one characteristic and one dimension is the absolute Pearson correlation between the characteristic and the dimension's word scores: src/lexlearn/naming.py lines 191 to 238 (`centred_unit`, `alignment`), and recomputed from the loadings and words tables, where the largest difference from the naming table over 2 measures, 3 dimensions and 4 characteristics is 2e-16 (consistency with dimension 1: r = +.249413 on the acquisition point). No core word lacks a value on any characteristic, so the identity is exact. (b) The figure reported against the three dimensions together is the multiple correlation R of the characteristic regressed on the three dimensions' word scores: article-verbs:src/lexlearn/summary.py lines 196 to 231 (`_basis`, `space_cosine`), and recomputed by least squares, where R equals the summary table's value to 5e-16 for all four characteristics on both measures (length .428196, density .415240, consistency .268954 on the acquisition point). Because the word scores of different dimensions are uncorrelated, R is also the square root of the sum of the three squared correlations. As a control, putting dimension 4 in place of dimension 3 changed R in every case, so the comparison can detect a difference. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out (sections a and b).",
    "do": "Call (a) a correlation and (b) a multiple correlation, the reader's own words for both, and drop the remark about rotation.",
-   "replacement": "However, consistency was not the strongest correlate of the interaction. The multiple correlation of each word characteristic with the three dimensions together was larger for length (R = .43) and den [... cut off in the log]",
+   "replacement": "However, consistency was not the strongest correlate of the interaction. The multiple correlation of each word characteristic with the three dimensions together was larger for length (R = .43) and density (R = .42) than for consistency (R = .27) on the acquisition point, and larger for frequency (R = .25) than for consistency (R = .12) on the relative acquisition point (Figure 4C).",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-21",
    "paragraph": "P100",
+   "where": "Reference list, entries to add",
    "kind": "error",
    "priority": "must",
-   "where": "Reference list, entries to add",
-   "comment_ids": [],
    "now": null,
-   "problem": "Cited and not in the reference list, 11 works: Ziegler and Goswami (2005), P019; Venezky (1999), P019; Seidenberg (2005), P019; Seidenberg (2017), P019; Rueckl and Seidenberg (2011), P019; Seidenberg et al. (2020), P019; Kearns et al. (2016), P020; Kellenberger et al. (2024), P020; Harm and Seidenberg (1999), P079; Steacy et al. [... cut off in the log]",
-   "do": "Add the eleven entries. Four are given in full in `revised` because their details are certain (Harm and Seidenberg, 1999; Seidenberg, 2017; Venezky, 1999; Ziegler and Goswami, 2005). The other seven are marked 'details to be supplied by the authors'. Two candi [... cut off in the log]",
+   "problem": "Cited and not in the reference list, 11 works: Ziegler and Goswami (2005), P019; Venezky (1999), P019; Seidenberg (2005), P019; Seidenberg (2017), P019; Rueckl and Seidenberg (2011), P019; Seidenberg et al. (2020), P019; Kearns et al. (2016), P020; Kellenberger et al. (2024), P020; Harm and Seidenberg (1999), P079; Steacy et al. (2021a), P079; Steacy et al. (2021b), P081. The search found every author-and-year citation in the text outside P100 to P128 (the pattern is printed at the top of the output, and no four-digit year in the body was left unmatched by it), then looked for each first author and year in the list. It found the eleven above and no others. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (sections 'IN-TEXT CITATIONS' and 'CITED, NOT LISTED').",
+   "do": "Add the eleven entries. Four are given in full in `revised` because their details are certain (Harm and Seidenberg, 1999; Seidenberg, 2017; Venezky, 1999; Ziegler and Goswami, 2005). The other seven are marked 'details to be supplied by the authors'. Two candidates, to be confirmed and not taken on trust: for Seidenberg (2005), 'Connectionist models of word reading', Current Directions in Psychological Science, 14(5), 238 to 242; for Seidenberg et al. (2020), 'Lost in translation? Challenges in connecting reading science and educational practice', Reading Research Quarterly, 55(S1).",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-22",
    "paragraph": "P103",
+   "where": "Reference list, Biemiller and Slonim (2001)",
    "kind": "cut",
    "priority": "should",
-   "where": "Reference list, Biemiller and Slonim (2001)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Listed and never cited. It is the only such entry: every other listed work has a citation in the text, Horn (1965) in Appendix A only. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'LISTED, N [... cut off in the log]",
+   "now": "Biemiller, A., & Slonim, N. (2001).",
+   "problem": "Listed and never cited. It is the only such entry: every other listed work has a citation in the text, Horn (1965) in Appendix A only. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'LISTED, NOT CITED').",
    "do": "Delete the entry.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-23",
    "paragraph": "P093",
+   "where": "Data Availability Statement, last parenthesis",
    "kind": "error",
    "priority": "must",
-   "where": "Data Availability Statement, last parenthesis",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The same work is Compton et al. (2026) in P020, P022, P033 and P038 and in the reference list (P106). Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'YEAR DISAGREEMENTS'). Which year is right  [... cut off in the log]",
+   "now": "Compton et al., 2025",
+   "problem": "The same work is Compton et al. (2026) in P020, P022, P033 and P038 and in the reference list (P106). Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'YEAR DISAGREEMENTS'). Which year is right I could not check; the repository's own manifest files the source under a 2025 key.",
    "do": "Make the year the same in all six places. If 2026 is right, change P093.",
    "replacement": "(Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024)",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-24",
    "paragraph": "P106",
+   "where": "Reference list, visible defects in five entries",
    "kind": "error",
    "priority": "should",
-   "where": "Reference list, visible defects in five entries",
-   "comment_ids": [],
    "now": null,
-   "problem": "P106 (Compton et al.): no DOI; the authors are cut short with three dots and an ampersand, where APA style lists up to 20 authors in full; '58(12), 342' should be confirmed as volume, issue and article number. P116 (Petscher et al.): two leading spaces, a double period after the title, a hyphen in the page range, no DOI, and 'St [... cut off in the log]",
-   "do": "Apply the corrections in `revised` for P116, P122 and P123. Supply the missing DOIs, the full author lists for P106 and P123, and the article number for P119: details to be supplied by the authors. Confirm that Kim et al. (2026) is the work meant in P022. Use  [... cut off in the log]",
+   "problem": "P106 (Compton et al.): no DOI; the authors are cut short with three dots and an ampersand, where APA style lists up to 20 authors in full; '58(12), 342' should be confirmed as volume, issue and article number. P116 (Petscher et al.): two leading spaces, a double period after the title, a hyphen in the page range, no DOI, and 'Steacy, L.' without the middle initial used elsewhere. P119 (Schmalz et al.): no page range or article number after 33(1). P122 (Steacy, 2020): hyphen in the page range, no DOI. P123 (Steacy et al., 2022): 'mono-and' lacks a space, hyphen in the page range, no DOI, authors cut short as in P106. One entry to look at for fit, not form: P113 (Kim et al., 2026) is a study of rapid automatized naming, cited in P022 for the statement that such models 'can model how a child's responses vary across items'. Also, the project is 'the Developmental English Lexicon Project' in P022 and 'the developmental English Lexicon Project' in P038 and P106. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'VISIBLE DEFECTS').",
+   "do": "Apply the corrections in `revised` for P116, P122 and P123. Supply the missing DOIs, the full author lists for P106 and P123, and the article number for P119: details to be supplied by the authors. Confirm that Kim et al. (2026) is the work meant in P022. Use one capitalization for the d-ELP's full name.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-25",
    "paragraph": "P128",
+   "where": "Reference list, last entry; with P085 and P093",
    "kind": "error",
    "priority": "must",
-   "where": "Reference list, last entry; with P085 and P093",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Three unresolved placeholders stand in the text: '[Companion paper.]' as a reference (P128), 'BRIDGE's correspondence to human readers rests on [link]' (P085), and '[repository DOI; anonymized link for review]' (P093). No citation in the text points to P128. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_ref [... cut off in the log]",
-   "do": "Delete P128 unless the companion paper can be cited in full, in which case cite it in P024 and P085. Replace '[link]' in P085 with the source the authors settle on (see AUDIT-28 on Supplement 1). Fill the repository link in P093 before submission.",
+   "now": "[Companion paper.]",
+   "problem": "Three unresolved placeholders stand in the text: '[Companion paper.]' as a reference (P128), 'BRIDGE's correspondence to human readers rests on [link]' (P085), and '[repository DOI; anonymized link for review]' (P093). No citation in the text points to P128. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'OTHER PLACEHOLDERS', pattern: any text in square brackets).",
+   "do": "Delete P128 unless the companion paper can be cited in full, in which case cite it in P024 and P085. Replace '[link]' in P085 with the source the authors settle on (see AUDIT-29 on Supplement 1). Fill the repository link in P093 before submission.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-26",
    "paragraph": "P020",
+   "where": "Introduction, two citation strings",
    "kind": "error",
    "priority": "should",
-   "where": "Introduction, two citation strings",
-   "comment_ids": [],
-   "now": null,
-   "problem": "A comma stands where a semicolon belongs in P020, and P022 has a stray semicolon and space before the closing parenthesis: '(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020; )'. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit [... cut off in the log]",
+   "now": "(e.g., Kearns et al., 2016; Kellenberger et al., 2024, Steacy et al., 2022)",
+   "problem": "A comma stands where a semicolon belongs in P020, and P022 has a stray semicolon and space before the closing parenthesis: '(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020; )'. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'STRAY PUNCTUATION').",
    "do": "Correct both. In P022 the stray semicolon may mark a citation that was dropped; check.",
    "replacement": "P020: (e.g., Kearns et al., 2016; Kellenberger et al., 2024; Steacy et al., 2022). P022: (Kim et al., 2026; Petscher et al., 2020; Steacy, 2020).",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-27",
    "paragraph": "P045",
+   "where": "Whole manuscript, inventory of cross-references",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Whole manuscript, inventory of cross-references",
-   "comment_ids": [],
    "now": null,
-   "problem": "Every cross-reference, by paragraph. Figures: Figure 1 in P045 and P051; Figure 2 in P053; Figure 3 in P065; Figure 4A in P071, 4B in P072, 4C in P073; captions at P184, P185, P187, P189. Tables: Table 1 in P031; Table 2 in P061 and P062; Table 3 in P065. Supplements: 'Supplement 1' in P024 and P031; S1 in P033 and P035; S3 in P [... cut off in the log]",
-   "do": "No change for figures, tables, equations and the appendix. In P028 write '(RQ1)' at the first question so that the headings' labels have been met. The faults are in AUDIT-27 to AUDIT-31.",
+   "problem": "Every cross-reference, by paragraph. Figures: Figure 1 in P045 and P051; Figure 2 in P053; Figure 3 in P065; Figure 4A in P071, 4B in P072, 4C in P073; captions at P184, P185, P187, P189. Tables: Table 1 in P031; Table 2 in P061 and P062; Table 3 in P065. Supplements: 'Supplement 1' in P024 and P031; S1 in P033 and P035; S3 in P035; S2 in P043; S5 in P058 and P069; S4 nowhere. Appendix A in P049, P058, P066 and P181. Equations 1 (P048), 2 (P056) and A1 to A4 (P132, P134, P136, P138) are numbered in order and none is referred to by number. Research questions: 'research question 1, 2, 3' in P028 and 'RQ1, RQ2, RQ3' in the headings P060, P064, P068; the abbreviation RQ is never introduced. Figures are first cited in the order 1, 2, 3, 4 and tables in the order 1, 2, 3, and every figure and table is cited. Each use of Appendix A points to something the appendix holds. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out (section 'CROSS-REFERENCES', patterns printed with the results).",
+   "do": "No change for figures, tables, equations and the appendix. In P028 write '(RQ1)' at the first question so that the headings' labels have been met. The faults are in AUDIT-28 to AUDIT-32.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-28",
    "paragraph": "P024",
+   "where": "Role of Artificial Intelligence, last sentence of the first paragraph; and P031",
    "kind": "error",
    "priority": "should",
-   "where": "Role of Artificial Intelligence, last sentence of the first paragraph; and P031",
-   "comment_ids": [],
-   "now": null,
+   "now": "Supplement 1",
    "problem": "P024 and P031 write 'Supplement 1'; P033, P035, P043, P058 and P069 and the list at P095 to P099 write 'Supplement S1' and so on.",
    "do": "Write 'Supplement S1' in P024 and P031.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-29",
    "paragraph": "P024",
+   "where": "Role of Artificial Intelligence, last sentence of the first paragraph",
    "kind": "error",
    "priority": "must",
-   "where": "Role of Artificial Intelligence, last sentence of the first paragraph",
-   "comment_ids": [],
-   "now": null,
+   "now": "BRIDGE’s correspondence to children’s word reading is evaluated in Supplement 1.",
    "problem": "Supplement S1 is titled 'BRIDGE architecture and training settings', and no supplement in the list (P095 to P099) covers the model's correspondence to children's reading. The same claim is left open in P085 ('rests on [link]') and in the placeholder reference P128.",
    "do": "Decide where the evidence of correspondence lives and cite that one place in P024 and P085: a supplement added to the list with a title that says so, or the published source. Until then the sentence points at nothing.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-30",
    "paragraph": "P098",
+   "where": "Supplemental Material, the list; with P033, P035, P043",
    "kind": "error",
    "priority": "should",
-   "where": "Supplemental Material, the list; with P033, P035, P043",
+   "now": "Supplement S4. Full results on both measures",
+   "problem": "Four faults. (1) Supplement S4 is never cited in the text. (2) The supplements are first cited in the order S1, S3, S2, S5: S3 (P035) comes before S2 (P043). (3) P033 cites S1 for the 6,809 words retained, but S1's title covers the architecture and training settings, not the selection of words; no supplement's title does. (4) P043 cites S2 for the statement that no run was excluded and no observation is missing, but S2's title covers the definition of the acquisition point and the checkpoints, which are described in P040 and P041 without a citation. The two citations of S5 (P058, P069), of S3 (P035) and of S1 for the training total (P035) fit their titles.",
+   "do": "Cite S4 where the full results belong: after '(Table 3)' in P065 and after '(Figure 4C)' in P073. Move the citation of S2 from P043 to the end of P041. In P033 either drop '(Supplement S1)' or widen S1's title to 'BRIDGE architecture, word selection, and training settings'. Then renumber S2 and S3 so that they are first cited in order, or cite S2 at P041, which comes after P035 either way; renumbering is the sure fix. The titles of S3 and S4 also carry words the rulings retire ('the stack split', 'word and learner patterns', 'exploratory features').",
+   "replacement": "Supplement S3. Sources of difference between training runs, deterministic training, and the check on runs trained together. Supplement S4. Full results on both measures: the variance each dimension accounts for, word scores and learner weights, the exploratory word characteristics, and the neighborhood analysis.",
    "comment_ids": [],
-   "now": null,
-   "problem": "Four faults. (1) Supplement S4 is never cited in the text. (2) The supplements are first cited in the order S1, S3, S2, S5: S3 (P035) comes before S2 (P043). (3) P033 cites S1 for the 6,809 words retained, but S1's title covers the architecture and training settings, not the selection of words; no supplement's title does. (4) P0 [... cut off in the log]",
-   "do": "Cite S4 where the full results belong: after '(Table 3)' in P065 and after '(Figure 4C)' in P073. Move the citation of S2 from P043 to the end of P041. In P033 either drop '(Supplement S1)' or widen S1's title to 'BRIDGE architecture, word selection, and train [... cut off in the log]",
-   "replacement": "Supplement S3. Sources of difference between training runs, deterministic training, and the check on runs trained together. Supplement S4. Full results on both measures: the variance each dimension ac [... cut off in the log]",
    "reply": null
   },
   {
    "id": "AUDIT-31",
    "paragraph": "P071",
+   "where": "Results, RQ3, third sentence of the third paragraph",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Results, RQ3, third sentence of the third paragraph",
-   "comment_ids": [],
-   "now": null,
+   "now": "(r = .17 and .10; Figure 4A)",
    "problem": "The sentence gives the correlation on both measures and cites Figure 4A, which shows the acquisition point only (its caption says so, and the figure's vertical axis is in doublings). Both values are confirmed: .172 and .100.",
    "do": "Move the figure citation next to the value it shows.",
    "replacement": "This exposure contrast rose with a word's inconsistency on both measures (r = .17 for the acquisition point, Figure 4A; r = .10 for the relative acquisition point).",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-32",
    "paragraph": "P189",
+   "where": "Figure captions and figure files",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Figure captions and figure files",
-   "comment_ids": [],
-   "now": null,
+   "now": "(B) The same contrast by the change in the consistency of each word’s trained neighborhood, for the 1,523 words that gained neighbors.",
    "problem": "Three small things. (1) Panel B plots five groups of words (two below zero, those with no change, two above), which the caption does not say; panel A's eight equal bins and the error bars of one standard error are as stated. Read from /tmp/claude-1000/s/003509429840/scratchpad/v3/figures_branch.py lines 318 to 346. (2) '1,523 words that gained neighbors' should read as in P072: 1,784 words gained neighbors, and 1,523 of them already had one. (3) The figure files are numbered as before Figure 2 was added: data/derived/figures/figure2_learners.png is Figure 3, figure3_consistency.png is Figure 4, and figure_measures.png is Figure 2. The labels drawn inside Figures 3 and 4 still say 'Component', 'learner loading', 'Alignment' and 'Neighborhood consistency'. Empty picture markers stand at P183, P186 and P188, and at the head of P185.",
    "do": "Correct the caption as below. Hand the file names and the labels inside the figures to whoever redraws them.",
    "replacement": "(B) The same contrast by the change in the consistency of each word's trained neighborhood, for the 1,523 words that already had a neighbor and gained more, in five groups: two in which the neighborhood became more consistent, one with no change, and two in which it became less consistent.",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-33",
    "paragraph": "P018",
+   "where": "Title, as given on the title page (P001, P011) and above the Introduction (P018)",
    "kind": "error",
    "priority": "must",
-   "where": "Title, as given on the title page (P001, P011) and above the Introduction (P018)",
-   "comment_ids": [],
-   "now": null,
+   "now": "Which Words Are Hard for Whom? Replicated Artificial Learners Make Learner-by-Word Interactions in Word Reading Observable",
    "problem": "The paper carries two titles. P001 and P011 read 'Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading'; P018 has a different subtitle.",
    "do": "Keep one. If the title page is the current one, replace P018 with it.",
    "replacement": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading",
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-34",
    "paragraph": "P028",
+   "where": "The third design factor, wherever it is named",
    "kind": "error",
    "priority": "should",
-   "where": "The third design factor, wherever it is named",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The same manipulation is described in ways that can be read as different designs: 'the amount of word exposure' (P028), 'print exposure' (P031), 'learners with more exposure' (P071, P072), 'how much print they had met' (P077), 'the amount of print experience' (P072) and 'vocabularies' (P087), against 'breadth' in P031, P067 and  [... cut off in the log]",
+   "now": "the amount of word exposure",
+   "problem": "The same manipulation is described in ways that can be read as different designs: 'the amount of word exposure' (P028), 'print exposure' (P031), 'learners with more exposure' (P071, P072), 'how much print they had met' (P077), 'the amount of print experience' (P072) and 'vocabularies' (P087), against 'breadth' in P031, P067 and P078. The tables support breadth only: every one of the 384 runs received exactly 16,777,216 presentations (runs table, `examples_seen`), and P035 says the two groups 'differed in how their experience was divided, not in its amount'. Learners with background words met each core word 22% less often. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out (rows P035, P152).",
    "do": "Apply the ruling in the brief everywhere: breadth of word exposure, the number of different words trained on, with the total amount of training held equal. 'More exposure' becomes 'broader exposure' or 'learners trained on more different words'.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-35",
    "paragraph": "P062",
+   "where": "Quantities stated more than once, and which value the tables support",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Quantities stated more than once, and which value the tables support",
-   "comment_ids": [],
    "now": null,
-   "problem": "The remaining pairs, with the table's value for each. Reliability: .97 (P015), .973 (P062, Table 2), 'highly reliable' (P075); the table gives .97295, and .95122 for the relative acquisition point. Size of the interaction: 1.7% (P015, P061 twice), .017 (Table 2), 'less than 2%' (P075); the table gives 1.726%, and 0.954% for the  [... cut off in the log]",
+   "problem": "The remaining pairs, with the table's value for each. Reliability: .97 (P015), .973 (P062, Table 2), 'highly reliable' (P075); the table gives .97295, and .95122 for the relative acquisition point. Size of the interaction: 1.7% (P015, P061 twice), .017 (Table 2), 'less than 2%' (P075); the table gives 1.726%, and 0.954% for the relative acquisition point, so all agree. Typical interaction effect: 0.25 doublings (P063) and 0.247 (Table 2); table 0.2471. Chance variation of one run on one word: 0.31 doublings (P063) and 0.305 (Table 2); table 0.3051. One run per learner: .43 (P063, Table 2) and 'more than half of the observed interaction would have been noise' (P085); the table gives .428, so 57% chance on the acquisition point and 71% on the relative acquisition point. Consistency and the first dimension: r = .25 (P015), .249 (P069, Table 3); table .2494. Share carried by three dimensions, 19% against 20%, 77%, and the year of Compton et al. are AUDIT-04, AUDIT-02, AUDIT-01 and AUDIT-23. Units: one showing of one word is a 'presentation' in P035 and Table 1's note, an 'example' in P040, P063 and P071, and an 'exposure' in Table 1's column head 'Total exposures'. The 500 words kept out of training are 'withheld' in P033 and 'holdout words' in P043. Measured by /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out.",
    "do": "No number changes here. Print each quantity to the same number of decimals in text and table where space allows (0.25 and 0.31 in P063 could be 0.247 and 0.305), and use 'presentation' and 'withheld words' throughout.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   },
   {
    "id": "AUDIT-36",
    "paragraph": "P010",
+   "where": "Title page, use of generative AI",
    "kind": "clarity",
    "priority": "consider",
-   "where": "Title page, use of generative AI",
-   "comment_ids": [],
-   "now": null,
+   "now": "running Opus 5.5",
    "problem": "Not found: no table or sidecar records which model was used, so this could not be checked.",
    "do": "Confirm the model name and version against the sessions in which the work was done.",
    "replacement": null,
+   "comment_ids": [],
    "reply": null
   }
  ],
@@ -534,7 +535,7 @@
   {
    "paragraph": "P123",
    "heading": null,
-   "text": "Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., ... & Compton, D. L. (2022). Modeling complex word reading: Examining influences at the level of the word and child on mono- and polymorphemic word reading. Scientific Stud [... cut off in the log]"
+   "text": "Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., ... & Compton, D. L. (2022). Modeling complex word reading: Examining influences at the level of the word and child on mono- and polymorphemic word reading. Scientific Studies of Reading, 26(6), 527–544."
   },
   {
    "paragraph": "P126a",
@@ -545,6 +546,2731 @@
    "paragraph": "P127a",
    "heading": null,
    "text": "Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexia, and skilled reading across languages: A psycholinguistic grain size theory. Psychological Bulletin, 131(1), 3–29. https://doi.org/10.1037/0033-2909.131.1.3"
+  },
+  {
+   "paragraph": "P128",
+   "heading": null,
+   "text": ""
   }
- ]
+ ],
+ "handoffs": [
+  "Results editor: P069 and P070 need rewording on the evidence in AUDIT-10 and AUDIT-11, and the hypothesis in P028 says 'independent of overall word difficulty', which the check cannot support.",
+  "Lead editor (Analytic Approach and Appendix A): define sigma squared in the appendix as the variance of one run on one word after the run's own mean is removed, the sigma of Table 2 (AUDIT-15); name both criteria for keeping a dimension, since all seven dimensions exceed the 95th percentile of chance on both measures and the second criterion alone holds the number at three (AUDIT-12, AUDIT-13).",
+  "Lead editor: the identities in AUDIT-20 license 'correlation' for one characteristic with one dimension and 'multiple correlation' for one characteristic with the three dimensions together.",
+  "Abstract editor: 'about 97%' and the reliability on both measures (AUDIT-04, AUDIT-05).",
+  "Discussion editor: 19%, not 20%, in P075 (AUDIT-02); 'largest share' in P078 (AUDIT-14).",
+  "Method editor: |rho| <= .20 in P036 (AUDIT-06); the grade range in P038 (AUDIT-08); 'Supplement S1' in P024 and P031 and the uncovered claim in P024 (AUDIT-28, AUDIT-29).",
+  "Whoever redraws the figures: the caption of Figure 2 (AUDIT-17), the labels inside Figures 3 and 4, and the file names, which are numbered as before Figure 2 was added (AUDIT-32).",
+  "Supplement S5 should report three rows of the recovery table that the text relies on: nothing planted (3.5% and 4.5%), no relation planted (.15 after word difficulty is removed; .11 on the relative acquisition point with the test passed in every array), and three dimensions planted (more than three exceed chance in every array)."
+ ],
+ "words_before": 768,
+ "words_after": 904,
+ "counts": {
+  "numbers_checked": 293,
+  "matched": 272,
+  "matched_with_a_qualification": 4,
+  "label_differs": 4,
+  "asymmetric": 1,
+  "mismatched": 6,
+  "not_found": 6,
+  "references_cited_and_missing": 11,
+  "references_listed_and_not_cited": 1,
+  "cross_reference_faults": 9
+ },
+ "mismatches": [
+  {
+   "paragraph": "P061",
+   "what": "interaction share of what remains without word difficulty",
+   "printed": "77",
+   "source": "summary log2 share_h / (share_h + share_alpha); from the printed 1.7 / (1.7 + 0.5) = 0.7727",
+   "table_value": 0.7868472029660055,
+   "table_rounded": "79"
+  },
+  {
+   "paragraph": "P075",
+   "what": "typical interaction effect as a percentage (Discussion)",
+   "printed": "20",
+   "source": "2^interaction_rms - 1 (Results print 19)",
+   "table_value": 0.1868119581911878,
+   "table_rounded": "19"
+  },
+  {
+   "paragraph": "P036",
+   "what": "largest |rho| of OPC with the other three",
+   "printed": ".21",
+   "source": "words.prov.json notes.feature_correlations opc row (density 0.2042, length -0.1798, frequency 0.0741); the bound holds, the rounded value is .20",
+   "table_value": 0.2041662069941946,
+   "table_rounded": "0.20"
+  },
+  {
+   "paragraph": "P008",
+   "what": "word count",
+   "printed": "3,993",
+   "source": "a04_refs_xrefs_wordcount.out (whitespace-separated tokens of numbered.txt, P018-P091, P129-P139, P184-P189)",
+   "table_value": "6,912 main text + 279 appendix + 302 captions = 7,493",
+   "table_rounded": ""
+  },
+  {
+   "paragraph": "P185",
+   "what": "Figure 2C: one word changed its place",
+   "printed": "except on word 4, the one word that changed its place",
+   "source": "data/derived/figures/figure_measures.png, read by eye",
+   "table_value": "words 4 and 5 trade places in panel C: two words change rank",
+   "table_rounded": ""
+  },
+  {
+   "paragraph": "P015",
+   "what": "three dimensions' share (abstract), against acquisition point",
+   "printed": "97",
+   "source": "spectrum log2 variance_share 1 to 3 summed (rounds to 98)",
+   "table_value": 0.9759672425435907,
+   "table_rounded": "98"
+  }
+ ],
+ "checks": [
+  {
+   "paragraph": "P014",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P028",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P031",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P077",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P089",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P139",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P187",
+   "what": "number of learners",
+   "printed": "8",
+   "source": "design: distinct config",
+   "table_value": 8.0,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P014",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P028",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P051",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P075",
+   "what": "training runs per learner",
+   "printed": "48",
+   "source": "design: rows per config (min = max)",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P014",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P028",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P033",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P168",
+   "what": "core words",
+   "printed": "6309",
+   "source": "words: role == core",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "training runs in all",
+   "printed": "384",
+   "source": "runs: rows",
+   "table_value": 384.0,
+   "table_rounded": "384",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "acquisition points",
+   "printed": "2422656",
+   "source": "acquisition.prov.json rows (= 8 x 6,309 x 48 = 2422656)",
+   "table_value": 2422656.0,
+   "table_rounded": "2422656",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "stacks per learner",
+   "printed": "4",
+   "source": "design: distinct stack per config",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P045",
+   "what": "runs per stack",
+   "printed": "12",
+   "source": "design: rows per config and stack",
+   "table_value": 12.0,
+   "table_rounded": "12",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P031",
+   "what": "background words",
+   "printed": "4174",
+   "source": "words: role == background",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P034",
+   "what": "background words",
+   "printed": "4174",
+   "source": "words: role == background",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "background words",
+   "printed": "4174",
+   "source": "words: role == background",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P033",
+   "what": "d-ELP words",
+   "printed": "9961",
+   "source": "words.prov.json notes.n_source_words",
+   "table_value": 9961.0,
+   "table_rounded": "9961",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P038",
+   "what": "d-ELP words",
+   "printed": "9961",
+   "source": "words.prov.json notes.n_source_words",
+   "table_value": 9961.0,
+   "table_rounded": "9961",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P033",
+   "what": "words retained",
+   "printed": "6809",
+   "source": "words.prov.json notes.n_candidates",
+   "table_value": 6809.0,
+   "table_rounded": "6809",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P033",
+   "what": "withheld words",
+   "printed": "500",
+   "source": "words: role == holdout",
+   "table_value": 500.0,
+   "table_rounded": "500",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "model dictionary",
+   "printed": "115552",
+   "source": "words.prov.json notes.n_pool",
+   "table_value": 115552.0,
+   "table_rounded": "115552",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P031",
+   "what": "encoder and decoder depths",
+   "printed": "two or four layers",
+   "source": "design: encoder_layers, decoder_layers",
+   "table_value": "[2, 4] [2, 4]",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P035",
+   "what": "presentations per pass, core alone",
+   "printed": "22009",
+   "source": "words: sum of copies over core",
+   "table_value": 22009.0,
+   "table_rounded": "22009",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P035",
+   "what": "presentations per pass, with background",
+   "printed": "28268",
+   "source": "words: sum of copies over core and background",
+   "table_value": 28268.0,
+   "table_rounded": "28268",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "presentations per pass, core alone",
+   "printed": "22009",
+   "source": "words: sum of copies over core",
+   "table_value": 22009.0,
+   "table_rounded": "22009",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "presentations per pass, with background",
+   "printed": "28268",
+   "source": "words: sum of copies over core and background",
+   "table_value": 28268.0,
+   "table_rounded": "28268",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P035",
+   "what": "total presentations per run",
+   "printed": "16777216",
+   "source": "runs: examples_seen (min = max)",
+   "table_value": 16777216.0,
+   "table_rounded": "16777216",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "total presentations per run",
+   "printed": "16777216",
+   "source": "runs: examples_seen (min = max)",
+   "table_value": 16777216.0,
+   "table_rounded": "16777216",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P035",
+   "what": "2^24 in millions",
+   "printed": "16.8",
+   "source": "arithmetic",
+   "table_value": 16.777216,
+   "table_rounded": "16.8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P035",
+   "what": "share fewer meetings of a core word",
+   "printed": "22",
+   "source": "1 - 22,009 / 28,268",
+   "table_value": 0.2214164426206311,
+   "table_rounded": "22",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "copies of a word in one pass",
+   "printed": "from 1 to 15",
+   "source": "words: copies",
+   "table_value": "min 1 max 15 (core alone: 1 to 15)",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 encoder layers",
+   "printed": "2",
+   "source": "design.encoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 decoder layers",
+   "printed": "2",
+   "source": "design.decoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 background words",
+   "printed": "0",
+   "source": "design.background_words",
+   "table_value": 0.0,
+   "table_rounded": "0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 words trained",
+   "printed": "6309",
+   "source": "6,309 + design.background_words",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 passes through the list",
+   "printed": "762",
+   "source": "2^24 / presentations per pass",
+   "table_value": 762.2888818210732,
+   "table_rounded": "762",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 e2d2 training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P144",
+   "what": "Table 1 learner label e2d2",
+   "printed": "e2d2",
+   "source": "design.config (the tables name the learner 'e2d2')",
+   "table_value": "e2d2",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 encoder layers",
+   "printed": "2",
+   "source": "design.encoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 decoder layers",
+   "printed": "4",
+   "source": "design.decoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 background words",
+   "printed": "0",
+   "source": "design.background_words",
+   "table_value": 0.0,
+   "table_rounded": "0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 words trained",
+   "printed": "6309",
+   "source": "6,309 + design.background_words",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 passes through the list",
+   "printed": "762",
+   "source": "2^24 / presentations per pass",
+   "table_value": 762.2888818210732,
+   "table_rounded": "762",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 e2d4 training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P145",
+   "what": "Table 1 learner label e2d4",
+   "printed": "e2d4",
+   "source": "design.config (the tables name the learner 'e2d4')",
+   "table_value": "e2d4",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 encoder layers",
+   "printed": "4",
+   "source": "design.encoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 decoder layers",
+   "printed": "2",
+   "source": "design.decoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 background words",
+   "printed": "0",
+   "source": "design.background_words",
+   "table_value": 0.0,
+   "table_rounded": "0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 words trained",
+   "printed": "6309",
+   "source": "6,309 + design.background_words",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 passes through the list",
+   "printed": "762",
+   "source": "2^24 / presentations per pass",
+   "table_value": 762.2888818210732,
+   "table_rounded": "762",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 e4d2 training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P146",
+   "what": "Table 1 learner label e4d2",
+   "printed": "e4d2",
+   "source": "design.config (the tables name the learner 'e4d2')",
+   "table_value": "e4d2",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 encoder layers",
+   "printed": "4",
+   "source": "design.encoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 decoder layers",
+   "printed": "4",
+   "source": "design.decoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 background words",
+   "printed": "0",
+   "source": "design.background_words",
+   "table_value": 0.0,
+   "table_rounded": "0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 words trained",
+   "printed": "6309",
+   "source": "6,309 + design.background_words",
+   "table_value": 6309.0,
+   "table_rounded": "6309",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 passes through the list",
+   "printed": "762",
+   "source": "2^24 / presentations per pass",
+   "table_value": 762.2888818210732,
+   "table_rounded": "762",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 e4d4 training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P147",
+   "what": "Table 1 learner label e4d4",
+   "printed": "e4d4",
+   "source": "design.config (the tables name the learner 'e4d4')",
+   "table_value": "e4d4",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b encoder layers",
+   "printed": "2",
+   "source": "design.encoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b decoder layers",
+   "printed": "2",
+   "source": "design.decoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b background words",
+   "printed": "4174",
+   "source": "design.background_words",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b words trained",
+   "printed": "10483",
+   "source": "6,309 + design.background_words",
+   "table_value": 10483.0,
+   "table_rounded": "10483",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b passes through the list",
+   "printed": "594",
+   "source": "2^24 / presentations per pass",
+   "table_value": 593.5055893589926,
+   "table_rounded": "594",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 e2d2b training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P148",
+   "what": "Table 1 learner label e2d2b",
+   "printed": "e2d2b",
+   "source": "design.config (the tables name the learner 'e2d2b4174')",
+   "table_value": "e2d2b4174",
+   "table_rounded": "",
+   "verdict": "label differs"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b encoder layers",
+   "printed": "2",
+   "source": "design.encoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b decoder layers",
+   "printed": "4",
+   "source": "design.decoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b background words",
+   "printed": "4174",
+   "source": "design.background_words",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b words trained",
+   "printed": "10483",
+   "source": "6,309 + design.background_words",
+   "table_value": 10483.0,
+   "table_rounded": "10483",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b passes through the list",
+   "printed": "594",
+   "source": "2^24 / presentations per pass",
+   "table_value": 593.5055893589926,
+   "table_rounded": "594",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 e2d4b training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P149",
+   "what": "Table 1 learner label e2d4b",
+   "printed": "e2d4b",
+   "source": "design.config (the tables name the learner 'e2d4b4174')",
+   "table_value": "e2d4b4174",
+   "table_rounded": "",
+   "verdict": "label differs"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b encoder layers",
+   "printed": "4",
+   "source": "design.encoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b decoder layers",
+   "printed": "2",
+   "source": "design.decoder_layers",
+   "table_value": 2.0,
+   "table_rounded": "2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b background words",
+   "printed": "4174",
+   "source": "design.background_words",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b words trained",
+   "printed": "10483",
+   "source": "6,309 + design.background_words",
+   "table_value": 10483.0,
+   "table_rounded": "10483",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b passes through the list",
+   "printed": "594",
+   "source": "2^24 / presentations per pass",
+   "table_value": 593.5055893589926,
+   "table_rounded": "594",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 e4d2b training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P150",
+   "what": "Table 1 learner label e4d2b",
+   "printed": "e4d2b",
+   "source": "design.config (the tables name the learner 'e4d2b4174')",
+   "table_value": "e4d2b4174",
+   "table_rounded": "",
+   "verdict": "label differs"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b encoder layers",
+   "printed": "4",
+   "source": "design.encoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b decoder layers",
+   "printed": "4",
+   "source": "design.decoder_layers",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b background words",
+   "printed": "4174",
+   "source": "design.background_words",
+   "table_value": 4174.0,
+   "table_rounded": "4174",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b words trained",
+   "printed": "10483",
+   "source": "6,309 + design.background_words",
+   "table_value": 10483.0,
+   "table_rounded": "10483",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b passes through the list",
+   "printed": "594",
+   "source": "2^24 / presentations per pass",
+   "table_value": 593.5055893589926,
+   "table_rounded": "594",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 e4d4b training runs",
+   "printed": "48",
+   "source": "design rows",
+   "table_value": 48.0,
+   "table_rounded": "48",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P151",
+   "what": "Table 1 learner label e4d4b",
+   "printed": "e4d4b",
+   "source": "design.config (the tables name the learner 'e4d4b4174')",
+   "table_value": "e4d4b4174",
+   "table_rounded": "",
+   "verdict": "label differs"
+  },
+  {
+   "paragraph": "P152",
+   "what": "Table 1 note: model width",
+   "printed": "128",
+   "source": "design.d_model (one value over 384 runs)",
+   "table_value": 128.0,
+   "table_rounded": "128",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "Table 1 note: attention heads",
+   "printed": "4",
+   "source": "design.nhead (one value over 384 runs)",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "Table 1 note: mixing layers",
+   "printed": "1",
+   "source": "design.mixing_layers (one value over 384 runs)",
+   "table_value": 1.0,
+   "table_rounded": "1",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P152",
+   "what": "Table 1 note: vectors between print and sound",
+   "printed": "4",
+   "source": "design.d_embedding (one value over 384 runs)",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P040",
+   "what": "records with a later lapse",
+   "printed": "99.99",
+   "source": "acquisition.prov.json notes.cells_forgotten / rows = 2422515 / 2422656; also runs.n_forgotten sum = 2422515",
+   "table_value": 0.9999417994135362,
+   "table_rounded": "99.99",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P043",
+   "what": "withheld-word accuracy, lowest run",
+   "printed": ".76",
+   "source": "runs.holdout_accuracy min over 384 runs",
+   "table_value": 0.76203125,
+   "table_rounded": "0.76",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P043",
+   "what": "withheld-word accuracy, highest run",
+   "printed": ".83",
+   "source": "runs.holdout_accuracy max over 384 runs",
+   "table_value": 0.834625,
+   "table_rounded": "0.83",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P043",
+   "what": "all runs completed, every core word read",
+   "printed": "no runs excluded",
+   "source": "runs.status, runs.core_read_at",
+   "table_value": "status ended 384/384; latest core_read_at 2^23.773",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P015",
+   "what": "interaction share of cell-mean variance, acquisition point",
+   "printed": "1.7",
+   "source": "summary log2 share_h",
+   "table_value": 0.017264809054974923,
+   "table_rounded": "1.7",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "interaction share of cell-mean variance, acquisition point",
+   "printed": "1.7",
+   "source": "summary log2 share_h",
+   "table_value": 0.017264809054974923,
+   "table_rounded": "1.7",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061 (second)",
+   "what": "interaction share of cell-mean variance, acquisition point",
+   "printed": "1.7",
+   "source": "summary log2 share_h",
+   "table_value": 0.017264809054974923,
+   "table_rounded": "1.7",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "word difficulty share",
+   "printed": "97.8",
+   "source": "summary log2 share_beta",
+   "table_value": 0.9780582443581224,
+   "table_rounded": "97.8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "learner share",
+   "printed": "0.5",
+   "source": "summary log2 share_alpha",
+   "table_value": 0.004676946586902627,
+   "table_rounded": "0.5",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "interaction share of what remains without word difficulty",
+   "printed": "77",
+   "source": "summary log2 share_h / (share_h + share_alpha); from the printed 1.7 / (1.7 + 0.5) = 0.7727",
+   "table_value": 0.7868472029660055,
+   "table_rounded": "79",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P157",
+   "what": "Table 2 learner share, acquisition point",
+   "printed": ".005",
+   "source": "summary log2 share_alpha",
+   "table_value": 0.004676946586902627,
+   "table_rounded": "0.005",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P157",
+   "what": "Table 2 learner share, relative",
+   "printed": ".000",
+   "source": "summary level share_alpha",
+   "table_value": 0.0,
+   "table_rounded": "0.000",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P158",
+   "what": "Table 2 word share, acquisition point",
+   "printed": ".978",
+   "source": "summary log2 share_beta",
+   "table_value": 0.9780582443581224,
+   "table_rounded": "0.978",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P158",
+   "what": "Table 2 word share, relative",
+   "printed": ".990",
+   "source": "summary level share_beta",
+   "table_value": 0.9904608018396259,
+   "table_rounded": "0.990",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P159",
+   "what": "Table 2 interaction share, acquisition point",
+   "printed": ".017",
+   "source": "summary log2 share_h",
+   "table_value": 0.017264809054974923,
+   "table_rounded": "0.017",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P159",
+   "what": "Table 2 interaction share, relative",
+   "printed": ".010",
+   "source": "summary level share_h",
+   "table_value": 0.009539198160374112,
+   "table_rounded": "0.010",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P160",
+   "what": "Table 2 interaction sum of squares, acquisition point",
+   "printed": "3167",
+   "source": "variance log2 sum_squares_h",
+   "table_value": 3167.1938950423073,
+   "table_rounded": "3167",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P160",
+   "what": "Table 2 interaction sum of squares, relative",
+   "printed": "39.14",
+   "source": "variance level sum_squares_h",
+   "table_value": 39.143231263168026,
+   "table_rounded": "39.14",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P161",
+   "what": "Table 2 null mean, acquisition point",
+   "printed": "85.67",
+   "source": "variance log2 sum_squares_null_mean",
+   "table_value": 85.66912087848206,
+   "table_rounded": "85.67",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P161",
+   "what": "Table 2 null 95th, acquisition point",
+   "printed": "94.25",
+   "source": "variance log2 sum_squares_null_p95",
+   "table_value": 94.24624988546762,
+   "table_rounded": "94.25",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P161",
+   "what": "Table 2 null mean, relative",
+   "printed": "1.91",
+   "source": "variance level sum_squares_null_mean",
+   "table_value": 1.9095301724114548,
+   "table_rounded": "1.91",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P161",
+   "what": "Table 2 null 95th, relative",
+   "printed": "2.12",
+   "source": "variance level sum_squares_null_p95",
+   "table_value": 2.1166171446157978,
+   "table_rounded": "2.12",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "reliability, acquisition point",
+   "printed": ".973",
+   "source": "variance log2 reliability",
+   "table_value": 0.9729510968644571,
+   "table_rounded": "0.973",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "reliability, relative",
+   "printed": ".951",
+   "source": "variance level reliability",
+   "table_value": 0.951216848717131,
+   "table_rounded": "0.951",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P162",
+   "what": "reliability, acquisition point",
+   "printed": ".973",
+   "source": "variance log2 reliability",
+   "table_value": 0.9729510968644571,
+   "table_rounded": "0.973",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P162",
+   "what": "reliability, relative",
+   "printed": ".951",
+   "source": "variance level reliability",
+   "table_value": 0.951216848717131,
+   "table_rounded": "0.951",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P015",
+   "what": "reliability (abstract)",
+   "printed": ".97",
+   "source": "variance log2 reliability (level: 0.9512)",
+   "table_value": 0.9729510968644571,
+   "table_rounded": "0.97",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P056",
+   "what": "equation 2 reproduces the reliability",
+   "printed": ".973",
+   "source": "1 - variance log2 sum_squares_null_mean / sum_squares_h",
+   "table_value": 0.9729510968644571,
+   "table_rounded": "0.973",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "F, acquisition point",
+   "printed": "36.99",
+   "source": "variance log2 f_interaction",
+   "table_value": 36.99148903644561,
+   "table_rounded": "36.99",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "F, relative",
+   "printed": "20.49",
+   "source": "variance level f_interaction",
+   "table_value": 20.494509134152537,
+   "table_rounded": "20.49",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P163",
+   "what": "F, acquisition point",
+   "printed": "36.99",
+   "source": "variance log2 f_interaction",
+   "table_value": 36.99148903644561,
+   "table_rounded": "36.99",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P163",
+   "what": "F, relative",
+   "printed": "20.49",
+   "source": "variance level f_interaction",
+   "table_value": 20.494509134152537,
+   "table_rounded": "20.49",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "stack-split p, acquisition point",
+   "printed": ".28",
+   "source": "variance log2 stack_split_p",
+   "table_value": 0.27672327672327673,
+   "table_rounded": "0.28",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P062",
+   "what": "stack-split p, relative",
+   "printed": ".26",
+   "source": "variance level stack_split_p",
+   "table_value": 0.25674325674325676,
+   "table_rounded": "0.26",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P164",
+   "what": "stack-split p, acquisition point",
+   "printed": ".28",
+   "source": "variance log2 stack_split_p",
+   "table_value": 0.27672327672327673,
+   "table_rounded": "0.28",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P164",
+   "what": "stack-split p, relative",
+   "printed": ".26",
+   "source": "variance level stack_split_p",
+   "table_value": 0.25674325674325676,
+   "table_rounded": "0.26",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P168",
+   "what": "F numerator df",
+   "printed": "44156",
+   "source": "(L-1)(W-1) with variance n_learners, n_words; variance.py line 898",
+   "table_value": 44156.0,
+   "table_rounded": "44156",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P168",
+   "what": "F denominator df",
+   "printed": "2371808",
+   "source": "L(W-1)(S-1); variance.py line 899",
+   "table_value": 2371808.0,
+   "table_rounded": "2371808",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P168",
+   "what": "F = MS interaction / MS error",
+   "printed": "36.99",
+   "source": "variance log2 ms_interaction / ms_error",
+   "table_value": 36.99148903644561,
+   "table_rounded": "36.99",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P168",
+   "what": "null splits",
+   "printed": "1000",
+   "source": "variance n_splits",
+   "table_value": 1000.0,
+   "table_rounded": "1000.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P051",
+   "what": "null splits",
+   "printed": "1000",
+   "source": "variance n_splits",
+   "table_value": 1000.0,
+   "table_rounded": "1000.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P135",
+   "what": "null splits",
+   "printed": "1000",
+   "source": "variance n_splits",
+   "table_value": 1000.0,
+   "table_rounded": "1000.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P051",
+   "what": "runs per half",
+   "printed": "24",
+   "source": "variance n_seeds / 2",
+   "table_value": 24.0,
+   "table_rounded": "24",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P165",
+   "what": "Table 2 sd of one run on one word, acquisition point",
+   "printed": "0.305",
+   "source": "variance log2 sigma_word",
+   "table_value": 0.3050789025122172,
+   "table_rounded": "0.305",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P165",
+   "what": "Table 2 sd of one run on one word, relative",
+   "printed": "0.046",
+   "source": "variance level sigma_word",
+   "table_value": 0.04556541527653123,
+   "table_rounded": "0.046",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P063",
+   "what": "chance variation of a single observation",
+   "printed": "0.31",
+   "source": "variance log2 sigma_word (sigma_cell = 0.3095 also rounds to 0.31)",
+   "table_value": 0.3050789025122172,
+   "table_rounded": "0.31",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P166",
+   "what": "Table 2 root mean square interaction, acquisition point",
+   "printed": "0.247",
+   "source": "summary log2 interaction_rms",
+   "table_value": 0.24709136844599258,
+   "table_rounded": "0.247",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P166",
+   "what": "Table 2 root mean square interaction, relative",
+   "printed": "0.027",
+   "source": "summary level interaction_rms",
+   "table_value": 0.02716081808500127,
+   "table_rounded": "0.027",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P063",
+   "what": "typical interaction effect",
+   "printed": "0.25",
+   "source": "summary log2 interaction_rms",
+   "table_value": 0.24709136844599258,
+   "table_rounded": "0.25",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P063",
+   "what": "more presentations than predicted",
+   "printed": "19",
+   "source": "2^interaction_rms - 1",
+   "table_value": 0.1868119581911878,
+   "table_rounded": "19",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P063",
+   "what": "fewer presentations than predicted",
+   "printed": "19% ... or fewer",
+   "source": "1 - 2^-interaction_rms: a word earlier by 0.247 doublings needs 15.7% fewer, not 19%",
+   "table_value": 15.74,
+   "table_rounded": "",
+   "verdict": "asymmetric"
+  },
+  {
+   "paragraph": "P075",
+   "what": "typical interaction effect as a percentage (Discussion)",
+   "printed": "20",
+   "source": "2^interaction_rms - 1 (Results print 19)",
+   "table_value": 0.1868119581911878,
+   "table_rounded": "19",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P063",
+   "what": "reliability with one run per learner, acquisition point",
+   "printed": ".43",
+   "source": "summary log2 reliability_one_seed",
+   "table_value": 0.42836779023507204,
+   "table_rounded": "0.43",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P167",
+   "what": "reliability with one run per learner, acquisition point",
+   "printed": ".43",
+   "source": "summary log2 reliability_one_seed",
+   "table_value": 0.42836779023507204,
+   "table_rounded": "0.43",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P167",
+   "what": "reliability with one run per learner, relative",
+   "printed": ".29",
+   "source": "summary level reliability_one_seed",
+   "table_value": 0.2888770972542208,
+   "table_rounded": "0.29",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P167",
+   "what": "one-run reliability recomputed",
+   "printed": ".43",
+   "source": "real / (real + 48 x null mean), variance log2",
+   "table_value": 0.42836779023507204,
+   "table_rounded": "0.43",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P085",
+   "what": "share of chance with one run",
+   "printed": "more than half",
+   "source": "1 - summary log2 reliability_one_seed (relative: 0.711)",
+   "table_value": 0.5716,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P075",
+   "what": "interaction share",
+   "printed": "less than 2%",
+   "source": "summary share_h log2 and level (0.00954)",
+   "table_value": 0.01726,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P061",
+   "what": "interaction exceeds the learner main effect",
+   "printed": "exceeding",
+   "source": "summary log2 share_h / share_alpha",
+   "table_value": 3.69,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P133",
+   "what": "(L-1)(W-1)sigma^2/S reproduces the chance sum of squares",
+   "printed": "formula, no number printed",
+   "source": "variance log2 ms_error, ms_pooled, sum_squares_null_mean, expected_noise_sum_squares",
+   "table_value": "formula with ms_error (sigma = 0.305, Table 2): 85.62; with ms_pooled (sigma_cell = 0.3095): 88.12; split halves: 85.67 (95th percentile 94.25)",
+   "table_rounded": "",
+   "verdict": "match with the word-by-run error term; not with the plain within-cell variance"
+  },
+  {
+   "paragraph": "P035",
+   "what": "copies = round(log2(f + 2)), f per million",
+   "printed": "round(log2(f + 2))",
+   "source": "words.copies against words.log_freq (log10 of frequency per million + 1, schemas.py line 128)",
+   "table_value": "agrees for 10983 of 10983 words with f = 10^log_freq - 1",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "OPC of pint",
+   "printed": "1.75",
+   "source": "words: word == pint, opc",
+   "table_value": 1.75,
+   "table_rounded": "1.75",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "OPC of mint",
+   "printed": "1.38",
+   "source": "words: word == mint, opc",
+   "table_value": 1.375,
+   "table_rounded": "1.38",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "length with density, Spearman",
+   "printed": "-.81",
+   "source": "words.prov.json notes.feature_correlations; recomputed in a03_identities_and_words.out",
+   "table_value": -0.8132257171185342,
+   "table_rounded": "-0.81",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "largest |rho| of OPC with the other three",
+   "printed": ".21",
+   "source": "words.prov.json notes.feature_correlations opc row (density 0.2042, length -0.1798, frequency 0.0741); the bound holds, the rounded value is .20",
+   "table_value": 0.2041662069941946,
+   "table_rounded": "0.20",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P036",
+   "what": "word characteristics",
+   "printed": "4",
+   "source": "naming: distinct word features = 4",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P036",
+   "what": "mint's neighbors: hint, mist, mints",
+   "printed": "mint has hint, mist, and mints",
+   "source": "searched words and neighbours: they hold counts of neighbors, not the neighbors themselves; mints is not a study word. The three are one letter from mint by the stated rule, but mint has 32 neighbors in the dictionary, not three",
+   "table_value": "words.n_neighbours for mint = 32",
+   "table_rounded": "",
+   "verdict": "not found"
+  },
+  {
+   "paragraph": "P034",
+   "what": "background words from books for ages 7 to 9",
+   "printed": "7 to 9",
+   "source": "words.prov.json notes.background.source",
+   "table_value": "cyplex_7to9",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P038",
+   "what": "children in the d-ELP sample",
+   "printed": "1,907",
+   "source": "searched every derived table and sidecar; the only record is the manifest's description (text, not a measurement). The child-level file was not opened",
+   "table_value": "data/external/MANIFEST.toml line 129 states 1,907",
+   "table_rounded": "",
+   "verdict": "not found"
+  },
+  {
+   "paragraph": "P038",
+   "what": "grades of the d-ELP sample",
+   "printed": "Grades 1 through 5",
+   "source": "searched every derived table and sidecar; manifest text only",
+   "table_value": "data/external/MANIFEST.toml line 129: 'grades 1 to 6, aged 6 to 13'",
+   "table_rounded": "",
+   "verdict": "not found; disagrees with the manifest"
+  },
+  {
+   "paragraph": "P038",
+   "what": "ages of the d-ELP sample",
+   "printed": "6 to 13 years",
+   "source": "manifest text only",
+   "table_value": "data/external/MANIFEST.toml line 129 states aged 6 to 13",
+   "table_rounded": "",
+   "verdict": "not found"
+  },
+  {
+   "paragraph": "P045",
+   "what": "reliability target behind 48 runs",
+   "printed": ".90",
+   "source": "searched pilot, variance, summary for a .90 row: none. The pilot table holds no reliability at all",
+   "table_value": "LexLearn Research Outline.md line 110 states the aim of 0.90; line 112 gives .947 and .905 at 24 runs",
+   "table_rounded": "",
+   "verdict": "not found"
+  },
+  {
+   "paragraph": "P010",
+   "what": "model named in the AI statement",
+   "printed": "Opus 5.5",
+   "source": "no table or sidecar records which model was used",
+   "table_value": null,
+   "table_rounded": "",
+   "verdict": "not found"
+  },
+  {
+   "paragraph": "P008",
+   "what": "word count",
+   "printed": "3,993",
+   "source": "a04_refs_xrefs_wordcount.out (whitespace-separated tokens of numbered.txt, P018-P091, P129-P139, P184-P189)",
+   "table_value": "6,912 main text + 279 appendix + 302 captions = 7,493",
+   "table_rounded": "",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P040",
+   "what": "first checkpoint",
+   "printed": "512",
+   "source": "configs/base.yaml checkpoints.first_examples; grid rebuilt in a03_identities_and_words.out starts at 512",
+   "table_value": "512",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P040",
+   "what": "checkpoints per doubling",
+   "printed": "128",
+   "source": "a03_identities_and_words.out: grid rebuilt from acquisition.checkpoint_steps gives 1,638 checkpoints = runs.n_checkpoints for all 384 runs",
+   "table_value": "128 in each of the 11 doublings from 8,192 on",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P040",
+   "what": "first four doublings held fewer",
+   "printed": "first four",
+   "source": "a03_identities_and_words.out",
+   "table_value": "16, 32, 64, 117",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P040",
+   "what": "batch",
+   "printed": "32",
+   "source": "configs/base.yaml schedule.batch_size; the rebuilt grid matches runs.n_checkpoints only with 32",
+   "table_value": "32",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P058",
+   "what": "nominal rate",
+   "printed": "5%",
+   "source": "article-verbs:src/lexlearn/recovery.py line 91 (_BAR); spectrum.null_p95",
+   "table_value": "0.05",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P057",
+   "what": "percentile of the null",
+   "printed": "95th",
+   "source": "spectrum column null_p95; P137 the same",
+   "table_value": "null_p95",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P077",
+   "what": "independent contrasts among eight learners",
+   "printed": "seven; three and four",
+   "source": "arithmetic; spectrum holds 7 dimensions per measure",
+   "table_value": "8 - 1 = 7 = 3 main effects + 3 two-way + 1 three-way",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P185",
+   "what": "Figure 2: six words, two learners",
+   "printed": "six words for two learners",
+   "source": "data/derived/figures/figure_measures.png, read by eye",
+   "table_value": "6 words, 2 learners",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P185",
+   "what": "Figure 2C: one word changed its place",
+   "printed": "except on word 4, the one word that changed its place",
+   "source": "data/derived/figures/figure_measures.png, read by eye",
+   "table_value": "words 4 and 5 trade places in panel C: two words change rank",
+   "table_rounded": "",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P189",
+   "what": "Figure 4A bins",
+   "printed": "eight equal bins",
+   "source": "scratchpad/v3/figures_branch.py line 68",
+   "table_value": "_BINS = 8",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P189",
+   "what": "Figure 4 error bars",
+   "printed": "±1 SE",
+   "source": "scratchpad/v3/figures_branch.py lines 333-346; panel B uses five groups (two below zero, zero, two above), which the caption does not say",
+   "table_value": "std(ddof=1)/sqrt(n) per group",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P189",
+   "what": "Figure 4C characteristics and dimensions",
+   "printed": "four word features, three components",
+   "source": "summary space_cosine_* rows; space_components = 3",
+   "table_value": "4 and 3",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P187",
+   "what": "Figure 3 panels",
+   "printed": "three components, eight learners",
+   "source": "loadings: learner side, components 1 to 3",
+   "table_value": "3 and 8",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 acquisition point dimension 1 singular value",
+   "printed": "41.2",
+   "source": "spectrum log2 component 1 singular_value",
+   "table_value": 41.232570936080236,
+   "table_rounded": "41.2",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 acquisition point dimension 1 null 95th",
+   "printed": "5.0",
+   "source": "spectrum log2 component 1 null_p95",
+   "table_value": 5.034315120207272,
+   "table_rounded": "5.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 acquisition point dimension 1 share of real variance",
+   "printed": ".548",
+   "source": "spectrum log2 component 1 variance_share",
+   "table_value": 0.5477394810548774,
+   "table_rounded": "0.548",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 acquisition point dimension 1 agreement between halves",
+   "printed": ".98",
+   "source": "spectrum log2 component 1 stability_word",
+   "table_value": 0.9845728053996778,
+   "table_rounded": "0.98",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 acquisition point dimension 2 singular value",
+   "printed": "32.6",
+   "source": "spectrum log2 component 2 singular_value",
+   "table_value": 32.57853606630853,
+   "table_rounded": "32.6",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 acquisition point dimension 2 null 95th",
+   "printed": "4.1",
+   "source": "spectrum log2 component 2 null_p95",
+   "table_value": 4.131273877115599,
+   "table_rounded": "4.1",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 acquisition point dimension 2 share of real variance",
+   "printed": ".340",
+   "source": "spectrum log2 component 2 variance_share",
+   "table_value": 0.3404512064034639,
+   "table_rounded": "0.340",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 acquisition point dimension 2 agreement between halves",
+   "printed": ".97",
+   "source": "spectrum log2 component 2 stability_word",
+   "table_value": 0.9749241876763735,
+   "table_rounded": "0.97",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 acquisition point dimension 3 singular value",
+   "printed": "16.8",
+   "source": "spectrum log2 component 3 singular_value",
+   "table_value": 16.814822938198656,
+   "table_rounded": "16.8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 acquisition point dimension 3 null 95th",
+   "printed": "3.8",
+   "source": "spectrum log2 component 3 null_p95",
+   "table_value": 3.7514694132962427,
+   "table_rounded": "3.8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 acquisition point dimension 3 share of real variance",
+   "printed": ".088",
+   "source": "spectrum log2 component 3 variance_share",
+   "table_value": 0.08777655508524947,
+   "table_rounded": "0.088",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 acquisition point dimension 3 agreement between halves",
+   "printed": ".92",
+   "source": "spectrum log2 component 3 stability_word",
+   "table_value": 0.9173860943080967,
+   "table_rounded": "0.92",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 relative dimension 1 singular value",
+   "printed": "4.66",
+   "source": "spectrum level component 1 singular_value",
+   "table_value": 4.657045170764574,
+   "table_rounded": "4.66",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 relative dimension 1 null 95th",
+   "printed": "0.75",
+   "source": "spectrum level component 1 null_p95",
+   "table_value": 0.7473655247218307,
+   "table_rounded": "0.75",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 relative dimension 1 share of real variance",
+   "printed": ".575",
+   "source": "spectrum level component 1 variance_share",
+   "table_value": 0.5751502670660746,
+   "table_rounded": "0.575",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 relative dimension 1 agreement between halves",
+   "printed": ".97",
+   "source": "spectrum level component 1 stability_word",
+   "table_value": 0.974969600108534,
+   "table_rounded": "0.97",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 relative dimension 2 singular value",
+   "printed": "3.17",
+   "source": "spectrum level component 2 singular_value",
+   "table_value": 3.1732906193112154,
+   "table_rounded": "3.17",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 relative dimension 2 null 95th",
+   "printed": "0.62",
+   "source": "spectrum level component 2 null_p95",
+   "table_value": 0.6217439341872812,
+   "table_rounded": "0.62",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 relative dimension 2 share of real variance",
+   "printed": ".263",
+   "source": "spectrum level component 2 variance_share",
+   "table_value": 0.2631130373342089,
+   "table_rounded": "0.263",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 relative dimension 2 agreement between halves",
+   "printed": ".95",
+   "source": "spectrum level component 2 stability_word",
+   "table_value": 0.9450910619083532,
+   "table_rounded": "0.95",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 relative dimension 3 singular value",
+   "printed": "2.24",
+   "source": "spectrum level component 3 singular_value",
+   "table_value": 2.2408211715506323,
+   "table_rounded": "2.24",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 relative dimension 3 null 95th",
+   "printed": "0.55",
+   "source": "spectrum level component 3 null_p95",
+   "table_value": 0.5481080440045624,
+   "table_rounded": "0.55",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 relative dimension 3 share of real variance",
+   "printed": ".128",
+   "source": "spectrum level component 3 variance_share",
+   "table_value": 0.1275234331267785,
+   "table_rounded": "0.128",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 relative dimension 3 agreement between halves",
+   "printed": ".90",
+   "source": "spectrum level component 3 stability_word",
+   "table_value": 0.8989031853570091,
+   "table_rounded": "0.90",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 log2 dimension 1 design factor correlation (background_words)",
+   "printed": ".81",
+   "source": "naming log2 learner component 1 background_words alignment",
+   "table_value": 0.8105696313321141,
+   "table_rounded": "0.81",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 log2 dimension 1: factor named is the best-correlated",
+   "printed": "background_words",
+   "source": "naming log2 learner component 1: argmax alignment",
+   "table_value": "background_words",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 log2 dimension 2 design factor correlation (encoder_layers)",
+   "printed": ".78",
+   "source": "naming log2 learner component 2 encoder_layers alignment",
+   "table_value": 0.7839268732092389,
+   "table_rounded": "0.78",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P175",
+   "what": "Table 3 log2 dimension 2: factor named is the best-correlated",
+   "printed": "encoder_layers",
+   "source": "naming log2 learner component 2: argmax alignment",
+   "table_value": "encoder_layers",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 log2 dimension 3 design factor correlation (decoder_layers)",
+   "printed": ".95",
+   "source": "naming log2 learner component 3 decoder_layers alignment",
+   "table_value": 0.948422759989886,
+   "table_rounded": "0.95",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P176",
+   "what": "Table 3 log2 dimension 3: factor named is the best-correlated",
+   "printed": "decoder_layers",
+   "source": "naming log2 learner component 3: argmax alignment",
+   "table_value": "decoder_layers",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 level dimension 1 design factor correlation (background_words)",
+   "printed": "1.00",
+   "source": "naming level learner component 1 background_words alignment",
+   "table_value": 0.9994870585782808,
+   "table_rounded": "1.00",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 level dimension 1: factor named is the best-correlated",
+   "printed": "background_words",
+   "source": "naming level learner component 1: argmax alignment",
+   "table_value": "background_words",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 level dimension 2 design factor correlation (encoder_layers)",
+   "printed": ".96",
+   "source": "naming level learner component 2 encoder_layers alignment",
+   "table_value": 0.957672107139901,
+   "table_rounded": "0.96",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P179",
+   "what": "Table 3 level dimension 2: factor named is the best-correlated",
+   "printed": "encoder_layers",
+   "source": "naming level learner component 2: argmax alignment",
+   "table_value": "encoder_layers",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 level dimension 3 design factor correlation (decoder_layers)",
+   "printed": ".96",
+   "source": "naming level learner component 3 decoder_layers alignment",
+   "table_value": 0.9568947631439715,
+   "table_rounded": "0.96",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P180",
+   "what": "Table 3 level dimension 3: factor named is the best-correlated",
+   "printed": "decoder_layers",
+   "source": "naming level learner component 3: argmax alignment",
+   "table_value": "decoder_layers",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P174",
+   "what": "Table 3 consistency, acquisition point",
+   "printed": ".249",
+   "source": "naming log2 word component 1 opc alignment",
+   "table_value": 0.2494127129368926,
+   "table_rounded": "0.249",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P178",
+   "what": "Table 3 consistency, relative",
+   "printed": ".101",
+   "source": "naming level word component 1 opc alignment",
+   "table_value": 0.10104313516413573,
+   "table_rounded": "0.101",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "three dimensions' share, acquisition point",
+   "printed": "97.6",
+   "source": "spectrum log2 variance_share, components 1 to 3 summed",
+   "table_value": 0.9759672425435907,
+   "table_rounded": "97.6",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "three dimensions' share, relative",
+   "printed": "96.6",
+   "source": "spectrum level variance_share, components 1 to 3 summed",
+   "table_value": 0.965786737527062,
+   "table_rounded": "96.6",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P015",
+   "what": "three dimensions' share (abstract), against acquisition point",
+   "printed": "97",
+   "source": "spectrum log2 variance_share 1 to 3 summed (rounds to 98)",
+   "table_value": 0.9759672425435907,
+   "table_rounded": "98",
+   "verdict": "MISMATCH"
+  },
+  {
+   "paragraph": "P015",
+   "what": "three dimensions' share (abstract), against relative",
+   "printed": "97",
+   "source": "spectrum level variance_share 1 to 3 summed",
+   "table_value": 0.965786737527062,
+   "table_rounded": "97",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "each exceeded its null at least fourfold",
+   "printed": "at least fourfold",
+   "source": "spectrum singular_value / null_p95, least of six: log21 8.19, log22 7.89, log23 4.48, level1 6.23, level2 5.10, level3 4.09",
+   "table_value": 4.088,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "agreement between halves, lowest, log2",
+   "printed": ".92",
+   "source": "spectrum log2 stability_word components 1 to 3, min",
+   "table_value": 0.9173860943080967,
+   "table_rounded": "0.92",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "agreement between halves, highest, log2",
+   "printed": ".98",
+   "source": "spectrum log2 stability_word components 1 to 3, max",
+   "table_value": 0.9845728053996778,
+   "table_rounded": "0.98",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "agreement between halves, lowest, level",
+   "printed": ".90",
+   "source": "spectrum level stability_word components 1 to 3, min",
+   "table_value": 0.8989031853570091,
+   "table_rounded": "0.90",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "agreement between halves, highest, level",
+   "printed": ".97",
+   "source": "spectrum level stability_word components 1 to 3, max",
+   "table_value": 0.974969600108534,
+   "table_rounded": "0.97",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "remaining dimensions each under 2%",
+   "printed": "under 2%",
+   "source": "spectrum variance_share components 4 to 7, both measures, max",
+   "table_value": 0.01808,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "remaining dimensions' agreement, highest",
+   "printed": ".56",
+   "source": "spectrum stability_word components 4 to 7, both measures, max",
+   "table_value": 0.556599995832733,
+   "table_rounded": "0.56",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "all seven dimensions exceed the null",
+   "printed": "three components carried the interaction",
+   "source": "spectrum.retained: every one of the 7 is flagged retained on both measures; the paper keeps 3 on the second criterion (agreement between halves)",
+   "table_value": "{'log2': 7, 'level': 7}",
+   "table_rounded": "",
+   "verdict": "context"
+  },
+  {
+   "paragraph": "P065",
+   "what": "relative measure dimension 1 with background_words",
+   "printed": "1.00",
+   "source": "naming level learner component 1 background_words alignment",
+   "table_value": 0.9994870585782808,
+   "table_rounded": "1.00",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "relative measure dimension 2 with encoder_layers",
+   "printed": ".96",
+   "source": "naming level learner component 2 encoder_layers alignment",
+   "table_value": 0.957672107139901,
+   "table_rounded": "0.96",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "relative measure dimension 3 with decoder_layers",
+   "printed": ".96",
+   "source": "naming level learner component 3 decoder_layers alignment",
+   "table_value": 0.9568947631439715,
+   "table_rounded": "0.96",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "acquisition point dimension 3 with decoder depth",
+   "printed": ".95",
+   "source": "naming log2 learner component 3 decoder_layers alignment",
+   "table_value": 0.948422759989886,
+   "table_rounded": "0.95",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P065",
+   "what": "dimensions 1 and 2 share exposure and encoder depth",
+   "printed": "divided ... between them",
+   "source": "naming log2 learner components 1, 2",
+   "table_value": "c1: exposure 0.81 encoder 0.58; c2: encoder 0.78 exposure 0.58",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "overlap, relative",
+   "printed": "2.99",
+   "source": "summary level design_overlap",
+   "table_value": 2.992353485525601,
+   "table_rounded": "2.99",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "overlap, acquisition point",
+   "printed": "2.94",
+   "source": "summary log2 design_overlap",
+   "table_value": 2.9411354821754996,
+   "table_rounded": "2.94",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "overlap by chance",
+   "printed": "1.29",
+   "source": "summary design_overlap_chance (same on both)",
+   "table_value": 1.2857142857142858,
+   "table_rounded": "1.29",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "reassignments",
+   "printed": "40320",
+   "source": "summary design_orderings",
+   "table_value": 40320.0,
+   "table_rounded": "40320.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "reassignments that reach the observed overlap, acquisition point",
+   "printed": "48",
+   "source": "summary log2 design_overlap_p x design_orderings",
+   "table_value": 48.0,
+   "table_rounded": "48.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "reassignments that reach the observed overlap, relative",
+   "printed": "48",
+   "source": "summary level design_overlap_p x design_orderings",
+   "table_value": 48.0,
+   "table_rounded": "48.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "p of the overlap",
+   "printed": ".001",
+   "source": "summary design_overlap_p",
+   "table_value": 0.0011904761904761906,
+   "table_rounded": "0.001",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "possible overlap",
+   "printed": "3",
+   "source": "summary space_components",
+   "table_value": 3.0,
+   "table_rounded": "3.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "dimension 1 with word difficulty, acquisition point",
+   "printed": ".64",
+   "source": "spectrum log2 component 1 align_beta",
+   "table_value": 0.6432212988268081,
+   "table_rounded": "0.64",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "dimension 2 with word difficulty, acquisition point",
+   "printed": ".44",
+   "source": "spectrum log2 component 2 align_beta",
+   "table_value": 0.43932709640771567,
+   "table_rounded": "0.44",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "relative measure, relation to difficulty",
+   "printed": "|r| <= .03",
+   "source": "spectrum level align_beta components 1 to 3, max (components 1, 2: 0.0092, 0.0136)",
+   "table_value": 0.0258,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P066",
+   "what": "dimension 3 unrelated to difficulty on both measures",
+   "printed": "unrelated",
+   "source": "spectrum align_beta component 3",
+   "table_value": "log2 0.072, level 0.026",
+   "table_rounded": "",
+   "verdict": "match (no number printed)"
+  },
+  {
+   "paragraph": "P066",
+   "what": "dimension 3 agreement across the two measures",
+   "printed": ".88",
+   "source": "spectrum table, acquisition point, component 3, the column for agreement of word scores across the two measures (named in a02_numbers.py)",
+   "table_value": 0.875974129971465,
+   "table_rounded": "0.88",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "consistency with dimension 1, acquisition point",
+   "printed": ".249",
+   "source": "naming log2 word 1 opc alignment",
+   "table_value": 0.2494127129368926,
+   "table_rounded": "0.249",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "split-half null p",
+   "printed": ".001",
+   "source": "naming log2 word 1 opc alignment_p (= 1/1001)",
+   "table_value": 0.000999000999000999,
+   "table_rounded": "0.001",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "permutation of families p",
+   "printed": "< .001",
+   "source": "naming log2 word 1 opc shuffle_p (= 1/2001)",
+   "table_value": 0.0004997501249375312,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "variance accounted for",
+   "printed": "6",
+   "source": "naming alignment squared",
+   "table_value": 0.06220670137454079,
+   "table_rounded": "6",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "with word difficulty removed",
+   "printed": ".122",
+   "source": "naming log2 word 1 opc alignment_beyond_main",
+   "table_value": 0.12237182612726469,
+   "table_rounded": "0.122",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P015",
+   "what": "r (abstract)",
+   "printed": ".25",
+   "source": "naming log2 word 1 opc alignment",
+   "table_value": 0.2494127129368926,
+   "table_rounded": "0.25",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P070",
+   "what": "consistency with dimension 1, relative",
+   "printed": ".101",
+   "source": "naming level word 1 opc alignment",
+   "table_value": 0.10104313516413573,
+   "table_rounded": "0.101",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P070",
+   "what": "same p: split-half null",
+   "printed": ".001",
+   "source": "naming level word 1 opc alignment_p",
+   "table_value": 0.000999000999000999,
+   "table_rounded": "0.001",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P070",
+   "what": "same p: permutation of families",
+   "printed": "< .001",
+   "source": "naming level word 1 opc shuffle_p",
+   "table_value": 0.0004997501249375312,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P181",
+   "what": "Table 3 note p values on both measures",
+   "printed": "null p = .001; permutation p < .001",
+   "source": "as P069, P070",
+   "table_value": null,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P139",
+   "what": "reassignments of morphological families",
+   "printed": "2000",
+   "source": "naming shuffle_p = 1 / (n + 1); configs/base.yaml analysis.n_shuffles",
+   "table_value": 2000.0,
+   "table_rounded": "2000",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P069",
+   "what": "planted dimension with no relation read .15 after difficulty removed",
+   "printed": ".15",
+   "source": "recovery link_0 log2 component 0: rows rounding to .15 = ['link_beyond_median']",
+   "table_value": "{\"link_beyond_median\": 0.1484766066725186, \"link_beyond_max\": 0.1583793994401991, \"link_median\": 0.003189289050808798, \"link_p95\": 0.007973756649521796}",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P070",
+   "what": "relative measure read .11 with no planted relation",
+   "printed": ".11",
+   "source": "recovery link_0 level component 0: rows rounding to .11 = ['link_median', 'link_p95', 'link_beyond_median']",
+   "table_value": "{\"link_median\": 0.1084765511123299, \"link_p05\": 0.10212403024518432, \"link_p95\": 0.11336914073336787, \"link_beyond_median\": 0.11227447844622722, \"link_beyond_max\": 0.12333164995344537}",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P058",
+   "what": "false-positive rate with nothing planted",
+   "printed": "close to the nominal 5%",
+   "source": "recovery none component 0 retained_rate",
+   "table_value": "log2 0.035, level 0.045 of 200 arrays",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P071",
+   "what": "exposure contrast with OPC, acquisition point",
+   "printed": ".17",
+   "source": "summary log2 contrast_r_background_words",
+   "table_value": 0.17202320218471195,
+   "table_rounded": "0.17",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P071",
+   "what": "exposure contrast with OPC, relative",
+   "printed": ".10",
+   "source": "summary level contrast_r_background_words",
+   "table_value": 0.10013137499071882,
+   "table_rounded": "0.10",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P071",
+   "what": "least consistent quarter, later by",
+   "printed": "0.11",
+   "source": "summary log2 contrast_top_background_words",
+   "table_value": 0.1080738310286717,
+   "table_rounded": "0.11",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P071",
+   "what": "as a percentage",
+   "printed": "8",
+   "source": "2^contrast_top - 1",
+   "table_value": 0.07778830027782879,
+   "table_rounded": "8",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P071",
+   "what": "learners with background words",
+   "printed": "4",
+   "source": "design",
+   "table_value": 4.0,
+   "table_rounded": "4",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "words that gained neighbors",
+   "printed": "1784",
+   "source": "summary shift_words_gained",
+   "table_value": 1784.0,
+   "table_rounded": "1784.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "of them their first",
+   "printed": "261",
+   "source": "summary shift_words_first",
+   "table_value": 261.0,
+   "table_rounded": "261.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "had a neighbor and gained more",
+   "printed": "1523",
+   "source": "summary shift_words_tested",
+   "table_value": 1523.0,
+   "table_rounded": "1523.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P189",
+   "what": "Figure 4B words",
+   "printed": "1523",
+   "source": "summary shift_words_tested",
+   "table_value": 1523.0,
+   "table_rounded": "1523.0",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "slope",
+   "printed": "0.17",
+   "source": "summary log2 shift_slope",
+   "table_value": 0.1719136038330419,
+   "table_rounded": "0.17",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "permutation p",
+   "printed": "< .001",
+   "source": "summary log2 shift_slope_p (= 1/2001)",
+   "table_value": 0.0004997501249375312,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "slope with covariates",
+   "printed": "0.14",
+   "source": "summary log2 shift_slope_held",
+   "table_value": 0.13586566766618052,
+   "table_rounded": "0.14",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "relative measure p",
+   "printed": "< .001",
+   "source": "summary level shift_slope_p",
+   "table_value": 0.0004997501249375312,
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P072",
+   "what": "first neighbor: earlier by",
+   "printed": "0.08",
+   "source": "summary log2 shift_first (sign: negative = earlier)",
+   "table_value": 0.08381361206447796,
+   "table_rounded": "0.08",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "length with the three dimensions together, log2",
+   "printed": ".43",
+   "source": "summary log2 space_cosine_length",
+   "table_value": 0.42819608837808576,
+   "table_rounded": "0.43",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "n_neighbours with the three dimensions together, log2",
+   "printed": ".42",
+   "source": "summary log2 space_cosine_n_neighbours",
+   "table_value": 0.41523961316700725,
+   "table_rounded": "0.42",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "opc with the three dimensions together, log2",
+   "printed": ".27",
+   "source": "summary log2 space_cosine_opc",
+   "table_value": 0.2689539478400708,
+   "table_rounded": "0.27",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "log_freq with the three dimensions together, level",
+   "printed": ".25",
+   "source": "summary level space_cosine_log_freq",
+   "table_value": 0.24737289262902554,
+   "table_rounded": "0.25",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "opc with the three dimensions together, level",
+   "printed": ".12",
+   "source": "summary level space_cosine_opc",
+   "table_value": 0.11718727026900082,
+   "table_rounded": "0.12",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P073",
+   "what": "ordering claims",
+   "printed": "length, density > consistency (acq.); frequency > consistency (rel.)",
+   "source": "summary space_cosine_*: on the relative measure density (.18) and length (.16) also exceed consistency (.12)",
+   "table_value": "{\"log2\": {\"length\": 0.428, \"n_neighbours\": 0.415, \"opc\": 0.269, \"log_freq\": 0.204}, \"level\": {\"length\": 0.16, \"n_neighbours\": 0.176, \"opc\": 0.117, \"log_freq\": 0.247}}",
+   "table_rounded": "",
+   "verdict": "match"
+  },
+  {
+   "paragraph": "P078",
+   "what": "word exposure accounted for the largest dimension",
+   "printed": "largest dimension",
+   "source": "naming learner projected_sum_squares / variance sum_squares_h: share of interaction sum of squares along each factor. Dimension 1 correlates with exposure 1.00 (relative) but .81 with exposure and .58 with encoder depth (acquisition point)",
+   "table_value": "{\"log2\": {\"background_words\": 0.466, \"encoder_layers\": 0.389, \"decoder_layers\": 0.098}, \"level\": {\"background_words\": 0.554, \"encoder_layers\": 0.246, \"decoder_layers\": 0.138}}",
+   "table_rounded": "",
+   "verdict": "match on the relative measure; shared on the acquisition point"
+  },
+  {
+   "paragraph": "P107",
+   "what": "BRIDGE version in the reference",
+   "printed": "32b66a4",
+   "source": "bridge_sha in every sidecar of data/derived: 32b66a459500c2decc55bd308502f848021f3526",
+   "table_value": "32b66a4...",
+   "table_rounded": "",
+   "verdict": "match"
+  }
+ ],
+ "artifacts": {
+  "numbers": "/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a02_numbers.out",
+  "identities_words_grid_recovery": "/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a03_identities_and_words.out",
+  "references_cross_references_word_count": "/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a04_refs_xrefs_wordcount.out",
+  "table_dump": "/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a01_dump_tables.py -> /tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a01_dump_tables.out",
+  "this_file": "/tmp/claude-1000/s/003509429840/scratchpad/v3/audit/a05_build_audit_json.py"
+ }
 }

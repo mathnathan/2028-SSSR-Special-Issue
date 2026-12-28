@@ -1,0 +1,211 @@
+
+Stated before the run.
+ C1 Positive control. More consistent words should be acquired earlier, so feedforward
+    consistency must correlate NEGATIVELY with overall word difficulty, and negatively with
+    the project's `opc` (a distance). A positive or null correlation means the merge or the
+    reading of the file is wrong, and nothing below counts.
+ C2 Chance. With whole families held out, pure-chance scores must give R-squared near or
+    below zero for every predictor set used.
+ H1 Worth pursuing if, on the relative acquisition point, adding the sub-word measures to
+    the four characteristics raises held-out R-squared by 5 points or more on dimension 1
+    (from about .07 to .12 or more), or lifts dimension 2 or 3 above .05. Not worth pursuing
+    in this published form if the gain is under 2 points on every dimension.
+ H2 If small units carry the pattern, the vowel or the rime should correlate with the word
+    scores more strongly than the whole-word measure (`opc`: .10 with dimension 1 on the
+    relative acquisition point, .25 on the acquisition point).
+ H3 The learners were trained from print to sound only, so feedforward measures should do
+    at least as well as feedback measures. Feedback clearly ahead would be a surprise.
+
+CONDITIONS commit 7ce518b9d85d520bb42cbef2c3fbb247bc60cf4a; numpy 1.26.4, pandas 2.3.3; CPU, float64, 4 threads; 5 folds of whole families, 5 divisions, median
+ norms: probes/rq3_joint_check/chee_norms/norms-Type Consistency.csv
+
+COVERAGE norms file: 37677 rows, 37677 distinct words; syllables 1..8 counts {1: 5780, 2: 14211, 3: 10074, 4: 5138, 5: 1948, 6: 445, 7: 67, 8: 14}
+ core words 6309; in the norms 6165 (97.7%); missing examples: adaptive andes antlers apache argot asteroids atrium axe aztec bacteria bared barked barnacles beamed bering blonde bounties brighter cabbages canceled capitalized carolina checkers clans claus
+ missing vs kept, means: opc 1.47 vs 1.39; n_neighbours 6.07 vs 9.27; log_freq 0.43 vs 0.98; length 6.92 vs 6.35
+ letters agree with the project for 100.0% of words; phoneme counts agree for 82.6% (different pronunciation sources); syllables in the kept words: {1: 2211, 2: 2736, 3: 904, 4: 257, 5: 57}
+ my mean over syllables reproduces the file's composite for multisyllabic words: True
+ type against token, feedforward mean rime: r = 0.996
+
+C2 CHANCE: held-out R-squared for pure-chance scores: four characteristics 0.000; feedforward, first syllable (5) -0.001; feedforward, mean over syllables (5) -0.001; feedforward, all summaries (20) -0.003; feedback, all summaries (20) -0.002; four + feedforward (24) -0.003; four + feedback (24) -0.001; four + feedforward + feedback (44) -0.003; four + syllable count 0.000
+
+==============================================================================================================
+RELATIVE ACQUISITION POINT (`level`)
+==============================================================================================================
+
+C1 POSITIVE CONTROL: feedforward consistency with overall word difficulty and with `opc`
+                                         r with word difficulty  r with opc
+first vowel                                              -0.247      -0.171
+first rime (vowel + closing consonants)                  -0.395      -0.209
+mean vowel                                               -0.230      -0.164
+mean rime (vowel + closing consonants)                   -0.479      -0.264
+min vowel                                                -0.457      -0.199
+min rime (vowel + closing consonants)                    -0.540      -0.229
+  for scale: opc with word difficulty r = 0.259
+
+SINGLE CORRELATIONS with the word scores. Positive score = relatively harder with background words (dim 1), four encoder layers (dim 2), four decoder layers (dim 3).
+Consistency is high when consistent, so a negative r means inconsistent words are relatively harder.
+                                                     dim 1  dim 2  dim 3
+feedforward first opening consonants                 0.044  0.033 -0.030
+feedforward first vowel                             -0.176  0.093  0.017
+feedforward first closing consonants                -0.009 -0.021  0.020
+feedforward first opening consonants + vowel        -0.147  0.026  0.010
+feedforward first rime (vowel + closing consonants) -0.076 -0.003 -0.149
+feedforward mean  opening consonants                 0.058  0.042 -0.062
+feedforward mean  vowel                             -0.190  0.085  0.051
+feedforward mean  closing consonants                -0.039 -0.026  0.006
+feedforward mean  opening consonants + vowel        -0.148  0.028  0.036
+feedforward mean  rime (vowel + closing consonants) -0.078 -0.024 -0.135
+feedforward min   opening consonants                 0.085  0.026 -0.061
+feedforward min   vowel                             -0.154  0.068  0.035
+feedforward min   closing consonants                -0.006 -0.027 -0.005
+feedforward min   opening consonants + vowel        -0.092  0.000  0.018
+feedforward min   rime (vowel + closing consonants) -0.041 -0.026 -0.122
+feedforward last  opening consonants                 0.048  0.034 -0.048
+feedforward last  vowel                             -0.158  0.041  0.051
+feedforward last  closing consonants                -0.051 -0.019 -0.009
+feedforward last  opening consonants + vowel        -0.131  0.015  0.035
+feedforward last  rime (vowel + closing consonants) -0.107 -0.044 -0.074
+feedback first opening consonants                    0.014 -0.016 -0.032
+feedback first vowel                                -0.092  0.078 -0.031
+feedback first closing consonants                   -0.129  0.056  0.130
+feedback first opening consonants + vowel           -0.120  0.060 -0.031
+feedback first rime (vowel + closing consonants)    -0.147  0.098 -0.029
+feedback mean  opening consonants                    0.079 -0.037 -0.090
+feedback mean  vowel                                -0.046  0.047 -0.080
+feedback mean  closing consonants                   -0.126  0.047  0.126
+feedback mean  opening consonants + vowel           -0.067  0.023 -0.088
+feedback mean  rime (vowel + closing consonants)    -0.099  0.072 -0.069
+feedback min   opening consonants                    0.103 -0.037 -0.105
+feedback min   vowel                                 0.017  0.024 -0.106
+feedback min   closing consonants                   -0.109  0.026  0.112
+feedback min   opening consonants + vowel            0.009 -0.010 -0.123
+feedback min   rime (vowel + closing consonants)    -0.044  0.050 -0.099
+feedback last  opening consonants                    0.067 -0.041 -0.078
+feedback last  vowel                                 0.017  0.007 -0.082
+feedback last  closing consonants                   -0.096  0.027  0.095
+feedback last  opening consonants + vowel           -0.016 -0.020 -0.095
+feedback last  rime (vowel + closing consonants)    -0.024  0.023 -0.075
+whole word: opc (a distance; sign reversed here)    -0.106  0.017 -0.057
+
+LADDER (H2): strongest |r| at each unit size, feedforward, any summary
+                                              dim 1  dim 2  dim 3
+opening consonants                            0.085  0.042  0.062
+vowel                                         0.190  0.093  0.051
+closing consonants                            0.051  0.027  0.020
+opening consonants + vowel                    0.148  0.028  0.036
+rime (vowel + closing consonants)             0.107  0.044  0.149
+whole word (opc, neighbours one letter away)  0.106  0.017  0.057
+
+HELD-OUT R-SQUARED (H1, H3), whole families held out
+                                      dim 1  dim 2  dim 3
+four characteristics                  0.067  0.011  0.015
+feedforward, first syllable (5)       0.033  0.013  0.029
+feedforward, mean over syllables (5)  0.040  0.013  0.026
+feedforward, all summaries (20)       0.061  0.019  0.031
+feedback, all summaries (20)          0.044  0.009  0.031
+four + feedforward (24)               0.104  0.028  0.041
+four + feedback (24)                  0.094  0.020  0.036
+four + feedforward + feedback (44)    0.130  0.032  0.051
+four + syllable count                 0.073  0.021  0.014
+GAIN of feedforward over the four     0.037  0.018  0.025
+GAIN of feedback over the four        0.027  0.009  0.021
+
+ONE-SYLLABLE WORDS ONLY (2211 words), where the units are cleanest
+                                    dim 1  dim 2  dim 3
+four characteristics                0.102  0.036  0.026
+feedforward units (5)               0.081  0.027  0.035
+feedback units (5)                  0.059  0.008  0.025
+four + feedforward (9)              0.138  0.055  0.060
+four + feedforward + feedback (14)  0.169  0.067  0.068
+  single r, one-syllable words, feedforward: opening consonants +0.01/+0.07/-0.06; vowel -0.25/+0.16/+0.03; closing consonants -0.09/-0.05/+0.01; opening consonants + vowel -0.19/+0.09/+0.08; rime (vowel + closing consonants) -0.19/+0.04/-0.16
+
+==============================================================================================================
+ACQUISITION POINT (`log2`)
+==============================================================================================================
+
+C1 POSITIVE CONTROL: feedforward consistency with overall word difficulty and with `opc`
+                                         r with word difficulty  r with opc
+first vowel                                              -0.200      -0.171
+first rime (vowel + closing consonants)                  -0.358      -0.209
+mean vowel                                               -0.198      -0.164
+mean rime (vowel + closing consonants)                   -0.454      -0.264
+min vowel                                                -0.420      -0.199
+min rime (vowel + closing consonants)                    -0.515      -0.229
+  for scale: opc with word difficulty r = 0.246
+
+SINGLE CORRELATIONS with the word scores. Positive score = relatively harder with background words (dim 1), four encoder layers (dim 2), four decoder layers (dim 3).
+Consistency is high when consistent, so a negative r means inconsistent words are relatively harder.
+                                                     dim 1  dim 2  dim 3
+feedforward first opening consonants                -0.054  0.103 -0.009
+feedforward first vowel                             -0.268  0.128  0.019
+feedforward first closing consonants                -0.050  0.044  0.014
+feedforward first opening consonants + vowel        -0.210  0.066 -0.003
+feedforward first rime (vowel + closing consonants) -0.321  0.193 -0.108
+feedforward mean  opening consonants                -0.176  0.219 -0.016
+feedforward mean  vowel                             -0.264  0.087  0.051
+feedforward mean  closing consonants                -0.086  0.036  0.005
+feedforward mean  opening consonants + vowel        -0.227  0.073  0.024
+feedforward mean  rime (vowel + closing consonants) -0.367  0.212 -0.080
+feedforward min   opening consonants                -0.207  0.262 -0.014
+feedforward min   vowel                             -0.383  0.216  0.054
+feedforward min   closing consonants                -0.110  0.079 -0.006
+feedforward min   opening consonants + vowel        -0.323  0.199  0.026
+feedforward min   rime (vowel + closing consonants) -0.378  0.262 -0.062
+feedforward last  opening consonants                -0.177  0.199  0.001
+feedforward last  vowel                             -0.121 -0.045  0.038
+feedforward last  closing consonants                -0.106  0.029 -0.003
+feedforward last  opening consonants + vowel        -0.131 -0.021  0.019
+feedforward last  rime (vowel + closing consonants) -0.223  0.032 -0.036
+feedback first opening consonants                    0.005 -0.002 -0.038
+feedback first vowel                                -0.166  0.081 -0.016
+feedback first closing consonants                    0.050 -0.126  0.092
+feedback first opening consonants + vowel           -0.133  0.017 -0.037
+feedback first rime (vowel + closing consonants)    -0.146  0.018 -0.018
+feedback mean  opening consonants                   -0.025  0.061 -0.075
+feedback mean  vowel                                -0.196  0.145 -0.051
+feedback mean  closing consonants                    0.011 -0.109  0.094
+feedback mean  opening consonants + vowel           -0.149  0.065 -0.076
+feedback mean  rime (vowel + closing consonants)    -0.164  0.070 -0.052
+feedback min   opening consonants                   -0.073  0.119 -0.083
+feedback min   vowel                                -0.290  0.278 -0.058
+feedback min   closing consonants                   -0.085 -0.031  0.092
+feedback min   opening consonants + vowel           -0.222  0.185 -0.094
+feedback min   rime (vowel + closing consonants)    -0.266  0.199 -0.065
+feedback last  opening consonants                   -0.003  0.033 -0.059
+feedback last  vowel                                -0.148  0.156 -0.046
+feedback last  closing consonants                   -0.039 -0.064  0.073
+feedback last  opening consonants + vowel           -0.077  0.041 -0.075
+feedback last  rime (vowel + closing consonants)    -0.080  0.063 -0.060
+whole word: opc (a distance; sign reversed here)    -0.255  0.089 -0.046
+
+LADDER (H2): strongest |r| at each unit size, feedforward, any summary
+                                              dim 1  dim 2  dim 3
+opening consonants                            0.207  0.262  0.016
+vowel                                         0.383  0.216  0.054
+closing consonants                            0.110  0.079  0.014
+opening consonants + vowel                    0.323  0.199  0.026
+rime (vowel + closing consonants)             0.378  0.262  0.108
+whole word (opc, neighbours one letter away)  0.255  0.089  0.046
+
+HELD-OUT R-SQUARED (H1, H3), whole families held out
+                                      dim 1  dim 2  dim 3
+four characteristics                  0.151  0.146  0.003
+feedforward, first syllable (5)       0.129  0.051  0.015
+feedforward, mean over syllables (5)  0.184  0.082  0.010
+feedforward, all summaries (20)       0.220  0.135  0.020
+feedback, all summaries (20)          0.140  0.124  0.019
+four + feedforward (24)               0.261  0.186  0.024
+four + feedback (24)                  0.202  0.170  0.021
+four + feedforward + feedback (44)    0.295  0.201  0.039
+four + syllable count                 0.156  0.161  0.003
+GAIN of feedforward over the four     0.110  0.040  0.021
+GAIN of feedback over the four        0.051  0.024  0.018
+
+ONE-SYLLABLE WORDS ONLY (2211 words), where the units are cleanest
+                                    dim 1  dim 2  dim 3
+four characteristics                0.239  0.108  0.011
+feedforward units (5)               0.276  0.089  0.030
+feedback units (5)                  0.120  0.043  0.027
+four + feedforward (9)              0.376  0.164  0.040
+four + feedforward + feedback (14)  0.419  0.170  0.048
+  single r, one-syllable words, feedforward: opening consonants -0.15/+0.19/-0.06; vowel -0.41/+0.23/+0.04; closing consonants -0.20/+0.08/+0.02; opening consonants + vowel -0.27/+0.12/+0.08; rime (vowel + closing consonants) -0.37/+0.14/-0.15

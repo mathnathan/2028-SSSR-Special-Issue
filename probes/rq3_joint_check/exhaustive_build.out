@@ -1,0 +1,52 @@
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  out[f"{direction}_mean_{u}"] = np.nanmean(per_syll, axis=1)
+  out[f"{direction}_min_{u}"] = np.nanmin(per_syll, axis=1)
+  return np.mean(a), np.mean(b), np.min(a), np.nanmin(b)
+d-ELP rows 9961; core words found 100.0%
+ELP: core words found 95.0%
+
+256 characteristics for 6309 core words
+                                                characteristics  median_coverage  least_coverage
+block                                                                                           
+1 length                                                      7           6309.0            6165
+2 frequency and exposure                                     31           6277.0            3658
+3 orthographic similarity and letter patterns                22           6308.5            5993
+4 phonological similarity and sound patterns                 30           6204.0            5993
+5 spelling-sound consistency                                 50           6165.0            3782
+6 morphology                                                  4           6136.5            4041
+7 meaning and people's ratings                               28           5237.0            2330
+8 neighbours within each training set                        19           6309.0            3793
+9 which letters and phonemes the word contains               65           6309.0            6309
+
+by source: {'d-ELP': 84, 'computed': 84, 'Chee et al. 2020': 41, 'project': 31, 'ELP': 12, 'computed (Vitevitch & Luce style)': 4}
+
+least covered:                        characteristic  n_words
+                 Imageability (d-ELP)     2330
+                  Fam_Glasgow (d-ELP)     2358
+        Body_Object_Interaction (ELP)     3151
+                tasa_gr1 (d-ELP, log)     3658
+          Phonographic_N_Freq (d-ELP)     3782
+opc among trained at 1, no background     3793
+     change in opc among trained at 1     3793
+               Emot_Assoc_Joy (d-ELP)     3931
+          Emot_Assoc_Positive (d-ELP)     3931
+            Emotional_Dominance (ELP)     4001
+                 Arousal_Warr (d-ELP)     4031
+                 Valence_Warr (d-ELP)     4031

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSR submission rules</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --rule:#d9dde5; --accent:#1f4e9a; --bg:#fbfbfc; --chip:#eef2f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 24px 72px; }
+  h1 { font-size: 24px; line-height:1.25; margin: 0 0 6px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 9px; border-bottom: 1px solid var(--rule); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  td.id { white-space: nowrap; font-weight: 600; color: var(--accent); }
+  td.src { white-space: nowrap; color: var(--muted); }
+  code { font-size: 13px; background: var(--chip); padding: 1px 4px; border-radius: 3px; }
+  .ours { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>SSR submission rules for "Which Words Are Hard for Whom?"</h1>
+<p class="sub">Every rule the manuscript <code>SSR_2028_manuscript.docx</code> must meet, one row each. Last checked against the sources on December 12, 2026. A line marked <span class="ours">Ours</span> is our working choice where the sources are silent.</p>
+
+<h2>The submission</h2>
+<table>
+<tr><td style="width:24%">Journal</td><td><i>Scientific Studies of Reading</i> (Taylor &amp; Francis)</td></tr>
+<tr><td>Special issue</td><td>"What Can Artificial Intelligence Do for the Scientific Study of Reading?", February 2028</td></tr>
+<tr><td>Article type</td><td>Research Report, by invitation</td></tr>
+<tr><td>Title</td><td>Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading</td></tr>
+<tr><td>Due</td><td><b>Before December 31, 2026.</b> Revision May 1, 2027. Second revision October 1, 2027.</td></tr>
+<tr><td>Where</td><td>ScholarOne Manuscripts, <a href="http://mc.manuscriptcentral.com/hssr">mc.manuscriptcentral.com/hssr</a>. Select the special issue.</td></tr>
+</table>
+
+<h2>Length</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>How to check</th><th>Source</th></tr>
+<tr><td class="id">R1</td><td><b>At most 5,000 words</b>, not counting the abstract and the references.</td><td>Accept all tracked changes, then count. <span class="ours">Ours: count the Introduction through the Conclusion, footnotes, appendix and figure captions. Leave out the title page, abstract, references and tables.</span></td><td class="src">B</td></tr>
+<tr><td class="id">R2</td><td><b>Abstract at most 200 words</b>, under four headings: Purpose, Method, Results, Conclusion.</td><td>Count the abstract, headings included.</td><td class="src">A</td></tr>
+<tr><td class="id">R3</td><td>A Research Report has a focused literature review that ends with clear research questions. Its methods and data are clear and self-contained. Its discussion is limited to immediate significance and limitations.</td><td>Read the last paragraph of the Introduction and the headings of the Discussion.</td><td class="src">A</td></tr>
+</table>
+
+<h2>Blind review</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>How to check</th><th>Source</th></tr>
+<tr><td class="id">R4</td><td>Review is double blind. The manuscript holds no clue to the authors' identities outside the title page.</td><td>Search the body for author names, institutions, lab names, personal sites and repository names. Remove comments, tracked changes and file properties before upload.</td><td class="src">A</td></tr>
+<tr><td class="id">R5</td><td>Cite our own earlier work in full and in the third person. Never mask it, and never use "I", "my", "we" or "our" for it.</td><td>Read each sentence that cites Crock, Gutierrez, Rueckl, Steacy or Compton.</td><td class="src">A</td></tr>
+<tr><td class="id">R6</td><td>Give reviewers an anonymous link to the code and data.</td><td>Open every link in the manuscript in a private window.</td><td class="src">A</td></tr>
+</table>
+
+<h2>Structure and style</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>How to check</th><th>Source</th></tr>
+<tr><td class="id">R7</td><td>Order: title page; abstract; main text (introduction, method, results, discussion); acknowledgments; declaration of interest; references; appendices; tables, each with its caption on its own page; figures; figure captions as a list.</td><td>Read the headings top to bottom.</td><td class="src">A</td></tr>
+<tr><td class="id">R8</td><td>Title page: every author's full name and affiliation, one corresponding author, and ORCiDs where available.</td><td>Read the title page.</td><td class="src">A</td></tr>
+<tr><td class="id">R9</td><td>Word file. Figures are saved apart from the text.</td><td>The upload is one <code>.docx</code> and one file per figure.</td><td class="src">A</td></tr>
+<tr><td class="id">R10</td><td>American spelling. Double quotation marks, single only inside a quotation. Long quotations indented, with no marks.</td><td>Spell check set to US English. Search for single quotation marks.</td><td class="src">A</td></tr>
+<tr><td class="id">R11</td><td>Bias-free language as the APA manual (7th edition) sets out. References in the Taylor &amp; Francis APA style.</td><td>Every citation has a reference entry and every entry is cited.</td><td class="src">A</td></tr>
+<tr><td class="id">R12</td><td>Equations are editable in Word. SI units, not italic.</td><td>Click each equation: it opens in the equation editor, not as a picture.</td><td class="src">A</td></tr>
+<tr><td class="id">R13</td><td>Tables are editable, give new information and repeat nothing the text says.</td><td>Each table is a Word table, not a picture.</td><td class="src">A</td></tr>
+<tr><td class="id">R14</td><td>Figures: 1200 dpi for line art, 600 dpi for grayscale, 300 dpi for color, at final size. EPS, PS, JPEG or TIFF.</td><td>Upload the EPS files from <code>data/derived/figures/</code>, not the PNG copies.</td><td class="src">A</td></tr>
+<tr><td class="id">R15</td><td class="ours">Ours: APA 7 manuscript format, 12 point, double spaced, 1 inch margins. The journal names no font, spacing or margins.</td><td>Page setup.</td><td class="src"></td></tr>
+</table>
+
+<h2>Required statements</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>How to check</th><th>Source</th></tr>
+<tr><td class="id">R16</td><td><b>A section that states how the research relates to artificial intelligence</b>: how it is used, studied and exemplified.</td><td>The heading "The Role of Artificial Intelligence in This Study" is present.</td><td class="src">C</td></tr>
+<tr><td class="id">R17</td><td><b>A statement of generative AI use</b>: the full name of each tool with its version number, how it was used, and the reason for use. No AI tool is an author.</td><td>The statement names tool, version, use and reason, and matches what was used.</td><td class="src">D</td></tr>
+<tr><td class="id">R18</td><td>The authors have reviewed every AI output and confirm it is accurate. Not allowed: text or code generated without rigorous revision, and AI used to create or alter research outputs, figures included.</td><td>Every number in the text is a row of a table a verb wrote. Every figure is drawn by <code>lexlearn figures</code>.</td><td class="src">D</td></tr>
+<tr><td class="id">R19</td><td>Funding statement in this form: "This work was supported by the [Funding Agency] under Grant [number xxxx]."</td><td>Read the statement.</td><td class="src">A</td></tr>
+<tr><td class="id">R20</td><td>Disclosure statement. With no conflict of interest, say so plainly.</td><td>Read the statement.</td><td class="src">A</td></tr>
+<tr><td class="id">R21</td><td>Data availability statement that says where the data are. Depositing them in a recognized repository with a DOI, at or before submission, is encouraged and not required. Be ready to give reviewers the repository's reviewer link.</td><td>The statement holds a working link and no placeholder.</td><td class="src">A</td></tr>
+<tr><td class="id">R22</td><td>Human data: name the ethics committee that approved the study and the standard it met. State that participants or guardians consented and children assented. Report grades, ages and the language spoken. Describe standardized tests well enough to judge validity.</td><td>Read "Human Data and Ethics" against these four points.</td><td class="src">A</td></tr>
+<tr><td class="id">R23</td><td>Permission is in hand for any third-party material reused.</td><td>List each dataset and figure not made by us, with its license.</td><td class="src">A</td></tr>
+</table>
+
+<h2>At submission</h2>
+<table>
+<tr><th>#</th><th>Rule</th><th>How to check</th><th>Source</th></tr>
+<tr><td class="id">R24</td><td>The cover letter states that the findings are original and unpublished, that the manuscript is under review nowhere else, and that APA ethical standards were followed.</td><td>Read the letter.</td><td class="src">A</td></tr>
+<tr><td class="id">R25</td><td>One author agrees to review for the special issue.</td><td>A name is agreed among the authors.</td><td class="src">C</td></tr>
+<tr><td class="id">R26</td><td>Supplemental material is uploaded as its own files. The journal publishes it online through Figshare.</td><td>Supplements S1 to S5 are files apart from the manuscript.</td><td class="src">A</td></tr>
+</table>
+
+<h2>Not settled by the sources</h2>
+<table>
+<tr><th>#</th><th>Question</th><th>What we do until the editors say</th></tr>
+<tr><td class="id">Q1</td><td>Do tables, figure captions, footnotes and appendices count toward the 5,000 words? Both sources exclude only the abstract and references. The journal excludes tables and footnotes for Research Articles, and says nothing for Research Reports.</td><td>Follow the counting rule in R1. Keep long material in the online supplement.</td></tr>
+<tr><td class="id">Q2</td><td>Keywords: the order of parts lists them, and the checklist says "Do not include keywords."</td><td>Keep a keyword list ready for ScholarOne. Decide before upload whether it stays in the file.</td></tr>
+<tr><td class="id">Q3</td><td>Where does the AI use statement go? The policy says only "within the article".</td><td>Put it in the Method.</td></tr>
+</table>
+
+<h2>Sources</h2>
+<table>
+<tr><td class="id">A</td><td><a href="https://www.triplesr.org/contributor-information">SSR Instructions for Authors</a>, the society's copy, read December 12, 2026. The Taylor &amp; Francis copy refuses automated reading.</td></tr>
+<tr><td class="id">B</td><td>The editors' reminder email, received by December 12, 2026: Research Reports for the special issue may run to 5,000 words, "maximum, not including abstract and references".</td></tr>
+<tr><td class="id">C</td><td>The editors' invitation email of November 14, 2026.</td></tr>
+<tr><td class="id">D</td><td><a href="https://taylorandfrancis.com/our-policies/ai-policy/">Taylor &amp; Francis AI Policy</a>, the Authors section, read December 12, 2026.</td></tr>
+</table>
+
+</main>
+</body>
+</html>

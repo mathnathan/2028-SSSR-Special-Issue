@@ -1,19 +1,18 @@
 **Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading**
 
-Nathan Crock^1^, Nuria Gutierrez^1,2^, Jay G. Rueckl^4^, Laura M. Steacy^1,2,4^, and Donald L. Compton^1,2,3^
+Nathan Crock^1^, Nuria Gutiérrez^1,2^, Jay G. Rueckl^3^, Laura M. Steacy^1,2,3^, and Donald L. Compton^1,2,4^
 
 ^1^Florida State University, Tallahassee, USA
 
 ^2^Florida Center for Reading Research, Tallahassee, USA
 
-^3^Australian Centre for the Advancement of Literacy, North Sydney, Australia
+^3^University of Connecticut, Storrs, USA
 
-^4^University of Connecticut, Storrs, USA
+^4^Australian Centre for the Advancement of Literacy, North Sydney, Australia
 
 **Corresponding author.** Nathan Crock, Florida State University, 32306. Email: ncrock@fsu.edu.
 
-**Word count.** [\@nathan@emelex.ai work on a cut after the final pass of edits that you complete this week\
-\_Assigned to nathan@emelex.ai\_]{.comment-start id="0" author="Nathan Crock" date="2026-12-15T01:34:15Z"}[5,000]{.mark}[]{.comment-end id="0"} (main text and figure captions, excluding abstract, references and tables).
+**Word count.** 5,000 (main text and figure captions, excluding abstract, references and tables).
 
 **Disclosure statement.** The authors report there are no competing interests to declare.
 
@@ -27,7 +26,7 @@ Nathan Crock^1^, Nuria Gutierrez^1,2^, Jay G. Rueckl^4^, Laura M. Steacy^1,2,4^,
 
 **Method:** Eight versions of BRIDGE, a transformer model of word reading, differing in word exposure and depth of print and sound components, each learned 6,309 English words in 48 separate training runs. We recorded when each word was acquired and estimated chance variation from random halves of the runs.
 
-**Results:** The learner-by-word interaction was small (1.7% of the variance) but highly reliable (.97). Three dimensions, one for each way the learners differed, accounted for about 97% of its systematic variance. As predicted, spelling–sound consistency was correlated with the primary dimension, although modestly (*r* = .25), and broader word exposure made inconsistent words relatively harder. More broadly, exploratory analyses suggested that word characteristics explaining most of overall word difficulty explain only about a quarter of this interaction, pointing to structure that current word-level measures do not yet capture.
+**Results:** The learner-by-word interaction was small (1.7% of the variance) but highly reliable (.97). Three dimensions, one for each way the learners differed, accounted for about 97% of its systematic variance. As predicted, spelling–sound consistency was correlated with the primary dimension, although modestly (*r* = .25), and broader word exposure made inconsistent words relatively harder. More curiously, exploratory analyses suggested that word characteristics explaining most of overall word difficulty explain only about a quarter of this interaction, pointing to structure that current word-level measures do not yet capture.
 
 **Conclusion:** Results suggest that the influence of a particular linguistic characteristic on word-reading difficulty may depend on the accumulated linguistic experience and functional organization of the individual learner’s developing reading system.
 
@@ -285,17 +284,17 @@ Ziegler, J. C., & Goswami, U. (2005). Reading acquisition, developmental dyslexi
 | Quantity | Acquisition point | Relative acquisition point |
 |-----------------------------------|------------------|--------------------|
 | Share of the variance among learner-by-word means | | |
-|     Learners’ overall rate of acquisition (learner main effect) | .005 | .000 |
+|     Overall rate of acquisition (learner main effect) | .005 | .000 |
 |     Overall word difficulty (word main effect) | .978 | .990 |
 |     Learner-by-word interaction | .017 | .010 |
 | Interaction sum of squares | 3,167 | 39.14 |
-| Sum of squares from chance alone, mean (95th percentile) | 85.67 (94.25) | 1.91 (2.12) |
+| Sum of squares from chance, mean (95th percentile) | 85.67 (94.25) | 1.91 (2.12) |
 | Reliability of the interaction | .973 | .951 |
 | *F* for the interaction (conventional test) | 36.99 | 20.49 |
 | Runs trained together against runs trained apart, *p* | .28 | .26 |
 | Standard deviation of one training run on one word | 0.305 | 0.046 |
 | Root-mean-square interaction effect | 0.247 | 0.027 |
-| Reliability of the interaction with one training run per learner | .43 | .29 |
+| Reliability of the interaction; one training run per learner | .43 | .29 |
 
 *Note.* Acquisition point: in doublings of the number of presentations (a base-2 logarithmic scale). Relative acquisition point: each word’s rank among the acquisition points of its training run, divided by the number of core words; the learner main effect is zero on this measure by construction. Shares are of the variance among the 8 × 6,309 learner-by-word means, each a mean over 48 training runs. Sums of squares are taken over the 8 × 6,309 interaction effects. The sum of squares from chance alone comes from the same 1,000 chance tables on both measures, and reliability is 1 minus the ratio of its mean to the interaction sum of squares (Supplement S4). The *F* statistic has 44,156 and 2,371,808 degrees of freedom and assumes independent residuals. Runs trained together: each learner’s 48 training runs were trained in four groups of 12, and *p* is for a split that kept the groups whole, compared with the 1,000 random splits; it tests whether runs trained together were more alike than runs trained apart (Supplement S2). The root-mean-square interaction effect has chance variation removed. The standard deviation of one training run on one word is taken with each run’s own mean removed.
 

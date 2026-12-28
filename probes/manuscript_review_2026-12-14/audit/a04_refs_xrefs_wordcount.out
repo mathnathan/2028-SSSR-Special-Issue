@@ -1,0 +1,137 @@
+PATTERN in-text: ((?:de |De |van |Van )?[A-Z][A-Za-zÀ-ÿ'’\-]+(?:(?:,? (?:&|and) (?:de |De |van |Van )?[A-Z][A-Za-zÀ-ÿ'’\-]+)|(?: et al\.))?),? \(?((?:1[89]|20)\d\d[ab]?(?:, (?:1[89]|20)\d\d[ab]?)*)\)?
+
+IN-TEXT CITATIONS (name, year -> paragraphs)
+   ('Baayen et al.', '2008') ['P022']
+   ('Balota et al.', '2007') ['P034']
+   ('Brennan', '2001') ['P020']
+   ('Brysbaert & New', '2009') ['P033', 'P093']
+   ('Compton et al.', '2025') ['P093']
+   ('Compton et al.', '2026') ['P020', 'P022', 'P033', 'P038']
+   ('Crock', '2026') ['P024']
+   ('Cronbach et al.', '1972') ['P020']
+   ('De Boeck & Wilson', '2004') ['P022']
+   ('Harm & Seidenberg', '1999') ['P079']
+   ('Horn', '1965') ['P137']
+   ('Jared et al.', '1990') ['P081']
+   ('Kearns et al.', '2016') ['P020']
+   ('Kellenberger et al.', '2024') ['P020']
+   ('Kim et al.', '2026') ['P022']
+   ('Korochkina et al.', '2024') ['P034', 'P093', 'P152']
+   ('Perfetti', '2007') ['P020', 'P078']
+   ('Petscher et al.', '2020') ['P022']
+   ('Plaut et al.', '1996') ['P019', 'P024']
+   ('Rigobon et al.', '2024') ['P020']
+   ('Rueckl & Seidenberg', '2011') ['P019']
+   ('Schmalz et al.', '2026') ['P036', 'P058']
+   ('Seidenberg', '2005') ['P019']
+   ('Seidenberg', '2017') ['P019']
+   ('Seidenberg & McClelland', '1989') ['P019', 'P024', 'P035']
+   ('Seidenberg et al.', '2020') ['P019']
+   ('Share', '1995') ['P020', 'P078']
+   ('Steacy', '2020') ['P022']
+   ('Steacy et al.', '2021a') ['P079']
+   ('Steacy et al.', '2021b') ['P081']
+   ('Steacy et al.', '2022') ['P020', 'P022']
+   ('Treiman et al.', '1995') ['P083']
+   ('Tukey', '1949') ['P087']
+   ('Vaswani et al.', '2017') ['P024']
+   ('Venezky', '1999') ['P019']
+   ('Yarkoni et al.', '2008') ['P083']
+   ('Ziegler & Goswami', '2005') ['P019']
+   ('de Jong & Molenaar', '2025') ['P020']
+
+YEARS IN BODY NOT CAPTURED BY THE PATTERN
+
+REFERENCE LIST (first author, year, n authors marker)
+   P101 ('Baayen', '2008') | head: Baayen, R. H., Davidson, D. J., & Bates, D. M.
+   P102 ('Balota', '2007') | head: Balota, D. A., Yap, M. J., Hutchison, K. A., Cortese, M. J., Kessler, B., Loftis, B., Neel
+   P103 ('Biemiller', '2001') | head: Biemiller, A., & Slonim, N.
+   P104 ('Brennan', '2001') | head: Brennan, R. L.
+   P105 ('Brysbaert', '2009') | head: Brysbaert, M., & New, B.
+   P106 ('Compton', '2026') | head: Compton, D. L., Rueckl, J. G., Steacy, L. M., Siegelman, N., Edwards, A. A., Petscher, Y.,
+   P107 ('Crock', '2026') | head: Crock, N.
+   P108 ('Cronbach', '1972') | head: Cronbach, L. J., Gleser, G. C., Nanda, H., & Rajaratnam, N.
+   P109 ('De Boeck', '2004') | head: De Boeck, P., & Wilson, M. (Eds.).
+   P110 ('de Jong', '2025') | head: de Jong, P. F., & Molenaar, D.
+   P111 ('Horn', '1965') | head: Horn, J. L.
+   P112 ('Jared', '1990') | head: Jared, D., McRae, K., & Seidenberg, M. S.
+   P113 ('Kim', '2026') | head: Kim, J., Harriott, E. M., Spencer, M., Gaab, N., Gabrieli, J. D. E., & Norton, E. S.
+   P114 ('Korochkina', '2024') | head: Korochkina, M., Marelli, M., Brysbaert, M., & Rastle, K.
+   P115 ('Perfetti', '2007') | head: Perfetti, C.
+   P116 ('Petscher', '2020') | head: Petscher, Y., Compton, D. L., Steacy, L., & Kinnon, H.
+   P117 ('Plaut', '1996') | head: Plaut, D. C., McClelland, J. L., Seidenberg, M. S., & Patterson, K.
+   P118 ('Rigobon', '2024') | head: Rigobon, V. M., Gutiérrez, N., Edwards, A. A., Marencin, N. C., Cooper Borkenhagen, M. J.,
+   P119 ('Schmalz', '2026') | head: Schmalz, X., Rueckl, J. G., & Siegelman, N.
+   P120 ('Seidenberg', '1989') | head: Seidenberg, M. S., & McClelland, J. L.
+   P121 ('Share', '1995') | head: Share, D. L.
+   P122 ('Steacy', '2020') | head: Steacy, L. M.
+   P123 ('Steacy', '2022') | head: Steacy, L. M., Rigobon, V. M., Edwards, A. A., Abes, D. R., Marencin, N. C., Smith, K., ..
+   P124 ('Treiman', '1995') | head: Treiman, R., Mullennix, J., Bijeljac-Babic, R., & Richmond-Welty, E. D.
+   P125 ('Tukey', '1949') | head: Tukey, J. W.
+   P126 ('Vaswani', '2017') | head: Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., 
+   P127 ('Yarkoni', '2008') | head: Yarkoni, T., Balota, D., & Yap, M.
+   P128 NO AUTHOR-YEAR: [Companion paper.]
+
+CITED, NOT LISTED
+   Compton et al. 2025 ['P093'] | same first author and year in list: []
+   Harm & Seidenberg 1999 ['P079'] | same first author and year in list: []
+   Kearns et al. 2016 ['P020'] | same first author and year in list: []
+   Kellenberger et al. 2024 ['P020'] | same first author and year in list: []
+   Rueckl & Seidenberg 2011 ['P019'] | same first author and year in list: []
+   Seidenberg 2005 ['P019'] | same first author and year in list: []
+   Seidenberg 2017 ['P019'] | same first author and year in list: []
+   Seidenberg et al. 2020 ['P019'] | same first author and year in list: []
+   Steacy et al. 2021a ['P079'] | same first author and year in list: []
+   Steacy et al. 2021b ['P081'] | same first author and year in list: []
+   Venezky 1999 ['P019'] | same first author and year in list: []
+   Ziegler & Goswami 2005 ['P019'] | same first author and year in list: []
+
+LISTED, NOT CITED
+   P103 Biemiller 2001
+
+YEAR DISAGREEMENTS FOR ONE FIRST AUTHOR GROUP
+   ('Compton et al.', '2025') ['P093']
+   ('Compton et al.', '2026') ['P020', 'P022', 'P033', 'P038']
+
+VISIBLE DEFECTS IN LISTED ENTRIES
+   P106 three dots with ampersand (APA 7: ellipsis, no ampersand, after 19 authors); no DOI
+   P116 leading or trailing space; double period; hyphen in page range; no DOI
+   P119 no page range or article number
+   P122 hyphen in page range; no DOI
+   P123 three dots with ampersand (APA 7: ellipsis, no ampersand, after 19 authors); hyphen in page range; no DOI; 'mono-and' lacks a space
+   P128 no DOI; placeholder
+
+OTHER PLACEHOLDERS (pattern: text in square brackets)
+   P085 [link]
+   P093 [repository DOI; anonymized link for review]
+   P107 [Computer software]
+   P128 [Companion paper.]
+   P136 [σ_(k)(N)]
+   P183 []
+   P185 []
+   P186 []
+   P188 []
+
+STRAY PUNCTUATION IN CITATIONS (patterns '; )' and ', 20dd, [A-Z]')
+   P020 arns et al., 2016; Kellenberger et al., 2024, Steacy et al., 2022). Developmen
+   P022 026; Petscher et al., 2020; Steacy, 2020; ). Large item-level d
+
+CROSS-REFERENCES (pattern -> paragraphs, in order of appearance)
+  Figure | pattern Figure \d[A-C]?
+     [('P045', 'Figure 1'), ('P051', 'Figure 1'), ('P053', 'Figure 2'), ('P065', 'Figure 3'), ('P071', 'Figure 4A'), ('P072', 'Figure 4B'), ('P073', 'Figure 4C'), ('P184', 'Figure 1'), ('P185', 'Figure 2'), ('P187', 'Figure 3'), ('P189', 'Figure 4')]
+  Table | pattern Table \d
+     [('P031', 'Table 1'), ('P061', 'Table 2'), ('P062', 'Table 2'), ('P065', 'Table 3'), ('P140', 'Table 1'), ('P153', 'Table 2'), ('P169', 'Table 3')]
+  Supplement | pattern Supplement S?\d
+     [('P024', 'Supplement 1'), ('P031', 'Supplement 1'), ('P033', 'Supplement S1'), ('P035', 'Supplement S1'), ('P035', 'Supplement S3'), ('P043', 'Supplement S2'), ('P058', 'Supplement S5'), ('P069', 'Supplement S5'), ('P095', 'Supplement S1'), ('P096', 'Supplement S2'), ('P097', 'Supplement S3'), ('P098', 'Supplement S4'), ('P099', 'Supplement S5')]
+  Appendix | pattern Appendix A
+     [('P049', 'Appendix A'), ('P058', 'Appendix A'), ('P066', 'Appendix A'), ('P129', 'Appendix A'), ('P181', 'Appendix A')]
+  Equation number | pattern \((?:A?\d)\)$|[Ee]quation \(?A?\d\)?|Eq\. ?\(?A?\d
+     [('P048', '(1)'), ('P056', '(2)'), ('P132', '(A1)'), ('P134', '(A2)'), ('P136', '(A3)'), ('P138', '(A4)')]
+  Research question | pattern research question \d|RQ ?\d
+     [('P028', 'research question 1'), ('P028', 'research question 2'), ('P028', 'research question 3'), ('P060', 'RQ1'), ('P064', 'RQ2'), ('P068', 'RQ3')]
+
+WORD COUNT (whitespace-separated tokens)
+  main text P018-P091: 6912 | appendix P129-P139: 279 | captions P184-P189: 302 | sum: 7493
+  main text without headings (paragraphs of 12 words or more): 6815
+  abstract P013-P016: 302
+  printed at P008: Word count. 3,993 (main text, appendix and figure captions, excluding abstract, references and tables).

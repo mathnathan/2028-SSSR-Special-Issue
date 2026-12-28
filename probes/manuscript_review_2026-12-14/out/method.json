@@ -1,506 +1,523 @@
 {
- "section": "method",
- "items": [
-  {
-   "id": "METHOD-01",
-   "paragraph": "P030",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "Heading above the paragraph on the learners",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P030, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-02",
-   "paragraph": "P031",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "Simulated Learners, the whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P031, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-03",
-   "paragraph": "P031",
-   "kind": "error",
-   "priority": "must",
-   "where": "Simulated Learners, fourth sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P031, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-04",
-   "paragraph": "P031",
-   "kind": "error",
-   "priority": "must",
-   "where": "Simulated Learners, the sentence that lists the three characteristics",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P031, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-05",
-   "paragraph": "P031",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Simulated Learners, sixth and eighth sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P031, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-06",
-   "paragraph": "P031",
-   "kind": "cut",
-   "priority": "should",
-   "where": "Simulated Learners, last three sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P031, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-07",
-   "paragraph": "P033",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Words and Training, first paragraph, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P033, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-08",
-   "paragraph": "P033",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "Words and Training, first paragraph, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P033, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-09",
-   "paragraph": "P035",
-   "kind": "error",
-   "priority": "should",
-   "where": "Words and Training, third paragraph, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P035, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-10",
-   "paragraph": "P035",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Words and Training, third paragraph, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Three small things. The Method never says in running text how many training runs a learner had; this is the natural place. 'Weights' will later mean a learner's weight on a dimension, so here it needs to be the network's connection weights. And this is the one sentence where 'random seed' may appear, if it appears at all.",
-   "do": "Use the first version below, which is the one applied in the revised text. It keeps to the reader's word, chance, and I recommend it: 'random seed' would be a new term used once and never needed again. The second version is there if you want the term in the paper for readers who will look for it.",
-   "replacement": "Without the term (recommended): The 48 training runs of each learner differed only by chance: in the random values from which the network's connection weights started, in the order of the words, and in the random dropout of network units¹ (Supplement S3).\n\nWith the term: The 48 training runs of each learner differed only in their random seeds, the numbers that fix every chance event in a run: the  [... cut off in the log]",
-   "reply": null
-  },
-  {
-   "id": "METHOD-11",
-   "paragraph": "P035",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Words and Training, third paragraph, footnote on 'dropout of network units'",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P035, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-12",
-   "paragraph": "P036",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Words and Training, fourth paragraph, the sentence that defines neighbors",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P036, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-13",
-   "paragraph": "P036",
-   "kind": "error",
-   "priority": "should",
-   "where": "Words and Training, fourth paragraph, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P036, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-14",
-   "paragraph": "P038",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Human Data and Ethics, the whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The paragraph introduces the d-ELP and its 9,961 words a second time (P022 and P033 already have) and repeats how SUBTLEX-US frequencies set the repetitions (P035). What is new here is only whose reading stands behind the d-ELP, that no new human data were collected, and the status of the data taken from existing sources. CYP-LEX and the English Lexicon Project are also existing databases used here and are not mentioned.",
-   "do": "Replace the paragraph with the three sentences below. One point I could not settle: the sentence says the d-ELP's estimates of word difficulty rest on the children's reading, which is true, but the main text never uses those estimates. If the comparison of BRIDGE with children stays in a supplement, add where: '(used in Supplement __ to compare the learners with children)'.",
-   "replacement": "The observations analyzed in this study were generated by the artificial learners; no new data were collected from human participants. Children's data entered only through the d-ELP, whose estimates of word difficulty rest on the isolated word reading of 1,907 U.S. children in Grades 1 through 5, aged 6 to 13 (Compton et al., 2026). The d-ELP, SUBTLEX-US, CYP-LEX, and the English Lexicon Project a [... cut off in the log]",
-   "reply": null
-  },
-  {
-   "id": "METHOD-15",
-   "paragraph": "P039",
-   "kind": "error",
-   "priority": "should",
-   "where": "Heading of the outcome section",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P039, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-16",
-   "paragraph": "P040",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Outcome, first paragraph, first word",
-   "comment_ids": [
-    6
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P040, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-17",
-   "paragraph": "P040",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Outcome, first paragraph, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P040, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-18",
-   "paragraph": "P040",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Outcome, first paragraph, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P040, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-19",
-   "paragraph": "P040",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Outcome, first paragraph, last sentence",
-   "comment_ids": [
-    7
-   ],
-   "now": null,
-   "problem": "Nuria Gutierrez would move this to the Results (comment 7). Where it stands, at the end of a paragraph on scoring, it does read as a finding. It is in fact the reason the measure is defined as it is: it tells the reader why the first correct reading would not do.",
-   "do": "Keep it in the Method, and move it from the end of P040 to the opening of the paragraph that defines the acquisition point, as the answer to 'why not the first correct reading?'. The new P041 in METHOD-20 does this.",
-   "replacement": "The obvious measure of when a word was acquired is the first occasion on which it was read correctly. It would not do here, because words were rarely acquired in one step: in 99.99% of the records of one word in one training run, the word was read correctly and then incorrectly on at least one later occasion (Figure 2A, upper bar). A first correct reading therefore says when a word was first read, [... cut off in the log]",
-   "reply": null
-  },
-  {
-   "id": "METHOD-20",
-   "paragraph": "P041",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "Outcome, second paragraph, the whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P041, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-21",
-   "paragraph": "P042",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Outcome, third paragraph, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P042, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-22",
-   "paragraph": "P042",
-   "kind": "comment",
-   "priority": "should",
-   "where": "Outcome, third paragraph, 'ranking the acquisition points'",
-   "comment_ids": [
-    8
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P042, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-23",
-   "paragraph": "P043",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Outcome, fourth paragraph, first two sentences",
-   "comment_ids": [
-    10
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P043, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-24",
-   "paragraph": "P043",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Outcome, fourth paragraph, last sentence",
-   "comment_ids": [
-    12
-   ],
-   "now": null,
-   "problem": "Three things. 'Holdout words' should be 'withheld words'. Nuria Gutierrez asks whether the figure belongs in the Results (comment 12). And the figure is easy to over-read: 286 of the 500 withheld words have a morphological relative among the core words, so it is not a test on morphologically new words.",
-   "do": "Keep it in the Method. It is a check on the learners, the outcome of the reason P033 gives for withholding the words, and it answers none of the three research questions that head the Results. Move it to the start of the paragraph, so that the paragraph ends on the complete table, and add the qualification.",
-   "replacement": "By the end of training the learners could read words they had never been trained on: across training runs, accuracy on the 500 withheld words over the final doubling of training ranged from .76 to .83. Because 286 of the withheld words have a morphological relative among the core words, this is a check on reading untaught words, not on reading morphologically new ones.",
-   "reply": null
-  },
-  {
-   "id": "METHOD-25",
-   "paragraph": "P044",
-   "kind": "comment",
-   "priority": "should",
-   "where": "Heading 'Design'",
-   "comment_ids": [
-    13
-   ],
-   "now": null,
-   "problem": "Jay Rueckl asked for a 'Method' heading at the level of 'Results' (comment 13). One exists (P029), as Nuria Gutierrez answered, so only a reply is needed. The Design section itself no longer earns a heading: the learners, the words and the 48 training runs have each been given where they belong, and what is left is two sentences.",
-   "do": "Delete the heading and let its two surviving sentences close the outcome section (see METHOD-26). I recommend this over opening the Analytic Approach with them, for two reasons. The first sentence follows directly from 'no run and no word was dropped', and the second speaks of 'both measures', which the outcome section has just defined. And the reader then arrives at the Analytic Approach holding a complete table with 48 observations in every cell, which is exactly what a two-way analysis of var [... cut off in the log]",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-26",
-   "paragraph": "P045",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Design, the whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P045, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-27",
-   "paragraph": "P142",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Table 1, column heads",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P142, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-28",
-   "paragraph": "P144",
-   "kind": "leftover",
-   "priority": "should",
-   "where": "Table 1, title and first column",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P144, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "METHOD-29",
-   "paragraph": "P152",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Table 1, note",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P152, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  }
- ],
- "revised": [
-  {
-   "paragraph": "P029",
-   "heading": "Method",
-   "text": ""
-  },
-  {
-   "paragraph": "P030",
-   "heading": "Artificial Learners",
-   "text": ""
-  },
-  {
-   "paragraph": "P031",
-   "heading": null,
-   "text": "Each learner was a BRIDGE model trained to read printed words aloud: it is given a word's letters and produces the word's pronunciation, one phoneme at a time. It does this in three stages. The first, on the print side, takes in the letter string and forms an internal representation of the printed word. The second condenses that representation into a small code of fixed size, whatever the length of the word. The third, on the sound side, turns the code into the pronunciation, with each phoneme represented by its articulatory features. In the modeling literature the first stage is called an encoder and the third a decoder, a term that has nothing to do with decoding in the sense of sounding out a printed word. Supplement S1 shows the architecture."
-  },
-  {
-   "paragraph": "P031a",
-   "heading": null,
-   "text": "We built eight learners by crossing three factors of two levels each (Table 1). Two of the factors concern the learner's makeup. The encoder and the decoder are each built from layers, successive steps of processing, and more layers allow a more elaborate transformation of what the stage receives. Each had two layers or four. We refer to these factors as encoder depth and decoder depth, and we take them as differences in a learner's capacity on the print side and on the sound side. The third factor concerns experience. Four learners were trained on one set of words, and four on that set together with several thousand additional words, with the total amount of training held equal (see Words and Training). These learners therefore differed in the breadth of their word exposure, the number of different words they met, and not in how much they read. Crossing the three factors lets us ask how a learner's makeup and its experience each change which words it finds hard. From here on, a learner is one of these eight learner configurations, and each time a learner was trained from the beginning is one training run of that learner."
-  },
-  {
-   "paragraph": "P032",
-   "heading": "Words and Training",
-   "text": ""
-  },
-  {
-   "paragraph": "P033",
-   "heading": null,
-   "text": "Every learner was observed on the same words, so that learners and words were fully crossed. The words came from the 9,961 words of the d-ELP (Compton et al., 2026). We retained a word if the model's pronunciation dictionary gave it a single pronunciation (1,771 words had more than one, among them the, and, to, a, of, and was), if it had a frequency in SUBTLEX-US (Brysbaert & New, 2009), and if it had at least one orthographic neighbor, without which consistency is undefined. Of the 6,809 words retained (Supplement S1), we drew 500 at random and withheld them from training, to check each learner's reading of untaught words. The other 6,309 are the core words, on which every learner was trained and every analysis rests."
-  },
-  {
-   "paragraph": "P034",
-   "heading": null,
-   "text": "Four of the eight learners were also trained on 4,174 background words, whose acquisition was not analyzed. These came from books read by children aged 7 to 9 in the United Kingdom (CYP-LEX; Korochkina et al., 2024). To ensure that each was a new word, we used the English Lexicon Project (Balota et al., 2007), which divides each word into roots and affixes, and treated words that share their roots as one morphological family: act, action, and actor form one family, whereas mint and hint, which only look alike, do not. No background word belonged to the family of a d-ELP word or of another background word, so it could give a core word a new neighbor in spelling but never a morphological relative."
-  },
-  {
-   "paragraph": "P035",
-   "heading": null,
-   "text": "Children meet some words far more often than others, and so did the learners. Training consisted of repeated passes through a reshuffled list of the learner's words, in which each word appeared round(log₂(f + 2)) times, from once for the rarest words to 15 times for the most frequent, where f is its frequency per million in SUBTLEX-US; compressing frequency logarithmically in this way follows Seidenberg and McClelland (1989). One pass therefore held 22,009 presentations for the core words alone and 28,268 with the background words. Every learner received the same total of 2²⁴ (about 16.8 million) presentations (Supplement S1). The two groups thus differed in how their experience was divided, not in its amount: learners given background words met each core word about 22% less often. This common reduction affects a learner's overall rate of acquisition, which the analysis removes as the learner main effect. The 48 training runs of each learner differed only by chance: in the random values from which the network's connection weights started, in the order of the words, and in the random dropout of network units¹ (Supplement S3)."
-  },
-  {
-   "paragraph": "P035a",
-   "heading": null,
-   "text": "[Footnote to 'network units' in the last sentence of P035] ¹ At each step of training, dropout silences a random share of the network's units, so that the network cannot come to rely on any one of them."
-  },
-  {
-   "paragraph": "P036",
-   "heading": null,
-   "text": "Four characteristics of the core words enter the analyses: spelling–sound consistency, which our prediction concerns, and neighborhood density, frequency, and length, which were exploratory. Neighbors can be defined in several ways; here, a word's orthographic neighbors are the words one letter away by substitution, insertion, or deletion (mint has hint, mist, and mints).² Density is their number. Of the several measures of consistency, we used orthography–phonology consistency (OPC; Schmalz et al., 2026), the average distance in pronunciation between a word and its orthographic neighbors, which can be computed for words of any length. Pint looks like mint and hint but does not share their vowel, so it lies farther from its neighbors (OPC = 1.75) than mint does (1.38); a higher OPC means less consistency. Both measures were computed over the model's dictionary of 115,552 words and so describe English at large, not a particular learner's training words. No word was selected or matched on these characteristics. Length and density were strongly related (Spearman ρ = −.81) and cannot be separated here, whereas OPC was only weakly related to the other three (ρ = .20 with density, .07 with frequency, and −.18 with length)."
-  },
-  {
-   "paragraph": "P036a",
-   "heading": null,
-   "text": "[Footnote to the sentence that defines neighbors in P036] ² Coltheart's N counts as neighbors only the words that differ by the substitution of one letter (see Yarkoni et al., 2008). The definition used here also counts words that differ by one added or one removed letter."
-  },
-  {
-   "paragraph": "P037",
-   "heading": "Human Data and Ethics",
-   "text": ""
-  },
-  {
-   "paragraph": "P038",
-   "heading": null,
-   "text": "The observations analyzed in this study were generated by the artificial learners; no new data were collected from human participants. Children's data entered only through the d-ELP, whose estimates of word difficulty rest on the isolated word reading of 1,907 U.S. children in Grades 1 through 5, aged 6 to 13 (Compton et al., 2026). The d-ELP, SUBTLEX-US, CYP-LEX, and the English Lexicon Project are existing databases, and everything taken from them was de-identified, aggregate, and publicly available."
-  },
-  {
-   "paragraph": "P039",
-   "heading": "Outcome Measures",
-   "text": ""
-  },
-  {
-   "paragraph": "P040",
-   "heading": null,
-   "text": "To find when a learner came to know a word, we tested it on every word at set points in its training (checkpoints, in the modeling literature); testing did not change the learner. These testing occasions were evenly spaced on a logarithmic scale of the number of presentations received so far: from 512 presentations onward there were 128 occasions in each doubling of training (for example, between 8,192 and 16,384 presentations; fewer in the first four doublings, Supplement S2), so that testing was most frequent early in training, when reading was expected to change fastest. On each occasion a word was scored correct only if every phoneme of its pronunciation was correct. In scoring each phoneme the learner was given the word's correct preceding phonemes, a procedure known as teacher forcing."
-  },
-  {
-   "paragraph": "P041",
-   "heading": null,
-   "text": "The obvious measure of when a word was acquired is the first occasion on which it was read correctly. It would not do here, because words were rarely acquired in one step: in 99.99% of the records of one word in one training run, the word was read correctly and then incorrectly on at least one later occasion (Figure 2A, upper bar). A first correct reading therefore says when a word was first read, not when it was known. The acquisition point uses the whole record instead: it is the amount of training during which the word was read incorrectly, counted from the first testing occasion. With the stretches of incorrect reading placed end to end, it is where they end (Figure 2A, lower bar). For a word read incorrectly up to some occasion and correctly ever after, it coincides with the first correct reading, and each later lapse moves it later by the length of the lapse. The acquisition point is expressed in doublings of the number of presentations, so a difference of one unit is a twofold difference in training. Higher values indicate later acquisition."
-  },
-  {
-   "paragraph": "P042",
-   "heading": null,
-   "text": "The second measure, the relative acquisition point, records when a training run acquired a word relative to the other words. Within each training run we ranked the acquisition points of the 6,309 core words and divided each word's rank by the number of core words, so that the measure runs from just above 0 for the word a run acquired first to 1 for the word it acquired last (Figure 2, panels B and C). Higher values again indicate later acquisition. Why the analysis needs both measures is taken up in the Analytic Approach."
-  },
-  {
-   "paragraph": "P043",
-   "heading": null,
-   "text": "By the end of training the learners could read words they had never been trained on: across training runs, accuracy on the 500 withheld words over the final doubling of training ranged from .76 to .83. Because 286 of the withheld words have a morphological relative among the core words, this is a check on reading untaught words, not on reading morphologically new ones. Every core word, for its part, was read correctly at least once in every training run, so every word has an acquisition point in every run, and no run and no word was dropped (Supplement S2)."
-  },
-  {
-   "paragraph": "P044",
-   "heading": null,
-   "text": ""
-  },
-  {
-   "paragraph": "P045",
-   "heading": null,
-   "text": "The data are thus a complete table of 8 learners by 6,309 core words with 48 training runs in every cell: 384 training runs and 2,422,656 acquisition points in all (Figure 1). We chose 48 training runs to give the learner-by-word interaction a reliability of at least .90 on both measures."
-  },
-  {
-   "paragraph": "P140",
-   "heading": "Table 1. The Eight Learners",
-   "text": "Learner | Encoder layers | Decoder layers | Background words | Different words trained on | Presentations per training run | Passes through the list per training run | Training runs\nE2 D2 | 2 | 2 | 0 | 6,309 | 2²⁴ | 762 | 48\nE2 D4 | 2 | 4 | 0 | 6,309 | 2²⁴ | 762 | 48\nE4 D2 | 4 | 2 | 0 | 6,309 | 2²⁴ | 762 | 48\nE4 D4 | 4 | 4 | 0 | 6,309 | 2²⁴ | 762 | 48\nE2 D2 + B | 2 | 2 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE2 D4 + B | 2 | 4 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE4 D2 + B | 4 | 2 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE4 D4 + B | 4 | 4 | 4,174 | 10,483 | 2²⁴ | 594 | 48"
-  },
-  {
-   "paragraph": "P152",
-   "heading": null,
-   "text": "Note. E = encoder layers; D = decoder layers; + B = trained with the background words. Every learner was trained on the 6,309 core words; learners with background words were also trained on 4,174 words from CYP-LEX (Korochkina et al., 2024). Presentations per training run: 2²⁴ = 16,777,216 for every learner. Passes through the list: that number divided by the length of the training list, rounded. In the list each word appears from 1 to 15 times according to its frequency, which gives 22,009 presentations for the core words alone and 28,268 with the background words. All other settings of the network were the same for every learner (Supplement S1)."
-  }
- ]
+  "section": "Method: Simulated Learners through Design (P029 to P045), with Table 1 and its note (P140 to P152)",
+  "summary": "Words and Training (P033 to P036) reads well and needs only small fixes: a misplaced citation, a set of correlations that does not match today's figures, and the two footnotes the co-authors asked for. The paragraph on the learners (P031) is one block in the modeler's terms and uses the core and background words before the reader has met them; it becomes two paragraphs, one on what a learner does and one on the three crossed factors and what each stands for in a reader. Human Data and Ethics (P038) is cut to what only it can say. The outcome section is rebuilt around the question a reader asks first, why the first correct reading would not do, with testing occasions defined, training counted in presentations throughout, and both definitions tied to Figure 2. I recommend deleting the Design heading: its two surviving sentences close the outcome section, where they follow from the fact that no cell is empty and hand the Analytic Approach a complete table with replication. Table 1 gets plain learner labels with a key and 'presentations' in its column heads; the running text of the section grows by about 120 words plus two footnotes, nearly all of it the definitions the co-authors asked for.",
+  "items": [
+    {
+      "id": "METHOD-01",
+      "paragraph": "P030",
+      "where": "Heading above the paragraph on the learners",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": "Simulated Learners",
+      "problem": "Everywhere else, the title included, the paper calls them artificial learners. 'Simulated' otherwise appears only for the simulated data of Supplement S5, so the heading invites the reader to connect two things that are unrelated.",
+      "do": "Rename the heading. The brief's own table of who owns what still uses the old name; nothing in the manuscript text refers to this heading, so no cross-reference breaks.",
+      "replacement": "Artificial Learners",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-02",
+      "paragraph": "P031",
+      "where": "Simulated Learners, the whole paragraph",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "The learners were BRIDGE models trained on a single pathway, from print to sound.",
+      "problem": "The paragraph is one block of nine sentences in the modeler's terms (pathway, embedding, feature vectors, computational layers). A reading researcher cannot tell from it what goes into a learner and what comes out, that the design is three two-level factors fully crossed, or what each factor stands for in a reader. 'Decoder' is never explained, and to this reader decoding means sounding out a word.",
+      "do": "Replace P031 with the two paragraphs below. The first says what a learner does and in what stages, and explains 'encoder' and 'decoder' once. The second gives the three factors, says what each stands for (capacity on the print side, capacity on the sound side, breadth of word exposure), and fixes the words 'learner' and 'training run' for the rest of the Method. Items METHOD-03 to METHOD-06 name the separate faults this rewrite also removes; each carries a minimal fix in case you keep the old paragraph.",
+      "replacement": "Each learner was a BRIDGE model trained to read printed words aloud: it is given a word's letters and produces the word's pronunciation, one phoneme at a time. It does this in three stages. The first, on the print side, takes in the letter string and forms an internal representation of the printed word. The second condenses that representation into a small code of fixed size, whatever the length of the word. The third, on the sound side, turns the code into the pronunciation, with each phoneme represented by its articulatory features. In the modeling literature the first stage is called an encoder and the third a decoder, a term that has nothing to do with decoding in the sense of sounding out a printed word. Supplement S1 shows the architecture.\n\nWe built eight learners by crossing three factors of two levels each (Table 1). Two of the factors concern the learner's makeup. The encoder and the decoder are each built from layers, successive steps of processing, and more layers allow a more elaborate transformation of what the stage receives. Each had two layers or four. We refer to these factors as encoder depth and decoder depth, and we take them as differences in a learner's capacity on the print side and on the sound side. The third factor concerns experience. Four learners were trained on one set of words, and four on that set together with several thousand additional words, with the total amount of training held equal (see Words and Training). These learners therefore differed in the breadth of their word exposure, the number of different words they met, and not in how much they read. Crossing the three factors lets us ask how a learner's makeup and its experience each change which words it finds hard. From here on, a learner is one of these eight learner configurations, and each time a learner was trained from the beginning is one training run of that learner.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-03",
+      "paragraph": "P031",
+      "where": "Simulated Learners, fourth sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "The architecture is shown in Supplement 1.",
+      "problem": "The list of supplements (P095) calls it Supplement S1. P024 also writes 'Supplement 1', and for different content (the comparison with children), which no listed supplement holds.",
+      "do": "Write 'Supplement S1' here. The rewrite in METHOD-02 already does. P024 is another editor's paragraph; see the handoffs.",
+      "replacement": "Supplement S1 shows the architecture.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-04",
+      "paragraph": "P031",
+      "where": "Simulated Learners, the sentence that lists the three characteristics",
+      "kind": "error",
+      "priority": "must",
+      "now": "word exposure (the core words alone or the core words supplemented with 4,174 background words)",
+      "problem": "'Core words' and 'background words' are used here as if known. The reader first meets them in P033 and P034.",
+      "do": "Describe the third factor without either label and without the count, and point forward. Words and Training then introduces both names and gives 4,174. The rewrite in METHOD-02 does this; if you keep the old paragraph, use the replacement below for the parenthesis.",
+      "replacement": "the breadth of word exposure (one set of words alone, or that set together with several thousand additional words, with the total amount of training held equal; see Words and Training)",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-05",
+      "paragraph": "P031",
+      "where": "Simulated Learners, sixth and eighth sentences",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Variation in print exposure, in contrast,",
+      "problem": "The third factor is called 'word exposure' in one sentence and 'print exposure' in another. The ruling is 'breadth of word exposure': the number of different words trained on, with the total amount of training held equal. 'Print exposure' already names a measured construct in this field and is not what was varied.",
+      "do": "Use 'breadth of word exposure' at both places and nowhere call it print exposure. Done in the rewrite of METHOD-02.",
+      "replacement": "breadth of word exposure",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-06",
+      "paragraph": "P031",
+      "where": "Simulated Learners, last three sentences",
+      "kind": "cut",
+      "priority": "should",
+      "now": "Variation in encoder and decoder depth was intended to introduce individual differences",
+      "problem": "The two sentences that begin 'Variation in ...' say what each factor was for, and the sentence after them ('Together, these manipulations ...') says the same thing a third time in summary.",
+      "do": "Delete all three. Say what each factor stands for at the point where it is introduced, as the rewrite does, and close with the one sentence below.",
+      "replacement": "Crossing the three factors lets us ask how a learner's makeup and its experience each change which words it finds hard.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-07",
+      "paragraph": "P033",
+      "where": "Words and Training, first paragraph, second sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "The words came from the 9,961 of the d-ELP (Compton et al., 2026).",
+      "problem": "The noun is missing after the number, so the reader has to supply it.",
+      "do": "Add 'words'.",
+      "replacement": "The words came from the 9,961 words of the d-ELP (Compton et al., 2026).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-08",
+      "paragraph": "P033",
+      "where": "Words and Training, first paragraph, third sentence",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": "We retained a word if the model's pronunciation dictionary gave it a single pronunciation,",
+      "problem": "This rule removed 1,771 words, more than the other two rules together, and the commonest words of English are among them (the, and, to, a, of, was). A reading researcher will take for granted that the learners were trained on those words unless told otherwise.",
+      "do": "Add the parenthesis below. It is applied in the revised text; strike it if you would rather leave the count to the supplement. Separately, the pointer '(Supplement S1)' after 6,809 sends the reader to a supplement whose title covers the architecture and training settings only; see the handoffs.",
+      "replacement": "We retained a word if the model's pronunciation dictionary gave it a single pronunciation (1,771 words had more than one, among them the, and, to, a, of, and was), if it had a frequency in SUBTLEX-US (Brysbaert & New, 2009), and if it had at least one orthographic neighbor, without which consistency is undefined.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-09",
+      "paragraph": "P035",
+      "where": "Words and Training, third paragraph, second sentence",
+      "kind": "error",
+      "priority": "should",
+      "now": "(cf. Seidenberg & McClelland, 1989)",
+      "problem": "The citation sits directly after the formula, so the formula reads as theirs. What follows them is the idea of compressing frequency logarithmically. The formula also leaves this reader to work out how often a word actually appeared.",
+      "do": "Replace the sentence with the one below. It gives the range of repetitions in words (1 to 15, as in the note to Table 1) and attributes only the logarithmic compression.",
+      "replacement": "Training consisted of repeated passes through a reshuffled list of the learner's words, in which each word appeared round(log₂(f + 2)) times, from once for the rarest words to 15 times for the most frequent, where f is its frequency per million in SUBTLEX-US; compressing frequency logarithmically in this way follows Seidenberg and McClelland (1989).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-10",
+      "paragraph": "P035",
+      "where": "Words and Training, third paragraph, last sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "Training runs of the same learner differed only by chance: in their starting weights, the order of the words, and the random dropout of network units (Supplement S3).",
+      "problem": "Three small things. The Method never says in running text how many training runs a learner had; this is the natural place. 'Weights' will later mean a learner's weight on a dimension, so here it needs to be the network's connection weights. And this is the one sentence where 'random seed' may appear, if it appears at all.",
+      "do": "Use the first version below, which is the one applied in the revised text. It keeps to the reader's word, chance, and I recommend it: 'random seed' would be a new term used once and never needed again. The second version is there if you want the term in the paper for readers who will look for it.",
+      "replacement": "Without the term (recommended): The 48 training runs of each learner differed only by chance: in the random values from which the network's connection weights started, in the order of the words, and in the random dropout of network units¹ (Supplement S3).\n\nWith the term: The 48 training runs of each learner differed only in their random seeds, the numbers that fix every chance event in a run: the values from which the network's connection weights started, the order of the words, and the random dropout of network units¹ (Supplement S3).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-11",
+      "paragraph": "P035",
+      "where": "Words and Training, third paragraph, footnote on 'dropout of network units'",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "the random dropout of network units",
+      "problem": "Dropout is named and not explained. Jay Rueckl asked whether it had been, and Nuria Gutierrez suggested a footnote.",
+      "do": "Attach the footnote below to 'network units' in the last sentence of P035. Number it to fit the manuscript's other footnotes.",
+      "replacement": "¹ At each step of training, dropout silences a random share of the network's units, so that the network cannot come to rely on any one of them.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-12",
+      "paragraph": "P036",
+      "where": "Words and Training, fourth paragraph, the sentence that defines neighbors",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "here, a word's orthographic neighbors are the words one letter away by substitution, insertion, or deletion (mint has hint, mist, and mints)",
+      "problem": "Most readers know neighbors through Coltheart's N, which counts substitutions only. Jay Rueckl asked that the difference be stated.",
+      "do": "Attach the footnote below to the end of this sentence. It cites Yarkoni et al. (2008), which is already in the reference list; citing Coltheart et al. (1977) directly would add a reference.",
+      "replacement": "² Coltheart's N counts as neighbors only the words that differ by the substitution of one letter (see Yarkoni et al., 2008). The definition used here also counts words that differ by one added or one removed letter.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-13",
+      "paragraph": "P036",
+      "where": "Words and Training, fourth paragraph, last sentence",
+      "kind": "error",
+      "priority": "should",
+      "now": "whereas OPC was nearly independent of the other three (|ρ| ≤ .21)",
+      "problem": "Today's figures for the core words give OPC a correlation of .20 with density, .07 with frequency and −.18 with length, so the largest is .20 and the bound of .21 does not match. I cannot tell from here whether .21 is an unrounded .20 or a figure from an earlier word set; the editor checking numbers should confirm. 'Nearly independent' also overstates a correlation of .20.",
+      "do": "Give the three correlations themselves and call the relation weak.",
+      "replacement": "Length and density were strongly related (Spearman ρ = −.81) and cannot be separated here, whereas OPC was only weakly related to the other three (ρ = .20 with density, .07 with frequency, and −.18 with length).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-14",
+      "paragraph": "P038",
+      "where": "Human Data and Ethics, the whole paragraph",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Existing linguistic databases informed the selection of words and their frequency of presentation within the artificial learners’ training environment.",
+      "problem": "The paragraph introduces the d-ELP and its 9,961 words a second time (P022 and P033 already have) and repeats how SUBTLEX-US frequencies set the repetitions (P035). What is new here is only whose reading stands behind the d-ELP, that no new human data were collected, and the status of the data taken from existing sources. CYP-LEX and the English Lexicon Project are also existing databases used here and are not mentioned.",
+      "do": "Replace the paragraph with the three sentences below. One point I could not settle: the sentence says the d-ELP's estimates of word difficulty rest on the children's reading, which is true, but the main text never uses those estimates. If the comparison of BRIDGE with children stays in a supplement, add where: '(used in Supplement __ to compare the learners with children)'.",
+      "replacement": "The observations analyzed in this study were generated by the artificial learners; no new data were collected from human participants. Children's data entered only through the d-ELP, whose estimates of word difficulty rest on the isolated word reading of 1,907 U.S. children in Grades 1 through 5, aged 6 to 13 (Compton et al., 2026). The d-ELP, SUBTLEX-US, CYP-LEX, and the English Lexicon Project are existing databases, and everything taken from them was de-identified, aggregate, and publicly available.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-15",
+      "paragraph": "P039",
+      "where": "Heading of the outcome section",
+      "kind": "error",
+      "priority": "should",
+      "now": "Outcome: The Acquisition Point",
+      "problem": "The heading names one measure and the section defines two.",
+      "do": "Rename the heading.",
+      "replacement": "Outcome Measures",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-16",
+      "paragraph": "P040",
+      "where": "Outcome, first paragraph, first word",
+      "kind": "comment",
+      "priority": "must",
+      "now": "Checkpoints were spaced evenly on a logarithmic scale",
+      "problem": "The section opens on a term from model training with no definition (comment 6). The reader also has no reason yet to care how anything was spaced: nothing has said that the learners were tested during training.",
+      "do": "Open on the reason (to find when a word was acquired, the learner must be tested as it trains), call the occasions what a reading researcher would call them, testing occasions, and give 'checkpoints' once in parentheses so that Supplement S2 can be found. Replace the first two sentences of P040 with the text below. 'Testing did not change the learner' is read from the scoring code, which computes without updating the network; it answers the worry the Introduction raised about children, that each testing alters the reader.",
+      "replacement": "To find when a learner came to know a word, we tested it on every word at set points in its training (checkpoints, in the modeling literature); testing did not change the learner. These testing occasions were evenly spaced on a logarithmic scale of the number of presentations received so far: from 512 presentations onward there were 128 occasions in each doubling of training (for example, between 8,192 and 16,384 presentations; fewer in the first four doublings, Supplement S2), so that testing was most frequent early in training, when reading was expected to change fastest.",
+      "comment_ids": [
+        6
+      ],
+      "reply": "Defined now. The section opens by saying that each learner was tested on every word at set points in training; the text calls these testing occasions and gives 'checkpoints' once in parentheses as the modeling term."
+    },
+    {
+      "id": "METHOD-17",
+      "paragraph": "P040",
+      "where": "Outcome, first paragraph, first sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "based on the cumulative number of training examples encountered, beginning at 512 examples",
+      "problem": "Training is counted in 'examples' five times in this sentence. The ruling is 'presentations', which is what Words and Training and Table 1 use. The clause on the first four doublings ('a whole batch of 32 words') is a detail of the training procedure that this reader cannot use, and it counts presentations as 'words'.",
+      "do": "Write 'presentations' at every count. Move the batch of 32 to Supplement S2 and keep only 'fewer in the first four doublings' in the parenthesis, so that the main text stays true. The replacement in METHOD-16 does both.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-18",
+      "paragraph": "P040",
+      "where": "Outcome, first paragraph, third sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "with the decoder given the word’s own preceding phonemes (teacher forcing)",
+      "problem": "The clause is in the modeler's shorthand. The reader needs the scoring rule first (every phoneme correct) and the procedure second, in plain words, with its name as a label.",
+      "do": "Split the sentence in two.",
+      "replacement": "On each occasion a word was scored correct only if every phoneme of its pronunciation was correct. In scoring each phoneme the learner was given the word's correct preceding phonemes, a procedure known as teacher forcing.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-19",
+      "paragraph": "P040",
+      "where": "Outcome, first paragraph, last sentence",
+      "kind": "comment",
+      "priority": "must",
+      "now": "Words were rarely acquired in one step: in 99.99% of the records of one run on one word, the word was read correctly and later incorrectly at least once.",
+      "problem": "Nuria Gutierrez would move this to the Results (comment 7). Where it stands, at the end of a paragraph on scoring, it does read as a finding. It is in fact the reason the measure is defined as it is: it tells the reader why the first correct reading would not do.",
+      "do": "Keep it in the Method, and move it from the end of P040 to the opening of the paragraph that defines the acquisition point, as the answer to 'why not the first correct reading?'. The new P041 in METHOD-20 does this.",
+      "replacement": "The obvious measure of when a word was acquired is the first occasion on which it was read correctly. It would not do here, because words were rarely acquired in one step: in 99.99% of the records of one word in one training run, the word was read correctly and then incorrectly on at least one later occasion (Figure 2A, upper bar). A first correct reading therefore says when a word was first read, not when it was known.",
+      "comment_ids": [
+        7
+      ],
+      "reply": "We kept it in the Method but moved it into the definition, because it is the reason the acquisition point is not simply the first correct reading: almost every word was read correctly and then incorrectly again at least once. It now reads as the motivation for the measure and not as a finding."
+    },
+    {
+      "id": "METHOD-20",
+      "paragraph": "P041",
+      "where": "Outcome, second paragraph, the whole paragraph",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "rather than relying on the first occurrence of a correct response",
+      "problem": "This phrase appears twice in five sentences. The first sentence announces two measures before the reader knows what either is for. The definition ('the first checkpoint on the logarithmic training scale plus the cumulative duration over which the word was read incorrectly') cannot be pictured, and it does not point to Figure 2, panel A, which was drawn to show it. The unit of the measure, doublings of training, is never stated, although the Results report effects in doublings.",
+      "do": "Replace P041 with the paragraph below. It opens on the measure the reader would have chosen, says why it fails (the sentence moved from P040), and then gives the definition as the two bars of Figure 2A show it. The upper bar is the record; the lower bar is the incorrect stretches placed end to end.",
+      "replacement": "The obvious measure of when a word was acquired is the first occasion on which it was read correctly. It would not do here, because words were rarely acquired in one step: in 99.99% of the records of one word in one training run, the word was read correctly and then incorrectly on at least one later occasion (Figure 2A, upper bar). A first correct reading therefore says when a word was first read, not when it was known. The acquisition point uses the whole record instead: it is the amount of training during which the word was read incorrectly, counted from the first testing occasion. With the stretches of incorrect reading placed end to end, it is where they end (Figure 2A, lower bar). For a word read incorrectly up to some occasion and correctly ever after, it coincides with the first correct reading, and each later lapse moves it later by the length of the lapse. The acquisition point is expressed in doublings of the number of presentations, so a difference of one unit is a twofold difference in training. Higher values indicate later acquisition.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-21",
+      "paragraph": "P042",
+      "where": "Outcome, third paragraph, last sentence",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Whereas the acquisition point captures differences in the amount of training experience required to acquire individual words, the relative acquisition point captures differences in the order of acquisition, independent of learners’ overall rate of acquisition.",
+      "problem": "This sentence argues why there are two measures. That argument now belongs to 'Two Measures of Acquisition' (P053), which makes it properly; here it is a second, thinner copy. The paragraph also defines the measure without pointing to Figure 2, panels B and C.",
+      "do": "Cut the sentence. Let P042 define the relative acquisition point, give its range, point to Figure 2, and hand the question of why to the Analytic Approach in one clause. Replace P042 with the paragraph below.",
+      "replacement": "The second measure, the relative acquisition point, records when a training run acquired a word relative to the other words. Within each training run we ranked the acquisition points of the 6,309 core words and divided each word's rank by the number of core words, so that the measure runs from just above 0 for the word a run acquired first to 1 for the word it acquired last (Figure 2, panels B and C). Higher values again indicate later acquisition. Why the analysis needs both measures is taken up in the Analytic Approach.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-22",
+      "paragraph": "P042",
+      "where": "Outcome, third paragraph, 'ranking the acquisition points'",
+      "kind": "comment",
+      "priority": "should",
+      "now": "This measure was calculated by ranking the acquisition points of all core words within each training run",
+      "problem": "Jay Rueckl asked whether the acquisition points ranked here were the measure that then went by another name (comment 8). The renaming answers it, and Nathan has already said so in the thread; the comment only needs closing.",
+      "do": "No change beyond METHOD-21. Post the reply and resolve the comment.",
+      "replacement": null,
+      "comment_ids": [
+        8
+      ],
+      "reply": "Yes. The ranks are of the acquisition points themselves, within each training run. The two measures are now called the acquisition point and the relative acquisition point everywhere in the text, tables and figures, and the earlier names are gone."
+    },
+    {
+      "id": "METHOD-23",
+      "paragraph": "P043",
+      "where": "Outcome, fourth paragraph, first two sentences",
+      "kind": "comment",
+      "priority": "must",
+      "now": "All training runs were completed, and by the end of training every learner had read every core word correctly at least once.",
+      "problem": "Jay Rueckl would drop the statement that all runs were completed (comment 10), and Nathan agreed. What the reader needs is the consequence for the analysis: the table of observations has no empty cell. The sentence also says 'every learner had read every core word', where the fact is about every training run.",
+      "do": "Replace the first two sentences of P043 with the one below, and place it after the sentences on the withheld words (METHOD-24). The account of how training was set so that every word has an acquisition point goes to Supplement S2, as Nathan promised in the thread.",
+      "replacement": "Every core word, for its part, was read correctly at least once in every training run, so every word has an acquisition point in every run, and no run and no word was dropped (Supplement S2).",
+      "comment_ids": [
+        10
+      ],
+      "reply": "Dropped. The paragraph now says only what the analysis needs, that every word has an acquisition point in every training run, so no run and no word was left out. How training was set to make that so is in Supplement S2."
+    },
+    {
+      "id": "METHOD-24",
+      "paragraph": "P043",
+      "where": "Outcome, fourth paragraph, last sentence",
+      "kind": "comment",
+      "priority": "must",
+      "now": "Across training runs, accuracy on the holdout words during the final doubling of training ranged from .76 to .83.",
+      "problem": "Three things. 'Holdout words' should be 'withheld words'. Nuria Gutierrez asks whether the figure belongs in the Results (comment 12). And the figure is easy to over-read: 286 of the 500 withheld words have a morphological relative among the core words, so it is not a test on morphologically new words.",
+      "do": "Keep it in the Method. It is a check on the learners, the outcome of the reason P033 gives for withholding the words, and it answers none of the three research questions that head the Results. Move it to the start of the paragraph, so that the paragraph ends on the complete table, and add the qualification.",
+      "replacement": "By the end of training the learners could read words they had never been trained on: across training runs, accuracy on the 500 withheld words over the final doubling of training ranged from .76 to .83. Because 286 of the withheld words have a morphological relative among the core words, this is a check on reading untaught words, not on reading morphologically new ones.",
+      "comment_ids": [
+        12
+      ],
+      "reply": "We kept it in the Method, as a check on the learners and not a finding: it shows that they could read words they were never trained on, and it answers none of the three research questions. We added that 286 of the 500 withheld words have a morphological relative among the trained words, so the figure is not a test on morphologically new words."
+    },
+    {
+      "id": "METHOD-25",
+      "paragraph": "P044",
+      "where": "Heading 'Design'",
+      "kind": "comment",
+      "priority": "should",
+      "now": "Design",
+      "problem": "Jay Rueckl asked for a 'Method' heading at the level of 'Results' (comment 13). One exists (P029), as Nuria Gutierrez answered, so only a reply is needed. The Design section itself no longer earns a heading: the learners, the words and the 48 training runs have each been given where they belong, and what is left is two sentences.",
+      "do": "Delete the heading and let its two surviving sentences close the outcome section (see METHOD-26). I recommend this over opening the Analytic Approach with them, for two reasons. The first sentence follows directly from 'no run and no word was dropped', and the second speaks of 'both measures', which the outcome section has just defined. And the reader then arrives at the Analytic Approach holding a complete table with 48 observations in every cell, which is exactly what a two-way analysis of variance with replication starts from.",
+      "replacement": null,
+      "comment_ids": [
+        13
+      ],
+      "reply": "There is one: 'Method' stands above the section on the learners, at the same level as 'Results'. We have also folded the short 'Design' section into the end of the outcome section, so this heading is gone."
+    },
+    {
+      "id": "METHOD-26",
+      "paragraph": "P045",
+      "where": "Design, the whole paragraph",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "The design crossed L = 8 configurations, W = 6,309 core words, and S=48 training runs of each learner",
+      "problem": "'Configurations' should be learners. 'S=48' lacks spaces, and the symbols L, W and S are not used again in the main text. The last sentence ('Within each configuration, the replicates were trained together in four stacks of 12 on a single GPU.') uses two retired words and tells this reader nothing they need; Supplement S3 has it.",
+      "do": "Replace P045 with the two sentences below and place them as the last paragraph of the outcome section, with no heading. Cut the last sentence from the main text. '(Figure 1)' stays. If Appendix A keeps L, W and S, it must define them itself.",
+      "replacement": "The data are thus a complete table of 8 learners by 6,309 core words with 48 training runs in every cell: 384 training runs and 2,422,656 acquisition points in all (Figure 1). We chose 48 training runs to give the learner-by-word interaction a reliability of at least .90 on both measures.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-27",
+      "paragraph": "P142",
+      "where": "Table 1, column heads",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Total exposures",
+      "problem": "The column head says 'exposures' where the note and the text say 'presentations', and the ruling keeps 'exposure' for the factor, never for a count. 'Total' is also ambiguous for a learner trained 48 times: 2²⁴ is the total of one training run. 'Words trained' does not say that these are different words, which is the point of the factor.",
+      "do": "Rename three column heads: 'Total exposures' to 'Presentations per training run', 'Words trained' to 'Different words trained on', and 'Passes through the list' to 'Passes through the list per training run'.",
+      "replacement": "Learner | Encoder layers | Decoder layers | Background words | Different words trained on | Presentations per training run | Passes through the list per training run | Training runs",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-28",
+      "paragraph": "P144",
+      "where": "Table 1, title and first column",
+      "kind": "leftover",
+      "priority": "should",
+      "now": "e2d2",
+      "problem": "The learner labels (e2d2 to e4d4b) are names carried out of the code, with no key, and the title calls the rows 'configurations'. Figure 3 already labels learners with E for encoder layers and D for decoder layers.",
+      "do": "Use the labels below, in the same order, and give the key in the note (METHOD-29): E2 D2, E2 D4, E4 D2, E4 D4, then the same four with '+ B'. Change the title to 'The Eight Learners'. Figure 3 should use the same eight labels.",
+      "replacement": "Title: The Eight Learners\nLabels, rows 1 to 8: E2 D2; E2 D4; E4 D2; E4 D4; E2 D2 + B; E2 D4 + B; E4 D2 + B; E4 D4 + B",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "METHOD-29",
+      "paragraph": "P152",
+      "where": "Table 1, note",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "All learners shared model width (128), attention heads (4), one mixing layer, and a four-vector embedding between print and sound.",
+      "problem": "The numbers in the note agree with today's figures (6,309 core words, 4,174 background words, 2²⁴ = 16,777,216, 1 to 15 repetitions, 22,009 and 28,268 presentations in one pass; 762 and 594 are the rounded quotients). Three things need changing. The note says 'Total exposures' and 'for every learner' where it means presentations in every training run. It has no key to the learner labels. And its last sentence lists four network settings in terms this reader has not met; they belong in Supplement S1.",
+      "do": "Replace the note with the one below. Make sure Supplement S1 carries the four settings.",
+      "replacement": "Note. E = encoder layers; D = decoder layers; + B = trained with the background words. Every learner was trained on the 6,309 core words; learners with background words were also trained on 4,174 words from CYP-LEX (Korochkina et al., 2024). Presentations per training run: 2²⁴ = 16,777,216 for every learner. Passes through the list: that number divided by the length of the training list, rounded. In the list each word appears from 1 to 15 times according to its frequency, which gives 22,009 presentations for the core words alone and 28,268 with the background words. All other settings of the network were the same for every learner (Supplement S1).",
+      "comment_ids": [],
+      "reply": null
+    }
+  ],
+  "revised": [
+    {
+      "paragraph": "P029",
+      "heading": "Method",
+      "text": ""
+    },
+    {
+      "paragraph": "P030",
+      "heading": "Artificial Learners",
+      "text": ""
+    },
+    {
+      "paragraph": "P031",
+      "heading": null,
+      "text": "Each learner was a BRIDGE model trained to read printed words aloud: it is given a word's letters and produces the word's pronunciation, one phoneme at a time. It does this in three stages. The first, on the print side, takes in the letter string and forms an internal representation of the printed word. The second condenses that representation into a small code of fixed size, whatever the length of the word. The third, on the sound side, turns the code into the pronunciation, with each phoneme represented by its articulatory features. In the modeling literature the first stage is called an encoder and the third a decoder, a term that has nothing to do with decoding in the sense of sounding out a printed word. Supplement S1 shows the architecture."
+    },
+    {
+      "paragraph": "P031a",
+      "heading": null,
+      "text": "We built eight learners by crossing three factors of two levels each (Table 1). Two of the factors concern the learner's makeup. The encoder and the decoder are each built from layers, successive steps of processing, and more layers allow a more elaborate transformation of what the stage receives. Each had two layers or four. We refer to these factors as encoder depth and decoder depth, and we take them as differences in a learner's capacity on the print side and on the sound side. The third factor concerns experience. Four learners were trained on one set of words, and four on that set together with several thousand additional words, with the total amount of training held equal (see Words and Training). These learners therefore differed in the breadth of their word exposure, the number of different words they met, and not in how much they read. Crossing the three factors lets us ask how a learner's makeup and its experience each change which words it finds hard. From here on, a learner is one of these eight learner configurations, and each time a learner was trained from the beginning is one training run of that learner."
+    },
+    {
+      "paragraph": "P032",
+      "heading": "Words and Training",
+      "text": ""
+    },
+    {
+      "paragraph": "P033",
+      "heading": null,
+      "text": "Every learner was observed on the same words, so that learners and words were fully crossed. The words came from the 9,961 words of the d-ELP (Compton et al., 2026). We retained a word if the model's pronunciation dictionary gave it a single pronunciation (1,771 words had more than one, among them the, and, to, a, of, and was), if it had a frequency in SUBTLEX-US (Brysbaert & New, 2009), and if it had at least one orthographic neighbor, without which consistency is undefined. Of the 6,809 words retained (Supplement S1), we drew 500 at random and withheld them from training, to check each learner's reading of untaught words. The other 6,309 are the core words, on which every learner was trained and every analysis rests."
+    },
+    {
+      "paragraph": "P034",
+      "heading": null,
+      "text": "Four of the eight learners were also trained on 4,174 background words, whose acquisition was not analyzed. These came from books read by children aged 7 to 9 in the United Kingdom (CYP-LEX; Korochkina et al., 2024). To ensure that each was a new word, we used the English Lexicon Project (Balota et al., 2007), which divides each word into roots and affixes, and treated words that share their roots as one morphological family: act, action, and actor form one family, whereas mint and hint, which only look alike, do not. No background word belonged to the family of a d-ELP word or of another background word, so it could give a core word a new neighbor in spelling but never a morphological relative."
+    },
+    {
+      "paragraph": "P035",
+      "heading": null,
+      "text": "Children meet some words far more often than others, and so did the learners. Training consisted of repeated passes through a reshuffled list of the learner's words, in which each word appeared round(log₂(f + 2)) times, from once for the rarest words to 15 times for the most frequent, where f is its frequency per million in SUBTLEX-US; compressing frequency logarithmically in this way follows Seidenberg and McClelland (1989). One pass therefore held 22,009 presentations for the core words alone and 28,268 with the background words. Every learner received the same total of 2²⁴ (about 16.8 million) presentations (Supplement S1). The two groups thus differed in how their experience was divided, not in its amount: learners given background words met each core word about 22% less often. This common reduction affects a learner's overall rate of acquisition, which the analysis removes as the learner main effect. The 48 training runs of each learner differed only by chance: in the random values from which the network's connection weights started, in the order of the words, and in the random dropout of network units¹ (Supplement S3)."
+    },
+    {
+      "paragraph": "P035a",
+      "heading": null,
+      "text": "[Footnote to 'network units' in the last sentence of P035] ¹ At each step of training, dropout silences a random share of the network's units, so that the network cannot come to rely on any one of them."
+    },
+    {
+      "paragraph": "P036",
+      "heading": null,
+      "text": "Four characteristics of the core words enter the analyses: spelling–sound consistency, which our prediction concerns, and neighborhood density, frequency, and length, which were exploratory. Neighbors can be defined in several ways; here, a word's orthographic neighbors are the words one letter away by substitution, insertion, or deletion (mint has hint, mist, and mints).² Density is their number. Of the several measures of consistency, we used orthography–phonology consistency (OPC; Schmalz et al., 2026), the average distance in pronunciation between a word and its orthographic neighbors, which can be computed for words of any length. Pint looks like mint and hint but does not share their vowel, so it lies farther from its neighbors (OPC = 1.75) than mint does (1.38); a higher OPC means less consistency. Both measures were computed over the model's dictionary of 115,552 words and so describe English at large, not a particular learner's training words. No word was selected or matched on these characteristics. Length and density were strongly related (Spearman ρ = −.81) and cannot be separated here, whereas OPC was only weakly related to the other three (ρ = .20 with density, .07 with frequency, and −.18 with length)."
+    },
+    {
+      "paragraph": "P036a",
+      "heading": null,
+      "text": "[Footnote to the sentence that defines neighbors in P036] ² Coltheart's N counts as neighbors only the words that differ by the substitution of one letter (see Yarkoni et al., 2008). The definition used here also counts words that differ by one added or one removed letter."
+    },
+    {
+      "paragraph": "P037",
+      "heading": "Human Data and Ethics",
+      "text": ""
+    },
+    {
+      "paragraph": "P038",
+      "heading": null,
+      "text": "The observations analyzed in this study were generated by the artificial learners; no new data were collected from human participants. Children's data entered only through the d-ELP, whose estimates of word difficulty rest on the isolated word reading of 1,907 U.S. children in Grades 1 through 5, aged 6 to 13 (Compton et al., 2026). The d-ELP, SUBTLEX-US, CYP-LEX, and the English Lexicon Project are existing databases, and everything taken from them was de-identified, aggregate, and publicly available."
+    },
+    {
+      "paragraph": "P039",
+      "heading": "Outcome Measures",
+      "text": ""
+    },
+    {
+      "paragraph": "P040",
+      "heading": null,
+      "text": "To find when a learner came to know a word, we tested it on every word at set points in its training (checkpoints, in the modeling literature); testing did not change the learner. These testing occasions were evenly spaced on a logarithmic scale of the number of presentations received so far: from 512 presentations onward there were 128 occasions in each doubling of training (for example, between 8,192 and 16,384 presentations; fewer in the first four doublings, Supplement S2), so that testing was most frequent early in training, when reading was expected to change fastest. On each occasion a word was scored correct only if every phoneme of its pronunciation was correct. In scoring each phoneme the learner was given the word's correct preceding phonemes, a procedure known as teacher forcing."
+    },
+    {
+      "paragraph": "P041",
+      "heading": null,
+      "text": "The obvious measure of when a word was acquired is the first occasion on which it was read correctly. It would not do here, because words were rarely acquired in one step: in 99.99% of the records of one word in one training run, the word was read correctly and then incorrectly on at least one later occasion (Figure 2A, upper bar). A first correct reading therefore says when a word was first read, not when it was known. The acquisition point uses the whole record instead: it is the amount of training during which the word was read incorrectly, counted from the first testing occasion. With the stretches of incorrect reading placed end to end, it is where they end (Figure 2A, lower bar). For a word read incorrectly up to some occasion and correctly ever after, it coincides with the first correct reading, and each later lapse moves it later by the length of the lapse. The acquisition point is expressed in doublings of the number of presentations, so a difference of one unit is a twofold difference in training. Higher values indicate later acquisition."
+    },
+    {
+      "paragraph": "P042",
+      "heading": null,
+      "text": "The second measure, the relative acquisition point, records when a training run acquired a word relative to the other words. Within each training run we ranked the acquisition points of the 6,309 core words and divided each word's rank by the number of core words, so that the measure runs from just above 0 for the word a run acquired first to 1 for the word it acquired last (Figure 2, panels B and C). Higher values again indicate later acquisition. Why the analysis needs both measures is taken up in the Analytic Approach."
+    },
+    {
+      "paragraph": "P043",
+      "heading": null,
+      "text": "By the end of training the learners could read words they had never been trained on: across training runs, accuracy on the 500 withheld words over the final doubling of training ranged from .76 to .83. Because 286 of the withheld words have a morphological relative among the core words, this is a check on reading untaught words, not on reading morphologically new ones. Every core word, for its part, was read correctly at least once in every training run, so every word has an acquisition point in every run, and no run and no word was dropped (Supplement S2)."
+    },
+    {
+      "paragraph": "P044",
+      "heading": null,
+      "text": ""
+    },
+    {
+      "paragraph": "P045",
+      "heading": null,
+      "text": "The data are thus a complete table of 8 learners by 6,309 core words with 48 training runs in every cell: 384 training runs and 2,422,656 acquisition points in all (Figure 1). We chose 48 training runs to give the learner-by-word interaction a reliability of at least .90 on both measures."
+    },
+    {
+      "paragraph": "P140",
+      "heading": "Table 1. The Eight Learners",
+      "text": "Learner | Encoder layers | Decoder layers | Background words | Different words trained on | Presentations per training run | Passes through the list per training run | Training runs\nE2 D2 | 2 | 2 | 0 | 6,309 | 2²⁴ | 762 | 48\nE2 D4 | 2 | 4 | 0 | 6,309 | 2²⁴ | 762 | 48\nE4 D2 | 4 | 2 | 0 | 6,309 | 2²⁴ | 762 | 48\nE4 D4 | 4 | 4 | 0 | 6,309 | 2²⁴ | 762 | 48\nE2 D2 + B | 2 | 2 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE2 D4 + B | 2 | 4 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE4 D2 + B | 4 | 2 | 4,174 | 10,483 | 2²⁴ | 594 | 48\nE4 D4 + B | 4 | 4 | 4,174 | 10,483 | 2²⁴ | 594 | 48"
+    },
+    {
+      "paragraph": "P152",
+      "heading": null,
+      "text": "Note. E = encoder layers; D = decoder layers; + B = trained with the background words. Every learner was trained on the 6,309 core words; learners with background words were also trained on 4,174 words from CYP-LEX (Korochkina et al., 2024). Presentations per training run: 2²⁴ = 16,777,216 for every learner. Passes through the list: that number divided by the length of the training list, rounded. In the list each word appears from 1 to 15 times according to its frequency, which gives 22,009 presentations for the core words alone and 28,268 with the background words. All other settings of the network were the same for every learner (Supplement S1)."
+    }
+  ],
+  "handoffs": [
+    "P024 (Role of AI) says BRIDGE's correspondence to children's word reading 'is evaluated in Supplement 1'. The supplements are numbered S1 to S5, S1 is the architecture and training settings, and none of the five is a comparison with children; P085 gives '[link]' for the same thing. Whoever owns P024 and P085 must settle where that comparison lives. The wording of P038 depends on it (see METHOD-14).",
+    "P014 (Abstract) and P028 (The Present Study) still say 'eight configurations', and P028 calls the third factor 'the amount of word exposure'. The Method now says 'learners' and 'breadth of word exposure'; both paragraphs should match.",
+    "P053 (Two Measures of Acquisition) must carry the whole argument for having two measures, because P042 no longer makes it. P042 now cites Figure 2, panels B and C, for the definition; P053 should cite the same panels for the argument. If that heading is renamed or absorbed, the last sentence of P042 ('taken up in the Analytic Approach') still holds.",
+    "The Analytic Approach now follows directly on the sentence 'The data are thus a complete table of 8 learners by 6,309 core words with 48 training runs in every cell' and its '(Figure 1)'. Its opening can start from that table without restating the counts. The symbols L, W and S are no longer introduced in the Method; if Appendix A keeps them, it must define them.",
+    "The Method now counts training only in presentations and gives the acquisition point's unit as 'doublings of the number of presentations'. The note to Table 2 (P168) says 'doublings of examples seen', and P063 and P071 say 'training examples' and 'examples'; these should follow.",
+    "Figure 2, caption, panel A says 'the start of training plus all the training during which the word was read incorrectly'. The text now says 'counted from the first testing occasion' and refers to an upper bar and a lower bar. The caption should name the two bars in the same words.",
+    "Figure 3 should label the eight learners as Table 1 now does: E2 D2, E2 D4, E4 D2, E4 D4, and the same four with '+ B'.",
+    "Supplement S1 must hold what the main text now points to it for: the architecture, the training settings, the four network settings removed from the note to Table 1 (width 128, 4 attention heads, one mixing layer, a code of four vectors between print and sound), and the counts for word selection that P033 cites (28 words not in the pronunciation dictionary, 1,771 with more than one pronunciation, 16 with no SUBTLEX-US frequency, 1,337 with no orthographic neighbor). Its title in P095 covers only the first two; either widen the title or change the pointer in P033.",
+    "Supplement S2 must hold what was moved to it: why testing was sparser in the first four doublings (a testing occasion could fall only after a whole batch of 32 presentations), and how training was set so that every core word has an acquisition point in every run (Nathan's promise in the reply to comment 10). Supplement S3 keeps the fact that the 48 runs of a learner were trained in four groups of 12 on one graphics card.",
+    "Limitations: the rule that a word must have an orthographic neighbor removed long words, so the retained words are shorter than the d-ELP as a whole (mean 6.4 letters against 7.0; 90% of words of 4 letters or fewer were retained, 35% of words of 11 or more). Words and Training does not say this. If the paper says it anywhere, Limitations is the place.",
+    "'Weight' now has one meaning in the Method: P035 speaks of the network's 'connection weights', so that 'each learner's weight on a dimension' in the Analytic Approach and Results is not confused with it.",
+    "Footnotes ¹ (dropout, P035) and ² (neighbors, P036) are numbered within this section only. If the lead editor adopts the footnote on the F test suggested in comment 19, renumber in order of appearance."
+  ],
+  "words_before": 1671,
+  "words_after": 1914
 }

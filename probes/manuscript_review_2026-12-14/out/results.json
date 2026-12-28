@@ -1,528 +1,545 @@
 {
- "section": "results",
- "items": [
-  {
-   "id": "RESULTS-01",
-   "paragraph": "P065",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Low-Dimensional Structure (RQ2), first paragraph, first five sentences",
-   "comment_ids": [
-    22
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P065, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-02",
-   "paragraph": "P065",
-   "kind": "comment",
-   "priority": "must",
-   "where": "RQ2, first paragraph, last four sentences (from 'The learner side of the three components')",
-   "comment_ids": [
-    22
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P065, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-03",
-   "paragraph": "P066",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "RQ2, second paragraph, first five sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P066, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-04",
-   "paragraph": "P066",
-   "kind": "error",
-   "priority": "must",
-   "where": "RQ2, second paragraph, sentence 'No such relation appeared ...'",
-   "comment_ids": [],
-   "now": "so we attribute it to rate of acquisition",
-   "problem": "This contradicts the Method. Two Measures of Acquisition (P053) says a difference in overall rate is absorbed by the learner mean, and that a relation to word difficulty on the acquisition point alone reflects the course of the learner's progress (slow at first, then catching up). 'Rate of acquisition' is the learner main effect, which has already been removed. The four sentences about word scores and word difficulty also sit in the middle of the learner-side material, where they interrupt it.",
-   "do": "Move the last four sentences of P066 (from 'For the acquisition point, the word patterns of components 1 and 2') into the place of P067, reworded as below. The paragraph then works as the bridge from the learner side to the word side, and its last sentence is the one sentence of summary the section keeps.",
-   "replacement": "One property of the word scores bears on the dimensions themselves, before the next section asks what the scores mean. For the acquisition point, the word scores of the first and second dimensions were related to overall word difficulty (|r| = .64 and .44). For the relative acquisition point no dimension's word scores were (|r| ≤ .03). A relation to word difficulty that appears on the acquisition point alone is what the course of a learner's progress through training produces (see Two Measures of Acquisition), and we attribute it to that and not to anything particular to the words. The third dimension was unrelated to word difficulty on both measures, and its word scores agreed across the two measures (congruence coefficient of .88). On both measures, then, three dimensions accounted for nearly all of the systematic interaction, one for each way in which the learners differed.",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-05",
-   "paragraph": "P067",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ2, third paragraph, all of it",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P067, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-06",
-   "paragraph": "P065",
-   "kind": "error",
-   "priority": "must",
-   "where": "RQ2, first paragraph, 'Each exceeded its null at least fourfold'; Table 3, second column",
-   "comment_ids": [],
-   "now": "Each exceeded its null at least fourfold",
-   "problem": "The ruling replaces 'singular value' with 'the variance a dimension accounts for'. The numbers in Table 3 (41.2, 32.6 and so on) are not variances: each is the square root of the sum of squares its dimension accounts for. If the column is relabeled as variance the numbers become wrong, and 'fourfold' becomes wrong with them (it would be sixteenfold on a variance).",
-   "do": "Keep the numbers. Head the column 'Size (95th percentile from chance alone)' and define size in the table note as the square root of the dimension's sum of squares. In the text write 'at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons', as in the new P065. The Method should use the same word, size, when it states the first condition for keeping a dimension.",
-   "replacement": "Each was at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-07",
-   "paragraph": "P061",
-   "kind": "comment",
-   "priority": "must",
-   "where": "RQ1, first paragraph, all of it",
-   "comment_ids": [
-    20
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P061, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-08",
-   "paragraph": "P062",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "RQ1, second paragraph, first three sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P062, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-09",
-   "paragraph": "P062",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ1, second paragraph, last three sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P062, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-10",
-   "paragraph": "P063",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "RQ1, third paragraph, all of it",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P063, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-11",
-   "paragraph": "P063",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ1, third paragraph, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P063, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-12",
-   "paragraph": "P064",
-   "kind": "leftover",
-   "priority": "should",
-   "where": "Headings of the second and third Results sections",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P064, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-13",
-   "paragraph": "P069",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "RQ3, first paragraph, first three sentences",
-   "comment_ids": [
-    22
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P069, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-14",
-   "paragraph": "P069",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "RQ3, first paragraph, sentence beginning 'Because a planted component'",
-   "comment_ids": [],
-   "now": "we take the remaining alignment as a check passed, not as an estimate of size",
-   "problem": "A reader stops here: the correlation that remained (.122) is smaller than the value a dimension with no relation to consistency gave (.15), so in what sense was a check passed? What the simulated data show is the ordinary behavior of a partial correlation: when two variables are unrelated but each is related to a third, partialling the third out induces a correlation between them. The table that holds the simulated results (data/derived/recovery.parquet, read with probes/manuscript/ms_numbers.py on 13 December) gives .148 for a simulated first dimension with a correlation of zero with OPC, and .122 for the simulated copy of the real result. It reports absolute values, so I could not confirm that the .15 has the opposite sign to the .122, which is what the arithmetic implies.",
-   "do": "Replace the sentence with the two sentences below. They say what the .122 shows (word difficulty does not account for the whole relation) and why its size is not interpreted (partialling can itself induce a correlation, as the simulated data show). 'Planted component' becomes 'a simulated dimension with no relation to consistency'. Please confirm the sign of the simulated value before this goes in; if it has the same sign as the real one, the first of the two sentences must go and only the caution can stay.",
-   "replacement": "With overall word difficulty partialled out of both the word scores and OPC, a correlation of .122 remained, so word difficulty did not account for the whole relation. The size of this partial correlation should not be interpreted, because partialling can itself induce a correlation: in the simulated data (Supplement S5), a simulated dimension with no relation to consistency gave .15 after the same step.",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-15",
-   "paragraph": "P069",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ3, first paragraph, last two sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P069, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-16",
-   "paragraph": "P070",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "RQ3, second paragraph, all of it",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P070, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-17",
-   "paragraph": "P071",
-   "kind": "error",
-   "priority": "must",
-   "where": "RQ3, third paragraph, first four sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P071, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-18",
-   "paragraph": "P071",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ3, third paragraph, last three sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P071, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-19",
-   "paragraph": "P072",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "RQ3, fourth paragraph, first six sentences",
-   "comment_ids": [],
-   "now": "0.17 doublings per unit of distance, permutation p < .001; 0.14 with lexicon-wide consistency, training frequency, and length held constant",
-   "problem": "'An exploratory analysis asked why' does not say why of what. 'The change in the consistency of the neighbors actually trained on', 'per unit of distance', 'lexicon-wide consistency' and 'training frequency' each need the reader's words: OPC computed over the neighbors in each training set, a unit of OPC, OPC over the full dictionary, and the word's frequency of presentation. 'Learners with more exposure' is again against the design. I could not find what was permuted for this p value: the code that wrote the table is not in the present working tree (the table's record names commit 3cce0f0), and the earlier exploratory script permuted single words.",
-   "do": "Replace the first six sentences with the paragraph below. Then confirm what the permutation test permuted (single words or morphological families) and add it in three or four words after 'permutation test'.",
-   "replacement": "Why should training on more different words make inconsistent words relatively harder? An exploratory analysis followed one possibility, that the background words are themselves orthographic neighbors of core words. In the larger training set 1,784 core words had more neighbors than in the smaller, and for 261 of them the added neighbors were the first they had among the words trained on. For the other 1,523 we computed OPC over the neighbors in each training set and took the difference, which is positive when the added neighbors were pronounced less like the word than its earlier neighbors were. The contrast for breadth of exposure increased with that difference, by 0.17 doublings per unit of OPC (permutation test, p < .001; Figure 4B), and by 0.14 with the word's OPC over the full dictionary, its frequency of presentation, and its length held constant. The same relation held for the relative acquisition point (p < .001). The 261 words that gained their first neighbor were acquired relatively earlier by the learners trained with background words (by 0.08 doublings).",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-20",
-   "paragraph": "P072",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ3, fourth paragraph, last five sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P072, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-21",
-   "paragraph": "P073",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "RQ3, fifth paragraph, first two sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P073, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-22",
-   "paragraph": "P073",
-   "kind": "cut",
-   "priority": "must",
-   "where": "RQ3, fifth paragraph, last two sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P073, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-23",
-   "paragraph": "P073",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "RQ3, fifth paragraph; Method P058",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The Method (P058) sets a rule for the three exploratory characteristics: each had to exceed the best value any of them reached in every permutation. The Results never say how that came out. The tables say (probes/manuscript/ms_numbers.py on data/derived, 13 December) that no exploratory characteristic met the rule for the same dimension on both measures.",
-   "do": "Decide one of two things with the lead editor. Either the rewritten Method drops the rule, or the Results report its outcome in one sentence after the multiple correlations. I have not put the sentence into the revised text, because it states a result the manuscript does not yet state.",
-   "replacement": "No exploratory characteristic met the criterion for the same dimension on both measures.",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-24",
-   "paragraph": "P153",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Table 2, title and row labels (P154 to P167)",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P153, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-25",
-   "paragraph": "P168",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Table 2, note",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P168, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-26",
-   "paragraph": "P169",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Table 3, title and column heads (P170 to P180)",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P169, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-27",
-   "paragraph": "P181",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Table 3, note",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P181, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-28",
-   "paragraph": "P187",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Figure 3, caption",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P187, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-29",
-   "paragraph": "P189",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Figure 4, caption",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P189, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "RESULTS-30",
-   "paragraph": "P187",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Figures 3 and 4, labels inside the pictures (for redrawing)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The pictures still carry the old terms, so the captions and the text will not match them until they are redrawn.",
-   "do": "Redraw with these label changes and no change to the data.",
-   "replacement": "Figure 3. Vertical axes: 'Acquisition point: learner weight' and 'Relative acquisition point: learner weight' (in place of 'learner loading'). Panel titles: 'Dimension 1: breadth of exposure, r = .81', 'Dimension 2: encoder depth, r = .78', 'Dimension 3: decoder depth, r = .95' in the top row, and 'Dimension 1: breadth of exposure, r = 1.00', 'Dimension 2: encoder depth, r = .96', 'Dimension 3: decoder depth, r = .96' in the bottom row (in place of 'Component 1: exposure, .81' and so on). Legend: unchanged. Figure 4. Panel A, horizontal axis: 'OPC (distance in pronunciation from orthographic neighbors)' in place of 'Neighborhood consistency (sound distance to neighbors)'. Panel A, vertical axis: 'Contrast for breadth of exposure (doublings)' in place of 'Exposure contrast (doublings)'. Panel B, horizontal axis: 'Change in OPC from the smaller training set to the larger' in place of 'Change in consistency of the trained neighborhood'. Panel C, horizontal axis: 'Multiple correlation with the three dimensions' in place of 'Alignment with the three components together'. Panel C, row label: 'OPC' in place of 'Consistency'.",
-   "reply": null
-  },
-  {
-   "id": "RESULTS-31",
-   "paragraph": "P059",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "Results, before the first section (only if the Method hands these sentences on)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "Nuria Gutierrez asked (comments 7 and 12, on P040 and P043) whether two sentences of the Outcome section belong in the Results: that words were rarely acquired in one step, and the accuracy on the withheld words. They are not on my paragraphs, and the present Results have no place for them.",
-   "do": "If the editor of the Outcome section moves them, put them as one short paragraph, P059a, under the Results heading and before the first section, worded as below. If they stay in the Method, do nothing here. This paragraph is not in the revised text.",
-   "replacement": "Words were rarely acquired in one step: in 99.99% of the records of one training run on one word, the word was read correctly and later incorrectly at least once. Across training runs, accuracy on the withheld words during the final doubling of training ranged from .76 to .83.",
-   "reply": null
-  }
- ],
- "revised": [
-  {
-   "paragraph": "P059",
-   "heading": "Results",
-   "text": ""
-  },
-  {
-   "paragraph": "P060",
-   "heading": "Reliability of the Interaction (RQ1)",
-   "text": ""
-  },
-  {
-   "paragraph": "P061",
-   "heading": null,
-   "text": "Table 2 shows how the variance among the 8 × 6,309 learner-by-word means divided. Each mean is taken over the 48 training runs of one learner, so these shares leave out the chance variation of single runs, which is taken up below. For the acquisition point, overall word difficulty accounted for 97.8% of the variance, the learners' overall rate of acquisition for 0.5%, and the learner-by-word interaction for 1.7%. The interaction was small beside word difficulty, but it made up about 77% of the variance that word difficulty left. For the relative acquisition point, on which the learner main effect is zero by construction, word difficulty accounted for 99.0% and the interaction for 1.0%."
-  },
-  {
-   "paragraph": "P062",
-   "heading": null,
-   "text": "A share of this size could be chance variation and nothing more. The split-half comparison showed otherwise: the reliability of the interaction was .973 for the acquisition point and .951 for the relative acquisition point, so nearly all of the observed interaction variance on either measure was systematic. The conventional F test of the interaction agreed (F = 36.99 and 20.49; Table 2)."
-  },
-  {
-   "paragraph": "P063",
-   "heading": null,
-   "text": "How large is an interaction effect in practical terms? The acquisition point is on a base-2 logarithmic scale, so its unit is one doubling of the amount of training. The typical interaction effect, taken as the root mean square over the 8 × 6,309 learner-by-word means, was 0.25 doublings: a learner acquired a word after about 19% more or fewer presentations than the word's overall difficulty and the learner's overall rate of acquisition would predict. The random variability of a single training run was larger than this, with a standard deviation of 0.31 doublings for one run on one word. With one training run per learner, the reliability of the interaction would therefore have been .43 for the acquisition point and .29 for the relative acquisition point."
-  },
-  {
-   "paragraph": "P064",
-   "heading": "Dimensions of the Interaction (RQ2)",
-   "text": ""
-  },
-  {
-   "paragraph": "P065",
-   "heading": null,
-   "text": "The interaction was reliable; the second question was whether a small number of dimensions could describe it. Recall from the Method that a dimension comes from a principal components analysis of the 8 × 6,309 table of interaction effects and has two sides: a weight for each learner, which shows which learners the dimension sets against which, and a score for each word, which shows the words on which those learners differ. On both measures, three dimensions met both conditions for retention (Table 3). Each was at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons, and the word scores of each agreed closely between random halves of the training runs (Tucker's congruence coefficients of .92 to .98 for the acquisition point and .90 to .97 for the relative acquisition point). Together the three accounted for 97.6% of the systematic interaction variance for the acquisition point and 96.6% for the relative acquisition point. Each of the remaining dimensions accounted for less than 2% of it and agreed only partly between halves (.56 or less), and we do not interpret them."
-  },
-  {
-   "paragraph": "P066",
-   "heading": null,
-   "text": "We read the learner side of the three dimensions first, because the learners differed in only three ways and all three were known. If a dimension reflects one design factor, its learner weights should set the four learners at one level of that factor against the four at the other (Figure 3). For the relative acquisition point they did so almost exactly: the learner weights of the first dimension correlated 1.00 with the contrast for breadth of word exposure, those of the second .96 with the contrast for encoder depth, and those of the third .96 with the contrast for decoder depth. For the acquisition point the third dimension again followed decoder depth (.95), whereas the first and second each blended breadth of exposure with encoder depth (correlations of .81 with exposure for the first and .78 with encoder depth for the second). A blend of this kind is to be expected. A principal components analysis orders its dimensions by the variance they account for and not by design factor, so two dimensions that account for similar amounts of variance are free to rotate into one another, as two factors with similar eigenvalues are."
-  },
-  {
-   "paragraph": "P066a",
-   "heading": null,
-   "text": "What no rotation can change is how well the three dimensions, taken together, match the three design factors. We measured this by the sum of the squared canonical correlations between the three sets of learner weights and the three design contrasts (Appendix A), which is 3 when the two sets carry the same information. It was 2.99 for the relative acquisition point and 2.94 for the acquisition point. When the eight learners were reassigned at random to the eight cells of the design, its mean was 1.29. Of the 40,320 possible reassignments, only 48 gave a value as high as the true assignment, and these are the 48 that merely exchange the factors, or the two levels of a factor, and so leave the crossed design as it was (p = .001). This joint comparison was not specified in advance."
-  },
-  {
-   "paragraph": "P067",
-   "heading": null,
-   "text": "One property of the word scores bears on the dimensions themselves, before the next section asks what the scores mean. For the acquisition point, the word scores of the first and second dimensions were related to overall word difficulty (|r| = .64 and .44). For the relative acquisition point no dimension's word scores were (|r| ≤ .03). A relation to word difficulty that appears on the acquisition point alone is what the course of a learner's progress through training produces (see Two Measures of Acquisition), and we attribute it to that and not to anything particular to the words. The third dimension was unrelated to word difficulty on both measures, and its word scores agreed across the two measures (congruence coefficient of .88). On both measures, then, three dimensions accounted for nearly all of the systematic interaction, one for each way in which the learners differed."
-  },
-  {
-   "paragraph": "P068",
-   "heading": "Spelling–Sound Consistency (RQ3)",
-   "text": ""
-  },
-  {
-   "paragraph": "P069",
-   "heading": null,
-   "text": "The third question concerned the word side of the first dimension: was a word's score on it related to the consistency of the word's spelling–sound relations, as measured by OPC? As predicted, it was. For the acquisition point the correlation between OPC and the word scores of the first dimension was .249 in absolute value, so OPC accounted for 6% of the variance in those scores. A correlation of this size was larger than chance alone produced in the split-half comparisons (p = .001) and larger than a permutation of morphological families produced (p < .001). With overall word difficulty partialled out of both the word scores and OPC, a correlation of .122 remained, so word difficulty did not account for the whole relation. The size of this partial correlation should not be interpreted, because partialling can itself induce a correlation: in the simulated data (Supplement S5), a simulated dimension with no relation to consistency gave .15 after the same step."
-  },
-  {
-   "paragraph": "P070",
-   "heading": null,
-   "text": "For the relative acquisition point the correlation was .101, with the same two p values. Because the word scores on this measure were unrelated to overall word difficulty, the relation does not pass through word difficulty. The simulated data call for a narrower reading in another respect. On this measure the first dimension recovered from the simulated data blended the three simulated dimensions, and it correlated .11 with OPC even when the first of them had been given no relation to consistency (Supplement S5). The result for the relative acquisition point therefore ties consistency to the three dimensions taken together, and not to the first dimension in particular."
-  },
-  {
-   "paragraph": "P071",
-   "heading": null,
-   "text": "Neither correlation gives the direction of the relation, because the sign of a dimension is arbitrary. For the direction we went back to the interaction effects themselves. For each word we took the mean interaction effect of the four learners trained with background words minus that of the four trained without them. This contrast for breadth of exposure increased with OPC on both measures (r = .17 for the acquisition point and .10 for the relative acquisition point; Figure 4A): the less consistent a word, the later the learners trained on more different words acquired it, relative to their other words. For the quarter of core words with the highest OPC the contrast was 0.11 doublings, about 8% more presentations. That 8% is measured from each learner's own average, after the learner main effect has been removed. It is separate from the 22% fewer presentations of every core word that these learners received (Words and Training), which bears on all of their words alike."
-  },
-  {
-   "paragraph": "P072",
-   "heading": null,
-   "text": "Why should training on more different words make inconsistent words relatively harder? An exploratory analysis followed one possibility, that the background words are themselves orthographic neighbors of core words. In the larger training set 1,784 core words had more neighbors than in the smaller, and for 261 of them the added neighbors were the first they had among the words trained on. For the other 1,523 we computed OPC over the neighbors in each training set and took the difference, which is positive when the added neighbors were pronounced less like the word than its earlier neighbors were. The contrast for breadth of exposure increased with that difference, by 0.17 doublings per unit of OPC (permutation test, p < .001; Figure 4B), and by 0.14 with the word's OPC over the full dictionary, its frequency of presentation, and its length held constant. The same relation held for the relative acquisition point (p < .001). The 261 words that gained their first neighbor were acquired relatively earlier by the learners trained with background words (by 0.08 doublings)."
-  },
-  {
-   "paragraph": "P073",
-   "heading": null,
-   "text": "OPC was the word characteristic named in advance, but it was not the one most strongly related to the dimensions. Because single dimensions can blend, we compared the four characteristics by the multiple correlation of each with the word scores of the three dimensions taken together, which no rotation among the dimensions changes. For the acquisition point, length (R = .43) and neighborhood density (R = .42) were more strongly related than OPC (R = .27); length and density are too closely related among these words to be separated (Words and Training). For the relative acquisition point, frequency (R = .25) was more strongly related than OPC (R = .12; Figure 4C). These comparisons were exploratory."
-  },
-  {
-   "paragraph": "P153",
-   "heading": null,
-   "text": "Table 2\nDivision of the Variance in Acquisition and Reliability of the Learner-by-Word Interaction on the Two Measures\nQuantity | Acquisition point | Relative acquisition point\nShare of the variance among learner-by-word means: learners' overall rate of acquisition (learner main effect) | .005 | .000\nShare of the variance among learner-by-word means: overall word difficulty (word main effect) | .978 | .990\nShare of the variance among learner-by-word means: learner-by-word interaction | .017 | .010\nInteraction sum of squares | 3,167 | 39.14\nSum of squares from chance alone in the split halves, mean (95th percentile) | 85.67 (94.25) | 1.91 (2.12)\nReliability of the interaction | .973 | .951\nF for the interaction (conventional test, assuming independent errors) | 36.99 | 20.49\nRuns trained together against runs trained apart, p | .28 | .26\nStandard deviation of one training run on one word | 0.305 | 0.046\nRoot-mean-square interaction effect | 0.247 | 0.027\nReliability of the interaction with one training run per learner | .43 | .29"
-  },
-  {
-   "paragraph": "P168",
-   "heading": null,
-   "text": "Note. Acquisition point: in doublings of the number of presentations (a base-2 logarithmic scale). Relative acquisition point: each word's rank among the acquisition points of its training run, divided by the number of core words; the learner main effect is zero on this measure by construction. Shares are of the variance among the 8 × 6,309 learner-by-word means, each a mean over 48 training runs. Sums of squares are taken over the 8 × 6,309 interaction effects. The sum of squares from chance alone comes from the same 1,000 random split-half comparisons on both measures, and reliability is 1 minus the ratio of its mean to the interaction sum of squares. The F statistic tests the interaction mean square against the mean square for words by training runs within learners, with 44,156 and 2,371,808 degrees of freedom. Runs trained together: each learner's 48 training runs were trained in four groups of 12 on one graphics card; p is for a split that kept the groups whole, judged against the 1,000 random splits, and tests whether runs trained together were more alike than runs trained apart (Supplement S3). The standard deviation of one training run on one word is taken with each run's own mean removed."
-  },
-  {
-   "paragraph": "P169",
-   "heading": null,
-   "text": "Table 3\nThe Three Dimensions of the Learner-by-Word Interaction and the Confirmatory Test of Consistency\nDimension | Size (95th percentile from chance alone) | Share of systematic interaction variance | Agreement between halves | Design factor (r with learner weights) | r of word scores with OPC\nAcquisition point\n1 | 41.2 (5.0) | .548 | .98 | Breadth of exposure (.81) | .249\n2 | 32.6 (4.1) | .340 | .97 | Encoder depth (.78) |\n3 | 16.8 (3.8) | .088 | .92 | Decoder depth (.95) |\nRelative acquisition point\n1 | 4.66 (0.75) | .575 | .97 | Breadth of exposure (1.00) | .101\n2 | 3.17 (0.62) | .263 | .95 | Encoder depth (.96) |\n3 | 2.24 (0.55) | .128 | .90 | Decoder depth (.96) |"
-  },
-  {
-   "paragraph": "P181",
-   "heading": null,
-   "text": "Note. Size: the square root of the sum of squares that the dimension accounts for, in the units of the measure; in parentheses, the 95th percentile of the same quantity for the dimension of the same rank in the 1,000 split-half comparisons, where only chance variation is present. Share of systematic interaction variance: the dimension's sum of squares, less the amount that chance variation adds to it, divided by the part of the interaction sum of squares that is not chance variation. Agreement between halves: Tucker's congruence coefficient between the dimension's word scores estimated from two random halves of the training runs. Design factor: the factor whose contrast correlates most highly with the dimension's learner weights (breadth of word exposure, encoder depth, or decoder depth), with that correlation in absolute value. r of word scores with OPC: the confirmatory test, made on the first dimension only (Appendix A), in absolute value; on both measures p = .001 against chance alone in the split-half comparisons and p < .001 against a permutation of morphological families."
-  },
-  {
-   "paragraph": "P187",
-   "heading": null,
-   "text": "Figure 3. Learner weights on the three dimensions for the acquisition point (top) and the relative acquisition point (bottom). Bars show the eight learners in the same order in every panel (E = encoder layers, D = decoder layers; solid bars, learners trained on the core words only; hatched bars, learners trained on the core and background words). Each panel names the design factor whose contrast correlates most highly with the dimension's learner weights and gives that correlation. The sign of a dimension is arbitrary."
-  },
-  {
-   "paragraph": "P189",
-   "heading": null,
-   "text": "Figure 4. Spelling–sound consistency and the learner-by-word interaction. (A) The contrast for breadth of exposure on the acquisition point (mean interaction effect of the learners trained with background words minus that of the learners trained without them) by OPC, in eight groups of core words of equal size. (B) The same contrast by the change in a word's OPC from the smaller training set to the larger, for the 1,523 words that gained neighbors beyond those they already had. Error bars are ±1 SE. (C) Multiple correlation of each of four word characteristics with the word scores of the three dimensions taken together. A higher OPC means less consistency."
-  }
- ]
+  "section": "Results (P059 to P073), Tables 2 and 3 with their notes, captions of Figures 3 and 4",
+  "summary": "No finding is changed and every number is kept, but the section was written in the code's words, and each paragraph ended in interpretation that the Discussion repeats. The main move answers Jay Rueckl's comment 22: the second section now opens by recalling what a dimension is and that it has a learner side and a word side, reports that three were kept, reads the learner weights against the three design factors, and hands on to the third section, which reads the word scores against OPC and the other word characteristics. The first section now runs in the order the reader needs: how the variance divides on both measures (Nuria Gutierrez's comment 20), that the small share for the interaction is almost all systematic, how large an interaction effect is in presentations, and what one training run per learner would have given. The body is no shorter (1,652 words before, 1,664 after): the 702 words of interpretation handed to the Discussion, which already holds each point, are replaced by about as many words saying what each analysis is and why it follows from the one before. Tables 2 and 3, their notes and the captions of Figures 3 and 4 are relabeled in the reader's words (the notes are longer, because they now define every column), and one item lists the label changes the two pictures need. Three things need your decision: the sentence about the partial correlation of .122 (RESULTS-14), what the permutation test in the exploratory analysis permuted (RESULTS-19), and whether to report the outcome of the rule the Method sets for the exploratory characteristics (RESULTS-23).",
+  "items": [
+    {
+      "id": "RESULTS-01",
+      "paragraph": "P065",
+      "where": "Low-Dimensional Structure (RQ2), first paragraph, first five sentences",
+      "kind": "comment",
+      "priority": "must",
+      "now": "On both measures, three components carried the interaction (Table 3).",
+      "problem": "Jay Rueckl's comment 22: the section opens on a count of things the reader has not been told how to picture, and never says that each one has a learner side and a word side. The old terms are all here (component, word pattern, cosine, null, real interaction variance), and 'Each exceeded its null' leaves the reader to guess what was compared with what.",
+      "do": "Replace the first five sentences of P065 (down to 'We do not interpret them.') with the paragraph below. It recalls in one sentence what a dimension is and that it has two sides, then gives the count and the two conditions for keeping a dimension in the order the Method gave them. The rest of the old P065 becomes the new P066 (next item).",
+      "replacement": "The interaction was reliable; the second question was whether a small number of dimensions could describe it. Recall from the Method that a dimension comes from a principal components analysis of the 8 × 6,309 table of interaction effects and has two sides: a weight for each learner, which shows which learners the dimension sets against which, and a score for each word, which shows the words on which those learners differ. On both measures, three dimensions met both conditions for retention (Table 3). Each was at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons, and the word scores of each agreed closely between random halves of the training runs (Tucker's congruence coefficients of .92 to .98 for the acquisition point and .90 to .97 for the relative acquisition point). Together the three accounted for 97.6% of the systematic interaction variance for the acquisition point and 96.6% for the relative acquisition point. Each of the remaining dimensions accounted for less than 2% of it and agreed only partly between halves (.56 or less), and we do not interpret them.",
+      "comment_ids": [
+        22
+      ],
+      "reply": "Thank you, this comment showed us the gap. The Method now says that a dimension comes from a principal components analysis of the 8 by 6,309 table of interaction effects, and that every dimension has two sides: a weight for each learner and a score for each word. This section now opens by recalling that, then reads the learner weights, which reproduce the three design factors, and the next section reads the word scores against OPC and the other word characteristics. Each dimension is therefore interpreted from both sides, the learner side first because it is the side we designed."
+    },
+    {
+      "id": "RESULTS-02",
+      "paragraph": "P065",
+      "where": "RQ2, first paragraph, last four sentences (from 'The learner side of the three components')",
+      "kind": "comment",
+      "priority": "must",
+      "now": "as components of similar size can",
+      "problem": "The reader is not told why the learner side is read first, what an 'alignment' of 1.00 is, or why two dimensions may share two design factors. In the reader's terms these are correlations between learner weights and design contrasts, and the sharing is the familiar behavior of unrotated factors with similar eigenvalues. This is also the second half of the answer to comment 22 (why the dimensions are tied to learner properties).",
+      "do": "Make these sentences a paragraph of their own, P066, with the text below. It says why the learner side comes first, states what the weights should look like if a dimension reflects one design factor, reports the six correlations from Table 3, and explains the blend on the acquisition point.",
+      "replacement": "We read the learner side of the three dimensions first, because the learners differed in only three ways and all three were known. If a dimension reflects one design factor, its learner weights should set the four learners at one level of that factor against the four at the other (Figure 3). For the relative acquisition point they did so almost exactly: the learner weights of the first dimension correlated 1.00 with the contrast for breadth of word exposure, those of the second .96 with the contrast for encoder depth, and those of the third .96 with the contrast for decoder depth. For the acquisition point the third dimension again followed decoder depth (.95), whereas the first and second each blended breadth of exposure with encoder depth (correlations of .81 with exposure for the first and .78 with encoder depth for the second). Such a blend is to be expected: a principal components analysis orders its dimensions by the variance they account for, and two that account for similar amounts are free to rotate into one another, as two factors with similar eigenvalues are.",
+      "comment_ids": [
+        22
+      ],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-03",
+      "paragraph": "P066",
+      "where": "RQ2, second paragraph, first five sentences",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "Their overlap was 2.99 of a possible 3",
+      "problem": "'Spanned the space of the three options', 'overlap', 'reassigned to configurations' and 'reassignments that leave a crossed design unchanged' are none of them the reader's words, and the paragraph does not say why a joint comparison is needed after the one-by-one comparison. The need is the blend just described: a joint measure does not depend on rotation.",
+      "do": "Replace the first five sentences of P066 with the paragraph below as P066a. It motivates the joint comparison from the blend, names the measure as the sum of the squared canonical correlations between the three sets of learner weights and the three design contrasts, and says in one plain sentence what the 48 reassignments are. Every number is unchanged.",
+      "replacement": "What no rotation can change is how well the three dimensions, taken together, match the three design factors. We measured this by the sum of the squared canonical correlations between the three sets of learner weights and the three design contrasts (Appendix A), which is 3 when the two sets carry the same information. It was 2.99 for the relative acquisition point and 2.94 for the acquisition point. When the eight learners were reassigned at random to the eight cells of the design, its mean was 1.29. Of the 40,320 possible reassignments, only 48 gave a value as high as the true assignment, and these are the 48 that merely exchange the factors, or the two levels of a factor, and so leave the crossed design as it was (p = .001). This joint comparison was not specified in advance.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-04",
+      "paragraph": "P066",
+      "where": "RQ2, second paragraph, sentence 'No such relation appeared ...'",
+      "kind": "error",
+      "priority": "must",
+      "now": "so we attribute it to rate of acquisition",
+      "problem": "This contradicts the Method. Two Measures of Acquisition (P053) says a difference in overall rate is absorbed by the learner mean, and that a relation to word difficulty on the acquisition point alone reflects the course of the learner's progress (slow at first, then catching up). 'Rate of acquisition' is the learner main effect, which has already been removed. The four sentences about word scores and word difficulty also sit in the middle of the learner-side material, where they interrupt it.",
+      "do": "Move the last four sentences of P066 (from 'For the acquisition point, the word patterns of components 1 and 2') into the place of P067, reworded as below. The paragraph then works as the bridge from the learner side to the word side, and its last sentence is the one sentence of summary the section keeps.",
+      "replacement": "One property of the word scores bears on the dimensions themselves. For the acquisition point, the word scores of the first and second dimensions were related to overall word difficulty (|r| = .64 and .44). For the relative acquisition point no dimension's word scores were (|r| ≤ .03). A relation to word difficulty that appears on the acquisition point alone is what the course of a learner's progress through training produces (see Two Measures of Acquisition), and we attribute it to that and not to anything particular to the words. The third dimension was unrelated to word difficulty on both measures, and its word scores agreed across the two measures (congruence coefficient of .88). On both measures, then, three dimensions accounted for nearly all of the systematic interaction, one for each way in which the learners differed.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-05",
+      "paragraph": "P067",
+      "where": "RQ2, third paragraph, all of it",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Taken together, these findings suggest that systematic learner-by-word interactions in word acquisition are highly structured",
+      "problem": "Five sentences of interpretation with no new finding. Each is said again in the Discussion: three dimensions matching the three design factors in P075 and P077, experience and makeup each shifting which words are hard in P077 and P078, and the point about overall rate in the Method (P053).",
+      "do": "Delete all five sentences. Their place is taken by the bridge paragraph in the previous item, which ends on one sentence of summary. The interpretation lives in the Discussion, in 'Learner Differences and Word Difficulty' (P077, P078).",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-06",
+      "paragraph": "P065",
+      "where": "RQ2, first paragraph, 'Each exceeded its null at least fourfold'; Table 3, second column",
+      "kind": "error",
+      "priority": "must",
+      "now": "Each exceeded its null at least fourfold",
+      "problem": "The ruling replaces 'singular value' with 'the variance a dimension accounts for'. The numbers in Table 3 (41.2, 32.6 and so on) are not variances: each is the square root of the sum of squares its dimension accounts for. If the column is relabeled as variance the numbers become wrong, and 'fourfold' becomes wrong with them (it would be sixteenfold on a variance).",
+      "do": "Keep the numbers. Head the column 'Size (95th percentile from chance alone)' and define size in the table note as the square root of the dimension's sum of squares. In the text write 'at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons', as in the new P065. The Method should use the same word, size, when it states the first condition for keeping a dimension.",
+      "replacement": "Each was at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-07",
+      "paragraph": "P061",
+      "where": "RQ1, first paragraph, all of it",
+      "kind": "comment",
+      "priority": "must",
+      "now": "learner pace 0.5%",
+      "problem": "Nuria Gutierrez's comment 20: the paragraph divides the variance for the acquisition point only. It also carries 'learner pace' twice, a symbol the Results do not need, 'averaged across 48 replications', and a second sentence that explains the table of means after the numbers instead of before them.",
+      "do": "Replace P061 with the paragraph below. It says first what the shares are shares of, gives the three shares for the acquisition point, keeps the 77% in one sentence, and adds the shares for the relative acquisition point from Table 2 (.990 and .010; the learner main effect is zero by construction). The 77% sentence can be cut if space is needed: the Discussion (P075) already warns that the learners differed in only three designed ways, so their main effect is small for that reason.",
+      "replacement": "Table 2 shows how the variance among the 8 × 6,309 learner-by-word means divided. Each mean is taken over the 48 training runs of one learner, so the shares leave out the chance variation of single runs. For the acquisition point, overall word difficulty accounted for 97.8% of the variance, the learners' overall rate of acquisition for 0.5%, and the learner-by-word interaction for 1.7%. The interaction was small beside word difficulty, but it made up about 77% of the variance that word difficulty left. For the relative acquisition point, on which the learner main effect is zero by construction, word difficulty accounted for 99.0% and the interaction for 1.0%.",
+      "comment_ids": [
+        20
+      ],
+      "reply": "Done. The paragraph now gives the division of the variance on the relative acquisition point as well (word difficulty 99.0%, interaction 1.0%, and no learner main effect, because every training run has the same mean on that measure), and Table 2 shows the two measures side by side."
+    },
+    {
+      "id": "RESULTS-08",
+      "paragraph": "P062",
+      "where": "RQ1, second paragraph, first three sentences",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "for both acquisition points (ρ̂ = .973) and relative acquisition points (ρ̂ = .951)",
+      "problem": "The plural reads as two of the same thing. 'Seed-split approach' is an old term. 'The split that kept stacks whole' names something the reader has never been told about, and the ruling keeps it out of the main text.",
+      "do": "Replace the first three sentences with the paragraph below and delete the sentence about the split that kept stacks whole. That check stays as one row of Table 2, in the reader's words, with its explanation in the table note and Supplement S3.",
+      "replacement": "A share of this size could be chance variation and nothing more. The split-half comparison showed otherwise: the reliability of the interaction was .973 for the acquisition point and .951 for the relative acquisition point, so nearly all of the observed interaction variance on either measure was systematic. The conventional F test of the interaction agreed (F = 36.99 and 20.49; Table 2).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-09",
+      "paragraph": "P062",
+      "where": "RQ1, second paragraph, last three sentences",
+      "kind": "cut",
+      "priority": "must",
+      "now": "The dominance of word-level variance was expected given that the words were drawn from the d-ELP",
+      "problem": "Three sentences interpret instead of reporting. The breadth of word difficulty in the d-ELP and what it does to the shares is in the Discussion (P075, 'the words represented a broad developmental continuum'). 'Of greater theoretical interest' announces what the next sentences should simply show.",
+      "do": "Delete the three sentences from 'The dominance of word-level variance' to the end of P062. The surviving copy is in P075.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-10",
+      "paragraph": "P063",
+      "where": "RQ1, third paragraph, all of it",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "The typical magnitude of this deviation was 0.25 doublings, corresponding to approximately 19% more or fewer training examples than predicted.",
+      "problem": "The opening sentence describes an analysis in forty words before giving a number. 'Doublings' is used without saying that the scale is logarithmic. 'Typical magnitude' and 'random variability associated with a single observation' do not say which statistics these are (a root mean square and a standard deviation). 'Training examples' and 'learner configuration' are old terms. The value for the relative acquisition point (.29, Table 2) is missing.",
+      "do": "Replace P063 with the paragraph below. It asks the reader's question, gives the unit, then the three numbers in the order the argument needs them: the size of an interaction effect, the chance variation of one run, and the reliability that one run per learner would have given.",
+      "replacement": "How large is an interaction effect in practical terms? The acquisition point is on a base-2 logarithmic scale, so its unit is one doubling of the amount of training. The typical interaction effect, taken as the root mean square over the 8 × 6,309 learner-by-word means, was 0.25 doublings: a learner acquired a word after about 19% more or fewer presentations than the word's overall difficulty and the learner's overall rate of acquisition would predict. The random variability of a single training run was larger than this, with a standard deviation of 0.31 doublings for one run on one word. With one training run per learner, the reliability of the interaction would therefore have been .43 for the acquisition point and .29 for the relative acquisition point.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-11",
+      "paragraph": "P063",
+      "where": "RQ1, third paragraph, last sentence",
+      "kind": "cut",
+      "priority": "must",
+      "now": "These findings illustrate the difficulty of detecting systematic learner-by-word interactions in behavioral studies",
+      "problem": "Interpretation, and said three more times: in the Introduction (P020), in P075 ('could not have been reliably isolated ... using a single training run') and in P085 ('with a single run per learner, more than half of the observed interaction would have been noise').",
+      "do": "Delete the sentence. The finding that carries it, a reliability of .43 with one run per learner, stays as the last sentence of the new P063.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-12",
+      "paragraph": "P064",
+      "where": "Headings of the second and third Results sections",
+      "kind": "leftover",
+      "priority": "should",
+      "now": "Low-Dimensional Structure (RQ2)",
+      "problem": "'Low-dimensional structure' is not a phrase this reader uses, and 'Neighborhood Consistency' is the name the ruling retires.",
+      "do": "Rename P064 to 'Dimensions of the Interaction (RQ2)' and P068 to 'Spelling–Sound Consistency (RQ3)'. The Discussion heading at P080 needs the same change, which is for its own editor.",
+      "replacement": "Dimensions of the Interaction (RQ2)",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-13",
+      "paragraph": "P069",
+      "where": "RQ3, first paragraph, first three sentences",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "As predicted, neighborhood consistency aligned with the leading word pattern.",
+      "problem": "Old terms throughout: neighborhood consistency, aligned, leading word pattern, null p, family-shuffle p. The paragraph also starts on the answer without saying that the section now turns to the word side of the first dimension, which is the turn comment 22 asks to have made visible. The correlation is an absolute value, and the reader should be told so, since the direction is given two paragraphs later.",
+      "do": "Replace the first three sentences with the first four of the paragraph below. The two p values are said in words: larger than chance alone produced in the split-half comparisons, and larger than a permutation of morphological families produced.",
+      "replacement": "The third question concerned the word side of the first dimension: was a word's score on it related to the consistency of the word's spelling–sound relations, as measured by OPC? As predicted, it was. For the acquisition point the correlation between OPC and the word scores of the first dimension was .249 in absolute value, so OPC accounted for 6% of the variance in those scores. A correlation of this size was larger than chance alone produced in the split-half comparisons (p = .001) and larger than a permutation of morphological families produced (p < .001). With overall word difficulty partialled out of both the word scores and OPC, a correlation of .122 remained, so word difficulty did not account for the whole relation. The size of this partial correlation should not be interpreted, because partialling can itself induce a correlation: in the simulated data (Supplement S5), a simulated dimension with no relation to consistency gave .15 after the same step.",
+      "comment_ids": [
+        22
+      ],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-14",
+      "paragraph": "P069",
+      "where": "RQ3, first paragraph, sentence beginning 'Because a planted component'",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "we take the remaining alignment as a check passed, not as an estimate of size",
+      "problem": "A reader stops here: the correlation that remained (.122) is smaller than the value a dimension with no relation to consistency gave (.15), so in what sense was a check passed? What the simulated data show is the ordinary behavior of a partial correlation: when two variables are unrelated but each is related to a third, partialling the third out induces a correlation between them. The table that holds the simulated results (data/derived/recovery.parquet, read with probes/manuscript/ms_numbers.py on 13 December) gives .148 for a simulated first dimension with a correlation of zero with OPC, and .122 for the simulated copy of the real result. It reports absolute values, so I could not confirm that the .15 has the opposite sign to the .122, which is what the arithmetic implies.",
+      "do": "Replace the sentence with the two sentences below. They say what the .122 shows (word difficulty does not account for the whole relation) and why its size is not interpreted (partialling can itself induce a correlation, as the simulated data show). 'Planted component' becomes 'a simulated dimension with no relation to consistency'. Please confirm the sign of the simulated value before this goes in; if it has the same sign as the real one, the first of the two sentences must go and only the caution can stay.",
+      "replacement": "With overall word difficulty partialled out of both the word scores and OPC, a correlation of .122 remained, so word difficulty did not account for the whole relation. The size of this partial correlation should not be interpreted, because partialling can itself induce a correlation: in the simulated data (Supplement S5), a simulated dimension with no relation to consistency gave .15 after the same step.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-15",
+      "paragraph": "P069",
+      "where": "RQ3, first paragraph, last two sentences",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Although the magnitude of the association was modest, these findings suggest",
+      "problem": "Interpretation, repeated in the Discussion. That the association is modest is the heading of P080 and the first qualification in P083. That the effect of consistency may depend on a learner's experience is in P081, P082 and P091. 'Print exposure' is also a term this reader owns with another meaning.",
+      "do": "Delete both sentences. The surviving copies are P081 to P083.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-16",
+      "paragraph": "P070",
+      "where": "RQ3, second paragraph, all of it",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "In the recovery checks, the leading component of this measure blended the three planted ones and read .11",
+      "problem": "'In the recovery checks' points to a Method section that has been deleted. 'Planted', 'leading component' and 'leading structure' are old terms. The last two sentences interpret, but they hold one fact the Results need: on this measure the word scores are unrelated to word difficulty, so the relation does not pass through word difficulty. That fact answers the last clause of the third research question and belongs here as one sentence.",
+      "do": "Replace P070 with the paragraph below. It gives the correlation, states the one fact about word difficulty, and then gives the caution from the simulated data in the reader's words.",
+      "replacement": "For the relative acquisition point the correlation was .101, with the same two p values. Because the word scores on this measure were unrelated to overall word difficulty, the relation does not pass through word difficulty. The simulated data call for a narrower reading of the correlation itself. On this measure the first dimension recovered from the simulated data blended the three simulated dimensions, and it correlated .11 with OPC even when the first of them had been given no relation to consistency (Supplement S5). The result for the relative acquisition point therefore ties consistency to the three dimensions taken together, and not to the first dimension in particular.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-17",
+      "paragraph": "P071",
+      "where": "RQ3, third paragraph, first four sentences",
+      "kind": "error",
+      "priority": "must",
+      "now": "learners with more exposure were relatively later by 0.11 doublings, about 8% more examples",
+      "problem": "Two problems. 'Learners with more exposure' contradicts the design: every learner received the same amount of training, and the two groups differed in how many different words it was spread over. And the 8% will be read against the 22% fewer presentations of each core word (Words and Training) unless the reader is told that it is measured from each learner's own average, after the learner main effect is removed. 'Exposure contrast' and 'inconsistency' also arrive without the words that would make them the reader's, and the paragraph does not say why a further analysis is needed to find a direction.",
+      "do": "Replace the first four sentences with the paragraph below. It opens on the reason (the sign of a dimension is arbitrary), defines the contrast in the reader's words, states the direction, and separates the 8% from the 22%.",
+      "replacement": "Neither correlation gives the direction of the relation, because the sign of a dimension is arbitrary. For the direction we went back to the interaction effects themselves. For each word we took the mean interaction effect of the four learners trained with background words minus that of the four trained without them. This contrast for breadth of exposure increased with OPC on both measures (r = .17 for the acquisition point and .10 for the relative acquisition point; Figure 4A): the less consistent a word, the later the learners trained on more different words acquired it, relative to their other words. For the quarter of core words with the highest OPC the contrast was 0.11 doublings, about 8% more presentations. That 8% is measured from each learner's own average, after the learner main effect has been removed, and is separate from the 22% fewer presentations of every core word that these learners received (Words and Training).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-18",
+      "paragraph": "P071",
+      "where": "RQ3, third paragraph, last three sentences",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Of particular theoretical interest is the direction of this interaction.",
+      "problem": "The second of these sentences says again, in more words, what the finding just said. The third is the idea that consistency depends on experience, which appears in P069, P071, P072, P081, P082 and P091. Its home is P082.",
+      "do": "Delete the three sentences. The direction itself is stated once, as a finding, in the new P071.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-19",
+      "paragraph": "P072",
+      "where": "RQ3, fourth paragraph, first six sentences",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "0.17 doublings per unit of distance, permutation p < .001; 0.14 with lexicon-wide consistency, training frequency, and length held constant",
+      "problem": "'An exploratory analysis asked why' does not say why of what. 'The change in the consistency of the neighbors actually trained on', 'per unit of distance', 'lexicon-wide consistency' and 'training frequency' each need the reader's words: OPC computed over the neighbors in each training set, a unit of OPC, OPC over the full dictionary, and the word's frequency of presentation. 'Learners with more exposure' is again against the design. I could not find what was permuted for this p value: the code that wrote the table is not in the present working tree (the table's record names commit 3cce0f0), and the earlier exploratory script permuted single words.",
+      "do": "Replace the first six sentences with the paragraph below. Then confirm what the permutation test permuted (single words or morphological families) and add it in three or four words after 'permutation test'.",
+      "replacement": "Why should training on more different words make inconsistent words relatively harder? An exploratory analysis followed one possibility, that the background words are themselves orthographic neighbors of core words. In the larger training set 1,784 core words had more neighbors than in the smaller, and for 261 of them the added neighbors were the first they had among the words trained on. For the other 1,523 we computed OPC over the neighbors in each training set and took the difference, which is positive when the added neighbors were pronounced less like the word than its earlier neighbors were. The contrast for breadth of exposure increased with that difference, by 0.17 doublings per unit of OPC (permutation test, p < .001; Figure 4B), and by 0.14 with the word's OPC over the full dictionary, its frequency of presentation, and its length held constant. The same relation held for the relative acquisition point (p < .001). The 261 words that gained their first neighbor were acquired relatively earlier by the learners trained with background words (by 0.08 doublings).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-20",
+      "paragraph": "P072",
+      "where": "RQ3, fourth paragraph, last five sentences",
+      "kind": "cut",
+      "priority": "must",
+      "now": "These exploratory findings provide insight into a potential mechanism",
+      "problem": "Five sentences of interpretation, repeated almost word for word in the Discussion: the first neighbor helping and conflicting neighbors hindering is in P081, and consistency as a property of the learner and the word together is in P082. 'The amount of print experience' is also wrong for this design, in which the amount was equal.",
+      "do": "Delete the five sentences from 'These exploratory findings' to the end of P072. The surviving copies are P081 and P082.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-21",
+      "paragraph": "P073",
+      "where": "RQ3, fifth paragraph, first two sentences",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "Measured against the three components together, which does not depend on how they rotate",
+      "problem": "In the reader's terms this is the multiple correlation of a word characteristic with the word scores of the three dimensions taken together. To be confirmed: another editor is checking that identity against the code. What I could see supports it: the analysis module describes the quantity as the root of the sum of a characteristic's squared correlations with the kept dimensions, and for OPC on the acquisition point the three correlations (.249, .09, .05) give .27. 'Aligned more closely' and 'the structure' are old terms. The reader also needs the reminder that length and density cannot be separated among these words (Words and Training).",
+      "do": "Replace the first two sentences with the paragraph below. Use R for the multiple correlations so that they are not mistaken for the simple correlations of the earlier paragraphs.",
+      "replacement": "OPC was the word characteristic named in advance, but it was not the one most strongly related to the dimensions. Because single dimensions can blend, we compared the four characteristics by the multiple correlation of each with the word scores of the three dimensions taken together, which no rotation among the dimensions changes. For the acquisition point, length (R = .43) and neighborhood density (R = .42) were more strongly related than OPC (R = .27); length and density are too closely related among these words to be separated (Words and Training). For the relative acquisition point, frequency (R = .25) was more strongly related than OPC (R = .12; Figure 4C). These comparisons were exploratory.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-22",
+      "paragraph": "P073",
+      "where": "RQ3, fifth paragraph, last two sentences",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Although neighborhood consistency was selected a priori as a theoretically motivated predictor",
+      "problem": "Interpretation that the Discussion repeats as its first qualification (P083: the association was modest, and length and density were more strongly related).",
+      "do": "Delete both sentences. The surviving copy is P083. The Results then end on the exploratory comparison and the Discussion opens on what it all means.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-23",
+      "paragraph": "P073",
+      "where": "RQ3, fifth paragraph; Method P058",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": null,
+      "problem": "The Method (P058) sets a rule for the three exploratory characteristics: each had to exceed the best value any of them reached in every permutation. The Results never say how that came out. The tables say (probes/manuscript/ms_numbers.py on data/derived, 13 December) that no exploratory characteristic met the rule for the same dimension on both measures.",
+      "do": "Decide one of two things with the lead editor. Either the rewritten Method drops the rule, or the Results report its outcome in one sentence after the multiple correlations. I have not put the sentence into the revised text, because it states a result the manuscript does not yet state.",
+      "replacement": "No exploratory characteristic met the criterion for the same dimension on both measures.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-24",
+      "paragraph": "P153",
+      "where": "Table 2, title and row labels (P154 to P167)",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Learner pace (α), share of cell-mean variance",
+      "problem": "The row labels are in the code's words: learner pace, cell-mean variance, noise variance, null mean, stack-split p, independent-noise reference, noise of one run, and a symbol for the squared norm that this reader does not know. 'Variance Accounting' in the title is not a phrase the reader uses.",
+      "do": "Replace the title and every row label as below. Every number stays as it is. The three shares are grouped under one spanning label so that 'share' is said once.",
+      "replacement": "Table 2\nDivision of the Variance in Acquisition and Reliability of the Learner-by-Word Interaction on the Two Measures\nQuantity | Acquisition point | Relative acquisition point\nShare of the variance among learner-by-word means: learners' overall rate of acquisition (learner main effect) | .005 | .000\nShare of the variance among learner-by-word means: overall word difficulty (word main effect) | .978 | .990\nShare of the variance among learner-by-word means: learner-by-word interaction | .017 | .010\nInteraction sum of squares | 3,167 | 39.14\nSum of squares from chance alone in the split halves, mean (95th percentile) | 85.67 (94.25) | 1.91 (2.12)\nReliability of the interaction | .973 | .951\nF for the interaction (conventional test, assuming independent errors) | 36.99 | 20.49\nRuns trained together against runs trained apart, p | .28 | .26\nStandard deviation of one training run on one word | 0.305 | 0.046\nRoot-mean-square interaction effect | 0.247 | 0.027\nReliability of the interaction with one training run per learner | .43 | .29",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-25",
+      "paragraph": "P168",
+      "where": "Table 2, note",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Acquisition point: in doublings of examples seen.",
+      "problem": "The note has lost the word 'Note.' and says 'examples seen' and 'training run splits'. It does not say what the sums of squares are over, what the F test's error term is, or what the row about runs trained together tests, and that row has no other explanation once the sentence about it leaves the Results.",
+      "do": "Replace the note with the text below. The description of the F test follows the facts in the brief (error term: words by training runs within learners). The sentence about four groups of 12 uses the numbers in the Design paragraph (P045).",
+      "replacement": "Note. Acquisition point: in doublings of the number of presentations (a base-2 logarithmic scale). Relative acquisition point: each word's rank among the acquisition points of its training run, divided by the number of core words; the learner main effect is zero on this measure by construction. Shares are of the variance among the 8 × 6,309 learner-by-word means, each a mean over 48 training runs. Sums of squares are taken over the 8 × 6,309 interaction effects. The sum of squares from chance alone comes from the same 1,000 random split-half comparisons on both measures, and reliability is 1 minus the ratio of its mean to the interaction sum of squares. The F statistic tests the interaction mean square against the mean square for words by training runs within learners, with 44,156 and 2,371,808 degrees of freedom. Runs trained together: each learner's 48 training runs were trained in four groups of 12 on one graphics card; p is for a split that kept the groups whole, judged against the 1,000 random splits, and tests whether runs trained together were more alike than runs trained apart (Supplement S3). The standard deviation of one training run on one word is taken with each run's own mean removed.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-26",
+      "paragraph": "P169",
+      "where": "Table 3, title and column heads (P170 to P180)",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Singular value (null 95th)",
+      "problem": "Every head is an old term: component, singular value, real variance, replication, design option, alignment, consistency alignment. The entries 'Exposure', 'Encoder' and 'Decoder' are shorter than the names the text uses.",
+      "do": "Replace the title, the heads and the factor names as below. Every number stays as it is.",
+      "replacement": "Table 3\nThe Three Dimensions of the Learner-by-Word Interaction and the Confirmatory Test of Consistency\nDimension | Size (95th percentile from chance alone) | Share of systematic interaction variance | Agreement between halves | Design factor (r with learner weights) | r of word scores with OPC\nAcquisition point\n1 | 41.2 (5.0) | .548 | .98 | Breadth of exposure (.81) | .249\n2 | 32.6 (4.1) | .340 | .97 | Encoder depth (.78) |\n3 | 16.8 (3.8) | .088 | .92 | Decoder depth (.95) |\nRelative acquisition point\n1 | 4.66 (0.75) | .575 | .97 | Breadth of exposure (1.00) | .101\n2 | 3.17 (0.62) | .263 | .95 | Encoder depth (.96) |\n3 | 2.24 (0.55) | .128 | .90 | Decoder depth (.96) |",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-27",
+      "paragraph": "P181",
+      "where": "Table 3, note",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "null p = .001 and family-shuffle p < .001 on both measures",
+      "problem": "The note explains the columns in the old terms (the lift that noise gives, cosine, word patterns, learner pattern aligns, family-shuffle) and does not say what the numbers in the second column are.",
+      "do": "Replace the note with the text below. It defines size as the square root of the dimension's sum of squares, which is what lets the column keep its numbers.",
+      "replacement": "Note. Size: the square root of the sum of squares that the dimension accounts for, in the units of the measure; in parentheses, the 95th percentile of the same quantity for the dimension of the same rank in the 1,000 split-half comparisons, where only chance variation is present. Share of systematic interaction variance: the dimension's sum of squares, less the amount that chance variation adds to it, divided by the part of the interaction sum of squares that is not chance variation. Agreement between halves: Tucker's congruence coefficient between the dimension's word scores estimated from two random halves of the training runs. Design factor: the factor whose contrast correlates most highly with the dimension's learner weights (breadth of word exposure, encoder depth, or decoder depth), with that correlation in absolute value. r of word scores with OPC: the confirmatory test, made on the first dimension only (Appendix A), in absolute value; on both measures p = .001 against chance alone in the split-half comparisons and p < .001 against a permutation of morphological families.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-28",
+      "paragraph": "P187",
+      "where": "Figure 3, caption",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Learner patterns of the three components",
+      "problem": "Old terms: learner patterns, components, design option, aligns, alignment. The caption does not say what the solid and hatched bars are, which the picture's legend does.",
+      "do": "Replace the caption with the text below.",
+      "replacement": "Figure 3. Learner weights on the three dimensions for the acquisition point (top) and the relative acquisition point (bottom). Bars show the eight learners in the same order in every panel (E = encoder layers, D = decoder layers; solid bars, learners trained on the core words only; hatched bars, learners trained on the core and background words). Each panel names the design factor whose contrast correlates most highly with the dimension's learner weights and gives that correlation. The sign of a dimension is arbitrary.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-29",
+      "paragraph": "P189",
+      "where": "Figure 4, caption",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Alignment of four word features with the three components together.",
+      "problem": "Old terms: neighborhood consistency, exposure contrast without its definition, trained neighborhood, alignment, word features, components. 'Eight equal bins' leaves open whether the bins are equal in width or in number of words; the uneven spacing of the points shows it is the number of words.",
+      "do": "Replace the caption with the text below.",
+      "replacement": "Figure 4. Spelling–sound consistency and the learner-by-word interaction. (A) The contrast for breadth of exposure on the acquisition point (mean interaction effect of the learners trained with background words minus that of the learners trained without them) by OPC, in eight groups of core words of equal size. (B) The same contrast by the change in a word's OPC from the smaller training set to the larger, for the 1,523 words that gained neighbors beyond those they already had. Error bars are ±1 SE. (C) Multiple correlation of each of four word characteristics with the word scores of the three dimensions taken together. A higher OPC means less consistency.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-30",
+      "paragraph": "P187",
+      "where": "Figures 3 and 4, labels inside the pictures (for redrawing)",
+      "kind": "leftover",
+      "priority": "must",
+      "now": null,
+      "problem": "The pictures still carry the old terms, so the captions and the text will not match them until they are redrawn.",
+      "do": "Redraw with these label changes and no change to the data.",
+      "replacement": "Figure 3. Vertical axes: 'Acquisition point: learner weight' and 'Relative acquisition point: learner weight' (in place of 'learner loading'). Panel titles: 'Dimension 1: breadth of exposure, r = .81', 'Dimension 2: encoder depth, r = .78', 'Dimension 3: decoder depth, r = .95' in the top row, and 'Dimension 1: breadth of exposure, r = 1.00', 'Dimension 2: encoder depth, r = .96', 'Dimension 3: decoder depth, r = .96' in the bottom row (in place of 'Component 1: exposure, .81' and so on). Legend: unchanged. Figure 4. Panel A, horizontal axis: 'OPC (distance in pronunciation from orthographic neighbors)' in place of 'Neighborhood consistency (sound distance to neighbors)'. Panel A, vertical axis: 'Contrast for breadth of exposure (doublings)' in place of 'Exposure contrast (doublings)'. Panel B, horizontal axis: 'Change in OPC from the smaller training set to the larger' in place of 'Change in consistency of the trained neighborhood'. Panel C, horizontal axis: 'Multiple correlation with the three dimensions' in place of 'Alignment with the three components together'. Panel C, row label: 'OPC' in place of 'Consistency'.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "RESULTS-31",
+      "paragraph": "P059",
+      "where": "Results, before the first section (only if the Method hands these sentences on)",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": null,
+      "problem": "Nuria Gutierrez asked (comments 7 and 12, on P040 and P043) whether two sentences of the Outcome section belong in the Results: that words were rarely acquired in one step, and the accuracy on the withheld words. They are not on my paragraphs, and the present Results have no place for them.",
+      "do": "If the editor of the Outcome section moves them, put them as one short paragraph, P059a, under the Results heading and before the first section, worded as below. If they stay in the Method, do nothing here. This paragraph is not in the revised text.",
+      "replacement": "Words were rarely acquired in one step: in 99.99% of the records of one training run on one word, the word was read correctly and later incorrectly at least once. Across training runs, accuracy on the withheld words during the final doubling of training ranged from .76 to .83.",
+      "comment_ids": [],
+      "reply": null
+    }
+  ],
+  "revised": [
+    {
+      "paragraph": "P059",
+      "heading": "Results",
+      "text": ""
+    },
+    {
+      "paragraph": "P060",
+      "heading": "Reliability of the Interaction (RQ1)",
+      "text": ""
+    },
+    {
+      "paragraph": "P061",
+      "heading": null,
+      "text": "Table 2 shows how the variance among the 8 × 6,309 learner-by-word means divided. Each mean is taken over the 48 training runs of one learner, so the shares leave out the chance variation of single runs. For the acquisition point, overall word difficulty accounted for 97.8% of the variance, the learners' overall rate of acquisition for 0.5%, and the learner-by-word interaction for 1.7%. The interaction was small beside word difficulty, but it made up about 77% of the variance that word difficulty left. For the relative acquisition point, on which the learner main effect is zero by construction, word difficulty accounted for 99.0% and the interaction for 1.0%."
+    },
+    {
+      "paragraph": "P062",
+      "heading": null,
+      "text": "A share of this size could be chance variation and nothing more. The split-half comparison showed otherwise: the reliability of the interaction was .973 for the acquisition point and .951 for the relative acquisition point, so nearly all of the observed interaction variance on either measure was systematic. The conventional F test of the interaction agreed (F = 36.99 and 20.49; Table 2)."
+    },
+    {
+      "paragraph": "P063",
+      "heading": null,
+      "text": "How large is an interaction effect in practical terms? The acquisition point is on a base-2 logarithmic scale, so its unit is one doubling of the amount of training. The typical interaction effect, taken as the root mean square over the 8 × 6,309 learner-by-word means, was 0.25 doublings: a learner acquired a word after about 19% more or fewer presentations than the word's overall difficulty and the learner's overall rate of acquisition would predict. The random variability of a single training run was larger than this, with a standard deviation of 0.31 doublings for one run on one word. With one training run per learner, the reliability of the interaction would therefore have been .43 for the acquisition point and .29 for the relative acquisition point."
+    },
+    {
+      "paragraph": "P064",
+      "heading": "Dimensions of the Interaction (RQ2)",
+      "text": ""
+    },
+    {
+      "paragraph": "P065",
+      "heading": null,
+      "text": "The interaction was reliable; the second question was whether a small number of dimensions could describe it. Recall from the Method that a dimension comes from a principal components analysis of the 8 × 6,309 table of interaction effects and has two sides: a weight for each learner, which shows which learners the dimension sets against which, and a score for each word, which shows the words on which those learners differ. On both measures, three dimensions met both conditions for retention (Table 3). Each was at least four times as large as the 95th percentile of what chance alone produced in the split-half comparisons, and the word scores of each agreed closely between random halves of the training runs (Tucker's congruence coefficients of .92 to .98 for the acquisition point and .90 to .97 for the relative acquisition point). Together the three accounted for 97.6% of the systematic interaction variance for the acquisition point and 96.6% for the relative acquisition point. Each of the remaining dimensions accounted for less than 2% of it and agreed only partly between halves (.56 or less), and we do not interpret them."
+    },
+    {
+      "paragraph": "P066",
+      "heading": null,
+      "text": "We read the learner side of the three dimensions first, because the learners differed in only three ways and all three were known. If a dimension reflects one design factor, its learner weights should set the four learners at one level of that factor against the four at the other (Figure 3). For the relative acquisition point they did so almost exactly: the learner weights of the first dimension correlated 1.00 with the contrast for breadth of word exposure, those of the second .96 with the contrast for encoder depth, and those of the third .96 with the contrast for decoder depth. For the acquisition point the third dimension again followed decoder depth (.95), whereas the first and second each blended breadth of exposure with encoder depth (correlations of .81 with exposure for the first and .78 with encoder depth for the second). Such a blend is to be expected: a principal components analysis orders its dimensions by the variance they account for, and two that account for similar amounts are free to rotate into one another, as two factors with similar eigenvalues are."
+    },
+    {
+      "paragraph": "P066a",
+      "heading": null,
+      "text": "What no rotation can change is how well the three dimensions, taken together, match the three design factors. We measured this by the sum of the squared canonical correlations between the three sets of learner weights and the three design contrasts (Appendix A), which is 3 when the two sets carry the same information. It was 2.99 for the relative acquisition point and 2.94 for the acquisition point. When the eight learners were reassigned at random to the eight cells of the design, its mean was 1.29. Of the 40,320 possible reassignments, only 48 gave a value as high as the true assignment, and these are the 48 that merely exchange the factors, or the two levels of a factor, and so leave the crossed design as it was (p = .001). This joint comparison was not specified in advance."
+    },
+    {
+      "paragraph": "P067",
+      "heading": null,
+      "text": "One property of the word scores bears on the dimensions themselves. For the acquisition point, the word scores of the first and second dimensions were related to overall word difficulty (|r| = .64 and .44). For the relative acquisition point no dimension's word scores were (|r| ≤ .03). A relation to word difficulty that appears on the acquisition point alone is what the course of a learner's progress through training produces (see Two Measures of Acquisition), and we attribute it to that and not to anything particular to the words. The third dimension was unrelated to word difficulty on both measures, and its word scores agreed across the two measures (congruence coefficient of .88). On both measures, then, three dimensions accounted for nearly all of the systematic interaction, one for each way in which the learners differed."
+    },
+    {
+      "paragraph": "P068",
+      "heading": "Spelling–Sound Consistency (RQ3)",
+      "text": ""
+    },
+    {
+      "paragraph": "P069",
+      "heading": null,
+      "text": "The third question concerned the word side of the first dimension: was a word's score on it related to the consistency of the word's spelling–sound relations, as measured by OPC? As predicted, it was. For the acquisition point the correlation between OPC and the word scores of the first dimension was .249 in absolute value, so OPC accounted for 6% of the variance in those scores. A correlation of this size was larger than chance alone produced in the split-half comparisons (p = .001) and larger than a permutation of morphological families produced (p < .001). With overall word difficulty partialled out of both the word scores and OPC, a correlation of .122 remained, so word difficulty did not account for the whole relation. The size of this partial correlation should not be interpreted, because partialling can itself induce a correlation: in the simulated data (Supplement S5), a simulated dimension with no relation to consistency gave .15 after the same step."
+    },
+    {
+      "paragraph": "P070",
+      "heading": null,
+      "text": "For the relative acquisition point the correlation was .101, with the same two p values. Because the word scores on this measure were unrelated to overall word difficulty, the relation does not pass through word difficulty. The simulated data call for a narrower reading of the correlation itself. On this measure the first dimension recovered from the simulated data blended the three simulated dimensions, and it correlated .11 with OPC even when the first of them had been given no relation to consistency (Supplement S5). The result for the relative acquisition point therefore ties consistency to the three dimensions taken together, and not to the first dimension in particular."
+    },
+    {
+      "paragraph": "P071",
+      "heading": null,
+      "text": "Neither correlation gives the direction of the relation, because the sign of a dimension is arbitrary. For the direction we went back to the interaction effects themselves. For each word we took the mean interaction effect of the four learners trained with background words minus that of the four trained without them. This contrast for breadth of exposure increased with OPC on both measures (r = .17 for the acquisition point and .10 for the relative acquisition point; Figure 4A): the less consistent a word, the later the learners trained on more different words acquired it, relative to their other words. For the quarter of core words with the highest OPC the contrast was 0.11 doublings, about 8% more presentations. That 8% is measured from each learner's own average, after the learner main effect has been removed, and is separate from the 22% fewer presentations of every core word that these learners received (Words and Training)."
+    },
+    {
+      "paragraph": "P072",
+      "heading": null,
+      "text": "Why should training on more different words make inconsistent words relatively harder? An exploratory analysis followed one possibility, that the background words are themselves orthographic neighbors of core words. In the larger training set 1,784 core words had more neighbors than in the smaller, and for 261 of them the added neighbors were the first they had among the words trained on. For the other 1,523 we computed OPC over the neighbors in each training set and took the difference, which is positive when the added neighbors were pronounced less like the word than its earlier neighbors were. The contrast for breadth of exposure increased with that difference, by 0.17 doublings per unit of OPC (permutation test, p < .001; Figure 4B), and by 0.14 with the word's OPC over the full dictionary, its frequency of presentation, and its length held constant. The same relation held for the relative acquisition point (p < .001). The 261 words that gained their first neighbor were acquired relatively earlier by the learners trained with background words (by 0.08 doublings)."
+    },
+    {
+      "paragraph": "P073",
+      "heading": null,
+      "text": "OPC was the word characteristic named in advance, but it was not the one most strongly related to the dimensions. Because single dimensions can blend, we compared the four characteristics by the multiple correlation of each with the word scores of the three dimensions taken together, which no rotation among the dimensions changes. For the acquisition point, length (R = .43) and neighborhood density (R = .42) were more strongly related than OPC (R = .27); length and density are too closely related among these words to be separated (Words and Training). For the relative acquisition point, frequency (R = .25) was more strongly related than OPC (R = .12; Figure 4C). These comparisons were exploratory."
+    },
+    {
+      "paragraph": "P153",
+      "heading": null,
+      "text": "Table 2\nDivision of the Variance in Acquisition and Reliability of the Learner-by-Word Interaction on the Two Measures\nQuantity | Acquisition point | Relative acquisition point\nShare of the variance among learner-by-word means: learners' overall rate of acquisition (learner main effect) | .005 | .000\nShare of the variance among learner-by-word means: overall word difficulty (word main effect) | .978 | .990\nShare of the variance among learner-by-word means: learner-by-word interaction | .017 | .010\nInteraction sum of squares | 3,167 | 39.14\nSum of squares from chance alone in the split halves, mean (95th percentile) | 85.67 (94.25) | 1.91 (2.12)\nReliability of the interaction | .973 | .951\nF for the interaction (conventional test, assuming independent errors) | 36.99 | 20.49\nRuns trained together against runs trained apart, p | .28 | .26\nStandard deviation of one training run on one word | 0.305 | 0.046\nRoot-mean-square interaction effect | 0.247 | 0.027\nReliability of the interaction with one training run per learner | .43 | .29"
+    },
+    {
+      "paragraph": "P168",
+      "heading": null,
+      "text": "Note. Acquisition point: in doublings of the number of presentations (a base-2 logarithmic scale). Relative acquisition point: each word's rank among the acquisition points of its training run, divided by the number of core words; the learner main effect is zero on this measure by construction. Shares are of the variance among the 8 × 6,309 learner-by-word means, each a mean over 48 training runs. Sums of squares are taken over the 8 × 6,309 interaction effects. The sum of squares from chance alone comes from the same 1,000 random split-half comparisons on both measures, and reliability is 1 minus the ratio of its mean to the interaction sum of squares. The F statistic tests the interaction mean square against the mean square for words by training runs within learners, with 44,156 and 2,371,808 degrees of freedom. Runs trained together: each learner's 48 training runs were trained in four groups of 12 on one graphics card; p is for a split that kept the groups whole, judged against the 1,000 random splits, and tests whether runs trained together were more alike than runs trained apart (Supplement S3). The standard deviation of one training run on one word is taken with each run's own mean removed."
+    },
+    {
+      "paragraph": "P169",
+      "heading": null,
+      "text": "Table 3\nThe Three Dimensions of the Learner-by-Word Interaction and the Confirmatory Test of Consistency\nDimension | Size (95th percentile from chance alone) | Share of systematic interaction variance | Agreement between halves | Design factor (r with learner weights) | r of word scores with OPC\nAcquisition point\n1 | 41.2 (5.0) | .548 | .98 | Breadth of exposure (.81) | .249\n2 | 32.6 (4.1) | .340 | .97 | Encoder depth (.78) |\n3 | 16.8 (3.8) | .088 | .92 | Decoder depth (.95) |\nRelative acquisition point\n1 | 4.66 (0.75) | .575 | .97 | Breadth of exposure (1.00) | .101\n2 | 3.17 (0.62) | .263 | .95 | Encoder depth (.96) |\n3 | 2.24 (0.55) | .128 | .90 | Decoder depth (.96) |"
+    },
+    {
+      "paragraph": "P181",
+      "heading": null,
+      "text": "Note. Size: the square root of the sum of squares that the dimension accounts for, in the units of the measure; in parentheses, the 95th percentile of the same quantity for the dimension of the same rank in the 1,000 split-half comparisons, where only chance variation is present. Share of systematic interaction variance: the dimension's sum of squares, less the amount that chance variation adds to it, divided by the part of the interaction sum of squares that is not chance variation. Agreement between halves: Tucker's congruence coefficient between the dimension's word scores estimated from two random halves of the training runs. Design factor: the factor whose contrast correlates most highly with the dimension's learner weights (breadth of word exposure, encoder depth, or decoder depth), with that correlation in absolute value. r of word scores with OPC: the confirmatory test, made on the first dimension only (Appendix A), in absolute value; on both measures p = .001 against chance alone in the split-half comparisons and p < .001 against a permutation of morphological families."
+    },
+    {
+      "paragraph": "P187",
+      "heading": null,
+      "text": "Figure 3. Learner weights on the three dimensions for the acquisition point (top) and the relative acquisition point (bottom). Bars show the eight learners in the same order in every panel (E = encoder layers, D = decoder layers; solid bars, learners trained on the core words only; hatched bars, learners trained on the core and background words). Each panel names the design factor whose contrast correlates most highly with the dimension's learner weights and gives that correlation. The sign of a dimension is arbitrary."
+    },
+    {
+      "paragraph": "P189",
+      "heading": null,
+      "text": "Figure 4. Spelling–sound consistency and the learner-by-word interaction. (A) The contrast for breadth of exposure on the acquisition point (mean interaction effect of the learners trained with background words minus that of the learners trained without them) by OPC, in eight groups of core words of equal size. (B) The same contrast by the change in a word's OPC from the smaller training set to the larger, for the 1,523 words that gained neighbors beyond those they already had. Error bars are ±1 SE. (C) Multiple correlation of each of four word characteristics with the word scores of the three dimensions taken together. A higher OPC means less consistency."
+    }
+  ],
+  "handoffs": [
+    "Analytic Approach (lead editor): the Results now rely on these being said in the Method, by these names: the split-half comparison and reliability; a dimension as a principal components analysis of the 8 × 6,309 table of interaction effects, with a weight for each learner and a score for each word; the two conditions for keeping a dimension (its size larger than chance alone produced in the split-half comparisons, and agreement of its word scores between halves, named as Tucker's congruence coefficient); the correlation of learner weights with the three design contrasts; the correlation of word scores with a word characteristic, judged against the split-half comparisons and against a permutation of morphological families; and the simulated data of Supplement S5.",
+    "Analytic Approach and Table 3: the numbers in the second column of Table 3 are square roots of sums of squares, not variances. I call the quantity 'size' and define it in the table note. If the Method states the first condition for keeping a dimension, it should use the same word, or the text and the table will disagree.",
+    "Analytic Approach (P058): the rule for the three exploratory characteristics (each must exceed the best value any of them reached in every permutation) has no reported outcome in the Results. Either drop the rule or tell me to add the one-sentence outcome (item RESULTS-23).",
+    "Appendix A (lead editor): the new P066a cites Appendix A for the sum of the squared canonical correlations between the learner weights and the design contrasts and for the reassignment of the eight learners; the Table 3 note cites it for the confirmatory test. Those two definitions must stay there.",
+    "Outcome section (P040, P041): the Results use 'doublings' as the unit of the acquisition point and say once that the scale is a base-2 logarithm. The Outcome section should say the same where the acquisition point is defined, and should say 'presentations' where it now says 'examples'.",
+    "Design (P045): the sentence about replicates trained in four stacks of 12 uses two retired words. The Results no longer mention it; the note of Table 2 says 'each learner's 48 training runs were trained in four groups of 12 on one graphics card'. If the Design sentence is cut, the table note is its only home; if it is kept, it should use the same words.",
+    "Two Measures of Acquisition (P053): the new P067 depends on the sentence 'Where the acquisition point alone showed structure related to word difficulty, we attributed it to the course of the learner's progress.' Please keep it, in whatever words.",
+    "Discussion (P075): 'approximately 20%' should read 19%, to agree with the Results and Table 2 (0.247 doublings).",
+    "Discussion (P075, P077, P078, P081, P082, P083): the interpretation cut from the Results now lives only there. In particular P075 or P085 is the only home of the point that one run per learner could not have separated the interaction from chance, P081 of the first neighbor helping and conflicting neighbors hindering, P082 of consistency as depending on experience, and P083 of length and density being more strongly related than OPC. P077's 'how much print they had met' is against the design (the amount was equal) and P080's heading still says 'Neighborhood Consistency'.",
+    "Abstract (P015): 'Orthographic neighborhood consistency was modestly associated with the primary dimension ... (r = .25)' should use the same words as the Results: OPC, the first dimension, and an absolute correlation of .25.",
+    "Supplemental Material (P098, P099): the titles of Supplements S4 and S5 still say 'spectra, word and learner patterns, exploratory features' and 'Recovery checks on test arrays with a known answer'. The Results now cite S5 as 'the simulated data'.",
+    "Outcome section (comments 7 and 12): if the two sentences Nuria Gutierrez marked for the Results are moved, item RESULTS-31 gives the paragraph that would receive them."
+  ],
+  "words_before": 2090,
+  "words_after": 2475
 }

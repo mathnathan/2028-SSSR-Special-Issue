@@ -1,0 +1,18 @@
+6309 core words; 26 letter counts, 26 first letters, 293 letter pairs in 20 or more words (word edges included)
+planted check: pure chance scores -> {'four characteristics': -0.002, 'letters in the word (26 counts)': -0.006, 'letters and first letter': -0.01, 'letter pairs': -0.042, 'four characteristics and letter pairs': -0.032}
+
+level: R-squared, families held out
+                                       dimension 1  dimension 2  dimension 3
+four characteristics                         0.068        0.012        0.015
+letters in the word (26 counts)              0.053        0.016        0.011
+letters and first letter                     0.054        0.029        0.009
+letter pairs                                 0.104        0.056        0.046
+four characteristics and letter pairs        0.138        0.070        0.057
+
+log2: R-squared, families held out
+                                       dimension 1  dimension 2  dimension 3
+four characteristics                         0.149        0.145        0.004
+letters in the word (26 counts)              0.140        0.152        0.004
+letters and first letter                     0.150        0.157        0.003
+letter pairs                                 0.184        0.189        0.011
+four characteristics and letter pairs        0.231        0.214        0.014

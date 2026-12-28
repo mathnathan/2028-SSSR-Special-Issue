@@ -1,542 +1,557 @@
 {
- "section": "discussion",
- "items": [
-  {
-   "id": "DISC-01",
-   "paragraph": "P075",
-   "kind": "error",
-   "priority": "must",
-   "where": "Discussion, first paragraph, the sentence beginning 'Nevertheless, the typical magnitude'",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-02",
-   "paragraph": "P075",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Discussion, the whole first paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-03",
-   "paragraph": "P075",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Discussion, first paragraph, second sentence from the end",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P075, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-04",
-   "paragraph": "P077",
-   "kind": "error",
-   "priority": "must",
-   "where": "Learner Differences and Word Difficulty, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P077, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-05",
-   "paragraph": "P077",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Learner Differences and Word Difficulty, whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P077, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-06",
-   "paragraph": "P078",
-   "kind": "error",
-   "priority": "must",
-   "where": "Learner Differences and Word Difficulty, second paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P078, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-07",
-   "paragraph": "P079",
-   "kind": "error",
-   "priority": "must",
-   "where": "Learner Differences and Word Difficulty, third paragraph (dyslexia)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The paragraph proposes that a learner's processing skill changes what reading experience does for particular words. Two paragraphs earlier, P077 reports that in these learners it did not: the effects of the three factors added and little depended on their combinations. A reviewer will see the two side by side. The paragraph also never says which finding it rests on, and nothing here was built as a model of dyslexia.",
-   "do": "Keep the idea, since it is a fair question for children, but rest it on the depth dimensions, state what these learners showed on the very question raised, and say why that does not close it. This paragraph reads as Don's; show him the change.",
-   "replacement": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training [... cut off in the log]",
-   "reply": null
-  },
-  {
-   "id": "DISC-08",
-   "paragraph": "P079",
-   "kind": "leftover",
-   "priority": "should",
-   "where": "Dyslexia paragraph, second and last sentences (only if DISC-07 is declined)",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P079, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-09",
-   "paragraph": "P079",
-   "kind": "error",
-   "priority": "must",
-   "where": "Citations in P079 and P081",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P079, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-10",
-   "paragraph": "P080",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Heading",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P080, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-11",
-   "paragraph": "P081",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Spelling–sound consistency, first paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P081, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-12",
-   "paragraph": "P082",
-   "kind": "cut",
-   "priority": "should",
-   "where": "Spelling–sound consistency, second paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P082, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-13",
-   "paragraph": "P083",
-   "kind": "cut",
-   "priority": "should",
-   "where": "Qualifications, first qualification",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-14",
-   "paragraph": "P083",
-   "kind": "error",
-   "priority": "must",
-   "where": "Qualifications, second qualification",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-15",
-   "paragraph": "P083",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Qualifications, third qualification and closing sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P083, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-16",
-   "paragraph": "P085",
-   "kind": "error",
-   "priority": "must",
-   "where": "A Laboratory for Measurement, fourth sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "A placeholder. The Introduction (P024) sends the reader to 'Supplement 1' for the same evidence, and none of the five supplements listed is about it. On 15 November you planned to post the comparisons on the BRIDGE website and cite them from the paper; as far as the repository shows, they are still scratch work, and no number in the paper may come from scratch work.",
-   "do": "Point both sentences at one place. I recommend a sixth supplement, because a reader asked to accept artificial learners will look for that evidence by name and a web page can change after publication; the supplement can give the website's address as well. Use the sentence below here, and ask the Introduction's editor to change P024 to match (see handoffs). If you prefer the website alone, cite it in both places and remove the supplement from P024.",
-   "replacement": "How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6.",
-   "reply": null
-  },
-  {
-   "id": "DISC-17",
-   "paragraph": "P085",
-   "kind": "cut",
-   "priority": "should",
-   "where": "A Laboratory for Measurement, whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P085, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-18",
-   "paragraph": "P087",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Implications for Research With Children, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P087, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-19",
-   "paragraph": "P087",
-   "kind": "clarity",
-   "priority": "must",
-   "where": "Implications for Research With Children, first four sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P087, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-20",
-   "paragraph": "P089",
-   "kind": "error",
-   "priority": "must",
-   "where": "Limitations, whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-21",
-   "paragraph": "P089",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Limitations, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-22",
-   "paragraph": "P089",
-   "kind": "error",
-   "priority": "must",
-   "where": "Limitations, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P089, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-23",
-   "paragraph": "P091",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Conclusion, whole paragraph",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P091, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-24",
-   "paragraph": "P093",
-   "kind": "error",
-   "priority": "must",
-   "where": "Data Availability Statement, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P093, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-25",
-   "paragraph": "P095",
-   "kind": "error",
-   "priority": "must",
-   "where": "Supplemental Material, Supplement S1",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P095, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-26",
-   "paragraph": "P096",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "Supplemental Material, Supplement S2",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P096, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-27",
-   "paragraph": "P097",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Supplemental Material, Supplement S3",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P097, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-28",
-   "paragraph": "P098",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Supplemental Material, Supplement S4",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P098, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-29",
-   "paragraph": "P099",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Supplemental Material, Supplement S5",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P099, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "DISC-30",
-   "paragraph": "P099",
-   "kind": "error",
-   "priority": "must",
-   "where": "Supplemental Material, after Supplement S5",
-   "comment_ids": [],
-   "now": null,
-   "problem": "P024 and P085 both send the reader to evidence on how BRIDGE's reading compares with children's, and no supplement in the list holds it.",
-   "do": "Add a sixth supplement with the title below, or settle on the BRIDGE website as the single source (DISC-16). It is numbered S6 so that no other citation has to change; if the journal wants supplements numbered in order of first mention, renumber at the end, since this one is cited first. The supplement has to be written, and its numbers have to come from the repository's own tables.",
-   "replacement": "Supplement S6. Comparison of BRIDGE with children's word reading.",
-   "reply": null
-  }
- ],
- "revised": [
-  {
-   "paragraph": "P074",
-   "heading": "Discussion",
-   "text": ""
-  },
-  {
-   "paragraph": "P075",
-   "heading": null,
-   "text": "Training each artificial learner 48 times removed the obstacle with which the Introduction began, that a child reads each word only once, and the three research questions received three answers. The learner-by-word interaction was small beside overall word difficulty, but almost all of it was systematic. Nearly all of the systematic part lay along three dimensions, one for each way the learners differed. Spelling–sound consistency was related to the largest of them, modestly, as predicted."
-  },
-  {
-   "paragraph": "P075a",
-   "heading": null,
-   "text": "Consider first what a small but highly reliable interaction means. A single difficulty value for each word describes these learners well, and yet not completely: part of a word's difficulty depended, reliably, on which learner was reading it. How small that part is depends on the design and should not be carried over to children. The learners differed in only three ways within one model, whereas the words were drawn from a database that represents a broad developmental range of word difficulty, so word difficulty was bound to dominate. Nor was the interaction negligible in units of training: a typical interaction effect amounted to about 19% more or less training to acquire a word than the word's overall difficulty and the learner's overall rate of acquisition predicted."
-  },
-  {
-   "paragraph": "P076",
-   "heading": "Learner Differences and Word Difficulty",
-   "text": ""
-  },
-  {
-   "paragraph": "P077",
-   "heading": null,
-   "text": "That each dimension matched one design factor matters because it need not have turned out that way. The eight learners formed a 2 × 2 × 2 design, which has seven degrees of freedom among learners: three for the main effects of breadth of word exposure, the number of layers that process the letters (encoder depth), and the number that produce the pronunciation (decoder depth), and four for the interactions among those factors. The learners could have differed in which words they found hard along all seven. They differed almost only along the first three. Each factor thus changed which words were relatively hard in its own way, and the changes added: what broader exposure did to a word's relative difficulty was much the same in a learner with two layers as in a learner with four. This holds for two levels of each factor, in a comparison that was not planned in advance."
-  },
-  {
-   "paragraph": "P078",
-   "heading": null,
-   "text": "The largest dimension was the one that followed breadth of word exposure, most clearly on the relative acquisition point. The learners on either side of it had received the same amount of training, spread over more different words or fewer; one caution, taken up under Limitations, is that more different words meant fewer repetitions of each. That the words a learner has met should change which words it finds hard is what the accounts of Perfetti (2007) and Share (1995) lead one to expect. In those accounts what a reader knows about a word comes from experience with that word and with words that resemble it, so in a quasi-regular orthography two children who have read different words should find different words hard, even at the same overall level of skill. The two depth dimensions make the complementary point: learners given identical training, differing only in the number of layers on the print side or the sound side, also differed reliably in which words they found hard."
-  },
-  {
-   "paragraph": "P079",
-   "heading": null,
-   "text": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training but different depth found different words hard. In these learners, however, broader exposure did much the same at either depth, which is the additivity described above. Two layers against four is a narrow contrast and no model of dyslexia. Whether a child's facility with spelling–sound correspondences changes what wider reading does for particular words therefore remains a question for behavioral research, and it can be put in the form described under Implications for Research With Children."
-  },
-  {
-   "paragraph": "P080",
-   "heading": "Spelling–Sound Consistency: Confirmed but Modest",
-   "text": ""
-  },
-  {
-   "paragraph": "P081",
-   "heading": null,
-   "text": "The prediction about consistency was confirmed in its direction as well as its presence: words whose neighbors are pronounced differently were relatively harder for the learners trained on more different words. One reading of this result starts from the fact that OPC describes a word's neighbors in English at large, whereas a learner can be influenced only by the neighbors it has met. The background words changed which neighbors those were. In the exploratory analysis, core words that gained their first neighbor became relatively easier, and core words whose trained neighbors became more conflicting became relatively harder. That is the pattern expected if a word's difficulty reflects the balance of neighbors that support its pronunciation and neighbors that compete with it, its friends and enemies (Jared et al., 1990; Steacy et al., 2021b)."
-  },
-  {
-   "paragraph": "P082",
-   "heading": null,
-   "text": "If that reading is right, it bears on how consistency is measured in studies of children. Consistency is usually computed once for each word, from a reference lexicon, and treated as a property of the word. A reference lexicon stands in for the words a reader has met, and it stands in well only for a reader who has met most of them. For a child partway there, the consistency that matters would be that of the neighbors read so far. It would change as the child reads more widely, and it would differ between children who have read different things. Consistency would then belong to the child and the word together, which may help to explain why consistency effects change in size over development and why children differ in the words they find hard."
-  },
-  {
-   "paragraph": "P083",
-   "heading": null,
-   "text": "Three qualifications apply. First, the relation was modest, and consistency was not the word characteristic most strongly related to the three dimensions taken together: length and neighborhood density were more strongly related for the acquisition point, and frequency for the relative acquisition point (Figure 4C). Length and density are so closely related in these words that their contributions cannot be separated here. Second, the reading offered above is not established. The analysis behind it was exploratory and correlational: words that gained conflicting neighbors in training tend to be words whose neighbors conflict in English at large, and holding a word's OPC constant statistically is weaker than training the same words with a given neighbor withheld, which was not done. Nor were the background words chosen to vary spelling–sound correspondences. They were chosen so that none was a morphological relative of a d-ELP word, so they could add neighbors that merely look alike but never relatives, and whether relatives would act differently is untested. Third, a neighbor was defined as a word one letter away. Larger units, such as orthographic bodies and phonological rimes (Treiman et al., 1995), or graded measures of orthographic similarity (Yarkoni et al., 2008), may come closer to the units that matter in learning to read. A direct test would train learners on sets of words that differ only in the neighbors they supply."
-  },
-  {
-   "paragraph": "P084",
-   "heading": "A Laboratory for Measurement",
-   "text": ""
-  },
-  {
-   "paragraph": "P085",
-   "heading": null,
-   "text": "Everything above rests on a property that artificial learners have and children lack: the same learner can learn the same word again. In this study, then, artificial intelligence served as a laboratory for measurement and not as a stand-in for children. How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6. The measurement carries a lesson for any work that compares such models. One training run is one draw: with a single run per learner, more than half of the observed interaction would have been chance variation. The variability between training runs should therefore be measured before a difference between two models is interpreted."
-  },
-  {
-   "paragraph": "P086",
-   "heading": "Implications for Research With Children",
-   "text": ""
-  },
-  {
-   "paragraph": "P087",
-   "heading": null,
-   "text": "With children the obstacle remains: the full table of child-by-word interaction effects cannot be estimated from one reading of each word. A single contrast specified in advance can be tested, however, and the artificial learners supply such contrasts. Each dimension gives every core word a score. Multiplied by a measure of the child that corresponds to the dimension's design factor (for breadth of word exposure, an index of how widely the child has read), a word's score becomes one predictor, the product of one number for the word and one for the child. Entered as a product term in a crossed random-effects model of children's item responses, such as those of the d-ELP, it tests with one degree of freedom whether the words that separated the learners separate children in the same way. This is the logic of Tukey's (1949) test for non-additivity, which was devised for a two-way table with one observation in each cell. If the reading of the consistency result offered above is right, a second prediction follows: a word should be relatively harder for a child who has met more of the neighbors that conflict with its pronunciation."
-  },
-  {
-   "paragraph": "P088",
-   "heading": "Limitations",
-   "text": ""
-  },
-  {
-   "paragraph": "P089",
-   "heading": null,
-   "text": "The learners were versions of a single model, and eight of them sample a small part of the ways in which learners can differ. The three dimensions reflect the three factors that were varied; other differences among learners would add others. Nor did the breadth factor vary alone. Because total training was held equal, the learners trained on more different words met each core word about 22% less often, so breadth and repetition changed together. The learner main effect removes a slowing that is the same for every word, but not one that fell more heavily on some words than on others, and this design cannot separate such a slowing from the effect of breadth."
-  },
-  {
-   "paragraph": "P089a",
-   "heading": null,
-   "text": "The words set limits of their own. The core words exclude every word with more than one pronunciation in the model's dictionary, among them the most frequent function words (the, and, to, of), and they under-represent long words: 35% of the d-ELP words of 11 or more letters were retained, against 90% of the words of four or fewer (Supplement S1). Conclusions about length and about multisyllabic words are limited accordingly. The background words came from books read by children in the United Kingdom, whereas the core words came from a study of children in the United States. Finally, what the interaction contains depends on how acquisition is measured, which is why every result was reported on two measures and why Supplement S2 compares other definitions of the acquisition point. Every claim concerns BRIDGE learners; whether children show the same structure is the test proposed above."
-  },
-  {
-   "paragraph": "P090",
-   "heading": "Conclusion",
-   "text": ""
-  },
-  {
-   "paragraph": "P091",
-   "heading": null,
-   "text": "Which words are hard for whom? For these artificial learners the question could be answered by measurement. Beyond the difficulty a word had for every learner, a small and highly reliable part of its difficulty depended on the learner, and that part followed the few ways in which the learners had been made to differ: the breadth of the words they were trained on and the depth of their processing of print and of sound. Whether children's word reading has the same structure cannot be learned from artificial learners. What they have provided is a measured example of such structure and specific contrasts with which to look for it in children."
-  },
-  {
-   "paragraph": "P092",
-   "heading": "Data Availability Statement",
-   "text": ""
-  },
-  {
-   "paragraph": "P093",
-   "heading": null,
-   "text": "The code, training records, and derived data that support the findings of this study are openly available at [repository DOI; anonymized link for review]. Every statistic reported here is a row of a table written by that code, with a record of the code version that wrote it. The d-ELP, SUBTLEX-US, English Lexicon Project, and CYP-LEX data are available from their original sources (Balota et al., 2007; Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024)."
-  },
-  {
-   "paragraph": "P094",
-   "heading": "Supplemental Material",
-   "text": ""
-  },
-  {
-   "paragraph": "P095",
-   "heading": null,
-   "text": "Supplement S1. The learners and their training: BRIDGE architecture, selection of the core, withheld, and background words, and training settings."
-  },
-  {
-   "paragraph": "P096",
-   "heading": null,
-   "text": "Supplement S2. The acquisition point: its definition, alternative definitions compared, the spacing of checkpoints, and the completeness of the observations."
-  },
-  {
-   "paragraph": "P097",
-   "heading": null,
-   "text": "Supplement S3. Chance variation between training runs: its sources, the reproducibility of training, and a check that runs trained together on one graphics card remained independent."
-  },
-  {
-   "paragraph": "P098",
-   "heading": null,
-   "text": "Supplement S4. Full results on both measures: the variance each dimension accounts for, word scores and learner weights, the exploratory word characteristics, and the analysis of neighbors gained in training."
-  },
-  {
-   "paragraph": "P099",
-   "heading": null,
-   "text": "Supplement S5. Checks of the analysis on simulated data with a known interaction."
-  },
-  {
-   "paragraph": "P099a",
-   "heading": null,
-   "text": "Supplement S6. Comparison of BRIDGE with children's word reading."
-  }
- ]
+  "section": "Discussion, Conclusion, Data Availability Statement and list of supplements (P074 to P099)",
+  "summary": "The Discussion says most things two or three times and one thing wrongly. It describes the third design factor as how much print the learners had met, when every learner received the same amount of training and only the number of different words differed; that slip is corrected in P077, P078, P079 and P083. Each idea now has one home: what a small but reliable interaction means (P075a), why three dimensions matching three design factors matters (P077), the view that a word's consistency depends on the words a learner has met (P081 and P082), the advice for work with models (P085) and the contrasts offered to research with children (P087). Three changes go beyond wording and need your decision. The paragraph on dyslexia proposes that a child's skill may change what reading experience does, while P077 reports that in these learners it did not, so the rewrite says so. The friends-and-enemies account is now written as one reading of an exploratory, correlational result, with the missing control named, because the comparison you ran in scratch on 13 December did not support crediting the shift to the neighbors that were trained on (no number from it enters the text). And the comparison of BRIDGE with children has no supplement in the list, so a sixth is proposed and P085 and P024 are pointed at it. Limitations gains the three limits the rewritten Method created, and the Conclusion is cut by about two fifths. The section comes out about as long as it went in (2049 words against 1955): the repetition removed is matched by what had to be added for the new limits, a fuller account of the test proposed for children, and supplement titles that say what each supplement holds.",
+  "items": [
+    {
+      "id": "DISC-01",
+      "paragraph": "P075",
+      "where": "Discussion, first paragraph, the sentence beginning 'Nevertheless, the typical magnitude'",
+      "kind": "error",
+      "priority": "must",
+      "now": "corresponded to a difference of approximately 20% in the amount of training experience",
+      "problem": "The Results (P063) give 19% for the same quantity, and 19% is the figure the tables support (a typical interaction effect of 0.247 doublings, and 2 raised to 0.247 is 1.19). This copy says 20%; the lead editor's note expected 22%. Either is a slip.",
+      "do": "Change the figure to 19%. If you accept DISC-02, the sentence is replaced by the last sentence of the new P075a, which already carries 19%.",
+      "replacement": "A typical interaction effect amounted to about 19% more or less training to acquire a word than the word's overall difficulty and the learner's overall rate of acquisition predicted.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-02",
+      "paragraph": "P075",
+      "where": "Discussion, the whole first paragraph",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Training each artificial learner 48 times made its learner-by-word interaction a measured quantity. Specifically, independent replications of the learning process allowed us",
+      "problem": "The first five sentences restate the Results, which the reader finished one page earlier, and the sentence on what replication allows is the Introduction's argument told a third time. The part that belongs here, what a small but highly reliable interaction means, begins only at 'Word difficulty in these artificial learners cannot' and is then said twice ('cannot be fully characterized by a single estimate' and 'depends on which learner is reading the word').",
+      "do": "Replace P075 with two short paragraphs. The first returns the reader to the obstacle the Introduction opened with and gives the three answers in one sentence each, as a signpost. The second says once what the small, reliable interaction means, why its size belongs to this design and not to children, and how large it is in units of training.",
+      "replacement": "Training each artificial learner 48 times removed the obstacle with which the Introduction began, that a child reads each word only once, and the three research questions received three answers. The learner-by-word interaction was small beside overall word difficulty, but almost all of it was systematic. Nearly all of the systematic part lay along three dimensions, one for each way the learners differed. Spelling–sound consistency was related to the largest of them, modestly, as predicted.\n\nConsider first what a small but highly reliable interaction means. A single difficulty value for each word describes these learners well, and yet not completely: part of a word's difficulty depended, reliably, on which learner was reading it. How small that part is depends on the design and should not be carried over to children. The learners differed in only three ways within one model, whereas the words were drawn from a database that represents a broad developmental range of word difficulty, so word difficulty was bound to dominate. Nor was the interaction negligible in units of training: a typical interaction effect amounted to about 19% more or less training to acquire a word than the word's overall difficulty and the learner's overall rate of acquisition predicted.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-03",
+      "paragraph": "P075",
+      "where": "Discussion, first paragraph, second sentence from the end",
+      "kind": "cut",
+      "priority": "must",
+      "now": "This systematic source of variability could not have been reliably isolated from random variability using a single training run per learner.",
+      "problem": "The point that one training run per learner would have left the interaction mostly chance is made in the Results (P063, reliability .43), here, and again in P085. Three tellings is two too many.",
+      "do": "Delete this sentence and the one after it ('The ability to isolate and characterize this source of variability'). The finding stays in the Results (P063). Its one use in the Discussion is in P085, where it supports something new: advice on how models should be compared.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-04",
+      "paragraph": "P077",
+      "where": "Learner Differences and Word Difficulty, first sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "how much print they had met, their capacity on the print side, and their capacity on the sound side",
+      "problem": "The design contradicts 'how much print'. Every learner received the same total of presentations; the learners with background words met 4,174 more different words and met each core word about 22% less often. 'Capacity on the print side' and 'on the sound side' are also new names for what the Method calls encoder depth and decoder depth.",
+      "do": "Name the three factors as the Method does: breadth of word exposure, the number of layers that process the letters (encoder depth), and the number of layers that produce the pronunciation (decoder depth). The replacement in DISC-05 does this.",
+      "replacement": "breadth of word exposure, the number of layers that process the letters (encoder depth), and the number of layers that produce the pronunciation (decoder depth)",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-05",
+      "paragraph": "P077",
+      "where": "Learner Differences and Word Difficulty, whole paragraph",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "Eight crossed learners allow seven independent contrasts, three for the single options and four for their combinations.",
+      "problem": "This is the paragraph's best idea and it arrives without its reason. The reader has not been told why a match between dimensions and design factors is worth remarking on, and 'single options' and 'combinations' are not the reader's words for main effects and interactions in a 2 × 2 × 2 design. The last sentence ('In other words') then repeats the one before it at twice the length.",
+      "do": "Open with why the match matters (it need not have happened), state the seven degrees of freedom in analysis-of-variance terms, give the finding, and say what additivity means with one concrete case. Keep the Results' caution that the comparison was not planned. Delete the 'In other words' sentence.",
+      "replacement": "That each dimension matched one design factor matters because it need not have turned out that way. The eight learners formed a 2 × 2 × 2 design, which has seven degrees of freedom among learners: three for the main effects of breadth of word exposure, the number of layers that process the letters (encoder depth), and the number that produce the pronunciation (decoder depth), and four for the interactions among those factors. The learners could have differed in which words they found hard along all seven. They differed almost only along the first three. Each factor thus changed which words were relatively hard in its own way, and the changes added: what broader exposure did to a word's relative difficulty was much the same in a learner with two layers as in a learner with four. This holds for two levels of each factor, in a comparison that was not planned in advance.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-06",
+      "paragraph": "P078",
+      "where": "Learner Differences and Word Difficulty, second paragraph",
+      "kind": "error",
+      "priority": "must",
+      "now": "differences in word exposure, rather than differences in the computational architecture of the artificial learners, accounted for the largest dimension",
+      "problem": "Three things. 'Word exposure' and, two sentences on, 'accumulated reading experience' read as amount, and the factor was breadth with amount held equal. The claim about the largest dimension is clean only for the relative acquisition point; for the acquisition point the first two dimensions shared breadth and encoder depth between them (P065). And the paragraph never mentions that the learners trained on more different words also met each core word less often, which a reader of the Method will remember.",
+      "do": "Replace the paragraph. Say exactly what differed, tie it to Perfetti and Share through the words a reader has met (which is what those accounts are about), point once to the Limitations for the confound with repetition, and keep the closing point about the two depth dimensions in one plain sentence. 'Print experience' is not needed here.",
+      "replacement": "The largest dimension was the one that followed breadth of word exposure, most clearly on the relative acquisition point. The learners on either side of it had received the same amount of training, spread over more different words or fewer; one caution, taken up under Limitations, is that more different words meant fewer repetitions of each. That the words a learner has met should change which words it finds hard is what the accounts of Perfetti (2007) and Share (1995) lead one to expect. In those accounts what a reader knows about a word comes from experience with that word and with words that resemble it, so in a quasi-regular orthography two children who have read different words should find different words hard, even at the same overall level of skill. The two depth dimensions make the complementary point: learners given identical training, differing only in the number of layers on the print side or the sound side, also differed reliably in which words they found hard.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-07",
+      "paragraph": "P079",
+      "where": "Learner Differences and Word Difficulty, third paragraph (dyslexia)",
+      "kind": "error",
+      "priority": "must",
+      "now": "An important direction for future behavioral research will be to investigate how individual differences in the ability to acquire and utilize sublexical spelling–sound correspondences moderate the effects of word exposure on the acquisition of individual words.",
+      "problem": "The paragraph proposes that a learner's processing skill changes what reading experience does for particular words. Two paragraphs earlier, P077 reports that in these learners it did not: the effects of the three factors added and little depended on their combinations. A reviewer will see the two side by side. The paragraph also never says which finding it rests on, and nothing here was built as a model of dyslexia.",
+      "do": "Keep the idea, since it is a fair question for children, but rest it on the depth dimensions, state what these learners showed on the very question raised, and say why that does not close it. This paragraph reads as Don's; show him the change.",
+      "replacement": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training but different depth found different words hard. In these learners, however, broader exposure did much the same at either depth, which is the additivity described above. Two layers against four is a narrow contrast and no model of dyslexia. Whether a child's facility with spelling–sound correspondences changes what wider reading does for particular words therefore remains a question for behavioral research, and it can be put in the form described under Implications for Research With Children.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-08",
+      "paragraph": "P079",
+      "where": "Dyslexia paragraph, second and last sentences (only if DISC-07 is declined)",
+      "kind": "leftover",
+      "priority": "should",
+      "now": "the consequences of accumulated word exposure for the acquisition of individual words",
+      "problem": "If the paragraph stays as it is, three wordings still need fixing. 'Accumulated word exposure' and 'the effects of word exposure' describe children here, for whom the field's phrase is reading experience or print experience; 'word exposure' is this paper's name for a manipulation of breadth. And 'utilize' is wanted as 'use'.",
+      "do": "Make three replacements: 'the consequences of accumulated word exposure' becomes 'the consequences of reading experience'; 'acquire and utilize' becomes 'acquire and use'; 'moderate the effects of word exposure on' becomes 'moderate the effects of reading experience on'. 'Comparable print experiences' may stay: it is about children.",
+      "replacement": "the consequences of reading experience for the acquisition of individual words",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-09",
+      "paragraph": "P079",
+      "where": "Citations in P079 and P081",
+      "kind": "error",
+      "priority": "must",
+      "now": "(see Harm & Seidenberg, 1999; Steacy et al., 2021a)",
+      "problem": "Three works cited in the Discussion are missing from the reference list: Harm and Seidenberg (1999) and Steacy et al. (2021a) in P079, and Steacy et al. (2021b) in P081. The list has Steacy (2020) and Steacy et al. (2022) only.",
+      "do": "Add the three references, or ask Don and Laura which two 2021 papers are meant. Drop 'see' before the citation; the works are cited as sources for the claim.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-10",
+      "paragraph": "P080",
+      "where": "Heading",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Neighborhood Consistency: Confirmed but Modest",
+      "problem": "The old name for the consistency measure. Jay Rueckl's comment on P028 is the reason it was retired: in this literature an orthographic neighborhood is defined by spelling alone.",
+      "do": "Rename the heading.",
+      "replacement": "Spelling–Sound Consistency: Confirmed but Modest",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-11",
+      "paragraph": "P081",
+      "where": "Spelling–sound consistency, first paragraph",
+      "kind": "cut",
+      "priority": "must",
+      "now": "As predicted, neighborhood consistency was associated with the primary dimension of systematic learner-by-word interaction variance",
+      "problem": "The paragraph restates P069 to P072 in longer words, uses the retired name for the measure, and presents the account as nearer to established than the analysis allows ('provide insight into a potential mechanism', 'appeared to facilitate'). The analysis was exploratory and correlational. Your scratch comparison of 13 December is a further reason to offer the account as one reading: as your notes on it record, core words whose neighbor was a book word that no learner was trained on showed most of the same shift. I did not rerun it, and no number from it is used here.",
+      "do": "Replace the paragraph. Give the finding in one clause with its direction, then build the account from a fact the reader met in the Method (the consistency measure describes English at large, a learner knows only the words it has met), state the two exploratory results plainly, and name friends and enemies as what this reading would lead one to expect. This is the one place in the paper where the account is developed; the Results editor is removing the interpretive sentences from P069, P071 and P072.",
+      "replacement": "The prediction about consistency was confirmed in its direction as well as its presence: words whose neighbors are pronounced differently were relatively harder for the learners trained on more different words. One reading of this result starts from the fact that OPC describes a word's neighbors in English at large, whereas a learner can be influenced only by the neighbors it has met. The background words changed which neighbors those were. In the exploratory analysis, core words that gained their first neighbor became relatively easier, and core words whose trained neighbors became more conflicting became relatively harder. That is what would be expected if a word's difficulty reflects the balance of neighbors that support its pronunciation and neighbors that compete with it, its friends and enemies (Jared et al., 1990; Steacy et al., 2021b).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-12",
+      "paragraph": "P082",
+      "where": "Spelling–sound consistency, second paragraph",
+      "kind": "cut",
+      "priority": "should",
+      "now": "Traditionally, consistency has been treated as a static word-level characteristic derived from the distribution of spelling–sound correspondences within a reference lexicon.",
+      "problem": "This is the right home for the idea that consistency belongs to the learner and the word together, but the idea is circled for five long sentences, and it is also stated in the Results (P071, P072) and in the Conclusion (P091). The first sentence ('raise an interesting question concerning the manner in which we conceptualize and operationalize') announces a point and does not make it.",
+      "do": "Replace the paragraph with the argument in the order the reader needs: how consistency is usually computed, what a reference lexicon stands in for, when it stands in badly, and what follows for children. Open with 'If that reading is right' so the paragraph inherits the caution of P081. 'Print experience' is not needed; plain wording about what a child has read serves. This is now the only statement of the idea in the Discussion.",
+      "replacement": "If that reading is right, it bears on how consistency is measured in studies of children. Consistency is usually computed once for each word, from a reference lexicon, and treated as a property of the word. A reference lexicon stands in for the words a reader has met, and it stands in well only for a reader who has met most of them. For a child partway there, the consistency that matters would be that of the neighbors read so far. It would change as the child reads more widely, and it would differ between children who have read different things. Consistency would then belong to the child and the word together, which may help to explain why consistency effects change in size over development and why children differ in the words they find hard.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-13",
+      "paragraph": "P083",
+      "where": "Qualifications, first qualification",
+      "kind": "cut",
+      "priority": "should",
+      "now": "First, although neighborhood consistency was selected a priori as a theoretically motivated predictor of learner-by-word interactions, the magnitude of its association with the underlying interaction structure was modest.",
+      "problem": "Three sentences repeat P073 at greater length, use the retired name, and end on 'further research is needed', which tells the reader nothing. The reason the contributions cannot be separated is known and is in the Method: length and density are strongly related in these words.",
+      "do": "Replace the opening sentence of the paragraph and the first qualification with the text below. It gives no figures; they are in the Results and in Figure 4C.",
+      "replacement": "Three qualifications apply. First, the relation was modest, and consistency was not the word characteristic most strongly related to the three dimensions taken together: length and neighborhood density were more strongly related for the acquisition point, and frequency for the relative acquisition point (Figure 4C). Length and density are so closely related in these words that their contributions cannot be separated here.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-14",
+      "paragraph": "P083",
+      "where": "Qualifications, second qualification",
+      "kind": "error",
+      "priority": "must",
+      "now": "Second, the additional words used to manipulate word exposure in the present study were not selected to systematically vary the distributional properties of spelling–sound correspondences.",
+      "problem": "The sentence says what the background words were not chosen for and omits what they were chosen for, which is the more important limit: none is a morphological relative of a d-ELP word. It also leaves out the limit on the account itself. No learner was trained on the same words with a given neighbor withheld, so meeting a conflicting neighbor cannot be separated from being the kind of word that has conflicting neighbors. Statistical adjustment for consistency in English at large (P072) does not replace that control.",
+      "do": "Replace the second qualification with the text below.",
+      "replacement": "Second, the reading offered above is not established. The analysis behind it was exploratory and correlational: words that gained conflicting neighbors in training tend to be words whose neighbors conflict in English at large, and holding a word's OPC constant statistically is weaker than training the same words with a given neighbor withheld, which was not done. Nor were the background words chosen to vary spelling–sound correspondences. They were chosen so that none was a morphological relative of a d-ELP word, so they could add neighbors that merely look alike but never relatives, and whether relatives would act differently is untested.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-15",
+      "paragraph": "P083",
+      "where": "Qualifications, third qualification and closing sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "the manner in which orthographic neighborhoods were operationalized in the present study may not fully capture the units of orthographic and phonological information",
+      "problem": "The qualification does not say how neighbors were defined, so the reader cannot see what the alternatives are alternatives to. The closing sentence on future work is 38 words long and can now name the one comparison that would settle the second qualification.",
+      "do": "Replace the third qualification and the closing sentence with the text below.",
+      "replacement": "Third, a neighbor was defined as a word one letter away. Larger units, such as orthographic bodies and phonological rimes (Treiman et al., 1995), or graded measures of orthographic similarity (Yarkoni et al., 2008), may come closer to the units that matter in learning to read. A direct test would train learners on sets of words that differ only in the neighbors they supply.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-16",
+      "paragraph": "P085",
+      "where": "A Laboratory for Measurement, fourth sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "BRIDGE’s correspondence to human readers rests on [link].",
+      "problem": "A placeholder. The Introduction (P024) sends the reader to 'Supplement 1' for the same evidence, and none of the five supplements listed is about it. On 15 November you planned to post the comparisons on the BRIDGE website and cite them from the paper; as far as the repository shows, they are still scratch work, and no number in the paper may come from scratch work.",
+      "do": "Point both sentences at one place. I recommend a sixth supplement, because a reader asked to accept artificial learners will look for that evidence by name and a web page can change after publication; the supplement can give the website's address as well. Use the sentence below here, and ask the Introduction's editor to change P024 to match (see handoffs). If you prefer the website alone, cite it in both places and remove the supplement from P024.",
+      "replacement": "How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-17",
+      "paragraph": "P085",
+      "where": "A Laboratory for Measurement, whole paragraph",
+      "kind": "cut",
+      "priority": "should",
+      "now": "Replication lets the study ask how large and how structured learner-specific difficulty is, rather than whether one named interaction is significant.",
+      "problem": "This sentence is the last sentence of P022 again, and what replication allows is owned by the Introduction and the section on the role of artificial intelligence. What is new in this paragraph is narrower: the learners served as an instrument and not as a substitute for children, and anyone comparing models should measure the variability between training runs first. The word 'noise' also survives here.",
+      "do": "Replace the paragraph with the text below. It keeps the opening sentence as a deliberate return to the paper's premise, cuts the repeated sentence, and gives the single-run result its one place in the Discussion.",
+      "replacement": "Everything above rests on a property that artificial learners have and children lack: the same learner can learn the same word again. In this study, then, artificial intelligence served as a laboratory for measurement and not as a stand-in for children. How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6. The measurement carries a lesson for any work that compares such models. One training run is one draw: with a single run per learner, more than half of the observed interaction would have been chance variation. The variability between training runs should therefore be measured before a difference between two models is interpreted.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-18",
+      "paragraph": "P087",
+      "where": "Implications for Research With Children, last sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "children whose vocabularies hold more of its conflicting neighbors",
+      "problem": "Laura Steacy's point about the learners applies with more force to children: a child's vocabulary is the words whose meanings the child knows, and the prediction concerns words the child has met in print. The prediction also depends on the reading of the consistency result that P083 now qualifies.",
+      "do": "Replace the sentence.",
+      "replacement": "If the reading of the consistency result offered above is right, a second prediction follows: a word should be relatively harder for a child who has met more of the neighbors that conflict with its pronunciation.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-19",
+      "paragraph": "P087",
+      "where": "Implications for Research With Children, first four sentences",
+      "kind": "clarity",
+      "priority": "must",
+      "now": "a pattern defines a single-degree-of-freedom interaction contrast",
+      "problem": "A reading researcher will stop here. The paragraph does not say why a single contrast is what children's data can bear when the full interaction cannot be estimated, nor how the contrast is formed. It also carries four old terms: 'the simulation' for the study, 'patterns over words', 'a learner option' and 'the exposure dimension'.",
+      "do": "Replace the first four sentences with the text below. It begins from the obstacle that remains with children, says what the learners supply, builds the product term in two steps, and brings in Tukey (1949) as the bridge, since his test was devised for a table with one observation in each cell. I could not confirm which measure of children's reading experience the d-ELP holds, so the d-ELP is named only as a source of children's item responses, as it was before.",
+      "replacement": "With children the obstacle remains: the full table of child-by-word interaction effects cannot be estimated from one reading of each word. A single contrast specified in advance can be tested, however, and the artificial learners supply such contrasts. Each dimension gives every core word a score. Multiplied by a measure of the child that corresponds to the dimension's design factor (for breadth of word exposure, an index of how widely the child has read), a word's score becomes one predictor, the product of one number for the word and one for the child. Entered as a product term in a crossed random-effects model of children's item responses, such as those of the d-ELP, it tests with one degree of freedom whether the words that separated the learners separate children in the same way. This is the logic of Tukey's (1949) test for non-additivity, which was devised for a two-way table with one observation in each cell.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-20",
+      "paragraph": "P089",
+      "where": "Limitations, whole paragraph",
+      "kind": "error",
+      "priority": "must",
+      "now": "The three dimensions reflect the three options that were varied; other differences among learners would add others.",
+      "problem": "The paragraph predates the rewritten Method and misses three limits it created. Breadth and repetition changed together, because total training was held equal. The core words leave out every word with more than one pronunciation in the model's dictionary and under-represent long words. The background words come from books read by children in the United Kingdom, while the core words come from a study of children in the United States.",
+      "do": "Replace P089 with the two paragraphs below: the first on the learners and the breadth factor, the second on the words and the measures. The retention figures by length (35% and 90%) are new to the paper and come from today's tables; they should also appear in Supplement S1 so that the citation here has something to point to (DISC-25).",
+      "replacement": "The learners were versions of a single model, and eight of them sample a small part of the ways in which learners can differ. The three dimensions reflect the three factors that were varied; other differences among learners would add others. Nor did the breadth factor vary alone. Because total training was held equal, the learners trained on more different words met each core word about 22% less often, so breadth and repetition changed together. The learner main effect removes a slowing that is the same for every word, but not one that fell more heavily on some words than on others, and this design cannot separate such a slowing from the effect of breadth.\n\nThe words set limits of their own. The core words exclude every word with more than one pronunciation in the model's dictionary, among them the most frequent function words (the, and, to, of), and they under-represent long words: 35% of the d-ELP words of 11 or more letters were retained, against 90% of the words of four or fewer (Supplement S1). Conclusions about length and about multisyllabic words are limited accordingly. The background words came from books read by children in the United Kingdom, whereas the core words came from a study of children in the United States. Finally, what the interaction contains depends on how acquisition is measured, which is why every result was reported on two measures and why Supplement S2 compares other definitions of the acquisition point. Every claim concerns BRIDGE learners; whether children show the same structure is the test proposed above.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-21",
+      "paragraph": "P089",
+      "where": "Limitations, first sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "The learners come from one model family, and eight configurations sample a small part of the space of possible learners.",
+      "problem": "'Family' now means a morphological family everywhere else in the paper, so 'one model family' gives the word a second sense. 'Configurations' is the code's word for learners, and 'options' in the next sentence is the old word for design factors.",
+      "do": "Use the first two sentences of the replacement in DISC-20. If you keep the old paragraph instead, change this sentence as below and change 'the three options' to 'the three factors'.",
+      "replacement": "The learners were versions of a single model, and eight of them sample a small part of the ways in which learners can differ.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-22",
+      "paragraph": "P089",
+      "where": "Limitations, third sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "Because the choices of scale, measure, and length of training shape what the interaction contains, every result is reported on two measures.",
+      "problem": "The sentence gives three reasons and the paper answers one. A choice of scale is mentioned nowhere else, and every learner was trained for the same fixed total, so the reader has met no choice about length of training either. Reporting two measures answers only the choice of measure.",
+      "do": "Name the one choice the paper addresses and point to the supplement that compares the alternatives. If Supplement S2 also examines the length of training, add that there and say so here in a clause; otherwise leave it out.",
+      "replacement": "Finally, what the interaction contains depends on how acquisition is measured, which is why every result was reported on two measures and why Supplement S2 compares other definitions of the acquisition point.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-23",
+      "paragraph": "P091",
+      "where": "Conclusion, whole paragraph",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Taken together, the results of the present study, based on a set of computational artificial learners, suggest that the influence of a particular linguistic characteristic",
+      "problem": "The first sentence is the Abstract's conclusion almost word for word, the second is P082 again, the third promises future research in general terms, and the last two say what artificial intelligence can contribute, which the section on its role and P085 have said. 'Accumulated linguistic experience' also describes the breadth factor as an amount.",
+      "do": "Replace the paragraph with the one below. It answers the title's question in the terms the paper has earned and ends on what artificial learners can and cannot settle, which is the special issue's subject. Ask the Abstract's editor to keep P016 in step with it (see handoffs).",
+      "replacement": "Which words are hard for whom? For these artificial learners the question could be answered by measurement. Beyond the difficulty a word had for every learner, a small and highly reliable part of its difficulty depended on the learner, and that part followed the few ways in which the learners had been made to differ: the breadth of the words they were trained on and the depth of their processing of print and of sound. Whether children's word reading has the same structure cannot be learned from artificial learners. What they have provided is a measured example of such structure and specific contrasts with which to look for it in children.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-24",
+      "paragraph": "P093",
+      "where": "Data Availability Statement, last sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "(Brysbaert & New, 2009; Compton et al., 2025; Korochkina et al., 2024)",
+      "problem": "The d-ELP is cited as 2026 everywhere else and in the reference list. The sentence also omits the English Lexicon Project, which the Method now uses to form morphological families (P034). The model's pronunciation dictionary of 115,552 words is not attributed anywhere in the paper; if it comes from a published source, that source belongs here and in Words and Training.",
+      "do": "Replace the last sentence. Decide whether the pronunciation dictionary needs a source and, if it does, add it here and tell the Method's editor.",
+      "replacement": "The d-ELP, SUBTLEX-US, English Lexicon Project, and CYP-LEX data are available from their original sources (Balota et al., 2007; Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-25",
+      "paragraph": "P095",
+      "where": "Supplemental Material, Supplement S1",
+      "kind": "error",
+      "priority": "must",
+      "now": "Supplement S1. BRIDGE architecture and training settings.",
+      "problem": "The main text cites S1 for the architecture (P031), for the count of words retained (P033) and for the total amount of training (P035). The title covers the first and third. The detail of how the words were chosen has no stated home.",
+      "do": "Retitle S1 as below and put the selection of words in it: the four removals that take the d-ELP from 9,961 words to 6,809 (28 not in the pronunciation dictionary, 1,771 with more than one pronunciation, 16 with no SUBTLEX-US frequency, 1,337 with no orthographic neighbor), the random draw of 500 withheld words, the retention of d-ELP words by length that Limitations now cites, and the nine steps that reduce CYP-LEX to the 4,174 background words. The comparison with children moves to its own supplement (DISC-30).",
+      "replacement": "Supplement S1. The learners and their training: BRIDGE architecture, selection of the core, withheld, and background words, and training settings.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-26",
+      "paragraph": "P096",
+      "where": "Supplemental Material, Supplement S2",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": "Supplement S2. The acquisition point: its definition, the alternative definitions compared, and the checkpoint grid.",
+      "problem": "P043 cites S2 for the fact that an observation was available for every learner, word and training run, and your reply to Jay Rueckl's comment on P043 promises the account of that in this supplement. The title does not cover it. 'Checkpoint grid' is the code's phrase.",
+      "do": "Retitle as below.",
+      "replacement": "Supplement S2. The acquisition point: its definition, alternative definitions compared, the spacing of checkpoints, and the completeness of the observations.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-27",
+      "paragraph": "P097",
+      "where": "Supplemental Material, Supplement S3",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Supplement S3. Sources of run-to-run difference, deterministic training and the stack split.",
+      "problem": "The title names a term that is leaving the main text, so a reader of the paper alone cannot tell what the last part of the supplement is.",
+      "do": "Retitle as below. The supplement itself may introduce the term for runs trained together; the title should say what was checked.",
+      "replacement": "Supplement S3. Chance variation between training runs: its sources, the reproducibility of training, and a check that runs trained together on one graphics card remained independent.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-28",
+      "paragraph": "P098",
+      "where": "Supplemental Material, Supplement S4",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Supplement S4. Full results on both measures: spectra, word and learner patterns, exploratory features and the neighborhood analysis.",
+      "problem": "Four old terms in one title: 'spectra', 'patterns', 'features' and 'the neighborhood analysis'.",
+      "do": "Retitle as below, in the words the Results now use.",
+      "replacement": "Supplement S4. Full results on both measures: the variance each dimension accounts for, word scores and learner weights, the exploratory word characteristics, and the analysis of neighbors gained in training.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-29",
+      "paragraph": "P099",
+      "where": "Supplemental Material, Supplement S5",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Supplement S5. Recovery checks on test arrays with a known answer.",
+      "problem": "'Recovery checks' and 'test arrays' no longer appear in the paper. The Method (P058) describes the same thing as simulated data with a known interaction.",
+      "do": "Retitle as below, and ask the Results editor to remove 'recovery checks' from P070.",
+      "replacement": "Supplement S5. Checks of the analysis on simulated data with a known interaction.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "DISC-30",
+      "paragraph": "P099",
+      "where": "Supplemental Material, after Supplement S5",
+      "kind": "error",
+      "priority": "must",
+      "now": null,
+      "problem": "P024 and P085 both send the reader to evidence on how BRIDGE's reading compares with children's, and no supplement in the list holds it.",
+      "do": "Add a sixth supplement with the title below, or settle on the BRIDGE website as the single source (DISC-16). It is numbered S6 so that no other citation has to change; if the journal wants supplements numbered in order of first mention, renumber at the end, since this one is cited first. The supplement has to be written, and its numbers have to come from the repository's own tables.",
+      "replacement": "Supplement S6. Comparison of BRIDGE with children's word reading.",
+      "comment_ids": [],
+      "reply": null
+    }
+  ],
+  "revised": [
+    {
+      "paragraph": "P074",
+      "heading": "Discussion",
+      "text": ""
+    },
+    {
+      "paragraph": "P075",
+      "heading": null,
+      "text": "Training each artificial learner 48 times removed the obstacle with which the Introduction began, that a child reads each word only once, and the three research questions received three answers. The learner-by-word interaction was small beside overall word difficulty, but almost all of it was systematic. Nearly all of the systematic part lay along three dimensions, one for each way the learners differed. Spelling–sound consistency was related to the largest of them, modestly, as predicted."
+    },
+    {
+      "paragraph": "P075a",
+      "heading": null,
+      "text": "Consider first what a small but highly reliable interaction means. A single difficulty value for each word describes these learners well, and yet not completely: part of a word's difficulty depended, reliably, on which learner was reading it. How small that part is depends on the design and should not be carried over to children. The learners differed in only three ways within one model, whereas the words were drawn from a database that represents a broad developmental range of word difficulty, so word difficulty was bound to dominate. Nor was the interaction negligible in units of training: a typical interaction effect amounted to about 19% more or less training to acquire a word than the word's overall difficulty and the learner's overall rate of acquisition predicted."
+    },
+    {
+      "paragraph": "P076",
+      "heading": "Learner Differences and Word Difficulty",
+      "text": ""
+    },
+    {
+      "paragraph": "P077",
+      "heading": null,
+      "text": "That each dimension matched one design factor matters because it need not have turned out that way. The eight learners formed a 2 × 2 × 2 design, which has seven degrees of freedom among learners: three for the main effects of breadth of word exposure, the number of layers that process the letters (encoder depth), and the number that produce the pronunciation (decoder depth), and four for the interactions among those factors. The learners could have differed in which words they found hard along all seven. They differed almost only along the first three. Each factor thus changed which words were relatively hard in its own way, and the changes added: what broader exposure did to a word's relative difficulty was much the same in a learner with two layers as in a learner with four. This holds for two levels of each factor, in a comparison that was not planned in advance."
+    },
+    {
+      "paragraph": "P078",
+      "heading": null,
+      "text": "The largest dimension was the one that followed breadth of word exposure, most clearly on the relative acquisition point. The learners on either side of it had received the same amount of training, spread over more different words or fewer; one caution, taken up under Limitations, is that more different words meant fewer repetitions of each. That the words a learner has met should change which words it finds hard is what the accounts of Perfetti (2007) and Share (1995) lead one to expect. In those accounts what a reader knows about a word comes from experience with that word and with words that resemble it, so in a quasi-regular orthography two children who have read different words should find different words hard, even at the same overall level of skill. The two depth dimensions make the complementary point: learners given identical training, differing only in the number of layers on the print side or the sound side, also differed reliably in which words they found hard."
+    },
+    {
+      "paragraph": "P079",
+      "heading": null,
+      "text": "The same findings bear on reading difficulty, though only by analogy. Children with dyslexia are thought to have difficulty acquiring and using sublexical spelling–sound correspondences (Harm & Seidenberg, 1999; Steacy et al., 2021a), and so may take something different from the same print experience as other children. The depth dimensions are the nearest parallel: learners with identical training but different depth found different words hard. In these learners, however, broader exposure did much the same at either depth, which is the additivity described above. Two layers against four is a narrow contrast and no model of dyslexia. Whether a child's facility with spelling–sound correspondences changes what wider reading does for particular words therefore remains a question for behavioral research, and it can be put in the form described under Implications for Research With Children."
+    },
+    {
+      "paragraph": "P080",
+      "heading": "Spelling–Sound Consistency: Confirmed but Modest",
+      "text": ""
+    },
+    {
+      "paragraph": "P081",
+      "heading": null,
+      "text": "The prediction about consistency was confirmed in its direction as well as its presence: words whose neighbors are pronounced differently were relatively harder for the learners trained on more different words. One reading of this result starts from the fact that OPC describes a word's neighbors in English at large, whereas a learner can be influenced only by the neighbors it has met. The background words changed which neighbors those were. In the exploratory analysis, core words that gained their first neighbor became relatively easier, and core words whose trained neighbors became more conflicting became relatively harder. That is what would be expected if a word's difficulty reflects the balance of neighbors that support its pronunciation and neighbors that compete with it, its friends and enemies (Jared et al., 1990; Steacy et al., 2021b)."
+    },
+    {
+      "paragraph": "P082",
+      "heading": null,
+      "text": "If that reading is right, it bears on how consistency is measured in studies of children. Consistency is usually computed once for each word, from a reference lexicon, and treated as a property of the word. A reference lexicon stands in for the words a reader has met, and it stands in well only for a reader who has met most of them. For a child partway there, the consistency that matters would be that of the neighbors read so far. It would change as the child reads more widely, and it would differ between children who have read different things. Consistency would then belong to the child and the word together, which may help to explain why consistency effects change in size over development and why children differ in the words they find hard."
+    },
+    {
+      "paragraph": "P083",
+      "heading": null,
+      "text": "Three qualifications apply. First, the relation was modest, and consistency was not the word characteristic most strongly related to the three dimensions taken together: length and neighborhood density were more strongly related for the acquisition point, and frequency for the relative acquisition point (Figure 4C). Length and density are so closely related in these words that their contributions cannot be separated here. Second, the reading offered above is not established. The analysis behind it was exploratory and correlational: words that gained conflicting neighbors in training tend to be words whose neighbors conflict in English at large, and holding a word's OPC constant statistically is weaker than training the same words with a given neighbor withheld, which was not done. Nor were the background words chosen to vary spelling–sound correspondences. They were chosen so that none was a morphological relative of a d-ELP word, so they could add neighbors that merely look alike but never relatives, and whether relatives would act differently is untested. Third, a neighbor was defined as a word one letter away. Larger units, such as orthographic bodies and phonological rimes (Treiman et al., 1995), or graded measures of orthographic similarity (Yarkoni et al., 2008), may come closer to the units that matter in learning to read. A direct test would train learners on sets of words that differ only in the neighbors they supply."
+    },
+    {
+      "paragraph": "P084",
+      "heading": "A Laboratory for Measurement",
+      "text": ""
+    },
+    {
+      "paragraph": "P085",
+      "heading": null,
+      "text": "Everything above rests on a property that artificial learners have and children lack: the same learner can learn the same word again. In this study, then, artificial intelligence served as a laboratory for measurement and not as a stand-in for children. How closely BRIDGE's reading resembles children's is a separate question, examined in Supplement S6. The measurement carries a lesson for any work that compares such models. One training run is one draw: with a single run per learner, more than half of the observed interaction would have been chance variation. The variability between training runs should therefore be measured before a difference between two models is interpreted."
+    },
+    {
+      "paragraph": "P086",
+      "heading": "Implications for Research With Children",
+      "text": ""
+    },
+    {
+      "paragraph": "P087",
+      "heading": null,
+      "text": "With children the obstacle remains: the full table of child-by-word interaction effects cannot be estimated from one reading of each word. A single contrast specified in advance can be tested, however, and the artificial learners supply such contrasts. Each dimension gives every core word a score. Multiplied by a measure of the child that corresponds to the dimension's design factor (for breadth of word exposure, an index of how widely the child has read), a word's score becomes one predictor, the product of one number for the word and one for the child. Entered as a product term in a crossed random-effects model of children's item responses, such as those of the d-ELP, it tests with one degree of freedom whether the words that separated the learners separate children in the same way. This is the logic of Tukey's (1949) test for non-additivity, which was devised for a two-way table with one observation in each cell. If the reading of the consistency result offered above is right, a second prediction follows: a word should be relatively harder for a child who has met more of the neighbors that conflict with its pronunciation."
+    },
+    {
+      "paragraph": "P088",
+      "heading": "Limitations",
+      "text": ""
+    },
+    {
+      "paragraph": "P089",
+      "heading": null,
+      "text": "The learners were versions of a single model, and eight of them sample a small part of the ways in which learners can differ. The three dimensions reflect the three factors that were varied; other differences among learners would add others. Nor did the breadth factor vary alone. Because total training was held equal, the learners trained on more different words met each core word about 22% less often, so breadth and repetition changed together. The learner main effect removes a slowing that is the same for every word, but not one that fell more heavily on some words than on others, and this design cannot separate such a slowing from the effect of breadth."
+    },
+    {
+      "paragraph": "P089a",
+      "heading": null,
+      "text": "The words set limits of their own. The core words exclude every word with more than one pronunciation in the model's dictionary, among them the most frequent function words (the, and, to, of), and they under-represent long words: 35% of the d-ELP words of 11 or more letters were retained, against 90% of the words of four or fewer (Supplement S1). Conclusions about length and about multisyllabic words are limited accordingly. The background words came from books read by children in the United Kingdom, whereas the core words came from a study of children in the United States. Finally, what the interaction contains depends on how acquisition is measured, which is why every result was reported on two measures and why Supplement S2 compares other definitions of the acquisition point. Every claim concerns BRIDGE learners; whether children show the same structure is the test proposed above."
+    },
+    {
+      "paragraph": "P090",
+      "heading": "Conclusion",
+      "text": ""
+    },
+    {
+      "paragraph": "P091",
+      "heading": null,
+      "text": "Which words are hard for whom? For these artificial learners the question could be answered by measurement. Beyond the difficulty a word had for every learner, a small and highly reliable part of its difficulty depended on the learner, and that part followed the few ways in which the learners had been made to differ: the breadth of the words they were trained on and the depth of their processing of print and of sound. Whether children's word reading has the same structure cannot be learned from artificial learners. What they have provided is a measured example of such structure and specific contrasts with which to look for it in children."
+    },
+    {
+      "paragraph": "P092",
+      "heading": "Data Availability Statement",
+      "text": ""
+    },
+    {
+      "paragraph": "P093",
+      "heading": null,
+      "text": "The code, training records, and derived data that support the findings of this study are openly available at [repository DOI; anonymized link for review]. Every statistic reported here is a row of a table written by that code, with a record of the code version that wrote it. The d-ELP, SUBTLEX-US, English Lexicon Project, and CYP-LEX data are available from their original sources (Balota et al., 2007; Brysbaert & New, 2009; Compton et al., 2026; Korochkina et al., 2024)."
+    },
+    {
+      "paragraph": "P094",
+      "heading": "Supplemental Material",
+      "text": ""
+    },
+    {
+      "paragraph": "P095",
+      "heading": null,
+      "text": "Supplement S1. The learners and their training: BRIDGE architecture, selection of the core, withheld, and background words, and training settings."
+    },
+    {
+      "paragraph": "P096",
+      "heading": null,
+      "text": "Supplement S2. The acquisition point: its definition, alternative definitions compared, the spacing of checkpoints, and the completeness of the observations."
+    },
+    {
+      "paragraph": "P097",
+      "heading": null,
+      "text": "Supplement S3. Chance variation between training runs: its sources, the reproducibility of training, and a check that runs trained together on one graphics card remained independent."
+    },
+    {
+      "paragraph": "P098",
+      "heading": null,
+      "text": "Supplement S4. Full results on both measures: the variance each dimension accounts for, word scores and learner weights, the exploratory word characteristics, and the analysis of neighbors gained in training."
+    },
+    {
+      "paragraph": "P099",
+      "heading": null,
+      "text": "Supplement S5. Checks of the analysis on simulated data with a known interaction."
+    },
+    {
+      "paragraph": "P099a",
+      "heading": null,
+      "text": "Supplement S6. Comparison of BRIDGE with children's word reading."
+    }
+  ],
+  "handoffs": [
+    "Results: the Discussion now holds the interpretation, so these sentences can go from the Results without loss. P062, from 'The dominance of word-level variance was expected' to the end (held by P075a). P063, the last sentence, 'These findings illustrate the difficulty' (held by the Introduction and P085). P067, the whole paragraph (held by P077 and P078). P069, the last two sentences; P070, the last two sentences; P071, from 'Of particular theoretical interest' to the end; P072, from 'These exploratory findings provide insight' to the end (all held by P081 and P082). P073, the last two sentences (held by P083).",
+    "Results, P071 and P072, and the lead editor's sixth point of the story: the Discussion presents the friends-and-enemies account as one reading of an exploratory, correlational result, and P083 names the control that is missing (the same words trained with a given neighbor withheld). The Results should therefore report what was associated with what and not say that the added neighbors are why the relation took its direction. Nathan's scratch comparison of 13 December is the reason for the caution; no number from it may enter the paper.",
+    "Introduction, P024: change 'Supplement 1' to 'Supplement S6' so that it agrees with P085, or to whatever single source Nathan settles on (DISC-16, DISC-30). Method, P031: change 'Supplement 1' to 'Supplement S1' to match the form used everywhere else.",
+    "Supplement S6 (comparison of BRIDGE with children's word reading) is cited in P024 and P085 and does not exist. Nathan must decide between a supplement and the BRIDGE website, and the comparisons must be produced by the repository's own tables before any number from them is cited.",
+    "Supplement S1 must hold the selection of words in full: the four removals from the d-ELP with their counts, the draw of 500 withheld words, retention of d-ELP words by length (Limitations now cites 35% of words of 11 or more letters against 90% of words of four or fewer), and the nine steps that reduce CYP-LEX to 4,174 background words. Words and Training (P033, P035) already cites S1 for these and needs no change.",
+    "Reference list: add Harm and Seidenberg (1999), Steacy et al. (2021a) and Steacy et al. (2021b), all cited in the Discussion. Two things seen in passing: Biemiller and Slonim (2001) is listed, and a search of the numbered text for the name finds no citation; P128 is still the placeholder '[Companion paper.]'.",
+    "Abstract, P015 and P016: keep in step with the Discussion. 'Word exposure' in P015 should be breadth of word exposure, and 'accumulated linguistic experience' in P016 describes the breadth factor as an amount. The new Conclusion (P091) no longer repeats P016, so P016 can keep its own wording once that phrase is fixed.",
+    "Results, P069 and P070: the Results cite Supplement S5 as 'recovery checks'; the supplement's proposed title and the Method (P058) both say simulated data with a known interaction.",
+    "Method, Words and Training, and P093: the model's pronunciation dictionary of 115,552 words has no stated source. If it is a published resource, cite it in P033 or P036 and add it to the Data Availability Statement.",
+    "Analytic Approach: the Discussion calls the three ways the learners differed 'design factors' and names them breadth of word exposure, encoder depth and decoder depth, with a plain description of each in P077. The rewritten Analytic Approach and Simulated Learners should use the same three names so that the reader meets them before P077."
+  ],
+  "words_before": 1955,
+  "words_after": 2049
 }

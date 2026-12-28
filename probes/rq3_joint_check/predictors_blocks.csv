@@ -1,0 +1,257 @@
+characteristic,block,source,n_words
+length,1 length,project,6309
+n_phonemes,1 length,project,6309
+letters_minus_phonemes,1 length,project,6309
+"log_freq (SUBTLEX-US, project)",2 frequency and exposure,project,6309
+copies per pass,2 frequency and exposure,project,6309
+opc,5 spelling-sound consistency,project,6309
+log n_neighbours,3 orthographic similarity and letter patterns,project,6309
+opc_2,5 spelling-sound consistency,project,6156
+log n_neighbours_2,3 orthographic similarity and letter patterns,project,6309
+opc_3,5 spelling-sound consistency,project,6285
+log n_neighbours_3,3 orthographic similarity and letter patterns,project,6309
+"trained neighbours at 1, no background",8 neighbours within each training set,project,6309
+"trained neighbours at 1, with background",8 neighbours within each training set,project,6309
+neighbours gained at 1,8 neighbours within each training set,project,6309
+"opc among trained at 1, no background",8 neighbours within each training set,project,3793
+"opc among trained at 1, with background",8 neighbours within each training set,project,4054
+change in opc among trained at 1,8 neighbours within each training set,project,3793
+"trained neighbours at 2, no background",8 neighbours within each training set,project,6309
+"trained neighbours at 2, with background",8 neighbours within each training set,project,6309
+neighbours gained at 2,8 neighbours within each training set,project,6309
+"opc among trained at 2, no background",8 neighbours within each training set,project,5299
+"opc among trained at 2, with background",8 neighbours within each training set,project,5482
+change in opc among trained at 2,8 neighbours within each training set,project,5299
+"trained neighbours at 3, no background",8 neighbours within each training set,project,6309
+"trained neighbours at 3, with background",8 neighbours within each training set,project,6309
+neighbours gained at 3,8 neighbours within each training set,project,6309
+"opc among trained at 3, no background",8 neighbours within each training set,project,6005
+"opc among trained at 3, with background",8 neighbours within each training set,project,6093
+change in opc among trained at 3,8 neighbours within each training set,project,6005
+first neighbour arrives with background,8 neighbours within each training set,project,6309
+family size among core words,6 morphology,project,6309
+tasa_sfi (d-ELP),2 frequency and exposure,d-ELP,6309
+"tasa_d (d-ELP, log)",2 frequency and exposure,d-ELP,6309
+tasa_u (d-ELP),2 frequency and exposure,d-ELP,6309
+"tasa_f (d-ELP, log)",2 frequency and exposure,d-ELP,6309
+"tasa_gr1 (d-ELP, log)",2 frequency and exposure,d-ELP,3658
+"tasa_gr2 (d-ELP, log)",2 frequency and exposure,d-ELP,5449
+"tasa_gr3 (d-ELP, log)",2 frequency and exposure,d-ELP,6029
+"tasa_gr4 (d-ELP, log)",2 frequency and exposure,d-ELP,6161
+"tasa_gr5 (d-ELP, log)",2 frequency and exposure,d-ELP,6259
+"tasa_gr6 (d-ELP, log)",2 frequency and exposure,d-ELP,6272
+"tasa_gr7 (d-ELP, log)",2 frequency and exposure,d-ELP,6272
+"tasa_gr8 (d-ELP, log)",2 frequency and exposure,d-ELP,6275
+"tasa_gr9 (d-ELP, log)",2 frequency and exposure,d-ELP,6279
+"tasa_gr10 (d-ELP, log)",2 frequency and exposure,d-ELP,6281
+"tasa_gr11 (d-ELP, log)",2 frequency and exposure,d-ELP,6282
+"tasa_gr12 (d-ELP, log)",2 frequency and exposure,d-ELP,6277
+"tasa_gr13 (d-ELP, log)",2 frequency and exposure,d-ELP,6184
+Log_Freq_HAL (d-ELP),2 frequency and exposure,d-ELP,6285
+Freq_SUBTLEXUS (d-ELP),2 frequency and exposure,d-ELP,6200
+"sub_unigram_freq (d-ELP, log)",2 frequency and exposure,d-ELP,6309
+"wiki_unigram_freq (d-ELP, log)",2 frequency and exposure,d-ELP,6309
+"cyplex_7_9_raw_freq (d-ELP, log)",2 frequency and exposure,d-ELP,6244
+cyplex_7_9_zipf_freq (d-ELP),2 frequency and exposure,d-ELP,6244
+cyplex_7_9_book_prop (d-ELP),2 frequency and exposure,d-ELP,6244
+"cyplex_10_12_raw_freq (d-ELP, log)",2 frequency and exposure,d-ELP,6294
+cyplex_10_12_zipf_freq (d-ELP),2 frequency and exposure,d-ELP,6294
+cyplex_10_12_book_prop (d-ELP),2 frequency and exposure,d-ELP,6294
+CD_SUBTLEXUS (d-ELP),2 frequency and exposure,d-ELP,6200
+Prevalence_Brys (d-ELP),7 meaning and people's ratings,d-ELP,5252
+Fam_Glasgow (d-ELP),7 meaning and people's ratings,d-ELP,2358
+AoA_Kuper (d-ELP),7 meaning and people's ratings,d-ELP,4349
+AoA_LWV (d-ELP),7 meaning and people's ratings,d-ELP,4251
+Conc_Brys (d-ELP),7 meaning and people's ratings,d-ELP,5222
+Imageability (d-ELP),7 meaning and people's ratings,d-ELP,2330
+"Nmeanings_Websters (d-ELP, log)",7 meaning and people's ratings,d-ELP,4809
+Valence_Warr (d-ELP),7 meaning and people's ratings,d-ELP,4031
+Valence_NRC (d-ELP),7 meaning and people's ratings,d-ELP,4656
+Arousal_Warr (d-ELP),7 meaning and people's ratings,d-ELP,4031
+Arousal_NRC (d-ELP),7 meaning and people's ratings,d-ELP,4656
+Emot_Assoc_Positive (d-ELP),7 meaning and people's ratings,d-ELP,3931
+Emot_Assoc_Joy (d-ELP),7 meaning and people's ratings,d-ELP,3931
+Sem_Diversity (d-ELP),7 meaning and people's ratings,d-ELP,6048
+"Sem_N (d-ELP, log)",7 meaning and people's ratings,d-ELP,6189
+NMorph (d-ELP),6 morphology,d-ELP,6309
+Siegelman_OSC (d-ELP),6 morphology,d-ELP,5964
+Marelli_OSC (d-ELP),6 morphology,d-ELP,4041
+NPhon (d-ELP),1 length,d-ELP,6309
+NSyll (d-ELP),1 length,d-ELP,6309
+"Ortho_N (d-ELP, log)",3 orthographic similarity and letter patterns,d-ELP,6285
+OLD20 (d-ELP),3 orthographic similarity and letter patterns,d-ELP,6211
+OLD20F (d-ELP),3 orthographic similarity and letter patterns,d-ELP,6211
+Orth_Spread (d-ELP),3 orthographic similarity and letter patterns,d-ELP,6088
+"BG_Sum (d-ELP, log)",3 orthographic similarity and letter patterns,d-ELP,6284
+"BG_Mean (d-ELP, log)",3 orthographic similarity and letter patterns,d-ELP,6284
+"BG_Frequency_By_Position (d-ELP, log)",3 orthographic similarity and letter patterns,d-ELP,6284
+"Phono_N (d-ELP, log)",4 phonological similarity and sound patterns,d-ELP,6285
+PLD20 (d-ELP),4 phonological similarity and sound patterns,d-ELP,6211
+PLD20F (d-ELP),4 phonological similarity and sound patterns,d-ELP,6211
+First_Phon_bilabial (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_labiodental (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_interdental (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_alveolar (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_palatal (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_velar (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_glottal (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_stop (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_fricative (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_affricate (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_nasal (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_liquid (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_glide (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+First_Phon_voiced (d-ELP),4 phonological similarity and sound patterns,d-ELP,6197
+"Phonographic_N (d-ELP, log)",5 spelling-sound consistency,d-ELP,6285
+Phonographic_N_Freq (d-ELP),5 spelling-sound consistency,d-ELP,3782
+spell2pron (d-ELP),5 spelling-sound consistency,d-ELP,6309
+Consistency_Token_FF_O (d-ELP),5 spelling-sound consistency,d-ELP,6089
+Consistency_Token_FF_R (d-ELP),5 spelling-sound consistency,d-ELP,6089
+Consistency_Token_FB_O (d-ELP),5 spelling-sound consistency,d-ELP,6089
+Consistency_Token_FB_R (d-ELP),5 spelling-sound consistency,d-ELP,6089
+part of speech: Noun,7 meaning and people's ratings,d-ELP,6309
+part of speech: Verb,7 meaning and people's ratings,d-ELP,6309
+part of speech: Adjective,7 meaning and people's ratings,d-ELP,6309
+part of speech: Adverb,7 meaning and people's ratings,d-ELP,6309
+part of speech: Name,7 meaning and people's ratings,d-ELP,6309
+"Freq_KF (ELP, log)",2 frequency and exposure,ELP,5811
+"OG_N (ELP, log)",3 orthographic similarity and letter patterns,ELP,5993
+"OG_N_H (ELP, log)",3 orthographic similarity and letter patterns,ELP,5993
+"Phono_N_H (ELP, log)",4 phonological similarity and sound patterns,ELP,5993
+Semantic_Neighborhood_Density (ELP),7 meaning and people's ratings,ELP,5993
+"Semantic_Neighbors (ELP, log)",7 meaning and people's ratings,ELP,5993
+Body_Object_Interaction (ELP),7 meaning and people's ratings,ELP,3151
+Emotional_Dominance (ELP),7 meaning and people's ratings,ELP,4001
+"Assoc_Freq_R1 (ELP, log)",7 meaning and people's ratings,ELP,5525
+"Assoc_Types_R1 (ELP, log)",7 meaning and people's ratings,ELP,5525
+"Assoc_Freq_R123 (ELP, log)",7 meaning and people's ratings,ELP,5801
+"Assoc_Types_R123 (ELP, log)",7 meaning and people's ratings,ELP,5801
+Chee spelling-to-sound first_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound mean_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound min_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound last_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound first_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound mean_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound min_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound last_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound first_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound mean_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound min_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound last_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound first_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound mean_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound min_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound last_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound first_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound mean_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound min_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee spelling-to-sound last_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling first_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling mean_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling min_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling last_O,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling first_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling mean_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling min_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling last_N,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling first_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling mean_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling min_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling last_C,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling first_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling mean_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling min_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling last_ON,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling first_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling mean_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling min_R,5 spelling-sound consistency,Chee et al. 2020,6165
+Chee sound-to-spelling last_R,5 spelling-sound consistency,Chee et al. 2020,6165
+NSyll (Chee),1 length,Chee et al. 2020,6165
+phonotactic: mean positional phoneme probability,4 phonological similarity and sound patterns,computed (Vitevitch & Luce style),6309
+phonotactic: mean positional biphone probability,4 phonological similarity and sound patterns,computed (Vitevitch & Luce style),6304
+phonotactic: least probable phoneme,4 phonological similarity and sound patterns,computed (Vitevitch & Luce style),6309
+phonotactic: least probable biphone,4 phonological similarity and sound patterns,computed (Vitevitch & Luce style),6304
+letters: mean positional letter probability,3 orthographic similarity and letter patterns,computed,6309
+letters: mean positional bigram probability,3 orthographic similarity and letter patterns,computed,6308
+letters: least probable letter,3 orthographic similarity and letter patterns,computed,6309
+letters: least probable bigram,3 orthographic similarity and letter patterns,computed,6308
+letters: mean log trigram frequency,3 orthographic similarity and letter patterns,computed,6309
+letters: least frequent trigram (log),3 orthographic similarity and letter patterns,computed,6309
+letters: doubled letter,3 orthographic similarity and letter patterns,computed,6309
+letters: vowel letters,3 orthographic similarity and letter patterns,computed,6309
+letters: adjacent vowel letters,3 orthographic similarity and letter patterns,computed,6309
+letters: final e after a consonant sound,3 orthographic similarity and letter patterns,computed,6309
+syllables (vowel count),1 length,computed,6309
+stress: primary on first syllable,4 phonological similarity and sound patterns,computed,6309
+"stress: position of primary, as share of syllables",4 phonological similarity and sound patterns,computed,6309
+stress: has secondary stress,4 phonological similarity and sound patterns,computed,6309
+stress: typicality for its syllable count,4 phonological similarity and sound patterns,computed,6309
+sounds: unstressed vowels,4 phonological similarity and sound patterns,computed,6309
+sounds: longest consonant cluster,4 phonological similarity and sound patterns,computed,6309
+sounds: begins with a vowel,4 phonological similarity and sound patterns,computed,6309
+sounds: ends with a vowel,4 phonological similarity and sound patterns,computed,6309
+letter a,9 which letters and phonemes the word contains,computed,6309
+letter b,9 which letters and phonemes the word contains,computed,6309
+letter c,9 which letters and phonemes the word contains,computed,6309
+letter d,9 which letters and phonemes the word contains,computed,6309
+letter e,9 which letters and phonemes the word contains,computed,6309
+letter f,9 which letters and phonemes the word contains,computed,6309
+letter g,9 which letters and phonemes the word contains,computed,6309
+letter h,9 which letters and phonemes the word contains,computed,6309
+letter i,9 which letters and phonemes the word contains,computed,6309
+letter j,9 which letters and phonemes the word contains,computed,6309
+letter k,9 which letters and phonemes the word contains,computed,6309
+letter l,9 which letters and phonemes the word contains,computed,6309
+letter m,9 which letters and phonemes the word contains,computed,6309
+letter n,9 which letters and phonemes the word contains,computed,6309
+letter o,9 which letters and phonemes the word contains,computed,6309
+letter p,9 which letters and phonemes the word contains,computed,6309
+letter q,9 which letters and phonemes the word contains,computed,6309
+letter r,9 which letters and phonemes the word contains,computed,6309
+letter s,9 which letters and phonemes the word contains,computed,6309
+letter t,9 which letters and phonemes the word contains,computed,6309
+letter u,9 which letters and phonemes the word contains,computed,6309
+letter v,9 which letters and phonemes the word contains,computed,6309
+letter w,9 which letters and phonemes the word contains,computed,6309
+letter x,9 which letters and phonemes the word contains,computed,6309
+letter y,9 which letters and phonemes the word contains,computed,6309
+letter z,9 which letters and phonemes the word contains,computed,6309
+phoneme AA,9 which letters and phonemes the word contains,computed,6309
+phoneme AE,9 which letters and phonemes the word contains,computed,6309
+phoneme AH,9 which letters and phonemes the word contains,computed,6309
+phoneme AO,9 which letters and phonemes the word contains,computed,6309
+phoneme AW,9 which letters and phonemes the word contains,computed,6309
+phoneme AY,9 which letters and phonemes the word contains,computed,6309
+phoneme B,9 which letters and phonemes the word contains,computed,6309
+phoneme CH,9 which letters and phonemes the word contains,computed,6309
+phoneme D,9 which letters and phonemes the word contains,computed,6309
+phoneme DH,9 which letters and phonemes the word contains,computed,6309
+phoneme EH,9 which letters and phonemes the word contains,computed,6309
+phoneme ER,9 which letters and phonemes the word contains,computed,6309
+phoneme EY,9 which letters and phonemes the word contains,computed,6309
+phoneme F,9 which letters and phonemes the word contains,computed,6309
+phoneme G,9 which letters and phonemes the word contains,computed,6309
+phoneme HH,9 which letters and phonemes the word contains,computed,6309
+phoneme IH,9 which letters and phonemes the word contains,computed,6309
+phoneme IY,9 which letters and phonemes the word contains,computed,6309
+phoneme JH,9 which letters and phonemes the word contains,computed,6309
+phoneme K,9 which letters and phonemes the word contains,computed,6309
+phoneme L,9 which letters and phonemes the word contains,computed,6309
+phoneme M,9 which letters and phonemes the word contains,computed,6309
+phoneme N,9 which letters and phonemes the word contains,computed,6309
+phoneme NG,9 which letters and phonemes the word contains,computed,6309
+phoneme OW,9 which letters and phonemes the word contains,computed,6309
+phoneme OY,9 which letters and phonemes the word contains,computed,6309
+phoneme P,9 which letters and phonemes the word contains,computed,6309
+phoneme R,9 which letters and phonemes the word contains,computed,6309
+phoneme S,9 which letters and phonemes the word contains,computed,6309
+phoneme SH,9 which letters and phonemes the word contains,computed,6309
+phoneme T,9 which letters and phonemes the word contains,computed,6309
+phoneme TH,9 which letters and phonemes the word contains,computed,6309
+phoneme UH,9 which letters and phonemes the word contains,computed,6309
+phoneme UW,9 which letters and phonemes the word contains,computed,6309
+phoneme V,9 which letters and phonemes the word contains,computed,6309
+phoneme W,9 which letters and phonemes the word contains,computed,6309
+phoneme Y,9 which letters and phonemes the word contains,computed,6309
+phoneme Z,9 which letters and phonemes the word contains,computed,6309
+phoneme ZH,9 which letters and phonemes the word contains,computed,6309

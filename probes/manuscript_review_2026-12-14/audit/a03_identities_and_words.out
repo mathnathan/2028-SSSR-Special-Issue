@@ -1,0 +1,88 @@
+core words 6309 missing values per characteristic {'opc': 0, 'n_neighbours': 0, 'log_freq': 0, 'length': 0}
+
+== (a) correlation of one characteristic with one dimension's word scores
+  log2  dim 1 opc           Pearson r = +0.249413  |r| = 0.249413  naming.alignment = 0.249413  diff = 2.78e-17
+  log2  dim 1 n_neighbours  Pearson r = -0.248013  |r| = 0.248013  naming.alignment = 0.248013  diff = 5.55e-17
+  log2  dim 1 log_freq      Pearson r = -0.004959  |r| = 0.004959  naming.alignment = 0.004959  diff = 1.13e-17
+  log2  dim 1 length        Pearson r = +0.256118  |r| = 0.256118  naming.alignment = 0.256118  diff = 1.11e-16
+  log2  dim 2 opc           Pearson r = +0.089234  |r| = 0.089234  naming.alignment = 0.089234  diff = 1.39e-17
+  log2  dim 3 opc           Pearson r = -0.046548  |r| = 0.046548  naming.alignment = 0.046548  diff = 3.47e-17
+  level dim 1 opc           Pearson r = -0.101043  |r| = 0.101043  naming.alignment = 0.101043  diff = 0.00e+00
+  level dim 1 n_neighbours  Pearson r = -0.134192  |r| = 0.134192  naming.alignment = 0.134192  diff = 2.78e-17
+  level dim 1 log_freq      Pearson r = -0.235072  |r| = 0.235072  naming.alignment = 0.235072  diff = 5.55e-17
+  level dim 1 length        Pearson r = +0.144728  |r| = 0.144728  naming.alignment = 0.144728  diff = 1.11e-16
+  level dim 2 opc           Pearson r = -0.015517  |r| = 0.015517  naming.alignment = 0.015517  diff = 8.67e-18
+  level dim 3 opc           Pearson r = -0.057292  |r| = 0.057292  naming.alignment = 0.057292  diff = 6.94e-18
+  largest |(|r|) - naming.alignment| over 2 measures x 3 dimensions x 4 characteristics: 2.220e-16
+
+== (b) multiple correlation of a characteristic with the three dimensions' word scores
+  log2  opc           multiple R = 0.268954  root sum of squared r = 0.268954  summary.space_cosine = 0.268954  diff = 5.55e-17   control (dim 4 for dim 3): R = 0.264903
+  log2  n_neighbours  multiple R = 0.415240  root sum of squared r = 0.415240  summary.space_cosine = 0.415240  diff = 0.00e+00   control (dim 4 for dim 3): R = 0.428684
+  log2  log_freq      multiple R = 0.203694  root sum of squared r = 0.203694  summary.space_cosine = 0.203694  diff = 5.55e-17   control (dim 4 for dim 3): R = 0.206778
+  log2  length        multiple R = 0.428196  root sum of squared r = 0.428196  summary.space_cosine = 0.428196  diff = 4.44e-16   control (dim 4 for dim 3): R = 0.430466
+  level opc           multiple R = 0.117187  root sum of squared r = 0.117187  summary.space_cosine = 0.117187  diff = 1.39e-17   control (dim 4 for dim 3): R = 0.102867
+  level n_neighbours  multiple R = 0.175827  root sum of squared r = 0.175827  summary.space_cosine = 0.175827  diff = 2.22e-16   control (dim 4 for dim 3): R = 0.184196
+  level log_freq      multiple R = 0.247373  root sum of squared r = 0.247373  summary.space_cosine = 0.247373  diff = 2.78e-17   control (dim 4 for dim 3): R = 0.247300
+  level length        multiple R = 0.159533  root sum of squared r = 0.159533  summary.space_cosine = 0.159533  diff = 4.72e-16   control (dim 4 for dim 3): R = 0.155333
+  largest |R - summary.space_cosine|: 4.718e-16
+
+== P036 word facts
+  pint: {'role': 'core', 'opc': 1.75, 'n_neighbours': 32, 'length': 4, 'copies': 2}
+  mint: {'role': 'core', 'opc': 1.375, 'n_neighbours': 32, 'length': 4, 'copies': 3}
+  hint: {'role': 'core', 'opc': 1.3181818181818181, 'n_neighbours': 22, 'length': 4, 'copies': 3}
+  mist: {'role': 'holdout', 'opc': 1.2962962962962963, 'n_neighbours': 27, 'length': 4, 'copies': 2}
+  mints: not in the words table
+  Spearman among core words:
+    length        n_neighbours  Spearman -0.8132   Pearson -0.6888
+    length        opc           Spearman -0.1798   Pearson -0.0278
+    length        log_freq      Spearman -0.3641   Pearson -0.3690
+    n_neighbours  opc           Spearman +0.2042   Pearson -0.0248
+    n_neighbours  log_freq      Spearman +0.3361   Pearson +0.3691
+    opc           log_freq      Spearman +0.0741   Pearson +0.0231
+  core copies: min 1 median 3.0 max 15 | all trained words min 1 max 15
+  core families 4189
+
+== P040 checkpoint grid (acquisition.checkpoint_steps, src/lexlearn/acquisition.py lines 69-93; configs/base.yaml checkpoints, schedule.batch_size)
+  checkpoints to the first at or past 2^24: 1638 | runs.n_checkpoints distinct values: [1638] | first 512 last 16777216
+    doubling       512 to      1,024: 16 checkpoints
+    doubling     1,024 to      2,048: 32 checkpoints
+    doubling     2,048 to      4,096: 64 checkpoints
+    doubling     4,096 to      8,192: 117 checkpoints
+    doubling     8,192 to     16,384: 128 checkpoints
+    doubling    16,384 to     32,768: 128 checkpoints
+    doubling    32,768 to     65,536: 128 checkpoints
+    doubling    65,536 to    131,072: 128 checkpoints
+    doubling   131,072 to    262,144: 128 checkpoints
+    doubling   262,144 to    524,288: 128 checkpoints
+    doubling   524,288 to  1,048,576: 128 checkpoints
+    doubling 1,048,576 to  2,097,152: 128 checkpoints
+    doubling 2,097,152 to  4,194,304: 128 checkpoints
+    doubling 4,194,304 to  8,388,608: 128 checkpoints
+    doubling 8,388,608 to 16,777,216: 128 checkpoints
+
+== P040 / P043 from the acquisition and runs tables
+  records 2422656 forgotten 2422515 share 0.999942 | never lapsed 141
+  first_correct null: 0 | acquisition_point null: 0
+  acquisition point >= first correct in 0.999942 of records
+  withheld-word accuracy over 384 runs: min 0.7620 p05 0.7726 median 0.8016 p95 0.8274 max 0.8346
+  by learner (mean of 48 runs): {'e2d2': 0.7757, 'e2d2b4174': 0.8099, 'e2d4': 0.7825, 'e2d4b4174': 0.8171, 'e4d2': 0.7946, 'e4d2b4174': 0.8209, 'e4d4': 0.7938, 'e4d4b4174': 0.8228}
+  by learner means, range: 0.7757 to 0.8228
+  status: {'ended': 384} | latest core_read_at as log2: 23.773
+
+== P042 relative acquisition point: mean per run equal by construction
+  level alpha: max |alpha| = 0.000e+00 | grand mean of cell means 0.500079 | (W+1)/(2W) = 0.500079
+
+== P071 least consistent quarter: how many words
+  words strictly above the 75th percentile of OPC: 1525 of 6309 (0.2417) | mean contrast 0.108074 | r 0.172023
+  75th percentile of OPC = 1.6 | words at or above it: 1586
+
+== P058 / S5 recovery: the dimensions built in, and how many exceed the null
+  none          log2  arrays 200 retained_rate 0.035 over_retained_rate 0.035 | recovery_median {} | stability_word_median {1: 0.328, 2: 0.141, 3: 0.111, 4: nan, 5: nan, 6: nan, 7: nan}
+  none          level arrays 200 retained_rate 0.045 over_retained_rate 0.045 | recovery_median {} | stability_word_median {1: 0.373, 2: 0.217, 3: nan, 4: nan, 5: nan, 6: nan, 7: nan}
+  components_3  log2  arrays 100 retained_rate 1.000 over_retained_rate 1.000 | recovery_median {1: 0.996, 2: 0.994, 3: 0.978} | stability_word_median {1: 0.984, 2: 0.975, 3: 0.917, 4: 0.111, 5: 0.076, 6: 0.055, 7: 0.049}
+  components_3  level arrays 100 retained_rate 1.000 over_retained_rate 1.000 | recovery_median {1: 0.633, 2: 0.57, 3: 0.859} | stability_word_median {1: 0.975, 2: 0.944, 3: 0.898, 4: 0.151, 5: 0.088, 6: 0.061, 7: 0.05}
+  components_6  log2  arrays 100 retained_rate 1.000 over_retained_rate 0.850 | recovery_median {1: 0.996, 2: 0.994, 3: 0.978, 4: 0.856, 5: 0.75, 6: 0.747} | stability_word_median {1: 0.984, 2: 0.975, 3: 0.917, 4: 0.538, 5: 0.401, 6: 0.394, 7: 0.035}
+  components_6  level arrays 100 retained_rate 1.000 over_retained_rate 0.990 | recovery_median {1: 0.636, 2: 0.567, 3: 0.854, 4: 0.691, 5: 0.587, 6: 0.577} | stability_word_median {1: 0.975, 2: 0.945, 3: 0.898, 4: 0.513, 5: 0.361, 6: 0.321, 7: 0.037}
+  real array, singular value / null 95th, dimensions 1 to 7:
+    log2 [8.19, 7.89, 4.48, 1.93, 1.75, 1.7, 1.2] retained [True, True, True, True, True, True, True]
+    level [6.23, 5.1, 4.09, 1.89, 1.58, 1.48, 1.16] retained [True, True, True, True, True, True, True]

@@ -7,6 +7,33 @@ own branches off `main`.
 
 Started 2026-12-21 on the Mac (no GPU).
 
+## The desktop is back (28 December 2026)
+
+The RTX 5080 workstation can be reached again, and nothing on it was lost: the 384 trained runs,
+every table made from them, the original writing guide and the outputs of the exploratory analyses.
+Where a line below says something is lost, this section holds instead.
+
+- **The approved paper** is the Google Drive file `SSR_2028_manuscript_final.docx`
+  (ID 1-UJuSIh3_L0Xs4vBtb9ayzTBY18SvKCJ), read and approved by the co-authors. The copy in
+  `paper/drafts/` is that file as downloaded on 28 December. `paper/manuscript.md` has the same
+  text: the authors' last edits (affiliations, one accent, one word of the abstract, three labels
+  of Table 2) are carried into it, and it counts 5,000 words.
+- **The paper's numbers agree with the tables.** `probes/manuscript/check_numbers.py` rebuilds
+  57 phrases of the Word file from the tables, and finds all 57. With a 25% error planted in the
+  tables it finds none.
+- **Originals that replace rebuilt files:** `SSR_review.html`, the six review files in
+  `probes/manuscript_review_2026-12-14/out/`, with its audit and its copy of Figure 1, and the
+  outputs beside the scripts in `probes/rq3_joint_check/`.
+- **Laptop files that stay:** the submission guide `SSR_guide.html`, which is fuller than the
+  desktop's (kept as `tasks/inputs/SSR_guide_2026-12-12_desktop.html`), and `draw_measures.py`,
+  which draws the approved Figure 2 (the desktop's is `draw_measures_2026-12-13.py`).
+- **Left on the desktop:** the Chee et al. (2020) norms and `predictors.parquet`, which holds
+  values copied from them. Their terms have not been checked.
+- **The writing guide:** pull request 15 brings in the original with the rulings of 21 December
+  and replaces pull request 13.
+
+**Next: the supplement**, from `tasks/SUPPLEMENT_MAP.md`.
+
 ## Why this exists
 
 Work done on another machine (the RTX 5080 workstation) was never committed and is out of reach
@@ -491,7 +518,7 @@ Where Don's hand is in the passages Phase 1 touches (from his accepted edits):
 - [x] The ruling on exploratory numbers (given 2026-12-21, see Phase 1)
 - [x] Approval of the Phase 1 draft (given 2026-12-21)
 - [x] The word-count rule: 5,000 (editor), counted as in `SSR_guide.html` rules 1 to 3
-- [ ] Merge pull requests 13 and 14
+- [ ] Merge pull requests 15 and 14, and close 13, which 15 replaces
 - [ ] The open questions at the end of `SSR_guide.html` (what the 5,000 counts; any other
       rule from the editor or the call; keywords; the AI statement)
 

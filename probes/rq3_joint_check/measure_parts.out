@@ -1,0 +1,27 @@
+later misreading (acquisition point minus first correct, in doublings): mean 1.381, sd 1.120, zero in 0.000%; r(first correct, later) over all records 0.178; mean changes between right and wrong per word 101.8
+
+RELATIVE (rank within run)
+                                          interaction SS in this contrast  reliability  R2 flexible, standard characteristics  r with overall difficulty of the same part  r with acquisition-point effects
+acquisition point | background words                               21.670        0.987                                  0.300                                       0.009                             1.000
+acquisition point | encoder layers                                  9.646        0.971                                  0.185                                       0.008                             1.000
+acquisition point | decoder layers                                  5.408        0.949                                  0.175                                       0.029                             1.000
+first correct reading | background words                           15.742        0.944                                  0.479                                      -0.002                             0.573
+first correct reading | encoder layers                             20.608        0.958                                  0.223                                       0.005                             0.458
+first correct reading | decoder layers                              9.602        0.908                                  0.215                                       0.007                             0.450
+later misreading | background words                                42.747        0.962                                  0.098                                       0.041                             0.700
+later misreading | encoder layers                                  47.119        0.965                                  0.333                                       0.002                             0.398
+later misreading | decoder layers                                  18.950        0.911                                  0.190                                       0.011                             0.449
+  r between first-correct effects and later-misreading effects: background words +0.06; encoder layers -0.31; decoder layers -0.34
+
+LOG2 SCALE
+                                          interaction SS in this contrast  reliability  R2 flexible, standard characteristics  r with overall difficulty of the same part  r with acquisition-point effects
+acquisition point | background words                             1474.694        0.992                                  0.232                                       0.345                             1.000
+acquisition point | encoder layers                               1233.152        0.990                                  0.585                                      -0.747                             1.000
+acquisition point | decoder layers                                309.859        0.960                                  0.211                                      -0.323                             1.000
+first correct reading | background words                          719.303        0.971                                  0.189                                       0.238                             0.540
+first correct reading | encoder layers                            979.200        0.979                                  0.537                                      -0.749                             0.678
+first correct reading | decoder layers                            284.923        0.929                                  0.244                                      -0.344                             0.505
+later misreading | background words                              1081.328        0.977                                  0.094                                       0.436                             0.727
+later misreading | encoder layers                                 721.707        0.966                                  0.271                                      -0.394                             0.517
+later misreading | decoder layers                                 294.865        0.914                                  0.082                                      -0.046                             0.529
+  r between first-correct effects and later-misreading effects: background words -0.18; encoder layers -0.28; decoder layers -0.47

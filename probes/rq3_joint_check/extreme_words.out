@@ -1,0 +1,55 @@
+
+level dimension 1: learner weights {'e2d2': 0.36, 'e2d4': 0.33, 'e4d2': 0.36, 'e4d4': 0.37, 'e2d2b4174': -0.35, 'e2d4b4174': -0.36, 'e4d2b4174': -0.34, 'e4d4b4174': -0.36}
+  relatively HARDER with trained with background words (mean letters 6.0, phonemes 4.7, log freq 0.94, opc 1.64, neighbours 10.1; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    orchard ringed mantis labored favored winged palace richly chore bowl touching door taller safety touch bowling postal touched slavery hanged
+    dismay ninety caller escape turnip rowed hermit naval reasoned calling basic host ton son agency diseased estate private banging balance
+  relatively EASIER with trained with background words (mean letters 7.0, phonemes 6.2, log freq 0.48, opc 1.41, neighbours 4.6; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    spindle delicious bandage hinder supper spectrum fringe ballot cosmic giggled pebbles telescope barnacles metric classics pigments inverted
+    goggles buds epic dallas mammoth astride huts rotation prism mongols peddler stationary ambition diagnostic bronze nutrient perish membrane grid
+    substance numerous dizzy imported
+
+level dimension 2: learner weights {'e2d2': -0.48, 'e2d4': -0.21, 'e4d2': 0.23, 'e4d4': 0.44, 'e2d2b4174': -0.41, 'e2d4b4174': -0.25, 'e4d2b4174': 0.26, 'e4d4b4174': 0.43}
+  relatively HARDER with four encoder layers (mean letters 5.7, phonemes 4.5, log freq 0.67, opc 1.30, neighbours 8.4; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    dwell woke zip dwelling capsule equal hearing dwarf heaving bleak wagged weasel wagging zealand vigor peering pedal heap chore yoke ringed orally
+    velvet yolk yarn campus bringing wilt vastly blonde teeth opened yard hauled mammoth bandage yelling lettuce deeper yawn
+  relatively EASIER with four encoder layers (mean letters 5.0, phonemes 3.9, log freq 1.45, opc 1.44, neighbours 17.6; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    oar ill supper all niece prone up guard guarding there sport briskly clone attraction rome art shimmering know oppose deer peddler bonding ark
+    worst those health grasping bone stone stricken word worth stove groan work ant at war inn warn
+
+level dimension 3: learner weights {'e2d2': 0.26, 'e2d4': -0.47, 'e4d2': 0.4, 'e4d4': -0.22, 'e2d2b4174': 0.26, 'e2d4b4174': -0.45, 'e4d2b4174': 0.43, 'e4d4b4174': -0.21}
+  relatively HARDER with four decoder layers (mean letters 6.1, phonemes 5.0, log freq 0.96, opc 1.38, neighbours 7.0; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    error shiver fleming errand hoped differ dependent terror author vigor stature upon metal hull unbearable lincoln glacier frosty ever lily agree
+    stove wear plunged mirror polar string warp horror burrow campus terrible irish rally attendant region experiment flakes disorder trigger
+  relatively EASIER with four decoder layers (mean letters 5.2, phonemes 4.3, log freq 1.19, opc 1.31, neighbours 13.9; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    rotation ad theft inn ugly under inform insane mutation at inner location up roar tease lure disgrace shyly ink inch declining add compete lone
+    mom skunk ambition boy weird freshly exploring owed void strike tow scraping window antenna ash unsafe
+
+log2 dimension 1: learner weights {'e2d2': -0.07, 'e2d4': -0.14, 'e4d2': -0.46, 'e4d4': -0.48, 'e2d2b4174': 0.55, 'e2d4b4174': 0.47, 'e4d2b4174': 0.07, 'e4d4b4174': 0.06}
+  relatively HARDER with trained with background words (mean letters 7.5, phonemes 6.6, log freq 0.86, opc 1.72, neighbours 3.6; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    equator replaces canary mistaken criticize turbine imply divided concept narrator recited intention insurance protestant diseased gross reproduce
+    recommend statue personal demon ninety recite circulation guinea promoted medicine chocolate cigar leopard woolen vitamin television prescription
+    drought replacing smooth break irritated catalog
+  relatively EASIER with trained with background words (mean letters 7.1, phonemes 6.6, log freq 0.52, opc 1.37, neighbours 3.8; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    bandage diagnostic cosmic spindle athletic hinder barnacles geometric artistic dynamic astride zip equal bleak mammoth factual delicious rotation
+    romantic montana prism pebbles grid bronze pigments australian ballot goggles telescope liability differ astronomy fringe stationary graphic
+    metric consistency twig utility sneak
+
+log2 dimension 2: learner weights {'e2d2': 0.6, 'e2d4': 0.37, 'e4d2': -0.03, 'e4d4': -0.12, 'e2d2b4174': 0.16, 'e2d4b4174': -0.01, 'e4d2b4174': -0.44, 'e4d4b4174': -0.53}
+  relatively HARDER with four encoder layers (mean letters 6.9, phonemes 5.5, log freq 0.59, opc 1.71, neighbours 5.8; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    mantis ringed suburb chore replacing woke turbine peering winged zigzag hearing catalog capsule dwell orchard replaces hanged bringing vigor
+    intention equator clinging attended palace pulp dwelling forefinger statue shadow diseased unfavorable illuminated outright newcomer banged
+    borrowed meadow dismay labored hear
+  relatively EASIER with four encoder layers (mean letters 7.8, phonemes 7.3, log freq 0.48, opc 1.38, neighbours 2.6; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    fringe dynamic hinge spindle peddler superior pigments prism quotation antenna diagnostic decimal cascade consistency nutrient magnetic implement
+    artistic victorian athletic olympic fantastic ambition cultivate exert participate constraints musician chorus multiplied romantic ordeal orthodox
+    embroidered harpoon cosmic utility organic imitation inca
+
+log2 dimension 3: learner weights {'e2d2': 0.29, 'e2d4': -0.5, 'e4d2': 0.3, 'e4d4': -0.19, 'e2d2b4174': 0.37, 'e2d4b4174': -0.48, 'e4d2b4174': 0.38, 'e4d4b4174': -0.17}
+  relatively HARDER with four decoder layers (mean letters 6.8, phonemes 5.5, log freq 0.60, opc 1.44, neighbours 5.4; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    unbearable worshiped disorder plunging author acorn errand veranda dependent experiment manufacturer error ski upon echoed attitude burrow
+    flourished ceased shiver irish plunged solely canary vigor fleming phenomena athens retorted glacier debate polar occurring stature hoped hull
+    appetite leopard emphasize gear
+  relatively EASIER with four decoder layers (mean letters 7.5, phonemes 6.6, log freq 0.67, opc 1.29, neighbours 2.1; all core: 6.4, 5.3, 0.97, 1.39, 9.2)
+    mutation location rotation foundation asserted superior arcade imitation cartoon domain quotation antenna engage australia theft repair cocoa
+    discontent declining musician creation eyelid athletic vibrate humidity video newcomer inform harpoon persist utility mankind disgrace ambition
+    restore perceive reproduce artistic temptation grease

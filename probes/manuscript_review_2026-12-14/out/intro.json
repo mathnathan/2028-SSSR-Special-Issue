@@ -1,574 +1,594 @@
 {
- "section": "intro",
- "items": [
-  {
-   "id": "INTRO-01",
-   "paragraph": "P008",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Title page, word count",
-   "comment_ids": [
-    0
-   ],
-   "now": "3,993",
-   "problem": "The figure belongs to an earlier draft. Counted by the rule the line itself gives (main text P018 to P091, Appendix A and the figure captions, with headings and equation lines included), the text in numbered.txt runs to 7,496 words separated by spaces: 6,912 of main text, 279 of appendix and 305 of captions.",
-   "do": "Leave the figure blank until all five sections of this pass are applied, then count once by the same rule and enter the result. Do not enter the figure above; it describes the text before this pass.",
-   "replacement": "Word count. [count after this pass is applied] (main text, appendix and figure captions, excluding abstract, references and tables).",
-   "reply": "Recounted after the December revision, by the rule stated on the line."
-  },
-  {
-   "id": "INTRO-02",
-   "paragraph": "P010",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Title page, statement on generative AI",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The statement names one model version, although the work ran over several months and this editing pass runs on a different model from the one named. 'Used during analysis' does not say what the tool did; the repository's own instructions have it writing, testing and committing the code, which is more than the phrase suggests. Journals that ask for this statement ask for the tool, its version and how it was used.",
-   "do": "Confirm from the project's records which model versions were used and when, and fill the bracket. Check each clause of the replacement against what happened before it goes in. Keep the sentence on responsibility as it is.",
-   "replacement": "Use of generative AI. Claude Code (Anthropic; [model versions and period of use, to be confirmed]) was used under the authors' direction to write and test the code for training and analysis, and to edit the manuscript. The authors reviewed and verified all output and take full responsibility for the content of this article.",
-   "reply": null
-  },
-  {
-   "id": "INTRO-03",
-   "paragraph": "P018",
-   "kind": "error",
-   "priority": "must",
-   "where": "Title above the Introduction",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The paper has two titles. The title page (P001) and the page that carries the Abstract (P011) agree with each other; the title above the Introduction is a different one, left from an earlier draft. Its subtitle also opens with a phrase the reader has not met and does not use.",
-   "do": "Replace the title on P018 with the one on P001 and P011. That title is in the reader's own words (individual differences in word reading) and is the one the journal will record from the title page.",
-   "replacement": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading",
-   "reply": null
-  },
-  {
-   "id": "INTRO-04",
-   "paragraph": "P013",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Abstract, Purpose, whole paragraph",
-   "comment_ids": [
-    1
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P013, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-05",
-   "paragraph": "P014",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Abstract, Method, first and last sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P014, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-06",
-   "paragraph": "P014",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Abstract, Method, after the first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P014, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-07",
-   "paragraph": "P015",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Abstract, Results, first sentence",
-   "comment_ids": [
-    2
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P015, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-08",
-   "paragraph": "P015",
-   "kind": "comment",
-   "priority": "must",
-   "where": "Abstract, Results, second sentence",
-   "comment_ids": [
-    3
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P015, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-09",
-   "paragraph": "P015",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Abstract, Results, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": "The term is ruled out: orthographic neighborhoods are defined by spelling alone, and the idea here is spelling–sound consistency. 'Primary dimension' is 'leading dimension' in the Results. The .25 is the correlation for the acquisition point (P069, .249); for the relative acquisition point it is .10 (P070), and the Abstract gives only the larger.",
-   "do": "Replace the sentence. Use 'spelling–sound consistency' and 'leading dimension', and write 'correlated' for 'associated'. The replacement keeps the one figure, because the Abstract speaks only of acquisition points and Don Compton wants it shorter. If Nathan would sooner report both, the parenthesis becomes '(r = .25 for the amount of training a word required, .10 for its order of acquisition)', at a cost of 13 words.",
-   "replacement": "Spelling–sound consistency was modestly correlated with the leading dimension (r = .25).",
-   "reply": null
-  },
-  {
-   "id": "INTRO-10",
-   "paragraph": "P015",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Abstract, Results, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P015, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-11",
-   "paragraph": "P016",
-   "kind": "cut",
-   "priority": "should",
-   "where": "Abstract, Conclusion",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P016, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-12",
-   "paragraph": "P019",
-   "kind": "error",
-   "priority": "consider",
-   "where": "Introduction, first paragraph, first citation",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P019, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-13",
-   "paragraph": "P020",
-   "kind": "error",
-   "priority": "should",
-   "where": "Introduction, second paragraph, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P020, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-14",
-   "paragraph": "P020",
-   "kind": "error",
-   "priority": "should",
-   "where": "Introduction, second paragraph, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P020, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-15",
-   "paragraph": "P022",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Item-Level Research, opening",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P022, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-16",
-   "paragraph": "P022",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Item-Level Research, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P022, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-17",
-   "paragraph": "P022",
-   "kind": "error",
-   "priority": "must",
-   "where": "Item-Level Research, second sentence, citation",
-   "comment_ids": [],
-   "now": null,
-   "problem": "A semicolon and a space are left where a citation was removed. The one entry for Kim et al. (2026) in the reference list is a study of pause times in rapid automatized naming, which is an odd source for a statement about item response models of word reading.",
-   "do": "Delete the trailing semicolon and space. Ask whoever added Kim et al. whether that is the work meant; if not, replace or drop it. The revised paragraph keeps the citation until that is answered.",
-   "replacement": "(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020)",
-   "reply": null
-  },
-  {
-   "id": "INTRO-18",
-   "paragraph": "P022",
-   "kind": "error",
-   "priority": "consider",
-   "where": "Item-Level Research, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P022, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-19",
-   "paragraph": "P022",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Item-Level Research, fourth sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P022, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-20",
-   "paragraph": "P022",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Item-Level Research, last sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P022, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-21",
-   "paragraph": "P024",
-   "kind": "cut",
-   "priority": "consider",
-   "where": "Role of AI, first sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P024, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-22",
-   "paragraph": "P024",
-   "kind": "error",
-   "priority": "must",
-   "where": "Role of AI, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P024, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-23",
-   "paragraph": "P024",
-   "kind": "error",
-   "priority": "must",
-   "where": "Role of AI, last sentence of the first role",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P024, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-24",
-   "paragraph": "P025",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "Role of AI, second role, second sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P025, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-25",
-   "paragraph": "P025",
-   "kind": "cut",
-   "priority": "must",
-   "where": "Role of AI, second and third roles (P025 and the first three sentences of P026)",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P025, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-26",
-   "paragraph": "P026",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "Role of AI, third role (new)",
-   "comment_ids": [],
-   "now": null,
-   "problem": "With the two roles merged, the section promises three and gives two. The study does use artificial intelligence in a third way that the section never mentions and that the second research question depends on: the learners were built to differ in three known ways, which is why a dimension of the interaction can be traced to its source. No study of children can assign experience or makeup.",
-   "do": "Open P026 with this third role. It states the principle only; what the learners were stays in Simulated Learners. If Nathan or Don Compton would sooner not add a role, the alternative is to write 'in two ways' in P024 and move 'Third' out; the section is then shorter but says less about why the dimensions can be interpreted.",
-   "replacement": "Third, artificial intelligence provides control over how learners differ. Children differ from one another in many ways at once, and most of those differences are unmeasured. Artificial learners can be built to differ in a few known ways, in their experience and in their makeup, with everything else held equal, so that a pattern in the learner-by-word interaction can be traced to the difference th [... cut off in the log]",
-   "reply": null
-  },
-  {
-   "id": "INTRO-27",
-   "paragraph": "P026",
-   "kind": "cut",
-   "priority": "should",
-   "where": "Role of AI, last two sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P026, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-28",
-   "paragraph": "P028",
-   "kind": "leftover",
-   "priority": "must",
-   "where": "The Present Study, first two sentences",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-29",
-   "paragraph": "P028",
-   "kind": "error",
-   "priority": "must",
-   "where": "The Present Study, second sentence, third design factor",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-30",
-   "paragraph": "P028",
-   "kind": "error",
-   "priority": "must",
-   "where": "The Present Study, third sentence",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-31",
-   "paragraph": "P028",
-   "kind": "cut",
-   "priority": "must",
-   "where": "The Present Study, research questions and the sentence of hypotheses",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-32",
-   "paragraph": "P028",
-   "kind": "comment",
-   "priority": "must",
-   "where": "The Present Study, third research question",
-   "comment_ids": [
-    4
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-33",
-   "paragraph": "P028",
-   "kind": "comment",
-   "priority": "must",
-   "where": "The Present Study, after the third research question",
-   "comment_ids": [
-    5
-   ],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-34",
-   "paragraph": "P028",
-   "kind": "clarity",
-   "priority": "should",
-   "where": "The Present Study, third research question and hypothesis",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  },
-  {
-   "id": "INTRO-35",
-   "paragraph": "P028",
-   "kind": "clarity",
-   "priority": "consider",
-   "where": "The Present Study, paragraph break",
-   "comment_ids": [],
-   "now": null,
-   "problem": null,
-   "do": "[Not in the logs: this part of the item was not recovered.] The revised text of paragraph P028, in the whole section below, shows where this item ended.",
-   "replacement": null,
-   "reply": null
-  }
- ],
- "revised": [
-  {
-   "paragraph": "P008",
-   "heading": null,
-   "text": "Word count. [count after this pass is applied] (main text, appendix and figure captions, excluding abstract, references and tables)."
-  },
-  {
-   "paragraph": "P010",
-   "heading": null,
-   "text": "Use of generative AI. Claude Code (Anthropic; [model versions and period of use, to be confirmed]) was used under the authors' direction to write and test the code for training and analysis, and to edit the manuscript. The authors reviewed and verified all output and take full responsibility for the content of this article."
-  },
-  {
-   "paragraph": "P011",
-   "heading": null,
-   "text": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading"
-  },
-  {
-   "paragraph": "P013",
-   "heading": null,
-   "text": "Purpose: A word’s difficulty depends, in part, on the characteristics of the reader. With only one observation per reader–word combination, however, systematic learner-by-word interactions cannot be distinguished from random variability. We trained artificial learners repeatedly to isolate these interactions and to investigate what makes particular words difficult for particular learners."
-  },
-  {
-   "paragraph": "P014",
-   "heading": null,
-   "text": "Method: We trained eight versions of BRIDGE, a neural network model of word reading, 48 times each on the same 6,309 English words. The learners differed in breadth of word exposure and in the depth of the network’s print and sound components. We recorded when each training run acquired each word, separated these acquisition points into learner, word, and learner-by-word effects, and compared random halves of each learner’s training runs to estimate chance variation."
-  },
-  {
-   "paragraph": "P015",
-   "heading": null,
-   "text": "Results: The learner-by-word interaction accounted for 1.7% of the variance in mean acquisition points and was highly reliable (.97). Three dimensions accounted for 97% of the systematic interaction variance, replicated across random halves of the training runs, and corresponded to the three ways the learners differed. Spelling–sound consistency was modestly correlated with the leading dimension (r = .25). Inconsistent words were relatively harder for learners trained on more different words."
-  },
-  {
-   "paragraph": "P016",
-   "heading": null,
-   "text": "Conclusion: Training artificial learners repeatedly makes the learner-by-word interaction measurable and interpretable. The results suggest that the influence of a word characteristic on word-reading difficulty depends on the learner’s experience and makeup, and they yield predictions that can be tested in children."
-  },
-  {
-   "paragraph": "P017",
-   "heading": null,
-   "text": "Keywords: artificial intelligence; computational modeling; word reading; item-level analysis; learner-by-word interaction; reliability"
-  },
-  {
-   "paragraph": "P018",
-   "heading": null,
-   "text": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading"
-  },
-  {
-   "paragraph": "P019",
-   "heading": null,
-   "text": "The English orthography is characterized by probabilistic rather than strictly rule-governed mappings between orthography and phonology across multiple grain sizes (see Venezky, 1999; Ziegler & Goswami, 2005). The complex interplay of morphological regularities, syllabic constraints, and sublexical spelling–sound correspondences has led Seidenberg (2005, 2017) and colleagues (e.g., Plaut et al., 1996; Rueckl & Seidenberg, 2011; Seidenberg et al., 2020; Seidenberg & McClelland, 1989) to characterize English as quasi-regular. Learning to read within such a system requires children to develop sensitivity to the statistical structure of the orthography through accumulated experience with spoken and written language. Not surprisingly, the acquisition of accurate and efficient word-reading skills in English is characterized by substantial variability both across words and across children."
-  },
-  {
-   "paragraph": "P020",
-   "heading": null,
-   "text": "Some words are hard for every beginning reader (see Compton et al., 2026), whereas others are hard for some children and easy for others (e.g., Kearns et al., 2016; Kellenberger et al., 2024; Steacy et al., 2022). Developmental theories of word reading provide a theoretical basis for understanding this second source of variability by emphasizing the role of individual differences in linguistic experience and learning in the transition from novice to skilled word reading. In the accounts of Perfetti (2007) and Share (1995), the acquisition of word-specific knowledge reflects a learner’s history of experience with a particular word and with words that share its linguistic characteristics. Thus, the difficulty of a word should depend not only on its linguistic characteristics but also on the functional organization of the individual learner’s developing reading system. Consistent with this view, item-level studies that jointly model characteristics of readers and words have provided empirical evidence of systematic learner-by-word interactions in reading and spelling (e.g., de Jong & Molenaar, 2025; Rigobon et al., 2024). However, characterizing the nature and magnitude of these interactions has proven methodologically challenging. When each learner is observed only once on each word, systematic learner-by-word interactions cannot be distinguished from random variability associated with individual observations (Brennan, 2001; Cronbach et al., 1972). Disentangling these sources of variability requires independent replications of the same learner’s acquisition of the same word. Such replication is not possible with children because each learning experience alters the developing reading system, thereby changing the conditions under which subsequent learning occurs. Artificial learners, in contrast, can be trained again from the beginning under the same conditions, as many times as needed, providing a unique opportunity to isolate systematic learner-by-word interactions and investigate the mechanisms that give rise to them."
-  },
-  {
-   "paragraph": "P021",
-   "heading": "Learner-by-Word Interactions in Item-Level Research",
-   "text": ""
-  },
-  {
-   "paragraph": "P022",
-   "heading": null,
-   "text": "Item-level research has worked within this limit. Crossed random-effects and explanatory item response models treat readers and words as joint sources of variance (Baayen et al., 2008; De Boeck & Wilson, 2004). They estimate how much readers and words differ and which word characteristics predict difficulty, and can model how a child’s responses vary across items (Kim et al., 2026; Petscher et al., 2020; Steacy, 2020). Large item-level databases such as the developmental English Lexicon Project (d-ELP; Compton et al., 2026) now estimate the difficulty of thousands of words. Because each child reads each word once, however, the child-by-word interaction as a whole remains part of the residual. Studies therefore test interactions between named predictors, as Steacy et al. (2022) did for word reading skill by morphological structure. Two prior questions are left open: how large the whole interaction is, and whether a few dimensions would describe it, as a few factors describe a battery of tests."
-  },
-  {
-   "paragraph": "P023",
-   "heading": "The Role of Artificial Intelligence in This Study",
-   "text": ""
-  },
-  {
-   "paragraph": "P024",
-   "heading": null,
-   "text": "To overcome this limitation, the present study uses artificial intelligence in three ways. First, artificial intelligence provides a computational model of the learner. BRIDGE (Crock, 2026) is a neural network of the kind that underlies current language technologies (a transformer; Vaswani et al., 2017), trained in the present study to produce the pronunciation of printed English words. It learns spelling-sound regularities from exposure, with no rules programmed, and so continues the tradition of connectionist learning models of reading (Plaut et al., 1996; Seidenberg & McClelland, 1989). BRIDGE’s correspondence to children’s word reading is evaluated in [link]."
-  },
-  {
-   "paragraph": "P025",
-   "heading": null,
-   "text": "Second, artificial intelligence provides the replication that children cannot. The same learner can be trained again from the beginning, on the same words and under the same conditions, so that its training runs differ only by chance. Rather than treating this chance variation as a methodological nuisance, we measure it: the differences among a learner’s training runs give an empirical estimate of random variability in word acquisition, against which the magnitude of the learner-by-word interaction can be evaluated."
-  },
-  {
-   "paragraph": "P026",
-   "heading": null,
-   "text": "Third, artificial intelligence provides control over how learners differ. Children differ from one another in many ways at once, and most of those differences are unmeasured. Artificial learners can be built to differ in a few known ways, in their experience and in their makeup, with everything else held equal, so that a pattern in the learner-by-word interaction can be traced to the difference that produced it. The findings of the present study are derived from artificial rather than human learners. Their value for reading research lies in the theoretically motivated, empirically testable predictions they generate concerning individual differences in children’s word-reading development."
-  },
-  {
-   "paragraph": "P027",
-   "heading": "The Present Study",
-   "text": ""
-  },
-  {
-   "paragraph": "P028",
-   "heading": null,
-   "text": "In the present study, we trained eight BRIDGE learners 48 times each. The learners differed in three ways: the depth (number of processing layers) of the print encoder, the part of the network that processes a word’s letters; the depth of the sound decoder, the part that produces its pronunciation; and the breadth of word exposure, the number of different words a learner was trained on with the total amount of training held equal. For each training run, we recorded the acquisition point of each of 6,309 words: the amount of training experience the learner needed to acquire the word, counting later lapses as well as the training before its first correct reading."
-  },
-  {
-   "paragraph": "P028a",
-   "heading": null,
-   "text": "This design allowed us to address three research questions. First, how much of the learner-by-word interaction variance in word acquisition is systematic, and how much is random variability across training runs (research question 1)? We hypothesized that a substantial proportion would be systematic. Second, can the systematic interaction be characterized by a small number of underlying dimensions that replicate across independent sets of training runs (research question 2)? We hypothesized that it could. Third, is spelling–sound consistency correlated with the leading dimension, the one that accounts for the most interaction variance (research question 3)? We chose consistency in advance because, in the accounts of Perfetti (2007) and Share (1995), the difficulty of a word depends on the learner’s experience with similar words, and the effect of consistency depends in particular on the balance between similarly spelled words that share the word’s pronunciation and those that do not (Jared et al., 1990). Which of those words a learner has met depends on how widely the learner has read, so the effect of consistency should differ from one learner to another. We therefore hypothesized that consistency would be correlated with the leading dimension independent of overall word difficulty."
-  }
- ]
+  "section": "Title page lines, Abstract, Introduction, Item-Level Research, Role of AI, The Present Study (P008 to P028)",
+  "summary": "The first two paragraphs of the Introduction carry the paper's argument well and are left almost as Don Compton wrote them; two small corrections are proposed, one of which removes a phrase the Method contradicts. The same argument is then made three more times, in P022, P025 and P026, so the main move is to give each later section its own job: P022 says what item-level research does within the limit and names the two questions it leaves open, and the section on artificial intelligence gets three roles that do not overlap (a model of the learner, replication, and control over how learners differ). The Present Study has two errors of fact (breadth of exposure described as amount, and an acquisition point described as the first correct reading), states each research question twice, and still uses the term for consistency that Jay Rueckl and Nuria Gutierrez objected to; the revision states each question once with its hypothesis and adds the two sentences of rationale Nuria asked for. The Abstract is cut from 298 words to 232 (labels not counted) with its four parts kept, the ruled-out term replaced, the direction of the consistency result stated, and one sentence added to the Method so that the Results can refer to the three ways the learners differed. Three things on the title page need Nathan: the word count, which is far out of date, the model version in the statement on generative AI, and which of the two titles stands. Counted over the whole section, the text goes from 1,497 words to 1,521: the Abstract loses 66 and the section on artificial intelligence 45, and The Present Study gains 89, which is the rationale for consistency and the plain descriptions of the three design factors and of the acquisition point.",
+  "items": [
+    {
+      "id": "INTRO-01",
+      "paragraph": "P008",
+      "where": "Title page, word count",
+      "kind": "comment",
+      "priority": "must",
+      "now": "3,993",
+      "problem": "The figure belongs to an earlier draft. Counted by the rule the line itself gives (main text P018 to P091, Appendix A and the figure captions, with headings and equation lines included), the text in numbered.txt runs to 7,496 words separated by spaces: 6,912 of main text, 279 of appendix and 305 of captions.",
+      "do": "Leave the figure blank until all five sections of this pass are applied, then count once by the same rule and enter the result. Do not enter the figure above; it describes the text before this pass.",
+      "replacement": "Word count. [count after this pass is applied] (main text, appendix and figure captions, excluding abstract, references and tables).",
+      "comment_ids": [
+        0
+      ],
+      "reply": "Recounted after the December revision, by the rule stated on the line."
+    },
+    {
+      "id": "INTRO-02",
+      "paragraph": "P010",
+      "where": "Title page, statement on generative AI",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "running Opus 5.5, was used during analysis and to edit the manuscript",
+      "problem": "The statement names one model version, although the work ran over several months and this editing pass runs on a different model from the one named. 'Used during analysis' does not say what the tool did; the repository's own instructions have it writing, testing and committing the code, which is more than the phrase suggests. Journals that ask for this statement ask for the tool, its version and how it was used.",
+      "do": "Confirm from the project's records which model versions were used and when, and fill the bracket. Check each clause of the replacement against what happened before it goes in. Keep the sentence on responsibility as it is.",
+      "replacement": "Use of generative AI. Claude Code (Anthropic; [model versions and period of use, to be confirmed]) was used under the authors' direction to write and test the code for training and analysis, and to edit the manuscript. The authors reviewed and verified all output and take full responsibility for the content of this article.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-03",
+      "paragraph": "P018",
+      "where": "Title above the Introduction",
+      "kind": "error",
+      "priority": "must",
+      "now": "Replicated Artificial Learners Make Learner-by-Word Interactions in Word Reading Observable",
+      "problem": "The paper has two titles. The title page (P001) and the page that carries the Abstract (P011) agree with each other; the title above the Introduction is a different one, left from an earlier draft. Its subtitle also opens with a phrase the reader has not met and does not use.",
+      "do": "Replace the title on P018 with the one on P001 and P011. That title is in the reader's own words (individual differences in word reading) and is the one the journal will record from the title page.",
+      "replacement": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-04",
+      "paragraph": "P013",
+      "where": "Abstract, Purpose, whole paragraph",
+      "kind": "comment",
+      "priority": "must",
+      "now": "Recent advances in artificial intelligence provide new computational tools for addressing this question at a level of granularity and scale previously unattainable.",
+      "problem": "The Abstract runs to 298 words, labels not counted, and the Purpose takes 104 of them. Its first sentence repeats the title, and its second is a general claim about artificial intelligence that no later sentence takes up. The argument of the paper starts at the third sentence.",
+      "do": "Delete the first two sentences. Keep the argument of the remaining three in fewer words: the finding of the item-level studies, the limit of one observation, and what was done about it. With the changes to the other three parts below, the Abstract comes to 232 words. The journal's limit could not be read from its website during this pass. If it is 200 words, the next cuts are the clause on random halves in the Results and the last clause of the Conclusion.",
+      "replacement": "Purpose: A word’s difficulty depends, in part, on the characteristics of the reader. With only one observation per reader–word combination, however, systematic learner-by-word interactions cannot be distinguished from random variability. We trained artificial learners repeatedly to isolate these interactions and to investigate what makes particular words difficult for particular learners.",
+      "comment_ids": [
+        1
+      ],
+      "reply": "Cut from 298 words to 232 with the four parts kept. The first two sentences of the Purpose and the interpretive clause that closed the Results came out; the Method gained one sentence on how the learners differed, because the Results refer to it."
+    },
+    {
+      "id": "INTRO-05",
+      "paragraph": "P014",
+      "where": "Abstract, Method, first and last sentences",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "eight configurations of BRIDGE, a transformer model of word reading",
+      "problem": "Three words here are the project's and not the reader's. 'Configurations' is ruled out in favor of learners. 'Transformer' means nothing to a reader who has not met machine learning. The last sentence ends 'to measure the noise in the interaction', where the ruling is chance variation.",
+      "do": "Replace the paragraph. 'Compared random halves of each learner's training runs' stays, because it is right and it is the split-half comparison in the reader's words.",
+      "replacement": "Method: We trained eight versions of BRIDGE, a neural network model of word reading, 48 times each on the same 6,309 English words. The learners differed in breadth of word exposure and in the depth of the network’s print and sound components. We recorded when each training run acquired each word, separated these acquisition points into learner, word, and learner-by-word effects, and compared random halves of each learner’s training runs to estimate chance variation.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-06",
+      "paragraph": "P014",
+      "where": "Abstract, Method, after the first sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "48 times each on 6,309 English words",
+      "problem": "The Results say that three dimensions matched 'the three ways the learners differed', but the Method never says the learners differed, so the reader meets the answer before the design.",
+      "do": "Add one sentence that gives the three design factors in plain terms, and write 'the same 6,309 English words' so that the crossing of learners and words is clear. 'Breadth of word exposure' is explained by the last sentence of the Results (learners trained on more different words). The sentence is already in the replacement under INTRO-05.",
+      "replacement": "The learners differed in breadth of word exposure and in the depth of the network’s print and sound components.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-07",
+      "paragraph": "P015",
+      "where": "Abstract, Results, first sentence",
+      "kind": "comment",
+      "priority": "must",
+      "now": "The interaction held 1.7% of the variance in acquisition (reliability .97).",
+      "problem": "Nuria Gutierrez marked this sentence to be read again against the Method. It does not say which interaction, the variance of what, or what the .97 is the reliability of. The Results (P061) give the 1.7% as a share of the variance among the means of the 48 training runs, not among single observations.",
+      "do": "Replace the sentence. Name the interaction in full on its first appearance in the Results, say that the variance is that of mean acquisition points, and attach the reliability to the interaction.",
+      "replacement": "The learner-by-word interaction accounted for 1.7% of the variance in mean acquisition points and was highly reliable (.97).",
+      "comment_ids": [
+        2
+      ],
+      "reply": "Rewritten to say which variance (mean acquisition points over the training runs) and what the .97 describes (the reliability of the interaction). It will be read once more against the Method when that section is final."
+    },
+    {
+      "id": "INTRO-08",
+      "paragraph": "P015",
+      "where": "Abstract, Results, second sentence",
+      "kind": "comment",
+      "priority": "must",
+      "now": "Three dimensions carried 97% of it",
+      "problem": "Laura Steacy asks what 'it' is. The nearest noun is the variance in acquisition, which is the wrong one. The 97% is a share of the systematic part of the interaction variance (P065 and Table 3: 97.6% for the acquisition point and 96.6% for the relative acquisition point). The same sentence lists the three design factors, which the Method now gives.",
+      "do": "Replace the sentence. Name the variance, and let 'the three ways the learners differed' point back to the Method.",
+      "replacement": "Three dimensions accounted for 97% of the systematic interaction variance, replicated across random halves of the training runs, and corresponded to the three ways the learners differed.",
+      "comment_ids": [
+        3
+      ],
+      "reply": "Yes, interaction variance, and more exactly its systematic part. The sentence now reads: three dimensions accounted for 97% of the systematic interaction variance."
+    },
+    {
+      "id": "INTRO-09",
+      "paragraph": "P015",
+      "where": "Abstract, Results, third sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "Orthographic neighborhood consistency was modestly associated with the primary dimension of learner-by-word interaction variance (r = .25).",
+      "problem": "The term is ruled out: orthographic neighborhoods are defined by spelling alone, and the idea here is spelling–sound consistency. 'Primary dimension' is 'leading dimension' in the Results. The .25 is the correlation for the acquisition point (P069, .249); for the relative acquisition point it is .10 (P070), and the Abstract gives only the larger.",
+      "do": "Replace the sentence. Use 'spelling–sound consistency' and 'leading dimension', and write 'correlated' for 'associated'. The replacement keeps the one figure, because the Abstract speaks only of acquisition points and Don Compton wants it shorter. If Nathan would sooner report both, the parenthesis becomes '(r = .25 for the amount of training a word required, .10 for its order of acquisition)', at a cost of 13 words.",
+      "replacement": "Spelling–sound consistency was modestly correlated with the leading dimension (r = .25).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-10",
+      "paragraph": "P015",
+      "where": "Abstract, Results, last sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "Differences in word exposure systematically altered the relative difficulty of acquiring inconsistent words",
+      "problem": "The sentence says that something changed but not in which direction, and the direction is the finding (P071). 'Word exposure' leaves open whether the amount or the breadth differed; the amount was equal. The second half of the sentence, from 'suggesting that', is interpretation and says what the Conclusion says again.",
+      "do": "Replace the sentence with the direction of the result, in one short sentence, and delete everything from 'suggesting that' to the end. The interpretation stays in the Conclusion.",
+      "replacement": "Inconsistent words were relatively harder for learners trained on more different words.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-11",
+      "paragraph": "P016",
+      "where": "Abstract, Conclusion",
+      "kind": "cut",
+      "priority": "should",
+      "now": "Replicated artificial learners turn the learner-by-word interaction into a measured quantity with interpretable structure.",
+      "problem": "The first sentence opens with a phrase the reader does not use. The second repeats the close of the Results and ends on a long noun phrase; neither says what the result offers research with children, which is where the paper ends.",
+      "do": "Replace the paragraph. Keep the second sentence in shorter form (experience and makeup stand for the accumulated linguistic experience and functional organization of the longer version) and end on the predictions for children.",
+      "replacement": "Conclusion: Training artificial learners repeatedly makes the learner-by-word interaction measurable and interpretable. The results suggest that the influence of a word characteristic on word-reading difficulty depends on the learner’s experience and makeup, and they yield predictions that can be tested in children.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-12",
+      "paragraph": "P019",
+      "where": "Introduction, first paragraph, first citation",
+      "kind": "error",
+      "priority": "consider",
+      "now": "(see Ziegler & Goswami, 2005; Venezky, 1999)",
+      "problem": "Citations inside one pair of parentheses run in alphabetical order in APA style. Nothing else in this paragraph should change: it is the model for the rest of the paper. Six of the works it cites are missing from the reference list (see the handoffs).",
+      "do": "Reverse the two citations. Leave the rest of the paragraph as it is.",
+      "replacement": "(see Venezky, 1999; Ziegler & Goswami, 2005)",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-13",
+      "paragraph": "P020",
+      "where": "Introduction, second paragraph, first sentence",
+      "kind": "error",
+      "priority": "should",
+      "now": "Kellenberger et al., 2024, Steacy et al., 2022",
+      "problem": "A comma separates two citations where a semicolon belongs.",
+      "do": "Replace the comma after 2024 with a semicolon.",
+      "replacement": "Kellenberger et al., 2024; Steacy et al., 2022",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-14",
+      "paragraph": "P020",
+      "where": "Introduction, second paragraph, last sentence",
+      "kind": "error",
+      "priority": "should",
+      "now": "can be repeatedly trained under identical initial conditions",
+      "problem": "The Method says the opposite. In P035 the training runs of one learner differ by chance in three things, and the first is their starting weights. A reader who knows these models, Jay Rueckl among them, will take 'identical initial conditions' to mean identical starting weights, and runs that started identically and met the words in the same order would not be independent replications at all.",
+      "do": "Replace the phrase. Say that the learner is trained again from the beginning under the same conditions, and leave what varies by chance to the Method. This paragraph remains the one place where the argument about a single observation is made in full; nothing else in it changes.",
+      "replacement": "Artificial learners, in contrast, can be trained again from the beginning under the same conditions, as many times as needed, providing a unique opportunity to isolate systematic learner-by-word interactions and investigate the mechanisms that give rise to them.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-15",
+      "paragraph": "P022",
+      "where": "Item-Level Research, opening",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "Crossed random-effects and explanatory item response models treat readers and words",
+      "problem": "The paragraph before ended on artificial learners, and this one turns back to research with children without saying why. The reader's question at this point is what the field has done about the limit just described, and the paragraph answers it without saying that it is doing so.",
+      "do": "Add one short sentence at the head of the paragraph that takes up the limit from P020.",
+      "replacement": "Item-level research has worked within this limit. Crossed random-effects and explanatory item response models treat readers and words as joint sources of variance (Baayen et al., 2008; De Boeck & Wilson, 2004).",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-16",
+      "paragraph": "P022",
+      "where": "Item-Level Research, second sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "which word features predict difficulty",
+      "problem": "To this reader a feature is a phonological feature. The ruling is 'word characteristics'.",
+      "do": "Replace 'word features' with 'word characteristics'.",
+      "replacement": "which word characteristics predict difficulty",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-17",
+      "paragraph": "P022",
+      "where": "Item-Level Research, second sentence, citation",
+      "kind": "error",
+      "priority": "must",
+      "now": "(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020; )",
+      "problem": "A semicolon and a space are left where a citation was removed. The one entry for Kim et al. (2026) in the reference list is a study of pause times in rapid automatized naming, which is an odd source for a statement about item response models of word reading.",
+      "do": "Delete the trailing semicolon and space. Ask whoever added Kim et al. whether that is the work meant; if not, replace or drop it. The revised paragraph keeps the citation until that is answered.",
+      "replacement": "(Kim et al., 2026; Petscher et al., 2020; Steacy, 2020)",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-18",
+      "paragraph": "P022",
+      "where": "Item-Level Research, third sentence",
+      "kind": "error",
+      "priority": "consider",
+      "now": "the Developmental English Lexicon Project",
+      "problem": "The database's name is written with a small d in its own title (reference list, P106) and in P038, and with a capital here.",
+      "do": "Write 'developmental' with a small d.",
+      "replacement": "the developmental English Lexicon Project",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-19",
+      "paragraph": "P022",
+      "where": "Item-Level Research, fourth sentence",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Thus, a child-by-word variance component can only be estimated against a residual drawn from the same single observation.",
+      "problem": "This is the argument of P020 made a second time, one paragraph later, and in harder words. P020 owns it. What this paragraph needs from it is one clause, as the reason studies test named predictors.",
+      "do": "End the sentence about the d-ELP at 'thousands of words'. Replace this sentence and the clause 'but each child reads each word once' with the single sentence below, which says the same thing as a reader of crossed random-effects models would: the interaction as a whole stays in the residual.",
+      "replacement": "Because each child reads each word once, however, the child-by-word interaction as a whole remains part of the residual.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-20",
+      "paragraph": "P022",
+      "where": "Item-Level Research, last sentence",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "rather than asking how large the whole interaction is and whether it has structure",
+      "problem": "The two questions tucked into the end of this sentence are the first two research questions, and they are the reason the section exists. As a trailing clause they are easy to miss, and 'structure' is not yet a word the reader can picture.",
+      "do": "End the sentence at 'morphological structure'. Give the two open questions a sentence of their own, and say what structure would mean in terms this reader uses: a few dimensions, as in a factor analysis. That prepares 'a small number of underlying dimensions' in The Present Study.",
+      "replacement": "Studies therefore test interactions between named predictors, as Steacy et al. (2022) did for word reading skill by morphological structure. Two prior questions are left open: how large the whole interaction is, and whether a few dimensions would describe it, as a few factors describe a battery of tests.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-21",
+      "paragraph": "P024",
+      "where": "Role of AI, first sentence",
+      "kind": "cut",
+      "priority": "consider",
+      "now": "To overcome these methodological limitations and advance our understanding of individual differences in word reading, the present study uses artificial intelligence in three complementary ways.",
+      "problem": "The sentence carries two phrases that do no work ('and advance our understanding of individual differences in word reading', 'complementary'). The limitation is one, and P022 has just named it.",
+      "do": "Shorten the sentence so that it picks up 'this limit' from P022.",
+      "replacement": "To overcome this limitation, the present study uses artificial intelligence in three ways.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-22",
+      "paragraph": "P024",
+      "where": "Role of AI, second sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "a multi-modal transformer-based neural network behind current language technologies (Vaswani et al., 2017) trained in the present study to read printed English words aloud",
+      "problem": "The phrase does not parse: a network cannot be 'behind' technologies and 'trained in the present study' in one noun phrase. 'Multi-modal' and 'transformer-based' are words the reader has not met, and the first is not used again. The sentence also tries to introduce the role and the model at once.",
+      "do": "Split it in two. The first sentence states the role. The second introduces BRIDGE as a neural network of the kind used in current language technologies, gives 'transformer' once in parentheses with the citation, and says what it was trained to do here.",
+      "replacement": "First, artificial intelligence provides a computational model of the learner. BRIDGE (Crock, 2026) is a neural network of the kind that underlies current language technologies (a transformer; Vaswani et al., 2017), trained in the present study to produce the pronunciation of printed English words.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-23",
+      "paragraph": "P024",
+      "where": "Role of AI, last sentence of the first role",
+      "kind": "error",
+      "priority": "must",
+      "now": "is evaluated in Supplement 1",
+      "problem": "The reference leads nowhere. The supplements are numbered S1 to S5 (P095 to P099) and none of them compares BRIDGE with children; S1 is the architecture and training settings. The Discussion points to the same comparison as '[link]' (P085), and the reference list ends on the placeholder '[Companion paper.]' (P128).",
+      "do": "Decide where the comparison with children is reported, then name that one source here and in P085 in the same words, and either add it to the list of supplements as S6 or enter it in the reference list in place of the placeholder. Until then, write the same placeholder here as in P085. This sentence is the home of the pointer, because this is where the reader first asks whether the model reads as children do.",
+      "replacement": "BRIDGE’s correspondence to children’s word reading is evaluated in [link].",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-24",
+      "paragraph": "P025",
+      "where": "Role of AI, second role, second sentence",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "training runs (seeds)",
+      "problem": "The parenthesis gives the project's word for a thing the reader has just been given in their own words. The ruling is that the unit is a training run.",
+      "do": "Delete '(seeds)'. The whole paragraph is replaced under INTRO-25.",
+      "replacement": "training runs",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-25",
+      "paragraph": "P025",
+      "where": "Role of AI, second and third roles (P025 and the first three sentences of P026)",
+      "kind": "cut",
+      "priority": "must",
+      "now": "Second, artificial intelligence provides an experimental framework for investigating systematic learner-by-word interactions.",
+      "problem": "The second and third roles are one role. The second (P025) says that training a learner again separates the interaction from chance; the third (P026, 'a means of quantifying the variability in word acquisition') says that training a learner again measures chance. Both also repeat the close of P020, so the reader meets the same argument for the third and fourth time within a page.",
+      "do": "Merge them into one second role, in P025. Give P020's argument one clause (the same learner can be trained again), and keep the one idea that is new here, which is in P026: chance variation is measured and used as the standard, not set aside as a nuisance. Delete the first three sentences of P026.",
+      "replacement": "Second, artificial intelligence provides the replication that children cannot. The same learner can be trained again from the beginning, on the same words and under the same conditions, so that its training runs differ only by chance. Rather than treating this chance variation as a methodological nuisance, we measure it: the differences among a learner’s training runs give an empirical estimate of random variability in word acquisition, against which the magnitude of the learner-by-word interaction can be evaluated.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-26",
+      "paragraph": "P026",
+      "where": "Role of AI, third role (new)",
+      "kind": "clarity",
+      "priority": "should",
+      "now": null,
+      "problem": "With the two roles merged, the section promises three and gives two. The study does use artificial intelligence in a third way that the section never mentions and that the second research question depends on: the learners were built to differ in three known ways, which is why a dimension of the interaction can be traced to its source. No study of children can assign experience or makeup.",
+      "do": "Open P026 with this third role. It states the principle only; what the learners were stays in Simulated Learners. If Nathan or Don Compton would sooner not add a role, the alternative is to write 'in two ways' in P024 and move 'Third' out; the section is then shorter but says less about why the dimensions can be interpreted.",
+      "replacement": "Third, artificial intelligence provides control over how learners differ. Children differ from one another in many ways at once, and most of those differences are unmeasured. Artificial learners can be built to differ in a few known ways, in their experience and in their makeup, with everything else held equal, so that a pattern in the learner-by-word interaction can be traced to the difference that produced it.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-27",
+      "paragraph": "P026",
+      "where": "Role of AI, last two sentences",
+      "kind": "cut",
+      "priority": "should",
+      "now": "Although the findings of the present study are derived from artificial rather than human learners, they illustrate how artificial intelligence can be used",
+      "problem": "The two closing sentences run to 71 words, and the second repeats 'distinguish systematic learner-by-word interactions from random variability' once more. Two things in them are needed: the findings are about artificial learners, and their use is to yield predictions that can be tested in children.",
+      "do": "Replace the two sentences with the two below, which keep Don Compton's phrase about testable predictions. The Discussion (P085) then need not say again that the learners are not a stand-in for children.",
+      "replacement": "The findings of the present study are derived from artificial rather than human learners. Their value for reading research lies in the theoretically motivated, empirically testable predictions they generate concerning individual differences in children’s word-reading development.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-28",
+      "paragraph": "P028",
+      "where": "The Present Study, first two sentences",
+      "kind": "leftover",
+      "priority": "must",
+      "now": "eight configurations of BRIDGE 48 times each. The configurations systematically varied along three dimensions",
+      "problem": "'Configurations' is ruled out in favor of learners. 'Three dimensions' is used here for the three design factors, and four sentences later 'dimensions' is what the second research question is about; the reader cannot tell that the two are different things. 'Encoder' and 'decoder' arrive with no description, and decoding means something else to this reader.",
+      "do": "Write 'eight BRIDGE learners' and 'differed in three ways'. Keep 'dimensions' for the dimensions of the interaction only. Put a plain description beside the encoder and the decoder; the full account stays in Simulated Learners.",
+      "replacement": "In the present study, we trained eight BRIDGE learners 48 times each. The learners differed in three ways: the depth (number of processing layers) of the print encoder, the part of the network that processes a word’s letters; the depth of the sound decoder, the part that produces its pronunciation; and the breadth of word exposure, the number of different words a learner was trained on with the total amount of training held equal.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-29",
+      "paragraph": "P028",
+      "where": "The Present Study, second sentence, third design factor",
+      "kind": "error",
+      "priority": "must",
+      "now": "the amount of word exposure",
+      "problem": "The design contradicts it. Every learner received the same total amount of training (P035); what differed was the number of different words that training was spread over.",
+      "do": "Replace with 'the breadth of word exposure' and say in one clause what that is. The wording is in the replacement under INTRO-28.",
+      "replacement": "the breadth of word exposure, the number of different words a learner was trained on with the total amount of training held equal",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-30",
+      "paragraph": "P028",
+      "where": "The Present Study, third sentence",
+      "kind": "error",
+      "priority": "must",
+      "now": "defined as the point in time during training at which the learner correctly decodes the input orthography .",
+      "problem": "This describes the first correct reading, which the Method says the measure is not (P041: the training during which the word was read incorrectly after that point counts as well). 'Decodes the input orthography' uses the reader’s word for sounding out in the network’s sense. A space stands before the period.",
+      "do": "Replace the definition with a short one that agrees with P041 and leaves the detail to the Method. If the Outcome section changes its wording, change this sentence to match.",
+      "replacement": "For each training run, we recorded the acquisition point of each of 6,309 words: the amount of training experience the learner needed to acquire the word, counting later lapses as well as the training before its first correct reading.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-31",
+      "paragraph": "P028",
+      "where": "The Present Study, research questions and the sentence of hypotheses",
+      "kind": "cut",
+      "priority": "must",
+      "now": "We hypothesized that a substantial proportion of the learner-by-word interaction variance would be systematic",
+      "problem": "The three questions are stated and then stated again as three hypotheses in almost the same words, so the reader goes through the list twice and learns nothing the second time.",
+      "do": "Put each question as a question and follow it at once with its hypothesis in one short sentence. Delete the closing sentence of hypotheses. 'Random variability in learning outcomes' becomes 'random variability across training runs', which says where the chance comes from.",
+      "replacement": "This design allowed us to address three research questions. First, how much of the learner-by-word interaction variance in word acquisition is systematic, and how much is random variability across training runs (research question 1)? We hypothesized that a substantial proportion would be systematic. Second, can the systematic interaction be characterized by a small number of underlying dimensions that replicate across independent sets of training runs (research question 2)? We hypothesized that it could.",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-32",
+      "paragraph": "P028",
+      "where": "The Present Study, third research question",
+      "kind": "comment",
+      "priority": "must",
+      "now": "orthographic neighborhood consistency, identified a priori as a theoretically important determinant of word-reading difficulty",
+      "problem": "Jay Rueckl points out that in this literature an orthographic neighborhood is defined by spelling alone, so the term names something else. The ruling is 'spelling–sound consistency' for the idea, with the measure (OPC) named and defined in Words and Training. The term occurs twice in this paragraph.",
+      "do": "Write 'spelling–sound consistency' in both places. Do not name the measure here; the reader meets it in the Method.",
+      "replacement": "Third, is spelling–sound consistency correlated with the leading dimension, the one that accounts for the most interaction variance (research question 3)?",
+      "comment_ids": [
+        4
+      ],
+      "reply": "Agreed. The idea is now called spelling–sound consistency throughout, and the measure is named where it is defined in Words and Training: OPC (Schmalz et al., 2026), the distance in pronunciation between a word and its orthographic neighbors, with the neighbors defined by spelling alone."
+    },
+    {
+      "id": "INTRO-33",
+      "paragraph": "P028",
+      "where": "The Present Study, after the third research question",
+      "kind": "comment",
+      "priority": "must",
+      "now": "identified a priori as a theoretically important determinant",
+      "problem": "Nuria Gutierrez asks for a reason for choosing consistency. The text says only that it was chosen in advance and is important, which is a reason to study its main effect, not its interaction with the learner. The reason is already half made in P020: a word's difficulty depends on the learner's experience with similar words.",
+      "do": "Add two sentences after the third question that finish that argument, citing only works already in the reference list. Then state the hypothesis. The reason is given here once and is not argued again in the Results.",
+      "replacement": "We chose consistency in advance because, in the accounts of Perfetti (2007) and Share (1995), the difficulty of a word depends on the learner’s experience with similar words, and the effect of consistency depends in particular on the balance between similarly spelled words that share the word’s pronunciation and those that do not (Jared et al., 1990). Which of those words a learner has met depends on how widely the learner has read, so the effect of consistency should differ from one learner to another. We therefore hypothesized that consistency would be correlated with the leading dimension independent of overall word difficulty.",
+      "comment_ids": [
+        5
+      ],
+      "reply": "Added. Two sentences in The Present Study now derive the choice from the accounts of Perfetti and Share already in the Introduction and from Jared et al. (1990): the effect of consistency depends on which similarly spelled words a learner has met, and that depends on how widely the learner has read. Please check that this is the rationale you had in mind."
+    },
+    {
+      "id": "INTRO-34",
+      "paragraph": "P028",
+      "where": "The Present Study, third research question and hypothesis",
+      "kind": "clarity",
+      "priority": "should",
+      "now": "the primary dimension of learner-by-word interactions",
+      "problem": "The dimension is 'primary' here and in the Abstract and 'leading' in the Results, and neither word is explained. A reader of factor analysis will guess that it is the first factor, but should not have to guess.",
+      "do": "Use 'leading dimension' everywhere and say once, here, that it is the dimension that accounts for the most interaction variance. Write 'correlated with' for 'accounted for variability along'. The wording is in the replacement under INTRO-32.",
+      "replacement": "the leading dimension, the one that accounts for the most interaction variance",
+      "comment_ids": [],
+      "reply": null
+    },
+    {
+      "id": "INTRO-35",
+      "paragraph": "P028",
+      "where": "The Present Study, paragraph break",
+      "kind": "clarity",
+      "priority": "consider",
+      "now": null,
+      "problem": "The section is one paragraph that does two things: it says what was done, and it asks three questions. The questions are what the Results headings refer back to, and they are easier to find at the head of a paragraph.",
+      "do": "Start a new paragraph at 'This design allowed us to address three research questions.' In the revised text this second paragraph is P028a.",
+      "replacement": null,
+      "comment_ids": [],
+      "reply": null
+    }
+  ],
+  "revised": [
+    {
+      "paragraph": "P008",
+      "heading": null,
+      "text": "Word count. [count after this pass is applied] (main text, appendix and figure captions, excluding abstract, references and tables)."
+    },
+    {
+      "paragraph": "P010",
+      "heading": null,
+      "text": "Use of generative AI. Claude Code (Anthropic; [model versions and period of use, to be confirmed]) was used under the authors' direction to write and test the code for training and analysis, and to edit the manuscript. The authors reviewed and verified all output and take full responsibility for the content of this article."
+    },
+    {
+      "paragraph": "P011",
+      "heading": null,
+      "text": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading"
+    },
+    {
+      "paragraph": "P013",
+      "heading": null,
+      "text": "Purpose: A word’s difficulty depends, in part, on the characteristics of the reader. With only one observation per reader–word combination, however, systematic learner-by-word interactions cannot be distinguished from random variability. We trained artificial learners repeatedly to isolate these interactions and to investigate what makes particular words difficult for particular learners."
+    },
+    {
+      "paragraph": "P014",
+      "heading": null,
+      "text": "Method: We trained eight versions of BRIDGE, a neural network model of word reading, 48 times each on the same 6,309 English words. The learners differed in breadth of word exposure and in the depth of the network’s print and sound components. We recorded when each training run acquired each word, separated these acquisition points into learner, word, and learner-by-word effects, and compared random halves of each learner’s training runs to estimate chance variation."
+    },
+    {
+      "paragraph": "P015",
+      "heading": null,
+      "text": "Results: The learner-by-word interaction accounted for 1.7% of the variance in mean acquisition points and was highly reliable (.97). Three dimensions accounted for 97% of the systematic interaction variance, replicated across random halves of the training runs, and corresponded to the three ways the learners differed. Spelling–sound consistency was modestly correlated with the leading dimension (r = .25). Inconsistent words were relatively harder for learners trained on more different words."
+    },
+    {
+      "paragraph": "P016",
+      "heading": null,
+      "text": "Conclusion: Training artificial learners repeatedly makes the learner-by-word interaction measurable and interpretable. The results suggest that the influence of a word characteristic on word-reading difficulty depends on the learner’s experience and makeup, and they yield predictions that can be tested in children."
+    },
+    {
+      "paragraph": "P017",
+      "heading": null,
+      "text": "Keywords: artificial intelligence; computational modeling; word reading; item-level analysis; learner-by-word interaction; reliability"
+    },
+    {
+      "paragraph": "P018",
+      "heading": null,
+      "text": "Which Words Are Hard for Whom? Using Artificial Learners to Investigate Individual Differences in Word Reading"
+    },
+    {
+      "paragraph": "P019",
+      "heading": null,
+      "text": "The English orthography is characterized by probabilistic rather than strictly rule-governed mappings between orthography and phonology across multiple grain sizes (see Venezky, 1999; Ziegler & Goswami, 2005). The complex interplay of morphological regularities, syllabic constraints, and sublexical spelling–sound correspondences has led Seidenberg (2005, 2017) and colleagues (e.g., Plaut et al., 1996; Rueckl & Seidenberg, 2011; Seidenberg et al., 2020; Seidenberg & McClelland, 1989) to characterize English as quasi-regular. Learning to read within such a system requires children to develop sensitivity to the statistical structure of the orthography through accumulated experience with spoken and written language. Not surprisingly, the acquisition of accurate and efficient word-reading skills in English is characterized by substantial variability both across words and across children."
+    },
+    {
+      "paragraph": "P020",
+      "heading": null,
+      "text": "Some words are hard for every beginning reader (see Compton et al., 2026), whereas others are hard for some children and easy for others (e.g., Kearns et al., 2016; Kellenberger et al., 2024; Steacy et al., 2022). Developmental theories of word reading provide a theoretical basis for understanding this second source of variability by emphasizing the role of individual differences in linguistic experience and learning in the transition from novice to skilled word reading. In the accounts of Perfetti (2007) and Share (1995), the acquisition of word-specific knowledge reflects a learner’s history of experience with a particular word and with words that share its linguistic characteristics. Thus, the difficulty of a word should depend not only on its linguistic characteristics but also on the functional organization of the individual learner’s developing reading system. Consistent with this view, item-level studies that jointly model characteristics of readers and words have provided empirical evidence of systematic learner-by-word interactions in reading and spelling (e.g., de Jong & Molenaar, 2025; Rigobon et al., 2024). However, characterizing the nature and magnitude of these interactions has proven methodologically challenging. When each learner is observed only once on each word, systematic learner-by-word interactions cannot be distinguished from random variability associated with individual observations (Brennan, 2001; Cronbach et al., 1972). Disentangling these sources of variability requires independent replications of the same learner’s acquisition of the same word. Such replication is not possible with children because each learning experience alters the developing reading system, thereby changing the conditions under which subsequent learning occurs. Artificial learners, in contrast, can be trained again from the beginning under the same conditions, as many times as needed, providing a unique opportunity to isolate systematic learner-by-word interactions and investigate the mechanisms that give rise to them."
+    },
+    {
+      "paragraph": "P021",
+      "heading": "Learner-by-Word Interactions in Item-Level Research",
+      "text": ""
+    },
+    {
+      "paragraph": "P022",
+      "heading": null,
+      "text": "Item-level research has worked within this limit. Crossed random-effects and explanatory item response models treat readers and words as joint sources of variance (Baayen et al., 2008; De Boeck & Wilson, 2004). They estimate how much readers and words differ and which word characteristics predict difficulty, and can model how a child’s responses vary across items (Kim et al., 2026; Petscher et al., 2020; Steacy, 2020). Large item-level databases such as the developmental English Lexicon Project (d-ELP; Compton et al., 2026) now estimate the difficulty of thousands of words. Because each child reads each word once, however, the child-by-word interaction as a whole remains part of the residual. Studies therefore test interactions between named predictors, as Steacy et al. (2022) did for word reading skill by morphological structure. Two prior questions are left open: how large the whole interaction is, and whether a few dimensions would describe it, as a few factors describe a battery of tests."
+    },
+    {
+      "paragraph": "P023",
+      "heading": "The Role of Artificial Intelligence in This Study",
+      "text": ""
+    },
+    {
+      "paragraph": "P024",
+      "heading": null,
+      "text": "To overcome this limitation, the present study uses artificial intelligence in three ways. First, artificial intelligence provides a computational model of the learner. BRIDGE (Crock, 2026) is a neural network of the kind that underlies current language technologies (a transformer; Vaswani et al., 2017), trained in the present study to produce the pronunciation of printed English words. It learns spelling-sound regularities from exposure, with no rules programmed, and so continues the tradition of connectionist learning models of reading (Plaut et al., 1996; Seidenberg & McClelland, 1989). BRIDGE’s correspondence to children’s word reading is evaluated in [link]."
+    },
+    {
+      "paragraph": "P025",
+      "heading": null,
+      "text": "Second, artificial intelligence provides the replication that children cannot. The same learner can be trained again from the beginning, on the same words and under the same conditions, so that its training runs differ only by chance. Rather than treating this chance variation as a methodological nuisance, we measure it: the differences among a learner’s training runs give an empirical estimate of random variability in word acquisition, against which the magnitude of the learner-by-word interaction can be evaluated."
+    },
+    {
+      "paragraph": "P026",
+      "heading": null,
+      "text": "Third, artificial intelligence provides control over how learners differ. Children differ from one another in many ways at once, and most of those differences are unmeasured. Artificial learners can be built to differ in a few known ways, in their experience and in their makeup, with everything else held equal, so that a pattern in the learner-by-word interaction can be traced to the difference that produced it. The findings of the present study are derived from artificial rather than human learners. Their value for reading research lies in the theoretically motivated, empirically testable predictions they generate concerning individual differences in children’s word-reading development."
+    },
+    {
+      "paragraph": "P027",
+      "heading": "The Present Study",
+      "text": ""
+    },
+    {
+      "paragraph": "P028",
+      "heading": null,
+      "text": "In the present study, we trained eight BRIDGE learners 48 times each. The learners differed in three ways: the depth (number of processing layers) of the print encoder, the part of the network that processes a word’s letters; the depth of the sound decoder, the part that produces its pronunciation; and the breadth of word exposure, the number of different words a learner was trained on with the total amount of training held equal. For each training run, we recorded the acquisition point of each of 6,309 words: the amount of training experience the learner needed to acquire the word, counting later lapses as well as the training before its first correct reading."
+    },
+    {
+      "paragraph": "P028a",
+      "heading": null,
+      "text": "This design allowed us to address three research questions. First, how much of the learner-by-word interaction variance in word acquisition is systematic, and how much is random variability across training runs (research question 1)? We hypothesized that a substantial proportion would be systematic. Second, can the systematic interaction be characterized by a small number of underlying dimensions that replicate across independent sets of training runs (research question 2)? We hypothesized that it could. Third, is spelling–sound consistency correlated with the leading dimension, the one that accounts for the most interaction variance (research question 3)? We chose consistency in advance because, in the accounts of Perfetti (2007) and Share (1995), the difficulty of a word depends on the learner’s experience with similar words, and the effect of consistency depends in particular on the balance between similarly spelled words that share the word’s pronunciation and those that do not (Jared et al., 1990). Which of those words a learner has met depends on how widely the learner has read, so the effect of consistency should differ from one learner to another. We therefore hypothesized that consistency would be correlated with the leading dimension independent of overall word difficulty."
+    }
+  ],
+  "handoffs": [
+    "Reference list: eight works cited in P019 and P020 have no entry. From P019: Ziegler & Goswami (2005); Venezky (1999); Seidenberg (2005); Seidenberg (2017); Rueckl & Seidenberg (2011); Seidenberg et al. (2020). From P020: Kearns et al. (2016); Kellenberger et al. (2024). Every other work cited in P013 to P028 has an entry.",
+    "Reference list: the one entry for Kim et al. (2026), P113, is a study of pause times in rapid automatized naming. P022 cites it for item response models of how a child's responses vary across items. Confirm with the co-author who added it that this is the work meant.",
+    "Reference list, noticed outside this section: Harm & Seidenberg (1999), Steacy et al. (2021a) and Steacy et al. (2021b) are cited in P079 and P081 with no entry; P093 cites Compton et al., 2025 where the entry and every other citation say 2026; Biemiller & Slonim (2001), P103, is in the list and cited nowhere in the text.",
+    "The comparison of BRIDGE with children has no home in the manuscript. P024 pointed to 'Supplement 1', which does not exist; P085 has '[link]'; P128 has '[Companion paper.]'; none of Supplements S1 to S5 (P095 to P099) covers it. Whoever owns the Discussion and the supplement list must name one source, use the same words in P024 and P085, and add it to the supplement list or the reference list. P024 now carries '[link]' as a placeholder to match P085.",
+    "Method, P031: 'The architecture is shown in Supplement 1' should read 'Supplement S1', the form used everywhere else.",
+    "Title page, P001: confirm it carries the title now on P011 and P018. If Nathan prefers the other title, all three change together, and the phrase it opens with needs to be one the Abstract also uses.",
+    "The dimension that accounts for the most interaction variance is called 'the leading dimension' in the Abstract and The Present Study, where it is defined. P081 (Discussion) says 'the primary dimension'; it should say 'leading'.",
+    "Results headings and text: the third research question is now about spelling–sound consistency. The heading on P068 and the heading on P080 still carry the ruled-out term, as do P069 to P073 and P081 to P083.",
+    "The Present Study now gives the reason for choosing consistency (two sentences, citing Perfetti, 2007, Share, 1995, and Jared et al., 1990). The Results and Discussion should not argue it again; P073 and P083 each say 'selected a priori as a theoretically motivated predictor', which can become 'chosen in advance'.",
+    "The Present Study describes the acquisition point in one clause: the amount of training experience needed to acquire a word, counting all the training during which the word was still read incorrectly and not only the training before its first correct reading. If the Outcome section (P041) changes its definition, this clause must change with it.",
+    "The Present Study and the Abstract call the three design factors 'the three ways the learners differed' and keep 'dimensions' for the dimensions of the interaction. Simulated Learners (P031) and Table 1 should not call the design factors dimensions, and P031's 'variation in print exposure' should be 'breadth of word exposure'.",
+    "The section on artificial intelligence now closes by saying that the findings come from artificial learners and that their value lies in predictions testable in children. Discussion P085 ('not a stand-in for children') can drop that point and keep what is new there: that one training run is one draw, and that the spread between runs should be measured before models are compared. Discussion P075, second sentence, repeats the argument of P020 and can go.",
+    "Abstract figures to keep in step with the Results if the editor checking numbers changes any: 1.7% (P061), .97 (P062), 97% (P065 and Table 3: 97.6% and 96.6%), r = .25 (P069; Table 3 gives .249). The direction stated in the Abstract rests on P071.",
+    "Word count on P008: recount after all five sections are stitched. By the rule on the line, the text before this pass counts 7,496 words (main text P018 to P091: 6,912; Appendix A, P129 to P139: 279; figure captions, P182 to P189: 305).",
+    "Statement on generative AI, P010: the model versions and period of use are for Nathan to fill in from the project's records; the description of what the tool did should be checked against what happened."
+  ],
+  "words_before": 1497,
+  "words_after": 1521
 }

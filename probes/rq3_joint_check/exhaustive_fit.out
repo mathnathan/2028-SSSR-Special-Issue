@@ -1,0 +1,95 @@
+
+Stated before the run.
+ E1 Positive control. The same characteristics and the same method must explain overall word
+    difficulty well: held-out R-squared of .60 or more. (The four characteristics with the
+    Chee norms gave .52 to .56.) Otherwise the predictor set is too weak to say anything.
+ E2 Negative controls. Pure-chance scores, and real scores with family means dealt out at
+    random, must give held-out R-squared of .02 or less under every model.
+ E3 The claim under test: "the standard word characteristics leave most of the pattern
+    unexplained". It is CONTRADICTED if, on the relative acquisition point, blocks 1 to 7
+    (the field's standard characteristics) reach held-out R-squared of .50 or more on any
+    dimension, under the straight-line or the flexible fit. Expected from earlier runs:
+    about .15 to .25 on dimension 1, under .10 on dimensions 2 and 3.
+ E4 If a single well-known characteristic had been overlooked, some single correlation
+    would stand far above the rest (|r| of .40 or more). Expected: none above .30 on the
+    relative acquisition point.
+
+CONDITIONS commit 7ce518b9d85d520bb42cbef2c3fbb247bc60cf4a; scikit-learn 1.10.0, numpy 2.5.5, pandas 3.1.2; CPU, threads 4; whole families held out, 5 folds; ridge 3 divisions, boosted trees 2; seed 20261220
+256 characteristics, 6309 core words, 4189 families
+block
+1 length                                           7
+2 frequency and exposure                          31
+3 orthographic similarity and letter patterns     22
+4 phonological similarity and sound patterns      30
+5 spelling-sound consistency                      50
+6 morphology                                       4
+7 meaning and people's ratings                    28
+8 neighbours within each training set             19
+9 which letters and phonemes the word contains    65
+
+SINGLE CORRELATIONS (E4): how many characteristics reach each size, and the largest
+                                     largest |r|                                               which n with |r|>=.10 n with |r|>=.20 n with |r|>=.30 largest among blocks 1-7
+relative dim 1                             0.248                                CD_SUBTLEXUS (d-ELP)              93              25               0                    0.248
+relative dim 2                             0.145                 letters: mean log trigram frequency               2               0               0                    0.145
+relative dim 3                             0.163                                          phoneme OY              17               0               0                    0.149
+relative word difficulty                   0.674                                       PLD20 (d-ELP)             152             100              71                    0.674
+acq. point dim 1                           0.383                        Chee spelling-to-sound min_N              96              58              18                    0.383
+acq. point dim 2                           0.400              trained neighbours at 2, no background             120              65              27                    0.391
+acq. point dim 3                           0.136  stress: position of primary, as share of syllables               5               0               0                    0.136
+acq. point word difficulty                 0.686                                       PLD20 (d-ELP)             149              97              68                    0.686
+CONTROL pure chance                        0.033                   sounds: longest consonant cluster               0               0               0                    0.033
+CONTROL family means dealt at random       0.051                       Chee spelling-to-sound mean_N               0               0               0                    0.051
+  chance floor for the LARGEST |r| among all 256 characteristics (families dealt at random, 300 times): mean 0.056, 95th percentile 0.071
+
+  twelve strongest for relative dim 1: CD_SUBTLEXUS (d-ELP) +0.25; sub_unigram_freq (d-ELP, log) +0.24; Freq_SUBTLEXUS (d-ELP) +0.24; copies per pass +0.24; log_freq (SUBTLEX-US, project) +0.24; cyplex_10_12_book_prop (d-ELP) +0.23; cyplex_10_12_zipf_freq (d-ELP) +0.23; cyplex_10_12_raw_freq (d-ELP, log) +0.23; tasa_gr6 (d-ELP, log) +0.22; tasa_gr5 (d-ELP, log) +0.22; tasa_gr4 (d-ELP, log) +0.22; tasa_gr7 (d-ELP, log) +0.22
+
+  twelve strongest for relative dim 2: letters: mean log trigram frequency -0.14; letters: least frequent trigram (log) -0.14; letters: least probable letter -0.10; Chee sound-to-spelling first_R +0.10; letters: least probable bigram -0.10; Chee spelling-to-sound first_N +0.09; tasa_gr11 (d-ELP, log) -0.09; Freq_KF (ELP, log) -0.09; tasa_gr12 (d-ELP, log) -0.09; tasa_gr10 (d-ELP, log) -0.09; Chee spelling-to-sound mean_N +0.09; tasa_gr13 (d-ELP, log) -0.09
+
+  twelve strongest for relative dim 3: phoneme OY -0.16; phoneme AY -0.16; Chee spelling-to-sound first_R -0.15; Consistency_Token_FF_R (d-ELP) -0.14; Chee spelling-to-sound mean_R -0.14; Chee sound-to-spelling first_C +0.13; Chee sound-to-spelling mean_C +0.13; Chee sound-to-spelling min_ON -0.12; Chee spelling-to-sound min_R -0.12; trained neighbours at 1, no background -0.11; Chee sound-to-spelling min_C +0.11; trained neighbours at 1, with background -0.11
+
+  twelve strongest for acq. point dim 1: Chee spelling-to-sound min_N -0.38; Chee spelling-to-sound min_R -0.38; Consistency_Token_FF_R (d-ELP) -0.37; Phonographic_N (d-ELP, log) -0.37; Chee spelling-to-sound mean_R -0.37; OG_N (ELP, log) -0.35; OG_N_H (ELP, log) -0.34; letters: vowel letters +0.34; Chee spelling-to-sound min_ON -0.32; Chee spelling-to-sound first_R -0.32; Phono_N (d-ELP, log) -0.32; PLD20 (d-ELP) +0.32
+
+  twelve strongest for acq. point dim 2: trained neighbours at 2, no background +0.40; trained neighbours at 3, no background +0.40; Phonographic_N (d-ELP, log) +0.39; trained neighbours at 2, with background +0.39; OG_N (ELP, log) +0.39; log n_neighbours +0.38; Phono_N (d-ELP, log) +0.38; trained neighbours at 3, with background +0.38; Ortho_N (d-ELP, log) +0.38; OG_N_H (ELP, log) +0.38; Phono_N_H (ELP, log) +0.38; log n_neighbours_2 +0.38
+
+  twelve strongest for acq. point dim 3: stress: position of primary, as share of syllables -0.14; phoneme OY -0.13; stress: primary on first syllable +0.12; phoneme AY -0.11; Chee spelling-to-sound first_R -0.11; phoneme EY -0.10; Chee sound-to-spelling min_ON -0.09; Chee sound-to-spelling mean_C +0.09; Chee sound-to-spelling first_C +0.09; Chee sound-to-spelling min_C +0.09; phoneme AH +0.09; Body_Object_Interaction (ELP) +0.09
+
+  children's item difficulty (d-ELP), a yardstick and not a characteristic: r with each target: relative dim 1 -0.15; relative dim 2 +0.00; relative dim 3 +0.07; relative word difficulty +0.50; acq. point dim 1 +0.22; acq. point dim 2 -0.36; acq. point dim 3 +0.04; acq. point word difficulty +0.48; CONTROL pure chance +0.01; CONTROL family means dealt at random -0.01
+
+HELD-OUT R-SQUARED, straight-line fit (ridge; penalty chosen inside each training fold)
+                                                          relative dim 1  relative dim 2  relative dim 3  relative word difficulty  acq. point dim 1  acq. point dim 2  acq. point dim 3  acq. point word difficulty  CONTROL pure chance  CONTROL family means dealt at random
+1 length                                                           0.057           0.008           0.005                     0.384             0.091             0.143             0.000                       0.393               -0.000                                -0.000
+2 frequency and exposure                                           0.070           0.007           0.002                     0.234             0.037             0.112             0.003                       0.241               -0.001                                 0.000
+3 orthographic similarity and letter patterns                      0.060           0.032           0.032                     0.558             0.183             0.197             0.014                       0.526               -0.000                                 0.001
+4 phonological similarity and sound patterns                       0.069           0.028           0.029                     0.594             0.187             0.194             0.036                       0.592               -0.000                                 0.000
+5 spelling-sound consistency                                       0.107           0.026           0.045                     0.629             0.310             0.205             0.032                       0.578               -0.000                                -0.000
+6 morphology                                                       0.046           0.004           0.006                     0.310             0.058             0.125             0.005                       0.306               -0.000                                -0.000
+7 meaning and people's ratings                                     0.060           0.009           0.002                     0.212             0.037             0.096             0.001                       0.210               -0.001                                 0.000
+8 neighbours within each training set                              0.104           0.006           0.018                     0.548             0.188             0.207             0.007                       0.528               -0.001                                 0.001
+9 which letters and phonemes the word contains                     0.145           0.047           0.106                     0.561             0.213             0.201             0.075                       0.541               -0.001                                -0.003
+STANDARD: blocks 1 to 7                                            0.209           0.063           0.074                     0.727             0.367             0.252             0.072                       0.695               -0.001                                 0.001
+blocks 1 to 8 (adds neighbours within each training set)           0.242           0.064           0.077                     0.735             0.379             0.271             0.072                       0.706               -0.002                                 0.001
+ALL: blocks 1 to 9                                                 0.278           0.100           0.146                     0.760             0.398             0.292             0.107                       0.726               -0.002                                -0.000
+ceiling: agreement between halves                                  0.975           0.945           0.899                       NaN             0.985             0.975             0.917                         NaN                  NaN                                   NaN
+
+  what each block adds to the standard set (R-squared lost when the block is left out), relative acquisition point
+                                               relative dim 1  relative dim 2  relative dim 3
+1 length                                                0.007           0.001           0.006
+2 frequency and exposure                                0.006          -0.001          -0.002
+3 orthographic similarity and letter patterns           0.009           0.009           0.008
+4 phonological similarity and sound patterns            0.013           0.009           0.018
+5 spelling-sound consistency                            0.050           0.017           0.025
+6 morphology                                            0.007          -0.001           0.000
+7 meaning and people's ratings                         -0.004          -0.005          -0.003
+
+HELD-OUT R-SQUARED, flexible fit (boosted trees: curves and interactions among characteristics)
+                                                          relative dim 1  relative dim 2  relative dim 3  relative word difficulty  acq. point dim 1  acq. point dim 2  acq. point dim 3  acq. point word difficulty  CONTROL pure chance  CONTROL family means dealt at random
+STANDARD: blocks 1 to 7                                            0.298           0.165           0.190                     0.817             0.430             0.348             0.137                       0.769               -0.008                                -0.008
+blocks 1 to 8 (adds neighbours within each training set)           0.308           0.160           0.190                     0.821             0.433             0.352             0.139                       0.775               -0.007                                -0.011
+ALL: blocks 1 to 9                                                 0.327           0.182           0.227                     0.828             0.442             0.364             0.169                       0.779               -0.005                                -0.010
+
+WITH THE SIMILAR-WORDS PREDICTION ADDED (relative acquisition point; each word predicted from the ten most similar words outside its family)
+                                               relative dim 1  relative dim 2  relative dim 3
+similar words alone                                     0.226           0.140           0.163
+standard characteristics (boosted)                      0.298           0.165           0.190
+all characteristics + similar words (boosted)           0.342           0.207           0.231
+ceiling                                                 0.975           0.945           0.899
