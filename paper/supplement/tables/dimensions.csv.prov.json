@@ -2,7 +2,7 @@
   "bridge_sha": "32b66a459500c2decc55bd308502f848021f3526",
   "config_hash": "8791a4d39869041e784aa6c858688ec2838dbbb8aa2cba78a9d7d6e461a6c7f9",
   "dirty": false,
-  "git_sha": "3ba811c3ab81cc1185c519347daad0b98615ef7f",
+  "git_sha": "beb3718fda053938f4fb2c28cbe076ea94c0348c",
   "input_hashes": {
     "configs/base.yaml": "654d853b2b81c9d00b17fe28dfa72d57738a0f6dc0aec96a4dfdcc317cd76685",
     "data/derived/acquisition.parquet": "be2359652b31970604d01e498deb27dd836e7a92ce56270d9bcd2922abab9102",
@@ -22,5 +22,5 @@
   "rows": 14,
   "stage": "supplement",
   "table": "dimensions",
-  "timestamp": "2026-12-28T16:34:16+00:00"
+  "timestamp": "2026-12-28T19:47:32+00:00"
 }

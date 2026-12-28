@@ -44,9 +44,11 @@ One pass through the list took 22,009 presentations for the learners trained on 
 
 Four characteristics of the core words enter the main analyses. *Orthography–phonology consistency* (OPC; Schmalz et al., 2026) is the average distance in pronunciation between a word and its orthographic neighbors, that is, the average number of phonemes that must be substituted, inserted, or deleted to turn one pronunciation into the other, with stress ignored. A higher value means less consistency. *Neighborhood density* is the number of those neighbors, *frequency* is the base-10 logarithm of one plus the word's frequency per million in SUBTLEX-US, and *length* is the number of letters. The first two were computed over the model's dictionary of 115,552 words and so describe English at large, not the words on which a particular learner was trained.
 
-@@ characteristics | Table S5 | Characteristics of the 6,309 Core Words | ρ = Spearman rank correlation. A higher OPC means less consistency.
+Two properties of these characteristics matter for the results, and Table S5 gives both. The first is how much the words vary, which gives meaning to an effect stated per unit of a characteristic. A word with an OPC of 1 differs from its neighbors by one phoneme on average, about what a change of one letter would be expected to produce. The core words had a mean OPC of 1.39 and a standard deviation of 0.50, so that a difference of one unit, or one additional phoneme, is two standard deviations and separates words that are quite unlike in consistency.
 
-No word was selected or matched on these characteristics. As Table S5 shows, length and neighborhood density were strongly related, because long words have few neighbors, and their contributions cannot be separated here. OPC, in contrast, was only weakly related to the other three.
+@@ characteristics | Table S5 | Characteristics of the 6,309 Core Words | *M* = mean; *SD* = standard deviation; ρ = Spearman rank correlation. OPC is in phonemes, and a higher value means less consistency. Frequency is on a logarithmic scale.
+
+The second is how closely the characteristics are related, which determines whether their effects can be told apart. Length and neighborhood density were strongly related (ρ = −.81), because long words have few neighbors, and we therefore do not attempt to separate their contributions. OPC, in contrast, was only weakly related to density, frequency, and length (ρ = .20, .07, and −.18). This is important for the confirmatory test, because it makes it unlikely that a correlation between OPC and a dimension merely reflects the length of the words, their frequency, or the number of their neighbors.
 
 # Supplement S2. How Training Runs of One Learner Differ
 

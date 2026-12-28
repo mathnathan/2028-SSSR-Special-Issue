@@ -1,5 +1,5 @@
-Characteristic,M,SD,Minimum,Median,Maximum,ρ with OPC,ρ with Neighborhood density,ρ with Frequency
-OPC,1.39,0.50,0.00,1.26,5.00,,,
-Neighborhood density,9.20,10.66,1,5,67,.20,,
-Frequency,0.97,0.66,0.01,0.84,4.62,.07,.34,
-Length,6.37,1.99,1,6,16,−.18,−.81,−.36
+Characteristic,M,SD,Median,ρ with OPC,ρ with Neighborhood density,ρ with Frequency
+OPC,1.39,0.50,1.26,,,
+Neighborhood density,9.20,10.66,5,.20,,
+Frequency,0.97,0.66,0.84,.07,.34,
+Length,6.37,1.99,6,−.18,−.81,−.36

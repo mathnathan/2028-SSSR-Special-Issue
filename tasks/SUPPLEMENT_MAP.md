@@ -119,7 +119,7 @@ writes it.
 | S1.2 The words | The count of words lost at each step from 9,961 to 6,809, the random draw of 500 withheld words, and the source of the pronunciation dictionary (Table S2). | `words` (verb `words`) |
 | S1.3 The background words | How the 4,174 were chosen from CYP-LEX and how morphological families kept each one new. The number of families at each level of exposure (4,189 and 8,363), with the steps of the selection (Table S3). No comparison with children's vocabularies (owner, 21 December). | `configs/base.yaml`, outline Stage 1, `words` |
 | S1.4 Frequency in training | The rule round(log₂(f + 2)), the number of words at each number of appearances (Table S4), the length of one pass, and the passes each learner made. | `words`, `design` |
-| S1.5 The four word characteristics | Definitions, descriptive statistics and correlations among them (Table S5). | `words`, `neighbours` |
+| S1.5 The four word characteristics | Definitions, how much the words vary on each, and how closely they are related, with what each means for the results (Table S5). | `words`, `neighbours` |
 | Data file, in the repository | The word list as a table, one row a word: the word, its role (core, withheld or background), its number of appearances in one pass, and the four characteristics as we computed them. S1.2 points to it and prints no list. | `words` |
 
 ### S2. How training runs of one learner differ
