@@ -24,9 +24,9 @@ which learners are sensitive to which word property.
   feature and `best_of_all_p` every other one, against the best that any of them reached by
   chance. Words are shuffled by family because words of one family share their features.
 * **Two tests that answer two questions.** `alignment_p` asks whether component `k` points
-  along the feature more than a noise component of the same rank does. `projected_energy_p`
-  asks whether `H-hat` holds more energy along the feature than noise does, and needs no SVD.
-  The second passes unrelated features once `H` is strong: :func:`projected_energy` gives
+  along the feature more than a noise component of the same rank does. `projected_sum_squares_p`
+  asks whether `H-hat` holds a larger sum of squares along the feature than noise does, and needs no
+  SVD. The second passes unrelated features once `H` is strong: :func:`projected_sum_squares` gives
   the rates. Read the two together.
 * **`alignment_p` is calibrated only when noise is equally strong in every direction.** It
   sets a signal direction, the retained loading, against noise directions, the same-rank
@@ -47,7 +47,7 @@ which learners are sensitive to which word property.
     independent noise. A stronger component does not help. A strong tie still shows: with
     the axis itself constant within clusters and the feature at a cosine of 0.7 to it, it
     was found in 98% of arrays at `3 d*`.
-  * **Requiring both tests does not protect.** `projected_energy_p` passes most features
+  * **Requiring both tests does not protect.** `projected_sum_squares_p` passes most features
     once `H` is strong, so the within-cluster contrast passed both tests in 17% to 26% of
     arrays at `3 d*` and in 38% to 46% at `6 d*`.
 
@@ -87,7 +87,7 @@ which learners are sensitive to which word property.
   effect, so there `alignment_beyond_main` is the plain alignment.
 * **Above rank one the axes are fixed only up to rotation.** The loadings named here are the
   unrotated ones, which can each mix two simple shapes, so one feature can be split between
-  two rows. Two numbers do not depend on the rotation: the projected energy, and the root of
+  two rows. Two numbers do not depend on the rotation: the projected sum of squares, and the root of
   the sum of a feature's squared alignments over the retained components, which is its
   cosine with the retained space.
 
@@ -132,7 +132,7 @@ __all__ = [
     "name",
     "name_side",
     "partial_alignment",
-    "projected_energy",
+    "projected_sum_squares",
     "shuffle_test",
 ]
 
@@ -296,27 +296,26 @@ def _units_last(matrices: np.ndarray, side: str) -> np.ndarray:
     raise ValueError(f"unknown side {side!r}; the sides are {SIDES}")
 
 
-def projected_energy(h: np.ndarray, feature: np.ndarray, side: str) -> float:
-    """The energy of `H-hat` along a feature. Needs no SVD.
+def projected_sum_squares(h: np.ndarray, feature: np.ndarray, side: str) -> float:
+    """The sum of squares of `H-hat` along a feature. Needs no SVD.
 
     With `f = centred_unit(feature)`: `|h @ f| ** 2` when `side == "word"` and
     `|f @ h| ** 2` when `side == "learner"`. Each learner's row of `h` is projected on the
     word feature (or each word's column on the learner feature) and the squares are summed.
-    Over a full set of centred directions at right angles the values sum to `energy(h)`.
+    Over a full set of centred directions at right angles the values sum to `sum_squares(h)`.
 
     It does not depend on which components were retained, or on how they were rotated.
 
     **Its p-value alone is not a test of a name.** Set against the same statistic of the
     seed-split nulls, it asks whether any interaction at all lies along the feature. A strong
-    component puts energy along every direction that does not stand at right angles to it,
-    and a random feature never quite does. So the stronger `H` is, the more unrelated features
-    pass. With 20 learners, 200 words, 12 seeds and one planted component, an unrelated
-    feature passed at 0.05 in 7% of arrays with no interaction, 10% at `1.5 d*`, 16% at
-    `3 d*`, 39% at `6 d*` and 66% at `12 d*` (400 arrays each). `alignment_p` sets the
-    component's direction against a noise direction and does not move with the strength of
-    `H`: it passed the same feature in 4% to 7% throughout, and both passed together in 2% to
-    5%. A feature correlated 0.7 with the planted axis passed both in 99% of arrays at
-    `1.5 d*` and in every array above.
+    component adds to the sum of squares along every direction that does not stand at right angles
+    to it, and a random feature never quite does. So the stronger `H` is, the more unrelated
+    features pass. With 20 learners, 200 words, 12 seeds and one planted component, an unrelated
+    feature passed at 0.05 in 7% of arrays with no interaction, 10% at `1.5 d*`, 16% at `3 d*`, 39%
+    at `6 d*` and 66% at `12 d*` (400 arrays each). `alignment_p` sets the component's direction
+    against a noise direction and does not move with the strength of `H`: it passed the same feature
+    in 4% to 7% throughout, and both passed together in 2% to 5%. A feature correlated 0.7 with the
+    planted axis passed both in 99% of arrays at `1.5 d*` and in every array above.
 
     **Those rates hold for equal independent noise, and only there.** Under noise with a
     shape `alignment_p` is not calibrated, and asking for both tests does not make up for
@@ -391,8 +390,9 @@ def shuffle_test(
     each shuffle. With 12 unrelated features, taking the best at its own `shuffle_p` named
     something in 42% of 400 arrays. `best_p` named something in 6%, and still found a
     feature correlated 0.4 with the axis in every array, and one correlated 0.15 in 98%.
-    Adding a feature raises this bar for all of them. `exploratory` is `(rank, n_features)`; `best_p` is NaN where it is
-    False, which is where a pre-specified test stands on its own `shuffle_p`.
+    Adding a feature raises this bar for all of them. `exploratory` is `(rank, n_features)`;
+    `best_p` is NaN where it is False, which is where a pre-specified test stands on its own
+    `shuffle_p`.
 
     **Few units, few answers.** With 8 units or fewer every ordering is tried and the
     p-value is exact: no smaller value exists than one over the number of orderings, 1 in
@@ -585,7 +585,7 @@ def _rows(
         ]
     )
     null_aligned = np.abs(np.einsum("nuk,uj->nkj", null_loading, directions))
-    along = np.array([projected_energy(fit.parts.h, column, side) for column in table.T])
+    along = np.array([projected_sum_squares(fit.parts.h, column, side) for column in table.T])
     null_along = np.sum(np.square(_units_last(fit.nulls, side) @ directions), axis=1)
 
     # The loading times sqrt(n) has unit mean square, and so has a standardised feature, which
@@ -624,8 +624,8 @@ def _rows(
             "coefficient": coefficient[0].ravel(),
             "coefficient_lo": coefficient[1].ravel(),
             "coefficient_hi": coefficient[2].ravel(),
-            "projected_energy": np.tile(along, rank),
-            "projected_energy_p": np.tile(permutation_p(null_along, along), rank),
+            "projected_sum_squares": np.tile(along, rank),
+            "projected_sum_squares_p": np.tile(permutation_p(null_along, along), rank),
         }
     )
     return schemas.validate(frame, "naming")
@@ -664,9 +664,9 @@ def name_side(
       word side. `None` shuffles the units themselves, as the learner side needs. A unit the
       mapping does not hold is its own group. `best_of_all_p` is null on a confirmatory row.
     * `alignment_beyond_main`: :func:`partial_alignment`, with `beta` or `alpha` taken out.
-    * `projected_energy` and `projected_energy_p`: :func:`projected_energy` of `H-hat`, and
-      the same count over the nulls' projected energy. A property of the feature, so it
-      repeats on every component row.
+    * `projected_sum_squares` and `projected_sum_squares_p`: :func:`projected_sum_squares` of
+      `H-hat`, and the same count over the nulls' projected sum of squares. A property of the
+      feature, so it repeats on every component row.
     * `coefficient`: least squares of the loading on all the side's features together, both
       standardised, with a missing value at the feature's mean. With one feature it is the
       signed alignment. `coefficient_lo` and `coefficient_hi` are the 2.5th and 97.5th

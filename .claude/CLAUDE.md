@@ -42,9 +42,12 @@ reply and each prose file written for the words never written.
 | 4 | Earning `H`: decomposition, seed-split null, reliability | `variance.py` | `decompose` | `interaction`, `variance` |
 | 5a | Structure in `H`: rank, stability, denoising | `structure.py` | `structure` | `spectrum`, `loadings`, `denoised` |
 | 5b | Naming the structure, only if it exists | `naming.py` | `name` | `naming` |
+| 4, 5b | What the article reads off the stage tables | `summary.py` | `summarise` | `summary` |
+| 5a, 5b | The method run on arrays with a known answer | `recovery.py` | `recover` | `recovery` |
+| | The article's figures, drawn from the tables | `figures.py` | `figures` | |
 
 `synthetic.py` makes arrays with a known answer. Every claim in Stages 3 to 5 is tested against
-it before it is read off real runs. `external.py` and `uv run --no-sync lexlearn data` check the
+it before it is read off real runs. `recovery.py` makes them from the trained runs' own noise. `external.py` and `uv run --no-sync lexlearn data` check the
 downloaded datasets against `data/external/MANIFEST.toml`.
 
 ## Orientation

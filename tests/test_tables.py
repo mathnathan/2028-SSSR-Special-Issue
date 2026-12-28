@@ -40,6 +40,8 @@ TABLES: tuple[str, ...] = (
     "loadings",
     "denoised",
     "naming",
+    "summary",
+    "recovery",
 )
 
 

@@ -39,6 +39,9 @@ configs/*.yaml -> a `lexlearn` verb -> a function in src/lexlearn/ -> .parquet +
 | 4 Earning `H` | `decompose` | `variance.py` | `acquisition`, `runs` | `interaction`, `variance` |
 | 5a Structure | `structure` | `structure.py` | `acquisition`, `runs` | `spectrum`, `loadings`, `denoised` |
 | 5b Naming | `name` | `naming.py` | `acquisition`, `runs`, `spectrum`, `words` | `naming` |
+| 4, 5b For the article | `summarise` | `summary.py` | `interaction`, `variance`, `loadings`, `words`, `neighbours` | `summary` |
+| 5a, 5b On a known answer | `recover` | `recovery.py` | `acquisition`, `runs`, `words` | `recovery` |
+| Figures | `figures` | `figures.py` | `interaction`, `loadings`, `naming`, `words`, `neighbours`, `summary` | `data/derived/figures/`: each figure as EPS and PNG, no table |
 
 Run them in that order; the commands are in the README, under [Run it](../README.md#run-it).
 The pilot is this pipeline on `configs/base.yaml` alone, and its runs are the first half of
@@ -68,13 +71,29 @@ Five things hold for that walk.
 `decompose`, `structure` and `name` each rebuild the seed-split null from the same seed, so all
 three judge against the very same draws.
 
+**Three verbs serve the article and change no stage table.** `figures` draws the article's
+figures from the tables and computes nothing the article quotes: its only arithmetic is the
+mean of a contrast over a bin of words (`figures.py`). The other two write tables. `summarise` reads the stage tables
+and writes the numbers the article reports that are no cell of one (`summary.STATISTICS`): how
+the cell means split into pace, difficulty and interaction, how large the interaction is beside
+one run's noise, how each word feature lines up with the leading components taken together,
+whether their learner side is the design itself, which way the pre-specified link points, and
+whether that link follows the change in each word's trained neighbourhood between the two
+levels of exposure (exploratory).
+The leading components are as many as the design has options. `recover` is the method on a
+known answer (`recovery.py`). It strips the signal from the trained runs, mixes each
+learner's runs of noise into new ones with the same covariance over words, lays a plant
+over them on `log2` (`recovery.PLANTS`) and runs `structure.analyse` and `naming.name` on
+every test array under the config's own settings. Its rows say what came back beside what
+was planted. It takes `--workers`, which changes no number.
+
 **The stack check.** `decompose` and `pilot` also set each learner's stacks against each other,
 one half against the other half (`variance.stack_split`), and judge that one split against the
-same random splits. A random split puts seeds of both stacks in each half, so noise common to a
+same random splits. A random split puts seeds of every stack in each half, so noise common to a
 stack largely cancels in it. The stack split keeps that noise whole. With exchangeable seeds it
-is one more even split, so the share of random splits with at least its energy is an exact
-p-value (`variance.permutation_p`). `decompose` writes `energy_stack_split` and `stack_split_p`
-to the `variance` table. `pilot` writes `stack_energy_ratio` and `stack_split_p`, pooled and
+is one more even split, so the share of random splits with at least its sum of squares is an exact
+p-value (`variance.permutation_p`). `decompose` writes `sum_squares_stack_split` and `stack_split_p`
+to the `variance` table. `pilot` writes `stack_sum_squares_ratio` and `stack_split_p`, pooled and
 for each learner from its own row. Both refuse an array whose stacks cannot be halved: every
 learner needs an even number of stacks, all of one size, as `configs/base.yaml` gives. The
 check is all there is: every threshold still comes from the random splits.
@@ -114,7 +133,8 @@ every run already trained. After each stack its memory is handed back to the car
 Three files serve every stage. `config.py` is the schema of the YAML and derives every seed.
 `schemas.py` declares every column of every table. `provenance.py` is the only reader and writer
 of tables and writes the sidecars. `synthetic.py` makes arrays with a known answer, which is how
-Stages 3 to 5 are tested before a real run exists.
+Stages 3 to 5 are tested before a real run exists. `recovery.py` asks the same of the
+noise the trained runs really have.
 
 ---
 
@@ -138,6 +158,8 @@ All under `data/derived/`, except `trajectory`, which sits in each run's own dir
 | `loadings` | one learner or word loading on a retained component | `scale, component, side, label` |
 | `denoised` | one cell of the denoised interaction | `scale, config, word` |
 | `naming` | one feature tested against one retained component | `scale, side, component, feature` |
+| `summary` | one statistic the article reads off the stage tables | `scale, statistic` |
+| `recovery` | one statistic of the method run on arrays with a known answer: a plant on one look, for the whole array (`component` 0) or one component | `plant, scale, component, statistic` |
 
 Six columns join them: `word`, `config`, `seed`, `run_id`, `checkpoint`, `scale`.
 `checkpoint` counts **examples seen, never epochs**: configurations differ in how many words
@@ -164,7 +186,8 @@ they train on, so an epoch is not the same amount of training for two of them.
 | | `variance.stack_split`, `AcquisitionArray.stacks` | the one split that sets a learner's stacks against each other, and which stack each replicate trained in, numbered from 1 by each stack's lowest seed |
 | sigma | `sigma_word` | word-level noise within a run, run shifts removed |
 | | `sigma_cell` | seed-to-seed spread within a cell, run shifts included |
-| rho-hat | `variance` statistic `reliability` | share of the interaction energy that is real |
+| | `variance.sum_squares` | the sum of a matrix's squared entries, also known as its energy. A share of it is a share of variance |
+| rho-hat | `variance` statistic `reliability` | share of the interaction variance that is real |
 | `d`, `d*` | `design.detection_threshold` | a component's singular value, and the smallest detectable |
 | `r` | sum of `spectrum.retained` | effective rank: components that clear their null |
 | `u_k`, `v_k` | `loadings` with `side` learner, word | learner and word loadings of component `k` |
@@ -175,8 +198,11 @@ is `2 ** acquisition_point`. Both read the examples clock. The `level` look is t
 level: each word's rank among its run's acquisition points, over `W`, with ties at the mean
 rank. It reads the learner's own clock. A rank is the same whether it is read from log2 or
 from raw, so the level clock has one scale. `schemas.CLOCKS` names the clock of each look.
+The article names the measures, not the clocks: `figures.CLOCK_NAMES` holds its name for each
+look it shows.
 Every analysis table carries a `scale` column and holds every look analysed, except that
-`loadings` and `naming` hold only the looks that retained a component. In `spectrum`,
+`loadings` and `naming` hold only the looks that retained a component. In `recovery` the
+`scale` is the look a test array was analysed on: every plant is made on `log2`. In `spectrum`,
 `cross_scale_*` sets `log2` against `raw`, and `cross_clock_*` sets each clock against the
 other.
 
@@ -215,7 +241,7 @@ is a placeholder until a pilot or a probe settles it.
 | What a word family is | the `family` column of `words`, from `words.roots` | Fixed by the outline (5b): words that share their roots. 2,851 of the core's 4,189 families are one word, so words that only look alike (mint, hint) are still shuffled apart |
 | `S` | `design.seeds`, at least the floor `design.seeds_to_name` gives | Fixed by the owner's ruling (outline, Stage 3) |
 | Stacks: the replicates of each learner are split evenly over an even number of stacks, so that one half of them can be set against the other (outline 4.2). A stack holds consecutive seeds of one learner: with 12 to a stack, seeds 1 to 12, then 13 to 24, and so on | `design.stacks`, `design.stack_specs` | An even count is fixed by the outline. Which seeds share a stack is fixed here. `stacks: 1`, or any odd count, gives the comparison up: such a design still trains, and `pilot` and `decompose` then refuse its array. A run's stack is part of its fingerprint, so a change of `design.seeds` or `design.stacks` that moves a run to another stack means training it again |
-| The stack check: the energy of the stack split against the energies of the random seed splits, one-sided, as a permutation p. Pooled, the split is double centred as `H-hat` is. In the pilot each learner is also asked alone, from its own row with only the row's mean out | `variance.stack_split`, `variance.permutation_p`, `pilot.report` | Fixed by the outline (4.2) for `log2` and `raw`: a pooled `stack_split_p` at or below 0.05 on either scale is a mark, and the design then changes before the full array, to more and smaller stacks for each learner. That a `level` p counts as a mark too is fixed here and awaits the owner's ruling. Where a run trained is read from its record, not from the design. No code acts on a mark: every threshold here still comes from the random splits |
+| The stack check: the sum of squares of the stack split against the sums of squares of the random seed splits, one-sided, as a permutation p. Pooled, the split is double centred as `H-hat` is. In the pilot each learner is also asked alone, from its own row with only the row's mean out | `variance.stack_split`, `variance.permutation_p`, `pilot.report` | Fixed by the outline (4.2) for `log2` and `raw`: a pooled `stack_split_p` at or below 0.05 on either scale is a mark, and the design then changes before the full array, to more and smaller stacks for each learner. That a `level` p counts as a mark too is fixed here and awaits the owner's ruling. Where a run trained is read from its record, not from the design. No code acts on a mark: every threshold here still comes from the random splits |
 | Compiled training: on a CUDA device every stack trains compiled, with deterministic algorithms on. On the CPU nothing is compiled | `train._compiles_on`, `stack.Stacked`'s `compile`, `compiled` in `run.json` | Fixed by the outline (4.2). No config key |
 | Seeds: sha256 of (configuration, stream, index), folded to 31 bits. Three streams. `init` and `order` belong to a run, and their index is the replicate. `dropout` belongs to a stack, and its index is the stack's number within its learner: one seed for the generator that deals dropout masks to the stack's members. An `order` seed seeds the order of a run's words and nothing else. A repeat is rare, and a design that holds one is refused. So is a design in which a stack's dropout seed is some run's `init` seed: both seed torch's one generator | `config.derive_seed`, `config.SEED_STREAMS`, `design.run_specs` | Fixed here |
 | Presentation order: the training list, each word repeated `copies` times, reshuffled at random before every pass from the run's `order` seed. Not a learner option | `train.py` | Fixed by the outline |
@@ -238,11 +264,11 @@ None is settled: each needs the owner's ruling.
 
 | Outline rule | What the simulations show | Stated and pinned in |
 |---|---|---|
-| The seed-split null gives exact thresholds (4.2) | Its mean energy is exact. Its 95th percentile is too easy with few seeds: pure noise clears it 12% of the time at 4 seeds, 9% at 6, 6% at 24 | `variance.split_nulls` |
+| The seed-split null gives exact thresholds (4.2) | Its mean sum of squares is exact. Its 95th percentile is too easy with few seeds: pure noise clears it 12% of the time at 4 seeds, 9% at 6, 6% at 24 | `variance.split_nulls` |
 | Keep component `k` while it clears the `k`-th null value (5a) | Once one component is real the rule keeps too many: past the true rank in 39% to 50% of arrays with one planted, 80% or more with two | `structure.retained_rank` |
-| The residual must match the null (5a) | After a correct fit the residual energy sits below the nulls, since each fitted component takes some noise with it. "Must not exceed" is what holds | `structure.residual_check` |
+| The residual must match the null (5a) | After a correct fit the residual sum of squares sits below the nulls, since each fitted component takes some noise with it. "Must not exceed" is what holds | `structure.residual_check` |
 | Test a name by alignment against the seed-split nulls (5b) | The shuffle test of the outline's "chance alignment" is the remedy. This row is why. Calibrated only for an axis and noise with no shape. With clustered noise, or a feature and an axis that are both constant within groups of words, an unrelated feature passes in a third to a half of arrays or more | `naming` module docstring |
-| Test a name by projected energy against the same nulls (5b) | It asks whether any interaction lies along the feature. Once `H` is strong most features pass: 16% of unrelated ones at three times the detection threshold, rising with strength | `naming.projected_energy` |
+| Test a name by projected sum of squares against the same nulls (5b) | It asks whether any interaction lies along the feature. Once `H` is strong most features pass: 16% of unrelated ones at three times the detection threshold, rising with strength | `naming.projected_sum_squares` |
 
 One more limit sits in the repo's own choices. The background list is ranked by books that
 children in the United Kingdom read. A spelling Britain prefers is listed when it passes the

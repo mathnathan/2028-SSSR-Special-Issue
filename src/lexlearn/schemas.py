@@ -490,11 +490,11 @@ SPECTRUM: tuple[ColumnSpec, ...] = (
         "value and in its vectors. Zero for a component that is not retained.",
     ),
     _c(
-        "energy_share",
+        "variance_share",
         "float64",
-        "The component's share of the true interaction energy: its singular value corrected "
-        "for noise, squared, over the observed energy minus the mean null energy. Zero for a "
-        "component that is not retained.",
+        "The component's share of the true interaction variance: its singular value corrected "
+        "for noise, squared, over the observed sum of squares less the mean of the nulls'. Zero "
+        "for a component that is not retained.",
     ),
     _c(
         "stability_learner",
@@ -636,10 +636,10 @@ NAMING: tuple[ColumnSpec, ...] = (
         "as well. A calibrated p-value only when noise is equally strong in every direction. "
         "With words that fluctuate in clusters, or learners of unequal noise, an unrelated "
         "feature passed 0.05 in anything from under 1% to 78% of arrays, by where the feature "
-        "sits in the noise. Requiring `projected_energy_p` as well still passed an unrelated "
-        "within-cluster feature in 17% to 46%. And with independent noise, when the axis and "
-        "an unrelated feature are both constant within groups of words, it passed in about "
-        "half. `lexlearn.naming` gives every measured case.",
+        "sits in the noise. Requiring `projected_sum_squares_p` as well still passed an "
+        "unrelated within-cluster feature in 17% to 46%. And with independent noise, when the "
+        "axis and an unrelated feature are both constant within groups of words, it passed in "
+        "about half. `lexlearn.naming` gives every measured case.",
     ),
     _c(
         "shuffle_p",
@@ -688,15 +688,64 @@ NAMING: tuple[ColumnSpec, ...] = (
         nullable=True,
     ),
     _c(
-        "projected_energy",
+        "projected_sum_squares",
         "float64",
-        "Energy of the estimated interaction along the centred feature. A property of the "
-        "feature, so it repeats on every component row.",
+        "Sum of squares of the estimated interaction along the centred feature. A property of "
+        "the feature, so it repeats on every component row.",
     ),
     _c(
-        "projected_energy_p",
+        "projected_sum_squares_p",
         "float64",
-        "Share of seed-split nulls with at least that much energy along the feature.",
+        "Share of seed-split nulls with at least that sum of squares along the feature.",
+    ),
+)
+
+
+# --------------------------------------------------------------------------
+# What the article reads off the stage tables, and the method on a known answer
+# --------------------------------------------------------------------------
+
+SUMMARY: tuple[ColumnSpec, ...] = (
+    _SCALE,
+    _c("statistic", "string", "Name of the statistic. `lexlearn.summary.STATISTICS` lists them."),
+    _c(
+        "value",
+        "float64",
+        "Its value. Null only where the statistic has none: `design_overlap_next` when every "
+        "ordering reaches the true overlap, `contrast_top_<option>` when no word lies above "
+        "the feature's 75th percentile, `shift_first` when no word met its first neighbour, "
+        "and the three `shift_slope` rows when fewer than three words can be tested.",
+        nullable=True,
+    ),
+)
+
+RECOVERY: tuple[ColumnSpec, ...] = (
+    _c(
+        "plant",
+        "string",
+        "The known answer laid over the noise. `lexlearn.recovery.PLANTS` lists them.",
+    ),
+    _c(
+        "scale",
+        "string",
+        "`log2`, `raw` or `level`: the look the test arrays were analysed on. Every plant is "
+        "made on `log2`, and the other looks are taken from those values.",
+    ),
+    _c(
+        "component",
+        "int32",
+        "Rank of the singular component the statistic is about, 1-based, or 0 for a statistic "
+        "of the whole array.",
+    ),
+    _c("statistic", "string", "Name of the statistic. `lexlearn.recovery.STATISTICS` lists them."),
+    _c(
+        "value",
+        "float64",
+        "Its value over the plant's test arrays. Null where it does not exist: the link "
+        "statistics on a look where no array kept a component, the planted link when "
+        "nothing was planted, a spread over one array, and the stability of a component no "
+        "array kept.",
+        nullable=True,
     ),
 )
 
@@ -720,6 +769,8 @@ SCHEMAS: dict[str, tuple[ColumnSpec, ...]] = {
     "loadings": LOADINGS,
     "denoised": DENOISED,
     "naming": NAMING,
+    "summary": SUMMARY,
+    "recovery": RECOVERY,
 }
 
 #: Table name -> the columns that jointly identify a row.
@@ -737,6 +788,8 @@ PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "loadings": ("scale", "component", "side", "label"),
     "denoised": ("scale", "config", "word"),
     "naming": ("scale", "side", "component", "feature"),
+    "summary": ("scale", "statistic"),
+    "recovery": ("plant", "scale", "component", "statistic"),
 }
 
 
