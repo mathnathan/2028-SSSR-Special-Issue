@@ -69,10 +69,20 @@ def test_code_type_longer_words_and_clean_prose_pass(text):
     assert writing_check.findings(text, ROWS) == []
 
 
-def test_remind_prints_the_rules():
+@pytest.mark.parametrize("text", ["a word \u2014 a rule", "`a \u2014 b`", "<p>a &mdash; b</p>"])
+def test_an_em_dash_is_found_even_in_code_type(text):
+    assert len(writing_check.findings(text, ROWS)) == 1
+
+
+def test_other_dashes_pass():
+    assert writing_check.findings("spelling\u2013sound, 2 \u2212 1, word-level", ROWS) == []
+
+
+def test_remind_prints_the_rules_and_the_register_of_the_paper():
     done = run("remind", {})
     assert done.returncode == 0
     assert writing_check.rules(GUIDE.read_text()) in done.stdout
+    assert "The manuscript: The paper is connected prose" in done.stdout
 
 
 def test_file_mode_reports_only_prose_files_in_the_repo_and_not_the_guide():
@@ -82,14 +92,17 @@ def test_file_mode_reports_only_prose_files_in_the_repo_and_not_the_guide():
         return {"tool_input": {"file_path": str(path), "content": planted}}
 
     flagged = run("file", payload(REPO / "docs" / "new.md"))
-    assert flagged.returncode == 2 and '"clock"' in flagged.stderr
+    assert flagged.returncode == 0
+    told = json.loads(flagged.stdout)
+    assert '"clock"' in told["systemMessage"]
+    assert '"clock"' in told["hookSpecificOutput"]["additionalContext"]
     edit = {"tool_input": {"file_path": str(REPO / "README.md"), "new_string": planted}}
-    assert run("file", edit).returncode == 2
+    assert '"clock"' in json.loads(run("file", edit).stdout)["systemMessage"]
     for exempt in (REPO / "src" / "lexlearn" / "x.py", GUIDE, Path("/tmp/elsewhere.md")):
-        assert run("file", payload(exempt)).returncode == 0
+        assert run("file", payload(exempt)).stdout == ""
 
 
-def test_reply_mode_blocks_once_on_text_since_the_last_prompt(tmp_path):
+def test_reply_mode_warns_on_text_since_the_last_prompt_and_never_blocks(tmp_path):
     def row(kind, content):
         return json.dumps({"type": kind, "message": {"content": content}})
 
@@ -106,12 +119,13 @@ def test_reply_mode_blocks_once_on_text_since_the_last_prompt(tmp_path):
             ]
         )
     )
-    blocked = json.loads(run("reply", {"transcript_path": str(transcript)}).stdout)
-    assert blocked["decision"] == "block"
-    assert '"clock"' in blocked["reason"]
-    assert '"energy"' not in blocked["reason"] and '"tipping point"' not in blocked["reason"]
+    told = json.loads(run("reply", {"transcript_path": str(transcript)}).stdout)
+    assert "decision" not in told
+    warning = told["systemMessage"]
+    assert '"clock"' in warning
+    assert '"energy"' not in warning and '"tipping point"' not in warning
 
     last = {"last_assistant_message": "Its onset came late."}
-    assert '"onset"' in json.loads(run("reply", last).stdout)["reason"]
+    assert '"onset"' in json.loads(run("reply", last).stdout)["systemMessage"]
     assert run("reply", {**last, "stop_hook_active": True}).stdout == ""
     assert run("reply", {"last_assistant_message": "A clean message."}).stdout == ""

@@ -29,7 +29,8 @@ identifiers. They say where a thing lives. In prose the reader's words carry the
 an identifier follows in code type only where it is needed to find the thing.
 
 `.claude/hooks/writing_check.py` puts the five rules in front of every turn, and checks each
-reply and each prose file written for the words never written.
+reply and each prose file for the words never written and for an em dash. It warns and never
+blocks. The paper and its supplement also follow the guide's section "The manuscript".
 
 ## The stages, and where each lives
 

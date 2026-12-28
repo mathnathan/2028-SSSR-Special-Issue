@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """Hold prose to `.claude/rules/writing.md`: three Claude Code hooks (.claude/settings.json).
 
-    writing_check.py remind   UserPromptSubmit: print the guide's five rules into the turn
+    writing_check.py remind   UserPromptSubmit: print the guide's rules into the turn
     writing_check.py file     PostToolUse on Edit, Write, MultiEdit: check the text just written
     writing_check.py reply    Stop: check what was said in chat this turn
 
 The rules and the checked words are read from the guide on every call, so the guide is their
-only home: the rules are the lines between its `rules:start` and `rules:end` markers, and the
-words are the first column of the table under its "Words never written" heading.
+only home: the rules are the lines between its `rules:start` and `rules:end` markers, the
+words are the first column of the table under its "Words never written" heading, and the paper's
+register is the first paragraph under "The manuscript". The em dash has no row in that table
+because code type does not exempt it.
 
 `file` checks only the text the tool call wrote, not the rest of the file, and only prose
 files inside the repo. Text in code type is never checked, so identifiers stay nameable.
-`reply` blocks the end of a turn once. Standard library only.
+Every mode warns and none blocks (Nathan's ruling, 21 December 2026). Standard library only.
 """
 
 from __future__ import annotations
@@ -19,11 +21,14 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 GUIDE = Path(__file__).resolve().parents[1] / "rules" / "writing.md"
 REPO = GUIDE.parents[2]
 PROSE_SUFFIXES = {".md", ".markdown", ".txt", ".rst", ".tex", ".html", ".htm"}
+
+EM_DASH = re.compile("\u2014|&mdash;|&#8212;|&#x2014;", re.I)
 
 NOT_PROSE = [
     re.compile(r"```.*?```", re.S),
@@ -40,11 +45,14 @@ def rules(guide: str) -> str:
     return guide.split("<!-- rules:start -->", 1)[1].split("<!-- rules:end -->", 1)[0].strip()
 
 
+def section(guide: str, heading: str) -> str:
+    return guide.split(f"\n## {heading}\n", 1)[1].split("\n## ", 1)[0].strip()
+
+
 def never_written(guide: str) -> list[tuple[str, str, str]]:
     """The rows of the guide's table of words never written: word, replacement, ruling."""
-    section = guide.split("\n## Words never written\n", 1)[1].split("\n## ", 1)[0]
     rows = []
-    for line in section.splitlines():
+    for line in section(guide, "Words never written").splitlines():
         cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
         if not line.startswith("|") or len(cells) != 3:
             continue
@@ -63,8 +71,24 @@ def prose(text: str) -> str:
 
 
 def findings(text: str, rows: list[tuple[str, str, str]]) -> list[str]:
-    """One line per row whose word appears in the prose of `text`, with where it appears."""
-    text = prose(text)
+    """One entry per row whose word appears in the prose of `text`, with where it appears, and
+    one for an em dash anywhere in it."""
+
+    def entry(what: str, matches: Iterator[re.Match[str]], within: str) -> list[str]:
+        seen: list[str] = []
+        for match in matches:
+            start = within.rfind("\n", 0, match.start()) + 1
+            end = within.find("\n", match.end())
+            line = " ".join(within[start : end if end != -1 else None].split())[:160]
+            if line not in seen:
+                seen.append(line)
+        if not seen:
+            return []
+        shown = "\n".join(f"    > {line}" for line in seen[:5])
+        more = f"\n    ... and {len(seen) - 5} more lines" if len(seen) > 5 else ""
+        return [f"  {what}\n{shown}{more}"]
+
+    checked = prose(text)
     out = []
     for word, instead, ruling in rows:
         # The plural counts; a longer word that merely contains this one does not. A phrase
@@ -72,18 +96,9 @@ def findings(text: str, rows: list[tuple[str, str, str]]) -> list[str]:
         pattern = re.compile(
             r"(?<![\w'-])" + r"\s+".join(map(re.escape, word.split())) + r"s?(?![\w-])", re.I
         )
-        seen = []
-        for match in pattern.finditer(text):
-            start = text.rfind("\n", 0, match.start()) + 1
-            end = text.find("\n", match.end())
-            line = " ".join(text[start : end if end != -1 else None].split())[:160]
-            if line not in seen:
-                seen.append(line)
-        if seen:
-            shown = "\n".join(f"    > {line}" for line in seen[:5])
-            more = f"\n    ... and {len(seen) - 5} more lines" if len(seen) > 5 else ""
-            out.append(f'  "{word}": write {instead}. ({ruling})\n{shown}{more}')
-    return out
+        out += entry(f'"{word}": write {instead}. ({ruling})', pattern.finditer(checked), checked)
+    dash = "an em dash: use a comma, a colon, parentheses or a second sentence."
+    return out + entry(dash, EM_DASH.finditer(text), text)
 
 
 def written_text(tool_input: dict) -> str:
@@ -133,7 +148,10 @@ def main(mode: str) -> int:
         print(
             "Writing guide for this repo (.claude/rules/writing.md). It governs every sentence "
             "of this turn: the reply, documents, comments and commit messages. In this repo it "
-            "outranks any more general instruction about style.\n\n" + rules(guide)
+            "outranks any more general instruction about style.\n\n"
+            + rules(guide)
+            + "\n\nThe manuscript: "
+            + section(guide, "The manuscript").split("\n\n", 1)[0]
         )
         return 0
 
@@ -146,13 +164,13 @@ def main(mode: str) -> int:
             return 0
         found = findings(written_text(tool_input), rows)
         if found:
-            print(
-                f"Writing check on {path.relative_to(REPO)}. The text just written uses words "
-                "the guide (.claude/rules/writing.md) says are never written. Rewrite each, "
-                "unless the ruling beside it allows this use:\n" + "\n".join(found),
-                file=sys.stderr,
+            warning = (
+                f"Writing check on {path.relative_to(REPO)}. The text just written has something "
+                "the guide (.claude/rules/writing.md) says is never written. Rewrite each, "
+                "unless the ruling beside it allows this use:\n" + "\n".join(found)
             )
-            return 2
+            context = {"hookEventName": "PostToolUse", "additionalContext": warning}
+            print(json.dumps({"systemMessage": warning, "hookSpecificOutput": context}))
         return 0
 
     if mode == "reply":
@@ -160,13 +178,11 @@ def main(mode: str) -> int:
             return 0
         found = findings(said_this_turn(payload), rows)
         if found:
-            reason = (
-                "Writing check on this turn's replies. They use words the guide "
-                "(.claude/rules/writing.md) says are never written. Say the affected part "
-                "again in the reader's words, unless the ruling beside the word allows this "
-                "use. Then finish.\n" + "\n".join(found)
+            warning = (
+                "Writing check on this turn's replies. They have something the guide "
+                "(.claude/rules/writing.md) says is never written:\n" + "\n".join(found)
             )
-            print(json.dumps({"decision": "block", "reason": reason}))
+            print(json.dumps({"systemMessage": warning}))
         return 0
 
     raise ValueError(f"unknown mode {mode!r}")

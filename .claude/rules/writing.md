@@ -77,7 +77,8 @@ hands something to the next: "the question cannot be put" sets up "with artifici
 can".
 
 The manuscript's introduction, as Don Compton rewrote it, is the model for longer pieces
-(`SSR_2028_manuscript.docx` at the repo root, from the first paragraph to "The Present Study").
+(`paper/manuscript.md` on the branch `wip-paper-draft`, from the first paragraph to "The Present
+Study").
 It opens on something every reader accepts, that English spelling is quasi-regular. It moves
 from there to the observation that some words are hard for some children only, then to the
 reason that pattern has resisted study, which is that each child reads each word once. Only
@@ -129,6 +130,9 @@ These are checked by `.claude/hooks/writing_check.py` in every chat reply and in
 file an agent writes. Code type is exempt, so a column or function may still be named. To add
 a ruling, add a row.
 
+An em dash is never written either, in any kind of text, and code type does not excuse it. Use a
+comma, a colon, parentheses or a second sentence.
+
 | Word | Write instead | Ruling |
 |---|---|---|
 | clock | the acquisition point and the relative acquisition point | Nathan, 2026-12-12, for the paper's text and figures; applied here to all prose |
@@ -150,6 +154,48 @@ Use each only in the reader's sense, and find another word for ours.
   measured, or use a different word.
 - **feature**: a phonological feature. A property of a word is a word characteristic.
 
+## The manuscript
+
+The paper is connected prose in Donald Compton's register, which the field respects. Each
+sentence picks up from the last and carries the reader to the next, and a related idea goes in a
+clause of the same sentence. Limits meant for chat, such as one idea to a sentence or a fixed
+number of words, are never applied to it.
+
+Nathan ruled this on 21 December 2026, after a draft written to the chat limits read as robotic.
+What the register asks for, beyond the five rules:
+
+- **Open with the word that says how the sentence relates to the one before:** As predicted,
+  More broadly, Thus, However, Moreover, Whereas, Taken together, From a developmental
+  perspective, Of particular theoretical interest.
+- **Give a result, then what it suggests**, often in one sentence: "Although the magnitude of the
+  association was modest, these findings suggest that".
+- **Let the verb carry the caution:** suggest, appear, may, are consistent with. An exploratory
+  result is called exploratory where it is reported.
+- **Use few colons, semicolons and parentheses.** A statistic may sit in parentheses. An idea may
+  not.
+- **Never flatten a co-author's sentence into a shorter one.** Keep it, or cut a whole sentence
+  whose idea is said elsewhere. The fifth rule removes a sentence that repeats another. It never
+  removes the words that connect.
+
+A passage from a draft of the abstract shows the register:
+
+> As predicted, spelling-sound consistency was correlated with the primary dimension, although
+> modestly (*r* = .25), and broader word exposure made inconsistent words relatively more
+> difficult to acquire. More broadly, exploratory analyses suggested that the word
+> characteristics that explain most of overall word difficulty explain only about a quarter of
+> this interaction, pointing to structure that current word-level measures do not yet capture.
+
+The same content written to the chat limits is what the ruling rejected:
+
+> Spelling-sound consistency was modestly correlated with the primary dimension (*r* = .25).
+> Broader word exposure made inconsistent words relatively harder. In exploratory analyses,
+> standard word characteristics explained most of overall word difficulty but only about a
+> quarter of the interaction.
+
+In the first passage the opening ties the result to the prediction, "although modestly"
+qualifies it inside the sentence, "More broadly" joins the second finding to the first, and the
+closing clause says what the finding points to.
+
 ## How the rules meet each kind of writing
 
 **Chat with Nathan.** The answer comes first, and the reasoning follows as connected prose in
@@ -157,7 +203,8 @@ full sentences. A reply is made shorter by saying fewer things, never by compres
 sentences that remain. A sentence may carry an idea together with its reason. A repo name
 appears after the thing has been said in the reader's words.
 
-**The manuscript, documents and artifacts.** All five rules apply in full. Before drafting or
+**The manuscript, documents and artifacts.** All five rules apply in full, and the manuscript
+and its supplement follow "The manuscript" above as well. Before drafting or
 revising a section, read the sections on either side of it, and check that every term it uses
 has already been met.
 
@@ -176,7 +223,9 @@ story miss it if it were gone? Has every term already been met by the time it is
 ## How this is enforced
 
 `.claude/hooks/writing_check.py` runs from `.claude/settings.json` at three moments. When a
-prompt arrives it prints the five rules, so they are in view on every turn. When a prose file
-is written it lists any word from the table of words never written. When a turn ends it does
-the same for the reply. A hook can check words. It cannot check whether prose tells a story,
-so rules 4 and 5 rest on the five questions above.
+prompt arrives it prints the five rules and the first paragraph of "The manuscript", so they are
+in view on every turn. When a prose file is written it lists any word from the table of words
+never written, and any em dash. When a turn ends it does the same for the reply. It warns and
+never blocks: Nathan sees the warning, and the wording it names is put right. A hook can check
+words. It cannot check whether prose tells a story, so rules 4 and 5 rest on the five questions
+above.
