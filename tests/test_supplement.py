@@ -163,6 +163,25 @@ def test_contrasts_refuse_a_design_that_is_not_crossed(factors: pd.DataFrame) ->
         supplement.contrasts(arrays, lopsided, n_splits=5, seed=1)
 
 
+def test_characteristics_describe_the_core_words_alone() -> None:
+    """Oracle: worked by hand. The background word would move every figure."""
+    words = pd.DataFrame(
+        {
+            "role": ["core", "core", "core", "background"],
+            "opc": [1.0, 2.0, 3.0, 99.0],
+            "n_neighbours": [2, 4, 9, 99],
+            "log_freq": [1.0, 3.0, 2.0, 99.0],
+            "length": [9, 6, 3, 99],
+        }
+    )
+    table = supplement.characteristics(words).set_index("Characteristic")
+    assert table.loc["OPC", ["M", "SD", "Median"]].tolist() == ["2.00", "1.00", "2.00"]
+    assert table.loc["Neighborhood density", "Median"] == "4"
+    assert table.loc["Neighborhood density", "ρ with OPC"] == "1.00"
+    assert table.loc["Frequency", "ρ with OPC"] == ".50"
+    assert table.loc["Length", "ρ with OPC"] == "−1.00"
+
+
 def test_tables_refuse_learners_that_differ_in_other_ways(factors: pd.DataFrame) -> None:
     fewer = factors.drop(columns="background_words")
     with pytest.raises(LexlearnError, match="learners that differ in"):

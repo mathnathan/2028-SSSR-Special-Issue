@@ -263,7 +263,7 @@ def characteristics(words: pd.DataFrame) -> pd.DataFrame:
                 _CHARACTERISTICS[name],
                 _decimal(x.mean()),
                 _decimal(x.std()),
-                *(_decimal(value, places) for value in (x.min(), x.median(), x.max())),
+                _decimal(x.median(), places),
                 *(
                     _share(ranks.loc[name, other]) if j < i else ""
                     for j, other in enumerate(FEATURES[:-1])
@@ -272,7 +272,7 @@ def characteristics(words: pd.DataFrame) -> pd.DataFrame:
         )
     return _frame(
         rows,
-        ("Characteristic", "M", "SD", "Minimum", "Median", "Maximum")
+        ("Characteristic", "M", "SD", "Median")
         + tuple(f"ρ with {_CHARACTERISTICS[name]}" for name in FEATURES[:-1]),
     )
 
