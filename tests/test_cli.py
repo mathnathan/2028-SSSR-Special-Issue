@@ -33,8 +33,8 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-#: The verbs, in pipeline order, then the three that serve the article.
-#: `docs/architecture.md` section 2 lists the same twelve.
+#: The verbs, in pipeline order, then the four that serve the article.
+#: `docs/architecture.md` section 2 lists the same thirteen.
 VERBS = (
     "data",
     "words",
@@ -48,6 +48,7 @@ VERBS = (
     "summarise",
     "recover",
     "figures",
+    "supplement",
 )
 
 #: Three learners, four seeds: the smallest array on which every stage has something to do.
@@ -67,7 +68,7 @@ WORDS = (
 
 
 def test_help_lists_every_verb_and_loads_nothing_heavy(python_executable: str) -> None:
-    """`--help` names the twelve verbs and imports neither torch nor pandas.
+    """`--help` names the thirteen verbs and imports neither torch nor pandas.
 
     Oracle: the literal verb list above. Run in a subprocess, since this session has already
     imported both.
@@ -574,6 +575,9 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
     pytest.importorskip("matplotlib")
     refusal = _one_line_refusal(_invoke(*paper_runs["options"], "figures"))
     assert "component" in refusal or "exposure" in refusal
+    # `supplement` also reads the pilot, which has not run here.
+    refusal = _one_line_refusal(_invoke(*paper_runs["options"], "supplement"))
+    assert "pilot.parquet does not exist" in refusal
 
     read = {
         "summary": {"interaction", "variance", "loadings", "words", "neighbours"},

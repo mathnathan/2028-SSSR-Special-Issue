@@ -35,6 +35,7 @@ structure exists.
 | 4, 5b | What the article reads off those tables | `summarise` |
 | 5a, 5b | The method run on arrays with a known answer | `recover` |
 | | The article's figures, drawn from the tables | `figures` |
+| | The supplement's tables, its figure and its data files | `supplement` |
 
 ## Run it
 
@@ -63,19 +64,22 @@ uv run --no-sync lexlearn $C acquire           # acquisition points
 uv run --no-sync lexlearn $C pilot             # sigma, exchangeability, resolution, seeds needed
 ```
 
-Then `decompose`, `structure` and `name`, which write the stage tables. Three more verbs
+Then `decompose`, `structure` and `name`, which write the stage tables. Four more verbs
 serve the article:
 
 ```bash
 uv run --no-sync lexlearn $C summarise                       # seconds: reads the stage tables
 OMP_NUM_THREADS=1 uv run --no-sync lexlearn $C recover --workers 6   # about two hours
 uv run --no-sync lexlearn $C figures                         # the figures, to data/derived/figures/
+OMP_NUM_THREADS=1 uv run --no-sync lexlearn $C supplement --workers 6  # about eight minutes
 ```
 
 `summarise` writes the few numbers the article reports that are no cell of a stage table.
 `recover` strips the signal from the trained runs, lays a known interaction over the noise
 that is left, and runs Stages 5a and 5b on the result: the method tested where the answer
-is known. `figures` draws the article's three figures from the tables. Global options
+is known. `figures` draws the article's three figures from the tables. `supplement` writes the
+supplement's tables, its figure and its data files to `data/derived/supplement/`; most of its
+time goes to reading every run again for one table, which `--no-definitions` skips. Global options
 precede the verb.
 Nothing runs outside `uv run --no-sync`, and nothing computes outside `src/lexlearn/`. Every
 table is a `.parquet` beside a `.prov.json` sidecar recording the git commit, config hash, input

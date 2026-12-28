@@ -50,6 +50,7 @@ __all__ = [
     "has_ended",
     "reduce_run",
     "rounding_variance",
+    "run_curves",
     "thin",
 ]
 
@@ -291,31 +292,20 @@ def _frame(table: str, columns: Mapping[str, Any]) -> pd.DataFrame:
     )
 
 
-def reduce_run(
-    trajectory: pd.DataFrame,
-    spec_row: Mapping[str, Any],
-    core_words: Sequence[str],
-    *,
-    thin_factor: int = 1,
-) -> pd.DataFrame:
-    """One run's `trajectory` table reduced to its `acquisition` rows, one per core word.
+def run_curves(
+    trajectory: pd.DataFrame, run_id: str, core_words: Sequence[str]
+) -> tuple[np.ndarray, np.ndarray]:
+    """One run's verdicts as `(correct, log2_examples)`: `(C, W)` bools and `C` checkpoints.
 
-    `run_id`, `config` and `seed` come from `spec_row`, a row of the `design` table. Rows come
-    back in the order of `core_words`. Holdout words in the trajectory are ignored: they are
-    scored to report holdout accuracy and are no column of `A`. `thin_factor` above 1
-    reduces every `thin_factor`-th checkpoint only (:func:`thin`).
+    Columns come in the order of `core_words`. Holdout words in the trajectory are ignored:
+    they are scored to report holdout accuracy and are no column of `A`.
 
     `LexlearnError` when the table holds another run's rows, or when a core word does not
     have exactly one verdict at every checkpoint. A curve with a gap would still reduce to a
     number.
-
-    A word never correct gets the last checkpoint as its acquisition point and NaN as its
-    `first_correct`. On the grid a run was scored on, only a run that has not ended can
-    hold one.
     """
     import pandas as pd
 
-    run_id = str(spec_row["run_id"])
     core = [str(word) for word in core_words]
     held = sorted(trajectory["run_id"].unique())
     if held != [run_id]:
@@ -346,7 +336,30 @@ def reduce_run(
         )
     correct = np.zeros(verdicts.shape, dtype=bool)
     correct[at, of] = rows["correct"].to_numpy(dtype=bool)
-    correct, x = thin(correct, np.log2(checkpoints), thin_factor)
+    return correct, np.log2(checkpoints)
+
+
+def reduce_run(
+    trajectory: pd.DataFrame,
+    spec_row: Mapping[str, Any],
+    core_words: Sequence[str],
+    *,
+    thin_factor: int = 1,
+) -> pd.DataFrame:
+    """One run's `trajectory` table reduced to its `acquisition` rows, one per core word.
+
+    `run_id`, `config` and `seed` come from `spec_row`, a row of the `design` table. Rows come
+    back in the order of `core_words`. The verdicts are read by :func:`run_curves`, which
+    refuses a trajectory with a gap. `thin_factor` above 1 reduces every `thin_factor`-th
+    checkpoint only (:func:`thin`).
+
+    A word never correct gets the last checkpoint as its acquisition point and NaN as its
+    `first_correct`. On the grid a run was scored on, only a run that has not ended can
+    hold one.
+    """
+    run_id = str(spec_row["run_id"])
+    core = [str(word) for word in core_words]
+    correct, x = thin(*run_curves(trajectory, run_id, core), thin_factor)
 
     return _frame(
         "acquisition",
