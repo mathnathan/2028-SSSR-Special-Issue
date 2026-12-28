@@ -163,6 +163,12 @@ def test_contrasts_refuse_a_design_that_is_not_crossed(factors: pd.DataFrame) ->
         supplement.contrasts(arrays, lopsided, n_splits=5, seed=1)
 
 
+def test_tables_refuse_learners_that_differ_in_other_ways(factors: pd.DataFrame) -> None:
+    fewer = factors.drop(columns="background_words")
+    with pytest.raises(LexlearnError, match="learners that differ in"):
+        supplement.tables({}, {}, None, fewer)
+
+
 def test_dimensions_are_signed_by_their_design_factor(factors: pd.DataFrame) -> None:
     """Weights planted as each factor's own contrast, two of them with the sign turned over.
 

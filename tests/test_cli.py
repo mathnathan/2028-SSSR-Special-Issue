@@ -575,6 +575,9 @@ def test_summarise_and_recover_read_the_stage_tables_and_write_their_own(
     pytest.importorskip("matplotlib")
     refusal = _one_line_refusal(_invoke(*paper_runs["options"], "figures"))
     assert "component" in refusal or "exposure" in refusal
+    # `supplement` also reads the pilot, which has not run here.
+    refusal = _one_line_refusal(_invoke(*paper_runs["options"], "supplement"))
+    assert "pilot.parquet does not exist" in refusal
 
     read = {
         "summary": {"interaction", "variance", "loadings", "words", "neighbours"},

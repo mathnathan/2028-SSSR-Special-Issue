@@ -289,7 +289,7 @@ def groups_of_runs(pilot: pd.DataFrame, learners: Sequence[str]) -> pd.DataFrame
         cells = [learner_label(name) if name != "all" else "All learners"]
         for scale in MEASURES:
             found = _statistics(pilot[pilot["config"] == name], scale)
-            cells += [_decimal(found["stack_sum_squares_ratio"]), _share(found["stack_split_p"])]
+            cells += [_decimal(found["stack_sum_squares_ratio"]), _share(found["stack_split_p"], 3)]
         rows.append(cells)
     columns = ["Learner"]
     for label in MEASURES.values():
