@@ -33,7 +33,7 @@ Where a line below says something is lost, this section holds instead.
   and replaces pull request 13.
 
 **The supplement is written and built** in `paper/supplement/`, from `tasks/SUPPLEMENT_MAP.md`:
-seven sections, 20 tables and two figures. The verb `lexlearn supplement` writes its computed
+seven sections, 19 tables and three figures. The verb `lexlearn supplement` writes its computed
 tables.
 
 ## Why this exists

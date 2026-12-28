@@ -1,8 +1,0 @@
-Possible source,Why it is absent
-Which words a learner meets,"Every run of a learner trained on one fixed list, and every pass showed the whole list. Only the order was drawn at random."
-Random changes to the words themselves,The letters and the phonemes of a word were the same at every presentation.
-Other random events inside the network,Dropout is the only random operation in training.
-Random events in the adjustment of the weights,"Given the error, the adjustment is fully determined."
-Random events in testing,"Words were tested with dropout switched off, and the scoring rule is fixed."
-Rounding error in the computer’s arithmetic,"Sums of many numbers can differ in their last digit from one computation to the next, and training can magnify the difference. The order of the arithmetic was therefore fixed."
-Differences between computers,"All runs were trained on the same computer, with the same software and the same settings."

@@ -4,7 +4,7 @@ Written for: Nathan, and any co-author who wants to see what the supplement will
 
 **Built, 28 December 2026.** The text is `paper/supplement/supplement.md`, and
 `paper/supplement/build.py` turns it into a PDF and a Word file. The verb `lexlearn supplement`
-writes every table but three: Table S6 holds no numbers, and Tables S19 and S20 come from
+writes every table but two: Tables S18 and S19 come from
 `probes/rq3_joint_check`, the exception stated in the paper's data availability statement.
 The table numbers below are those of the supplement as built.
 
@@ -59,7 +59,7 @@ use the paper's own words.
 | 66 | Words and Training | How 6,809 words were retained | S1 | same | S1.2, Table S2 |
 | 70 | Words and Training | Every learner received 2²⁴ presentations | Table 1; S1 | same | S1.4, Tables S1 and S4 |
 | 70 | Words and Training | Runs differed only in starting weights, word order and dropout | S3 | S2 | S2.1, S2.2 |
-| 76 | Outcome Measures | Why the first four doublings hold fewer than 128 testing occasions | S2 | S3 | S3.3, Table S8 |
+| 76 | Outcome Measures | Why the first four doublings hold fewer than 128 testing occasions | S2 | S3 | S3.3, Table S7 |
 | 82 | Outcome Measures | Every word had an acquisition point in every run, none dropped | S2 | S3 | S3.4 |
 | 90 | Analytic Approach | How the interaction effects are computed | Appendix A | S4 | S4.1 |
 | 94 | Split-Half Comparison | Chance alone remains, in the same amount | Figure 1; Appendix A | Figure 1; S4 | S4.2 |
@@ -73,7 +73,7 @@ use the paper's own words.
 | 142 | Results, RQ3 | The 172 characteristics | S6 | S7 | S7.2 |
 | 184 | Data availability | The exception for the exploratory analyses | S6 | S7 | S7.1 |
 | 317 | Table 1 note | All other settings were the same | S1 | same | Table S1 |
-| 338 | Table 2 note | Runs trained together were no more alike | S3 | S2 | S2.3, Table S7 |
+| 338 | Table 2 note | Runs trained together were no more alike | S3 | S2 | S2.3, Table S6 |
 | 429 | Table 3 note | The confirmatory test | Appendix A | S4 | S4.4 |
 | 429 | Table 3 note | Simulated data with no relation to consistency | S5 | same | S5.4 |
 | 188–198 | Supplemental Material | The list of six titles | S1–S6 | seven new titles | section 2 above |
@@ -126,9 +126,9 @@ writes it.
 
 | Part | Holds | From |
 |---|---|---|
-| S2.1 The three sources of chance | Starting weights, the order of the words, and dropout, each explained plainly. Jay asked what dropout is; this is its home. | Outline 4.2 |
-| S2.2 Sources considered and set aside | The table of every other way two runs could differ, and why each is absent (Table S6). A run repeats exactly when trained again. | Outline 4.2 |
-| S2.3 Runs trained together | The 48 runs of a learner were trained in four groups of 12. The check that runs trained together were no more alike than runs trained apart, on both measures (Table S7). | `variance`, `pilot` (verbs `decompose`, `pilot`) |
+| S2.1 The three sources of chance | Figure S2, the diagram of what influences an acquisition point, redrawn from the owner's essay by `probes/figure_architecture/draw_sources_of_chance.py`. Starting weights, the order of the words, and dropout, each explained plainly. Jay asked what dropout is; this is its home. | Outline 4.2 |
+| S2.2 Sources held constant | Which words a learner meets, how a word appears, and variation at testing: why each was held constant and what varying it would show. Then the nuisances, in prose. A run repeats exactly when trained again. No table (owner, 28 December). | Outline 4.2 |
+| S2.3 Runs trained together | The 48 runs of a learner were trained in four groups of 12. The check that runs trained together were no more alike than runs trained apart, on both measures (Table S6). | `variance`, `pilot` (verbs `decompose`, `pilot`) |
 
 ### S3. The acquisition point and the testing occasions
 
@@ -136,10 +136,10 @@ writes it.
 |---|---|---|
 | S3.1 Scoring a word | Every phoneme must be correct. Teacher forcing and why it changes nothing the study measures. | Outline Stage 2 |
 | S3.2 The definition, with a worked example | The acquisition point for a word with one lapse and with several. The relative acquisition point and how ties are ranked. | Outline Stage 2, `docs/architecture.md` |
-| S3.3 The testing occasions | The spacing rule, the number of occasions in each doubling (Table S8), and the check that halving their number moved the acquisition points little. | `configs/base.yaml`, `pilot` |
+| S3.3 The testing occasions | The spacing rule, the number of occasions in each doubling (Table S7), and the check that halving their number moved the acquisition points little. | `configs/base.yaml`, `pilot` |
 | S3.4 Completeness | All 384 runs finished. Every core word was read correctly at least once in every run. How often a word was read correctly and later incorrectly. | `runs`, `acquisition` (verb `acquire`) |
-| S3.5 Other definitions compared | The other definitions considered, and how each fared on completeness, on agreement between runs, and on sensitivity to one late lapse (Table S9). | The study's own 384 runs, read again by the verb `supplement` |
-| S3.6 Reading of the withheld words | Accuracy on the 500 withheld words for each learner (Table S10). | `runs` |
+| S3.5 Other definitions compared | The other definitions considered, and how each fared on completeness, on agreement between runs, and on sensitivity to one late lapse (Table S8). | The study's own 384 runs, read again by the verb `supplement` |
+| S3.6 Reading of the withheld words | Accuracy on the 500 withheld words for each learner (Table S9). | `runs` |
 
 ### S4. Statistical details (Appendix A, moved whole, then extended)
 
@@ -162,19 +162,19 @@ unstated and "need somewhere".
 |---|---|---|
 | S5.1 Why the checks were made | The analysis is new to this kind of data, so it was first tried where the answer was known, as one would with a new item response model. This answers Jay's "why is this important?". | Nathan's reply of 14 December |
 | S5.2 How the data were simulated | The chance variation of the trained runs themselves, with a known interaction added. What this cannot show. | `recovery.py` |
-| S5.3 Dimensions | How often a dimension was reported where none existed, and whether the built-in dimensions were kept and no others (Table S11). | `recovery` (verb `recover`) |
-| S5.4 The confirmatory correlation | The correlations that arose when the first dimension had no relation to consistency, beside .12 and .10 (Table S12). | `recovery` |
+| S5.3 Dimensions | How often a dimension was reported where none existed, and whether the built-in dimensions were kept and no others (Table S10). | `recovery` (verb `recover`) |
+| S5.4 The confirmatory correlation | The correlations that arose when the first dimension had no relation to consistency, beside .12 and .10 (Table S11). | `recovery` |
 
 ### S6. Full results on both measures
 
 | Part | Holds | From |
 |---|---|---|
-| S6.1 Division of the variance | Table 2 in full, with the F tests (Table S13), and the size of an interaction effect in practical terms. | `variance`, `summary` |
-| S6.2 All seven dimensions | Size, the 95th percentile from chance, share, and agreement between halves, for each measure (Table S14, Figure S2). | `spectrum` (verb `structure`) |
-| S6.3 The learner side | The eight learner weights on each kept dimension, and their correlations with all three design factors (Table S15). The interaction divided among the design's seven contrasts (Table S16). Agreement of the word scores across the two measures. | `loadings`, `summary` |
-| S6.4 The word side | Each dimension's word scores against each of the four characteristics, with both tests, with and without word difficulty partialled out (Table S17). The numbers behind Figure 5C. | `naming` (verb `name`) |
+| S6.1 Division of the variance | Table 2 in full, with the F tests (Table S12), and the size of an interaction effect in practical terms. | `variance`, `summary` |
+| S6.2 All seven dimensions | Size, the 95th percentile from chance, share, and agreement between halves, for each measure (Table S13, Figure S3). | `spectrum` (verb `structure`) |
+| S6.3 The learner side | The eight learner weights on each kept dimension, and their correlations with all three design factors (Table S14). The interaction divided among the design's seven contrasts (Table S15). Agreement of the word scores across the two measures. | `loadings`, `summary` |
+| S6.4 The word side | Each dimension's word scores against each of the four characteristics, with both tests, with and without word difficulty partialled out (Table S16). The numbers behind Figure 5C. | `naming` (verb `name`) |
 | S6.5 The contrast for breadth of exposure | Its relation to OPC on each measure, and the size for the least consistent quarter of words. The numbers behind Figure 5A. | `summary` |
-| S6.6 The neighbor analysis | The counts of words that gained neighbors, the slopes, and the checks with OPC, frequency of presentation and length held constant, on both measures (Table S18). | `summary`, `neighbours` |
+| S6.6 The neighbor analysis | The counts of words that gained neighbors, the slopes, and the checks with OPC, frequency of presentation and length held constant, on both measures (Table S17). | `summary`, `neighbours` |
 | Data file, in the repository | The word scores of the 6,309 core words on each dimension and measure, and the eight learner weights. This is the file that line 172 offers. | `loadings` |
 
 ### S7. Exploratory analyses of word characteristics
@@ -182,9 +182,9 @@ unstated and "need somewhere".
 | Part | Holds | From |
 |---|---|---|
 | S7.1 Status | These analyses were not planned, and their numbers come from the scripts supplied with the supplement, not from the tables behind the other statistics. | `SUMMARY.md`, opening |
-| S7.2 The 172 characteristics | The seven groups, the number in each, and their sources (Table S19). | `SUMMARY.md` 4.1 |
+| S7.2 The 172 characteristics | The seven groups, the number in each, and their sources (Table S18). | `SUMMARY.md` 4.1 |
 | S7.3 How they were fitted | A straight-line fit and a flexible one, with whole morphological families held out. | `SUMMARY.md` 4.2 |
-| S7.4 What they explain | Overall word difficulty beside each dimension (Table S20), the three checks set beforehand, what each group adds, and the largest single correlations. | `SUMMARY.md` 4.2 to 4.4 |
+| S7.4 What they explain | Overall word difficulty beside each dimension (Table S19), the three checks set beforehand, what each group adds, and the largest single correlations. | `SUMMARY.md` 4.2 to 4.4 |
 | S7.5 Consistency of parts of words | Vowels and rimes beside whole-word OPC (Treiman et al., 1995; Chee et al., 2020). | `SUMMARY.md` 5 |
 | S7.6 The unexplained part is not arbitrary | Resemblance among morphological relatives, and prediction from the ten most similar words. | `SUMMARY.md` 6 |
 | S7.7 Could the analysis hide the explanation? | The three design factors hold as much as the three dimensions, and a total that no rotation changes gives the same answer. | `SUMMARY.md` 8 |

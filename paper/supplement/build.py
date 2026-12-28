@@ -2,7 +2,7 @@
 
     python paper/supplement/build.py [folder that `lexlearn supplement` wrote]
 
-Given the folder, it first copies the printed tables, their sidecars and Figure S2 from it,
+Given the folder, it first copies the printed tables, their sidecars and Figure S3 from it,
 so that what is printed here is what the study's code wrote. Then it reads `supplement.md`,
 puts each table where a line `@@ file | number | title | note` asks for it, and runs pandoc.
 A heading `Group: name` in a table becomes a heading over the columns that share the group, and
@@ -39,7 +39,6 @@ FIRST = {
     "definitions": 0.24,
     "contrasts": 0.24,
     "learner_weights": 0.3,
-    "sources_set_aside": 0.3,
     "characteristic_groups": 0.28,
     "testing_occasions": 0.3,
     "analysis_of_variance": 0.3,
@@ -48,7 +47,6 @@ FIRST = {
 }
 #: Columns set as running text, by table.
 TEXT = {
-    "sources_set_aside": {1: 0.62},
     "characteristic_groups": {2: 0.56},
     "word_side": {1: 0.24},
     "simulated_correlation": {1: 0.25},
@@ -148,7 +146,7 @@ def as_tex(name: str, rows: list[list[str]], number: str, title: str, note: str)
                 elif previous is not None:
                     cells[0] = r"\addlinespace[2pt] " + cells[0]
                 previous = row[0]
-            elif name in {"sources_set_aside", "characteristic_groups"} and row is not part[0]:
+            elif name == "characteristic_groups" and row is not part[0]:
                 cells[0] = r"\addlinespace[2pt] " + cells[0]
             lines.append(" & ".join(cells) + r" \\")
     size = r"\footnotesize" if n > 5 or len(body) > 24 else r"\small"
@@ -268,7 +266,7 @@ def main() -> None:
                 shutil.copy2(path, TABLES / path.name)
         for suffix in ("png", "eps"):
             shutil.copy2(
-                source / f"figure_dimensions.{suffix}", HERE / f"figureS2_dimensions.{suffix}"
+                source / f"figure_dimensions.{suffix}", HERE / f"figureS3_dimensions.{suffix}"
             )
     text = (HERE / "supplement.md").read_text(encoding="utf-8")
     preamble = HERE / "preamble.tmp.tex"
