@@ -127,7 +127,7 @@ writes it.
 | Part | Holds | From |
 |---|---|---|
 | S2.1 The three sources of chance | Figure S2, the diagram of what influences an acquisition point, redrawn from the owner's essay by `probes/figure_architecture/draw_sources_of_chance.py`. Starting weights, the order of the words, and dropout, each explained plainly. Jay asked what dropout is; this is its home. | Outline 4.2 |
-| S2.2 Sources held constant | Which words a learner meets, how a word appears, and variation at testing: why each was held constant and what varying it would show. Then the nuisances, in prose. A run repeats exactly when trained again. No table (owner, 28 December). | Outline 4.2 |
+| S2.2 Sources held constant | Different words in each training run, how a word appears, and variation at testing: why each was held constant and what varying it would show. Then the nuisances, in prose. A run repeats exactly when trained again. No table (owner, 28 December). | Outline 4.2 |
 | S2.3 Runs trained together | The 48 runs of a learner were trained in four groups of 12. The check that runs trained together were no more alike than runs trained apart, on both measures (Table S6). | `variance`, `pilot` (verbs `decompose`, `pilot`) |
 
 ### S3. The acquisition point and the testing occasions

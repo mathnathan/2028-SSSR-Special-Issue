@@ -22,18 +22,18 @@ GREY = "#8c8c8c"
 SHADE = "#d0d0d0"
 FONT = 8.5
 
-W, H = 100, 60
+W, H = 100, 67
 #: name: (x, y, width, height, kind, text)
 NODES = {
-    "learner": (38, 53, 17, 7, "design", "Learner  " r"$\theta$"),
+    "learner": (38, 57, 35, 14, "design", ""),
     "word": (89, 31, 13, 7, "design", "Word  " r"$w$"),
     "weights": (15, 41, 20, 7, "chance", "Starting\nweights"),
     "order": (15, 31, 20, 7, "chance", "Order of\nthe words"),
     "dropout": (15, 21, 20, 7, "chance", "Dropout"),
     "run": (38, 31, 16, 9, "follows", "Training\nrun  " r"$s$"),
     "point": (64, 31, 21, 10, "recorded", "Acquisition point\n" r"$A_{\theta ws}$"),
-    "words_met": (19, 9, 22, 7.5, "constant", "Which words\na learner meets"),
-    "appearance": (43, 9, 20, 7.5, "constant", "How a word\nappears"),
+    "words_met": (18.5, 9, 26, 7.5, "constant", "Different words in\neach training run"),
+    "appearance": (43.5, 9, 19, 7.5, "constant", "How a word\nappears"),
     "testing": (64, 9, 17, 7.5, "constant", "Variation\nat testing"),
 }
 EDGES = [
@@ -97,7 +97,7 @@ def main() -> None:
     ax.set_position([0, 0, 1, 1])
     ax.set(xlim=(-0.5, W + 0.5), ylim=(-8, H + 1), aspect="equal")
     ax.axis("off")
-    draw_box(ax, 0, 0, 78.5, 60, "8 learners", (2, 57.5))
+    draw_box(ax, 0, 0, 78.5, 66.5, "8 learners", (2, 64))
     draw_box(ax, 2, 2, 76.5, 47.5, "48 training runs of each learner", (74.5, 45.2), "right")
     draw_box(ax, 51.5, 17, 100, 42.5, "6,309 core words", (98, 19.3), "right")
     for a, b in EDGES:
@@ -108,6 +108,11 @@ def main() -> None:
                                      linestyle=(0, (3, 2)) if dashed else "-"))
     for name in NODES:
         draw_node(ax, name)
+    x, y, w, *_ = NODES["learner"]
+    ax.text(x, y + 4.3, "Learner  " r"$\theta$", ha="center", va="center", fontsize=FONT, zorder=4)
+    ax.plot([x - w / 2 + 2, x + w / 2 - 2], [y + 2, y + 2], color=GREY, linewidth=0.7, zorder=4)
+    for k, factor in enumerate(("encoder depth", "decoder depth", "with or without background words")):
+        ax.text(x, y - 0.2 - 2.5 * k, factor, ha="center", va="center", fontsize=FONT - 1, zorder=4)
     key(ax)
     for suffix, extra in ((".png", {"dpi": 400}), (".pdf", {}), (".eps", {})):
         fig.savefig(out / f"figureS2_sources_of_chance{suffix}", **extra)
