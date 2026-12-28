@@ -3,7 +3,7 @@ name: interaction-protocol
 description: >-
   Earning, structuring and naming the learner-by-word interaction H (outline Stages 3 to 5b).
   The traps: the seed-split null governs, the error term is run-adjusted, both scales and both
-  clocks always, never drop a seed, retention stops at the first failure, and a claim about H
+  measures always, never drop a seed, retention stops at the first failure, and a claim about H
   is not a claim about difficulty. Load before writing or changing variance.py, structure.py,
   naming.py, pilot.py, acquisition.py, design.py, synthetic.py, summary.py or recovery.py.
 paths:
@@ -50,12 +50,12 @@ Find out why.
    `align_beta` as a scale artifact until shown otherwise. `cross_scale_learner` is not near 0
    for unrelated components: about 0.5 by chance at 4 learners, more when the other scale
    retained several. With few learners read `cross_scale_word`.
-   **Both clocks too.** `level` (each word's rank among its run's acquisition points, over
-   `W`) is the learner's own clock and has one scale. A learner's pace puts structure on the
-   examples clock that `level` cannot hold. Trust a component on both clocks
-   (`cross_clock_*`); an examples-clock component aligned with `beta` that `level` lacks is
+   **Both measures too.** `level` (each word's rank among its run's acquisition points, over
+   `W`) is the acquisition level and has one scale. A learner's pace puts structure on the
+   acquisition point that `level` cannot hold. Trust a component on both measures
+   (`cross_clock_*`); an acquisition-point component aligned with `beta` that `level` lacks is
    pace until shown otherwise. Read `cross_clock_word` beside `stability_word`, and read a raw
-   component's clock through its log2 twin (`structure.analyse` gives the limits).
+   component's `cross_clock_*` through its log2 twin (`structure.analyse` gives the limits).
 4. **Never drop a seed or a run.** A run with a core word never read right trains on, up to
    the cap; a diverged run means the schedule is retuned and every run trained again.
    `variance.load_array` refuses a hole, a run that has not ended, unequal seed counts, a seed
@@ -108,4 +108,4 @@ Find out why.
   `rounding_share_thinned` is the grid half as dense. Halving the grid must also move
   acquisition points by a mean square, `thinning_rms ** 2`, under 5% of `sigma_word ** 2`.
   Words waver, so `thinning_ratio` sits well above 1, and it is not the bar.
-- **Words: "acquisition point", and no other name for it. Never "onset".**
+- **Words: "acquisition point", and no other name for it. Never `onset`.**

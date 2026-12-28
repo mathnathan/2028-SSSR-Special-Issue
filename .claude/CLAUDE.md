@@ -122,14 +122,14 @@ merge commit, never a squash: every table's sidecar names the commit it was made
    word families or of configurations (`naming.shuffle_test`): the seed-split null asks
    whether an axis is noise, not whether a feature lines up with it by chance. A feature
    nobody named in advance must beat the best of all of them.
-7. **Both scales and both clocks, always.** Double centring is blind to scale, and `raw` and
+7. **Both scales and both measures, always.** Double centring is blind to scale, and `raw` and
    `log2` can each put structure into `H` that the other lacks. A learner's pace puts
-   structure on the examples clock (`log2`, `raw`) that its own clock, `level` (each word's
-   rank among its run's acquisition points, over `W`), cannot hold. The level clock has one
-   scale. Trust a component that shows on both scales (`cross_scale_*`) and on both clocks
-   (`cross_clock_*`). A raw component aligned with `alpha` or `beta` is a scale artifact, and
-   an examples-clock component aligned with `beta` that `level` lacks is pace, each until
-   shown otherwise.
+   structure on the acquisition point (`log2`, `raw`) that the acquisition level, `level` (each
+   word's rank among its run's acquisition points, over `W`), cannot hold. The acquisition
+   level has one scale. Trust a component that shows on both scales (`cross_scale_*`) and on
+   both measures (`cross_clock_*`). A raw component aligned with `alpha` or `beta` is a scale
+   artifact, and an acquisition-point component aligned with `beta` that `level` lacks is pace,
+   each until shown otherwise.
 8. **A claim about `H` is not a claim about difficulty.** "Frequent words are easier" is about
    `beta`. "Frequency separates the words learners disagree on" is about `H`. Naming is always
    the second kind, and must hold beyond `beta`.
@@ -144,7 +144,7 @@ merge commit, never a squash: every table's sidecar names the commit it was made
     Decoder inputs are row ids in a 91-row table; outputs and targets are feature columns.
     Both are plain ints, so confusing them gives a number, not an error.
 12. **Words.** The measure is the "acquisition point": the point in training at which a learner
-    knows a word. No other name for it, in code, docs, artifacts or messages. Never "onset",
+    knows a word. No other name for it, in code, docs, artifacts or messages. Never `onset`,
     which means something else to reading researchers. Word features are things a learner can
     be sensitive to through its training words. A human rating is a yardstick, never a feature.
 
