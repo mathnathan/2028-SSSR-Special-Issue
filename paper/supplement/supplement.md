@@ -22,7 +22,7 @@ The words came from the 9,961 words of the developmental English Lexicon Project
 
 @@ word_selection | Table S2 | Selection of Words From the d-ELP | A word that failed more than one condition is counted at the first it failed. The withheld words were drawn at random from the words kept.
 
-The model's dictionary holds 115,552 words with their pronunciations and is part of the published model. The complete list of words is provided as a data file in the study's repository (word_list.csv). For each word it gives the word's role in the study (core, withheld, or background), its morphological family, its number of appearances in one pass through the training list, and the four characteristics described in S1.5.
+The model's dictionary holds 115,552 words with their pronunciations and is part of the published model. The complete list of words is provided as a data file in the study's repository (word_list.csv). For each word it gives the word's role in the study (core, withheld, or background), its morphological family, its number of appearances in one pass through the training list, and the four characteristics described in Supplement S1.5.
 
 ## S1.3 The Background Words
 

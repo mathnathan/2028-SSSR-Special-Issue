@@ -6,7 +6,9 @@ Given the folder, it first copies the printed tables, their sidecars and Figure 
 so that what is printed here is what the study's code wrote. Then it reads `supplement.md`,
 puts each table where a line `@@ file | number | title | note` asks for it, and runs pandoc.
 A heading `Group: name` in a table becomes a heading over the columns that share the group, and
-a first column headed `Measure` becomes a heading over its rows.
+a first column headed `Measure` becomes a heading over its rows. Every mention of a table, a
+figure, an equation or a part of this document becomes a link to it; "Table 1" and "Equation 1",
+without the S, belong to the article and stay plain.
 
 Needs pandoc, xelatex and the TeX Gyre Termes fonts. Standard library only.
 """
@@ -53,8 +55,16 @@ TEXT = {
 }
 #: Offered as data in the repository; not printed here.
 DATA_FILES = ("word_list", "word_scores", "learner_weights_and_sizes")
-PREAMBLE = r"""
-\usepackage{booktabs,array,longtable,float,placeins,needspace,caption,microtype}
+#: A mention such as "Table S5", "Supplement S4.3" or "Supplements S1 to S3".
+MENTION = re.compile(
+    r"\b(Table|Figure|Equation|Supplement)(s?) (S\d+(?:\.\d+)?)((?:(?:, and | and | to |, )S\d+(?:\.\d+)?)*)"
+)
+#: The colour of every link, as red, green and blue in hexadecimal.
+LINK = "1F3F77"
+PREAMBLE = (
+    rf"\definecolor{{linkblue}}{{HTML}}{{{LINK}}}"
+    + r"""
+\usepackage{graphicx,booktabs,array,longtable,float,placeins,needspace,caption,microtype}
 \usepackage{unicode-math}
 \setmainfont{TeX Gyre Termes}
 \setmathfont{TeX Gyre Termes Math}
@@ -74,9 +84,14 @@ PREAMBLE = r"""
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\small SUPPLEMENTAL MATERIAL: FOR REVIEW}\fancyhead[R]{\small\thepage}
 \urlstyle{same}
+% The link target of a figure sits at its top edge, so that the whole figure comes into view.
+\newsavebox{\figurebox}
+\newcommand{\figureat}[3]{\sbox{\figurebox}{\includegraphics[width=#2]{#3}}%
+  \raisebox{\ht\figurebox}[0pt][0pt]{\hypertarget{#1}{}}\usebox{\figurebox}}
 \setcounter{tocdepth}{2}
 \makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
 """
+)
 
 
 def tex(text: str) -> str:
@@ -160,6 +175,7 @@ def as_tex(name: str, rows: list[list[str]], number: str, title: str, note: str)
     return "\n".join(
         [
             r"\begin{table}[htbp]",
+            rf"\hypertarget{{{anchor(number)}}}{{}}%",
             r"\raggedright",
             rf"\textbf{{{number}}}\par\smallskip",
             rf"\textit{{{tex(title)}}}\par\smallskip",
@@ -206,14 +222,77 @@ def as_markdown(name: str, rows: list[list[str]], number: str, title: str, note:
     ]
     # This style holds a caption on the page of its table.
     caption = '::: {custom-style="Table Caption"}'
-    out = [caption, f"**{number}**", "", f"*{title}*", ":::", ""]
+    out = [caption, f"[**{number}**]{{#{anchor(number)}}}", "", f"*{title}*", ":::", ""]
     out.append("| " + " | ".join(cell(c) for c in rows[0]) + " |")
     out.append("|" + "|".join(rule) + "|")
     out += ["| " + " | ".join(cell(c) for c in row) + " |" for row in rows[1:]]
     return "\n".join([*out, "", f"*Note.* {note}" if note else "", ""])
 
 
+def anchor(name: str) -> str:
+    """The link target of a numbered thing: `table-s5` for Table S5."""
+    return re.sub(r"[ .]", "-", name.lower())
+
+
+def linked(text: str, target: str) -> str:
+    """Turn every mention of a numbered part of this document into a link to it."""
+
+    def link(kind: str, number: str, shown: str) -> str:
+        name = anchor(f"{kind} {number}")
+        if target == "docx":
+            return f"[{shown}](#{name})"
+        # A heading is reached through its label: the target pandoc sets for it stands before the
+        # space above the heading, and can be left behind at the foot of the previous page.
+        command = rf"\hyperref[{name}]" if kind == "Supplement" else rf"\hyperlink{{{name}}}"
+        return f"`{command}{{{shown}}}`{{=latex}}"
+
+    def mention(match: re.Match[str]) -> str:
+        kind, plural, number, more = match.groups()
+        first = link(kind, number, f"{kind}{plural} {number}")
+        return first + re.sub(r"S[\d.]*\d", lambda m: link(kind, m[0], m[0]), more)
+
+    lines = []
+    for line in text.split("\n"):
+        if line.startswith("@@ "):
+            *fixed, note = line.split(" | ", 3)
+            line = " | ".join([*fixed, MENTION.sub(mention, note)])
+        elif caption := re.match(r"\*\*Figure S\d+\.\*\*", line):
+            line = caption[0] + MENTION.sub(mention, line[caption.end() :])
+        elif not line.startswith("#"):
+            line = MENTION.sub(mention, line)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def targets(text: str, target: str) -> str:
+    """Give every heading, figure and equation the name that `linked` points to."""
+    text = re.sub(
+        r"^(#+ (?:Supplement )?)(S[\d.]*\d)(.*)$",
+        lambda m: f"{m[0]} {{#{anchor('Supplement ' + m[2])}}}",
+        text,
+        flags=re.M,
+    )
+
+    def figure(match: re.Match[str]) -> str:
+        name = anchor(f"Figure {match[2]}")
+        if target == "docx":
+            return f"[]{{#{name}}}{match[0]}"
+        return f"`\\figureat{{{name}}}{{{match[3]}}}{{{match[1]}}}`{{=latex}}"
+
+    text = re.sub(r'^!\[\]\((figure(S\d+)_\S+)\)\{width="(\S+)"\}$', figure, text, flags=re.M)
+
+    def equation(match: re.Match[str]) -> str:
+        name = anchor(f"Equation {match[2]}")
+        if target == "docx":
+            return f"[]{{#{name}}}{match[0]}"
+        return rf"$$\raisebox{{3ex}}[0pt][0pt]{{\hypertarget{{{name}}}{{}}}}{match[1]}"
+
+    return re.sub(r"^\$\$(.*\\tag\{(S\d+)\}.*)$", equation, text, flags=re.M)
+
+
 def assemble(text: str, target: str) -> str:
+    text = targets(linked(text, target), target)
+
     def place(match: re.Match[str]) -> str:
         name, number, title, note = (part.strip() for part in match.group(1).split(" | ", 3))
         with open(TABLES / f"{name}.csv", newline="", encoding="utf-8") as handle:
@@ -251,6 +330,13 @@ def word_style(path: Path) -> None:
                 face = '<w:rFonts w:ascii="{0}" w:hAnsi="{0}" w:eastAsia="{0}" w:cs="{0}"/>'
                 text = re.sub(r"<w:rFonts[^>]*/>", face.format("Times New Roman"), text)
                 text = re.sub(r"<w:color [^>]*/>", '<w:color w:val="000000"/>', text)
+                text = re.sub(
+                    r'(w:styleId="Hyperlink".*?<w:color w:val=)"000000"',
+                    rf'\1"{LINK}"',
+                    text,
+                    count=1,
+                    flags=re.S,
+                )
                 text = re.sub(
                     r'(w:styleId="Compact".*?</w:pPr>)',
                     r'\1<w:rPr><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr>',
@@ -292,7 +378,13 @@ def main() -> None:
                     "-V",
                     "geometry=margin=1in",
                     "-V",
-                    "colorlinks=false",
+                    "colorlinks=true",
+                    "-V",
+                    "linkcolor=linkblue",
+                    "-V",
+                    "urlcolor=linkblue",
+                    "-V",
+                    "toccolor=black",
                 ]
                 if target == "pdf"
                 else ["--reference-doc", str(style), "--columns=20"]
