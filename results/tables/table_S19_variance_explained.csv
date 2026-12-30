@@ -1,0 +1,5 @@
+Measure,Method,Dimension 1,Dimension 2,Dimension 3,Overall word difficulty
+Relative acquisition point,Linear,.21,.06,.07,.73
+Relative acquisition point,Flexible,.30,.16,.19,.82
+Acquisition point,Linear,.37,.25,.07,.70
+Acquisition point,Flexible,.43,.35,.14,.77

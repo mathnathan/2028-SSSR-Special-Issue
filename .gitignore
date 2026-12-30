@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+/trained/
+/demonstration/
+/results/word_list/
+/data/outside/*
+!/data/outside/README.md

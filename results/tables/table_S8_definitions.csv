@@ -1,0 +1,6 @@
+Definition,Missing values,Runs with a missing value,Acquisition point: reliability,"Acquisition point: reliability, one run",Relative acquisition point: reliability,"Relative acquisition point: reliability, one run",Shift from one late misreading (doublings)
+Amount of training during which it was misread,0,0,.973,.43,.951,.29,0.008
+First correct reading,0,0,.933,.22,.882,.14,0.000
+Mean of the first three correct readings,0,0,.948,.28,.906,.17,0.000
+Start of the first three correct readings in a row,1,1,.933,.22,.873,.13,0.000
+First occasion after the last misreading,190,116,.833,.09,.817,.09,7.508

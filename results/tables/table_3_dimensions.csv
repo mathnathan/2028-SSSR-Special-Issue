@@ -1,0 +1,7 @@
+Measure,Dimension,Size (95th percentile from chance alone),Share of systematic interaction variance,Agreement between halves,Design factor (r with learner weights),r of word scores with OPC
+Acquisition point,1,41.2 (5.0),.548,.98,Breadth of exposure (.81),.249
+Acquisition point,2,32.6 (4.1),.340,.97,Encoder depth (.78),
+Acquisition point,3,16.8 (3.8),.088,.92,Decoder depth (.95),
+Relative acquisition point,1,4.66 (0.75),.575,.97,Breadth of exposure (1.00),.101
+Relative acquisition point,2,3.17 (0.62),.263,.95,Encoder depth (.96),
+Relative acquisition point,3,2.24 (0.55),.128,.90,Decoder depth (.96),

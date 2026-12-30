@@ -1,0 +1,66 @@
+# A miniature of the study that trains on an ordinary computer in minutes: the same design and
+# the same code, with small networks, few words, and little training. Its results mean nothing.
+
+folders:
+  word_list: data/word_list.csv
+  word_selection: data/word_selection.json
+  training_runs: null
+  testing_records: demonstration/testing_records
+  trained: demonstration            # so that the analysis reads what `train` has written
+  outside: data/outside
+  results: demonstration/results
+
+device: cpu
+
+learners:
+  - {name: e1d1, encoder_layers: 1, decoder_layers: 1, background_words: 0, seed_key: e1d1}
+  - {name: e1d2, encoder_layers: 1, decoder_layers: 2, background_words: 0, seed_key: e1d2}
+  - {name: e2d1, encoder_layers: 2, decoder_layers: 1, background_words: 0, seed_key: e2d1}
+  - {name: e2d2, encoder_layers: 2, decoder_layers: 2, background_words: 0, seed_key: e2d2}
+  - {name: e1d1b, encoder_layers: 1, decoder_layers: 1, background_words: 40, seed_key: e1d1b}
+  - {name: e1d2b, encoder_layers: 1, decoder_layers: 2, background_words: 40, seed_key: e1d2b}
+  - {name: e2d1b, encoder_layers: 2, decoder_layers: 1, background_words: 40, seed_key: e2d1b}
+  - {name: e2d2b, encoder_layers: 2, decoder_layers: 2, background_words: 40, seed_key: e2d2b}
+
+runs:
+  per_learner: 8
+  groups: 2
+
+network:
+  width: 32
+  attention_heads: 2
+  mixing_layers: 1
+  embedding_vectors: 2
+
+training:
+  presentations: 16384
+  most_presentations: 65536
+  words_per_update: 16
+  learning_rate_start: 0.003
+  learning_rate_end: 0.003
+  learning_rate_falls_over: 8192
+  weight_decay: 0.0
+  weights_kept_per_doubling: 1
+
+testing:
+  first: 64
+  per_doubling: 8
+  words_at_once: 1024
+
+analysis:
+  random_splits: 100
+  permutations: 200
+  seed: 1
+
+simulations:
+  no_interaction: 4
+  three_dimensions: 4
+  six_dimensions: 4
+  each_correlation: 4
+
+word_selection:
+  withheld: 500
+  seed: 1
+
+# Takes this many words of each role from the study's list, from its words of three and four letters.
+word_sample: {core: 60, background: 40, withheld: 20, shortest: 3, longest: 4, seed: 1}

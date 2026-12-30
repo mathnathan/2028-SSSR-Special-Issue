@@ -1,0 +1,8 @@
+Contrast,Acquisition point: share of interaction sum of squares,Acquisition point: share of systematic interaction variance,Acquisition point: reliability,Relative acquisition point: share of interaction sum of squares,Relative acquisition point: share of systematic interaction variance,Relative acquisition point: reliability
+Breadth of word exposure,.466,.475,.99,.554,.575,.99
+Encoder depth,.389,.396,.99,.246,.252,.97
+Decoder depth,.098,.097,.96,.138,.138,.95
+Breadth of word exposure × encoder depth,.012,.009,.68,.016,.010,.58
+Breadth of word exposure × decoder depth,.009,.006,.58,.014,.007,.48
+Encoder depth × decoder depth,.021,.017,.81,.024,.018,.71
+Breadth of word exposure × encoder depth × decoder depth,.005,.001,.25,.008,.001,.13

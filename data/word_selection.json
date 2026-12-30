@@ -1,0 +1,36 @@
+{
+  "dictionary_words": 115552,
+  "d_elp_words": 9961,
+  "not_kept": {
+    "no_frequency": 16,
+    "no_opc": 1337,
+    "no_pronunciation": 27,
+    "not_alphabetic": 1,
+    "several_pronunciations": 1771,
+    "too_long": 0,
+    "unknown_phoneme": 0
+  },
+  "words_kept": 6809,
+  "withheld": 500,
+  "core": 6309,
+  "background": {
+    "word_forms": 52850,
+    "not_kept": {
+      "core_source_word": 8063,
+      "family_already_listed": 1709,
+      "form_of_core_source_word": 5220,
+      "name_or_interjection": 89,
+      "not_in_morphology_source": 3992,
+      "not_in_pool": 14759,
+      "not_lowercase_in_frequency_source": 6377,
+      "root_of_core_source_word": 4027,
+      "several_pronunciations": 4440
+    },
+    "kept": 4174
+  },
+  "british_spellings": {
+    "background": 13,
+    "core": 8,
+    "withheld": 1
+  }
+}

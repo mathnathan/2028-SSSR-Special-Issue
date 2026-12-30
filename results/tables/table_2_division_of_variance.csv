@@ -1,0 +1,12 @@
+Quantity,Acquisition point,Relative acquisition point
+"Overall rate of acquisition (learner main effect), share of variance",.005,.000
+"Overall word difficulty (word main effect), share of variance",.978,.990
+"Learner-by-word interaction, share of variance",.017,.010
+Interaction sum of squares,"3,167",39.14
+"Sum of squares from chance, mean (95th percentile)",85.67 (94.25),1.91 (2.12)
+Reliability of the interaction,.973,.951
+F for the interaction (conventional test),36.99,20.49
+"Runs trained together against runs trained apart, p",.28,.26
+Standard deviation of one training run on one word,0.305,0.046
+Root-mean-square interaction effect,0.247,0.027
+Reliability of the interaction; one training run per learner,.43,.29

@@ -1,0 +1,4 @@
+# Training the learners, in addition to the analysis. BRIDGE is the version the study used.
+-r requirements.txt
+torch==2.13.0
+bridge @ https://anonymous.4open.science/api/repo/BRIDGE-SSR-2028/zip#subdirectory=versions/32b66a4

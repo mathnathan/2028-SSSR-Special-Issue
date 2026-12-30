@@ -1,0 +1,219 @@
+where,statement,in_the_paper,computed,unrounded,agrees
+Method,words taken from the d-ELP,"6,809","6,809",6809.0,True
+Method,withheld words,500,500,500.0,True
+Method,core words,"6,309","6,309",6309.0,True
+Method,background words,"4,174","4,174",4174.0,True
+Method,OPC of pint,1.75,1.75,1.75,True
+Method,OPC of mint,1.38,1.38,1.375,True
+Method; Note to Table 1; Supplement S1.4,presentations per training run,"16,777,216","16,777,216",16777216.0,True
+Method; Note to Table 1; Supplement S1.4,"presentations in one pass, core words alone","22,009","22,009",22009.0,True
+Method; Note to Table 1; Supplement S1.4,"presentations in one pass, with background words","28,268","28,268",28268.0,True
+Method; Note to Table 1; Supplement S1.4,"passes, core words alone",762,762,762.2888818210732,True
+Method; Note to Table 1; Supplement S1.4,"passes, with background words",594,594,593.5055893589926,True
+Method; Note to Table 1; Supplement S1.4,each core word met less often with background words,22%,22%,0.2214164426206311,True
+Method; Note to Table 1; Supplement S1.4,fewest appearances in the list,1,1,1.0,True
+Method; Note to Table 1; Supplement S1.4,most appearances in the list,15,15,15.0,True
+Supplement S1.1,fewest connection weights,1.79 million,1.79 million,1786035.0,True
+Supplement S1.1,most connection weights,2.71 million,2.71 million,2711731.0,True
+Supplement S1.1,weights never trained,0.63 million,0.63 million,626285.0,True
+Supplement S1.3,"morphological families, core words","4,189","4,189",4189.0,True
+Supplement S1.3,"morphological families, with background words","8,363","8,363",8363.0,True
+Method,background words that share a family with a core word,0,0,0.0,True
+Method; Supplements S1.2 and S1.5,words in the dictionary,"115,552","115,552",115552.0,True
+Method; Supplements S1.2 and S1.5,words of the d-ELP,"9,961","9,961",9961.0,True
+Supplement S1.3,"British spellings, background words",13,13,13.0,True
+Supplement S1.3,"British spellings, core words",8,8,8.0,True
+Supplement S1.3,"British spellings, withheld words",1,1,1.0,True
+Supplement S1.5,mean OPC,1.39,1.39,1.3931934394504382,True
+Supplement S1.5,standard deviation of OPC,0.50,0.50,0.4999612100611072,True
+Supplement S1.5,"rank correlation, Length and Neighborhood density",−.81,−.81,-0.8132257171185342,True
+Supplement S1.5,"rank correlation, OPC and Neighborhood density",.20,.20,0.2041662069941946,True
+Supplement S1.5,"rank correlation, OPC and Frequency",.07,.07,0.07407012057157988,True
+Supplement S1.5,"rank correlation, OPC and Length",−.18,−.18,-0.17978658149375615,True
+Method; Supplement S3.6,"withheld words read correctly, lowest run",.76,.76,0.76203125,True
+Method; Supplement S3.6,"withheld words read correctly, highest run",.83,.83,0.834625,True
+Supplement S3.6,withheld words with a core relative,286,286,286.0,True
+Method,words later read incorrectly at least once,99.99%,99.99%,0.9999417994135362,True
+Supplement S3.3,training between testing occasions,about half a percent,about half a percent,0.005429901112802726,True
+Supplement S3.3,"shift with every second occasion, doublings",0.05,0.05,0.053550112335716715,True
+Supplement S3.3,its mean square beside the variance among runs,3.1%,3.1%,0.03081033508757919,True
+Supplement S3.4,training runs,384,384,384.0,True
+Supplement S3.4,"last first correct reading, presentations",14.3 million,14.3 million,14338976.0,True
+Supplement S3.4,words never read correctly,0,0,0.0,True
+Supplement S3.4,acquisition points,"2,422,656","2,422,656",2422656.0,True
+Supplement S3.4,words never misread later,141,141,141.0,True
+Supplement S3.4,median changes,91,91,91.0,True
+Supplement S3.4,"changes, 5th percentile",21,21,21.0,True
+Supplement S3.4,"changes, 95th percentile",227,227,227.0,True
+Supplement S3.5,definitions compared,5,5,5.0,True
+Supplement S3.5,"no value, after the last misreading",190,190,190.0,True
+Supplement S3.5,runs with such a word,116,116,116.0,True
+Supplement S3.5,"shift, after the last misreading",7.5,7.5,7.5078125,True
+Supplement S3.5,"shift, the article's definition",.008,.008,0.0078125,True
+Supplement S3.5,lowest reliability,.83,.83,0.8334544062266804,True
+Supplement S3.5,highest reliability,.97,.97,0.9729510968644571,True
+Supplement S3.5,"one run, the article's definition",.43,.43,0.42836779023507193,True
+Supplement S3.5,"one run, first readings, lowest",.22,.22,0.2239743758994101,True
+Supplement S3.5,"one run, first readings, highest",.28,.28,0.27616338973240423,True
+Supplement S3.5,"one run, after the last misreading",.09,.09,0.09441415052404448,True
+"Abstract; Results, RQ1","variance, word difficulty",97.8%,97.8%,0.9780582443581224,True
+"Abstract; Results, RQ1","variance, rate of acquisition",0.5%,0.5%,0.004676946586902629,True
+"Abstract; Results, RQ1","variance, interaction",1.7%,1.7%,0.017264809054974916,True
+"Abstract; Results, RQ1","variance, interaction, relative",1.0%,1.0%,0.00953919816037411,True
+Abstract,reliability of the interaction,.97,.97,0.9729510968644571,True
+"Results, RQ1; Supplement S4.7",reliability,.973,.973,0.9729510968644571,True
+"Results, RQ1; Supplement S4.7","reliability, relative",.951,.951,0.951216848717131,True
+Supplement S4.7,"reliability, first 24 runs",.947,.947,0.9465946589384776,True
+Supplement S4.7,"the same, relative",.905,.905,0.905374972634028,True
+"Results, RQ1; Discussion","typical interaction effect, doublings",0.25,0.25,0.24709136844599255,True
+"Results, RQ1; Discussion",more presentations,19%,19%,0.1868119581911878,True
+"Results, RQ1; Discussion",fewer presentations,16%,16%,0.15740653513123237,True
+"Results, RQ1; Discussion",reliability with one run,.43,.43,0.42836779023507193,True
+"Results, RQ1; Discussion","the same, relative",.29,.29,0.2888770972542208,True
+"Results, RQ1; Discussion",chance in one run is larger than the typical effect,yes,yes,1.0,True
+Supplement S6.1,F,36.99,36.99,36.99148903644559,True
+Supplement S6.1,"F, its p",< .001,< .001,0.0,True
+Supplement S6.1,"F, first df","44,156","44,156",44156.0,True
+Supplement S6.1,"F, second df","2,371,808","2,371,808",2371808.0,True
+Supplement S6.1,"F, relative",20.49,20.49,20.494509134152537,True
+Supplement S6.1,"F, relative, its p",< .001,< .001,0.0,True
+Supplement S6.1,"F, relative, first df","44,156","44,156",44156.0,True
+Supplement S6.1,"F, relative, second df","2,371,808","2,371,808",2371808.0,True
+Supplement S2.3,"groups apart against random halves, acquisition point",1.03,1.03,1.0263355253411566,True
+Supplement S2.3,"random divisions reaching it, acquisition point",28%,28%,0.27672327672327673,True
+Supplement S2.3,"groups apart against random halves, relative acquisition point",1.03,1.03,1.0341904979288368,True
+Supplement S2.3,"random divisions reaching it, relative acquisition point",26%,26%,0.25674325674325676,True
+Supplement S2.3,comparisons for single learners,16,16,16.0,True
+Supplement S2.3,"of these, below .05",1,1,1.0,True
+Supplement S2.3,the lowest p,.045,.045,0.04495504495504495,True
+Supplement S2.3,"it is that of e4d4b, relative acquisition point",yes,yes,1.0,True
+"Results, RQ2; Supplement S4.3",each kept is four times its chance percentile,yes,yes,1.0,True
+"Results, RQ2; Supplement S4.3","agreement between halves, kept, lowest",.90,.90,0.8989031853570091,True
+"Results, RQ2; Supplement S4.3","agreement between halves, kept, highest",.98,.98,0.9845728053996772,True
+"Results, RQ2; Supplement S4.3","agreement between halves, others, highest",.56,.56,0.5565999958327335,True
+"Results, RQ2; Supplement S4.3",the others are larger than chance,yes,yes,1.0,True
+"Results, RQ2; Supplement S4.3",systematic variance of the three,97.6%,97.6%,0.975967242543591,True
+"Results, RQ2; Supplement S4.3","the same, relative",96.6%,96.6%,0.9657867375270623,True
+Abstract,systematic variance of the three,about 97%,about 97%,0.975967242543591,True
+Abstract,systematic variance of the three,about 97%,about 97%,0.9657867375270623,True
+"Results, RQ2",Relative acquisition point: dimension 1 and background_words,1.00,1.00,0.9994870585782806,True
+"Results, RQ2",Relative acquisition point: dimension 2 and encoder_layers,.96,.96,0.9576721071399014,True
+"Results, RQ2",Relative acquisition point: dimension 3 and decoder_layers,.96,.96,0.9568947631439713,True
+"Results, RQ2",Acquisition point: dimension 1 and background_words,.81,.81,0.8105696313321133,True
+"Results, RQ2",Acquisition point: dimension 2 and encoder_layers,.78,.78,0.7839268732092378,True
+"Results, RQ2",Acquisition point: dimension 3 and decoder_layers,.95,.95,0.9484227599898853,True
+"Results, RQ2","|r| with word difficulty, dimension 1",.64,.64,0.6432212988268088,True
+"Results, RQ2","|r| with word difficulty, dimension 2",.44,.44,0.43932709640771467,True
+"Results, RQ2","the largest, relative acquisition point",.03,.03,0.025848667703836706,True
+Supplement S6.2,dimension 3 on the two measures,.88,.88,0.8759741299714648,True
+Supplement S6.2,dimension 1 on the two measures,.64,.64,0.6416437897090225,True
+Supplement S6.2,dimension 2 on the two measures,.57,.57,0.5702933265416961,True
+"Results, RQ2; Supplement S6.3","match with the design, acquisition point",2.94,2.94,2.9411354821754996,True
+"Results, RQ2; Supplement S6.3","best of the other assignments, acquisition point",2.38,2.38,2.380921932760392,True
+"Results, RQ2; Supplement S6.3","mean of all assignments, acquisition point",1.29,1.29,1.2857142857142858,True
+"Results, RQ2; Supplement S6.3","assignments reaching it, acquisition point",48,48,48.0,True
+"Results, RQ2; Supplement S6.3","p, acquisition point",.001,.001,0.0011904761904761906,True
+"Results, RQ2; Supplement S6.3","assignments, acquisition point","40,320","40,320",40320.0,True
+"Results, RQ2; Supplement S6.3","match with the design, relative acquisition point",2.99,2.99,2.9923534855256015,True
+"Results, RQ2; Supplement S6.3","best of the other assignments, relative acquisition point",2.28,2.28,2.2800450398401284,True
+"Results, RQ2; Supplement S6.3","mean of all assignments, relative acquisition point",1.29,1.29,1.285714285714286,True
+"Results, RQ2; Supplement S6.3","assignments reaching it, relative acquisition point",48,48,48.0,True
+"Results, RQ2; Supplement S6.3","p, relative acquisition point",.001,.001,0.0011904761904761906,True
+"Results, RQ2; Supplement S6.3","assignments, relative acquisition point","40,320","40,320",40320.0,True
+Supplement S6.3,"the three factors' contrasts, acquisition point",95%,95%,0.9528009027287883,True
+Supplement S6.3,"reliability, encoder by decoder, acquisition point",.81,.81,0.8119986171948248,True
+Supplement S6.3,"the three factors' contrasts, relative acquisition point",94%,94%,0.938188845257871,True
+Supplement S6.3,"reliability, encoder by decoder, relative acquisition point",.71,.71,0.7066719156670938,True
+"Abstract; Results, RQ3",OPC and dimension 1,.25,.25,0.24941271293689277,True
+"Abstract; Results, RQ3",variance accounted for,6%,6%,0.062206701374540874,True
+"Abstract; Results, RQ3","p, chance tables",.001,.001,0.000999000999000999,True
+"Abstract; Results, RQ3","p, permuted families",< .001,< .001,0.0004997501249375312,True
+"Abstract; Results, RQ3",word difficulty partialled out,.12,.12,0.12237182612726481,True
+"Abstract; Results, RQ3",relative acquisition point,.10,.10,0.1010431351641357,True
+Supplement S6.4,exploratory correlations passing on both measures,0,0,0.0,True
+"Results, RQ3; Supplements S6.5 and S6.6",exposure contrast and OPC,.17,.17,0.172023202184712,True
+"Results, RQ3; Supplements S6.5 and S6.6","the same, relative",.10,.10,0.10013137499071882,True
+"Results, RQ3; Supplements S6.5 and S6.6","least consistent quarter, doublings",0.11,0.11,0.10807383102867252,True
+"Results, RQ3; Supplements S6.5 and S6.6",the same in presentations,8%,8%,0.07778830027782924,True
+"Results, RQ3; Supplements S6.5 and S6.6",words that gained a neighbor,"1,784","1,784",1784.0,True
+"Results, RQ3; Supplements S6.5 and S6.6",words that gained their first,261,261,261.0,True
+"Results, RQ3; Supplements S6.5 and S6.6","how much earlier these were, doublings",0.08,0.08,0.08381361206447689,True
+"Results, RQ3; Supplements S6.5 and S6.6",words that gained more,"1,523","1,523",1523.0,True
+"Results, RQ3; Supplements S6.5 and S6.6",slope on the change in OPC,0.17,0.17,0.1719136038330416,True
+"Results, RQ3; Supplements S6.5 and S6.6",p of the slope,< .001,< .001,0.0004997501249375312,True
+"Results, RQ3; Supplements S6.5 and S6.6","p of the slope, relative",< .001,< .001,0.0004997501249375312,True
+"Results, RQ3; Supplements S6.5 and S6.6","positive on both measures, and with three held constant",yes,yes,1.0,True
+"Results, RQ3",length and density closer than OPC,yes,yes,1.0,True
+"Results, RQ3","frequency closer than OPC, relative",yes,yes,1.0,True
+Supplement S5.2,kinds of data,6,6,6.0,True
+Supplement S5.2,"data sets, no_interaction",200,200,200.0,True
+Supplement S5.2,"data sets, three_dimensions",100,100,100.0,True
+Supplement S5.2,"data sets, six_dimensions",100,100,100.0,True
+Supplement S5.2,"data sets, correlation_0.0",100,100,100.0,True
+Supplement S5.2,"data sets, correlation_0.1",100,100,100.0,True
+Supplement S5.2,"data sets, correlation_0.2",100,100,100.0,True
+Supplement S5.3,a dimension where there is none,3.5%,3.5%,0.035,True
+Supplement S5.3,"the same, relative",4.5%,4.5%,0.045,True
+Supplement S5.3,"agreement with the three built in, lowest",.98,.98,0.9779449900199908,True
+Supplement S5.3,data sets with an additional dimension,100%,100%,1.0,True
+Supplement S5.3,"agreement of additional dimensions, highest",.15,.15,0.1509185122874065,True
+Supplement S5.3,"agreement of the three built in, lowest",.90,.90,0.8979247645424142,True
+Supplement S5.3,"fourth to sixth built in, lowest",.32,.32,0.3210945802503653,True
+Supplement S5.3,"fourth to sixth built in, highest",.54,.54,0.5376392934878884,True
+Supplement S5.3,"fourth to sixth, trained learners, lowest",.29,.29,0.2928984549204453,True
+Supplement S5.3,"fourth to sixth, trained learners, highest",.56,.56,0.5565999958327335,True
+Supplement S5.3,the last four hold less than 4% together,yes,yes,1.0,True
+Supplement S5.4,"no correlation built in, 95th percentile",.01,.01,0.00797375664952184,True
+Supplement S5.4,"the same, word difficulty partialled out",.15,.15,0.14847660667251844,True
+Supplement S5.4,"the same, relative acquisition point",.11,.11,0.10847655111232996,True
+Supplement S5.4,the last passed every test,100%,100%,1.0,True
+"Results, RQ3; Supplement S7",word characteristics,172,172,172.0,True
+Supplement S7.2,words with a value of Imageability,"about 2,350","about 2,350",2330.0,True
+Supplement S7.2,words with a value of Fam_Glasgow,"about 2,350","about 2,350",2358.0,True
+Supplement S7.4,"explained, word difficulty",.82,.82,0.8168845626900856,True
+"Results, RQ3","explained, word difficulty",about four fifths,about four fifths,0.8168845626900856,True
+Supplement S7.4,"explained, dimension 1",.30,.30,0.29782991116815,True
+Supplement S7.4,"explained, dimension 2",.16,.16,0.16461168600470638,True
+Supplement S7.4,"explained, dimension 3",.19,.19,0.18978761066309258,True
+Supplement S7.3,"word difficulty, at least .60",yes,yes,1.0,True
+Supplement S7.3,"random numbers, nothing explained",yes,yes,1.0,True
+Supplement S7.4,"largest single correlation, dimension 1 (CD_SUBTLEXUS)",.25,.25,0.24838801536302885,True
+Supplement S7.4,"largest single correlation, dimension 2 (mean frequency of letter triples (log))",.14,.14,0.1448834860177627,True
+Supplement S7.4,"largest single correlation, dimension 3 (spelling to sound, rime, first syllable)",.15,.15,0.14897126844933087,True
+Supplement S7.4,"largest single correlation, word difficulty (PLD20)",.67,.67,0.6742220395701426,True
+Supplement S7.4,"lost without Spelling–sound consistency, dimension 1",.050,.050,0.05023929897007717,True
+Supplement S7.4,"ratings of meaning not missed, dimension 1",yes,yes,1.0,True
+Supplement S7.4,"lost without Spelling–sound consistency, dimension 2",.017,.017,0.016952040633047005,True
+Supplement S7.4,"ratings of meaning not missed, dimension 2",yes,yes,1.0,True
+Supplement S7.4,"lost without Spelling–sound consistency, dimension 3",.025,.025,0.02489119328120526,True
+Supplement S7.4,"ratings of meaning not missed, dimension 3",yes,yes,1.0,True
+Supplement S7.5,words with norms,"6,165","6,165",6165.0,True
+Supplement S7.5,"|r|, dimension 1, vowel",.19,.19,0.1901557983561255,True
+Supplement S7.5,"|r|, dimension 1, whole word",.11,.11,0.10559681324223241,True
+Supplement S7.5,"|r|, dimension 3, rime",.15,.15,0.14897126844933087,True
+Supplement S7.5,"|r|, dimension 3, whole word",.06,.06,0.05682274819140332,True
+"Results, RQ3; Supplement S7.6","intraclass correlation, dimension 1",.51,.51,0.5081742671568495,True
+"Results, RQ3; Supplement S7.6","r with the ten most similar words, dimension 1",.48,.48,0.47575700807703125,True
+"Results, RQ3; Supplement S7.6","intraclass correlation, dimension 2",.45,.45,0.45320035939301506,True
+"Results, RQ3; Supplement S7.6","r with the ten most similar words, dimension 2",.38,.38,0.37504564879821195,True
+"Results, RQ3; Supplement S7.6","intraclass correlation, dimension 3",.45,.45,0.4473934030711824,True
+"Results, RQ3; Supplement S7.6","r with the ten most similar words, dimension 3",.40,.40,0.40358374847625267,True
+"Results, RQ3; Supplement S7.6","the same, families exchanged",.02,.02,0.01527122467033772,True
+Supplement S7.7,share of the interaction explained,.24,.24,0.24093664333729173,True
+"Abstract; Results, RQ3",of the systematic interaction,about a quarter,about a quarter,0.2532930778741289,True
+Supplement S7.7,"explained, background_words",.30,.30,0.30032486805583514,True
+Supplement S7.7,"explained, background_words, ranks",.34,.34,0.34262734544711143,True
+Supplement S7.7,"explained, encoder_layers",.18,.18,0.1846855768119648,True
+Supplement S7.7,"explained, encoder_layers, ranks",.19,.19,0.18724044116834399,True
+Supplement S7.7,"explained, decoder_layers",.18,.18,0.17546627562577993,True
+Supplement S7.7,"explained, decoder_layers, ranks",.18,.18,0.1774508178245363,True
+Supplement S7.8,"later misreading, doublings",1.4,1.4,1.380504437747806,True
+Supplement S7.8,"r between the parts, all records",.18,.18,0.1779250264319134,True
+Supplement S7.8,"reliability, lowest",.91,.91,0.9094611323502243,True
+Supplement S7.8,"r between the parts, background_words",.06,.06,0.0579077685055127,True
+Supplement S7.8,"r between the parts, encoder_layers",−.31,−.31,-0.3064587619250253,True
+Supplement S7.8,"r between the parts, decoder_layers",−.34,−.34,-0.33657147046456876,True
+Supplement S7.8,"explained, first correct reading, background_words",.48,.48,0.4792288913724969,True
+Supplement S7.8,"explained, later misreading, background_words",.10,.10,0.09834598551118445,True
+Supplement S7.8,"explained, later misreading, encoder_layers",.33,.33,0.33270439940981017,True
+Supplement S7.8,"explained, first correct reading, encoder_layers",.22,.22,0.2231171668601578,True

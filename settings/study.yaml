@@ -1,0 +1,65 @@
+# The settings of the study, exactly as it was run.
+
+folders:
+  word_list: data/word_list.csv
+  word_selection: data/word_selection.json
+  training_runs: data/training_runs.csv
+  testing_records: data/testing_records   # read by the analysis
+  trained: trained/study                  # written by `train`, never read by the analysis
+  outside: data/outside
+  results: results
+
+device: auto                # auto, cpu, cuda, or cuda:N. auto takes a graphics card when there is one
+
+# `seed_key` is the text from which a learner's random starting values are derived. For the
+# learners with background words it is longer than the name used in the article.
+learners:
+  - {name: e2d2, encoder_layers: 2, decoder_layers: 2, background_words: 0, seed_key: e2d2}
+  - {name: e2d4, encoder_layers: 2, decoder_layers: 4, background_words: 0, seed_key: e2d4}
+  - {name: e4d2, encoder_layers: 4, decoder_layers: 2, background_words: 0, seed_key: e4d2}
+  - {name: e4d4, encoder_layers: 4, decoder_layers: 4, background_words: 0, seed_key: e4d4}
+  - {name: e2d2b, encoder_layers: 2, decoder_layers: 2, background_words: 4174, seed_key: e2d2b4174}
+  - {name: e2d4b, encoder_layers: 2, decoder_layers: 4, background_words: 4174, seed_key: e2d4b4174}
+  - {name: e4d2b, encoder_layers: 4, decoder_layers: 2, background_words: 4174, seed_key: e4d2b4174}
+  - {name: e4d4b, encoder_layers: 4, decoder_layers: 4, background_words: 4174, seed_key: e4d4b4174}
+
+runs:
+  per_learner: 48
+  groups: 4                 # runs trained together: 4 groups of 12
+
+network:
+  width: 128
+  attention_heads: 4
+  mixing_layers: 1
+  embedding_vectors: 4
+
+training:                   # amounts of training are numbers of presentations
+  presentations: 16777216           # 2 ** 24
+  most_presentations: 33554432      # a run goes on to here if a core word has never been read
+  words_per_update: 32
+  learning_rate_start: 0.0005
+  learning_rate_end: 0.0001
+  learning_rate_falls_over: 8388608 # 2 ** 23
+  weight_decay: 0.0
+  weights_kept_per_doubling: 0      # 0 keeps the final weights only. A divisor of testing.per_doubling
+                                    # also keeps weights along the way (at 16, about 0.9 TB in all)
+
+testing:
+  first: 512
+  per_doubling: 128
+  words_at_once: 1024               # speed only; changes no result
+
+analysis:
+  random_splits: 1000
+  permutations: 2000
+  seed: 1
+
+simulations:                # number of simulated data sets of each kind
+  no_interaction: 200
+  three_dimensions: 100
+  six_dimensions: 100
+  each_correlation: 100
+
+word_selection:             # used by the `words` step alone
+  withheld: 500
+  seed: 1

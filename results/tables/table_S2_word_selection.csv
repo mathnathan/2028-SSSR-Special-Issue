@@ -1,0 +1,10 @@
+Step,Words
+Words in the d-ELP,"9,961"
+Not kept: not written in letters alone,1
+Not kept: no pronunciation in the model's dictionary,27
+Not kept: more than one pronunciation in the dictionary,"1,771"
+Not kept: no frequency in SUBTLEX-US,16
+"Not kept: no orthographic neighbor, so that OPC is undefined","1,337"
+Words kept,"6,809"
+"Withheld from training, drawn at random",500
+Core words,"6,309"

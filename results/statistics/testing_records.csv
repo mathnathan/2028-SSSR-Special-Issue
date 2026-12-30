@@ -1,0 +1,10 @@
+statistic,value
+acquisition_points,2422656.0
+never_read_correctly,0.0
+never_misread_later,141.0
+share_misread_later,0.9999417994135362
+changes_median,91.0
+changes_5th_percentile,21.0
+changes_95th_percentile,227.0
+every_second_occasion_rms_shift,0.053550112335716715
+every_second_occasion_share_of_variance,0.03081033508757919

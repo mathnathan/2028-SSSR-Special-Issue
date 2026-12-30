@@ -1,0 +1,95 @@
+analysis,target,statistic,value
+"variance explained, acquisition_point",dimension 1,linear,0.3673137562483715
+"variance explained, acquisition_point",dimension 1,flexible,0.4297862369504012
+"variance explained, acquisition_point",dimension 2,linear,0.2520961764561901
+"variance explained, acquisition_point",dimension 2,flexible,0.3481647236237704
+"variance explained, acquisition_point",dimension 3,linear,0.07233063456841626
+"variance explained, acquisition_point",dimension 3,flexible,0.1367927894652215
+"variance explained, acquisition_point",word difficulty,linear,0.695426856617774
+"variance explained, acquisition_point",word difficulty,flexible,0.7694588123032864
+"variance explained, relative_acquisition_point",dimension 1,linear,0.20854781524450616
+"variance explained, relative_acquisition_point",dimension 1,flexible,0.29782991116815
+variance lost without a group,dimension 1,Length,0.007037877265446801
+variance lost without a group,dimension 1,Frequency and exposure,0.005941743266511201
+variance lost without a group,dimension 1,Orthographic similarity and letter patterns,0.009097326375305692
+variance lost without a group,dimension 1,Phonological similarity and sound patterns,0.012577724589601602
+variance lost without a group,dimension 1,Spelling–sound consistency,0.05023929897007717
+variance lost without a group,dimension 1,Morphology,0.0066927002702401595
+variance lost without a group,dimension 1,Meaning and ratings by people,-0.004264187128315777
+"variance explained, relative_acquisition_point",dimension 2,linear,0.06349856085970629
+"variance explained, relative_acquisition_point",dimension 2,flexible,0.16461168600470638
+variance lost without a group,dimension 2,Length,0.001208863855691189
+variance lost without a group,dimension 2,Frequency and exposure,-0.0011208058722488312
+variance lost without a group,dimension 2,Orthographic similarity and letter patterns,0.009347733535351677
+variance lost without a group,dimension 2,Phonological similarity and sound patterns,0.009384216902369458
+variance lost without a group,dimension 2,Spelling–sound consistency,0.016952040633047005
+variance lost without a group,dimension 2,Morphology,-0.0008729757721852582
+variance lost without a group,dimension 2,Meaning and ratings by people,-0.005091075596466155
+"variance explained, relative_acquisition_point",dimension 3,linear,0.07372553025418749
+"variance explained, relative_acquisition_point",dimension 3,flexible,0.18978761066309258
+variance lost without a group,dimension 3,Length,0.006260903690786357
+variance lost without a group,dimension 3,Frequency and exposure,-0.0016192817437786777
+variance lost without a group,dimension 3,Orthographic similarity and letter patterns,0.008082371395453869
+variance lost without a group,dimension 3,Phonological similarity and sound patterns,0.01808332135436852
+variance lost without a group,dimension 3,Spelling–sound consistency,0.02489119328120526
+variance lost without a group,dimension 3,Morphology,9.126238873113923e-05
+variance lost without a group,dimension 3,Meaning and ratings by people,-0.0026208585471688695
+"variance explained, relative_acquisition_point",word difficulty,linear,0.727220317168376
+"variance explained, relative_acquisition_point",word difficulty,flexible,0.8168845626900856
+"variance explained, random numbers",random numbers,linear,-0.0014399424291655638
+"variance explained, random numbers",random numbers,flexible,-0.007830391454591856
+consistency of parts of words,all,words,6165.0
+consistency of parts of words,dimension 1,opening consonants,0.08513312344946122
+consistency of parts of words,dimension 1,vowel,-0.1901557983561255
+consistency of parts of words,dimension 1,closing consonants,-0.050556379092583634
+consistency of parts of words,dimension 1,opening consonants and vowel,-0.1476820680846662
+consistency of parts of words,dimension 1,rime,-0.10676485436122314
+consistency of parts of words,dimension 1,whole word,-0.10559681324223241
+consistency of parts of words,dimension 2,opening consonants,0.04172589817042907
+consistency of parts of words,dimension 2,vowel,0.09282374131238029
+consistency of parts of words,dimension 2,closing consonants,-0.02689815494393376
+consistency of parts of words,dimension 2,opening consonants and vowel,0.028497107928125105
+consistency of parts of words,dimension 2,rime,-0.04391922356924725
+consistency of parts of words,dimension 2,whole word,0.01692500336978503
+consistency of parts of words,dimension 3,opening consonants,-0.0623595512900286
+consistency of parts of words,dimension 3,vowel,0.051129084619307846
+consistency of parts of words,dimension 3,closing consonants,0.019954150852282502
+consistency of parts of words,dimension 3,opening consonants and vowel,0.036498776538663076
+consistency of parts of words,dimension 3,rime,-0.14897126844933087
+consistency of parts of words,dimension 3,whole word,-0.05682274819140332
+similar words,dimension 1,within families,0.5081742671568495
+similar words,dimension 1,ten most similar words,0.47575700807703125
+similar words,dimension 2,within families,0.45320035939301506
+similar words,dimension 2,ten most similar words,0.37504564879821195
+similar words,dimension 3,within families,0.4473934030711824
+similar words,dimension 3,ten most similar words,0.40358374847625267
+similar words,dimension 1,families exchanged at random,0.01527122467033772
+contrasts of the design,background_words,flexible,0.30032486805583514
+contrasts of the design,background_words,ranks,0.34262734544711143
+contrasts of the design,encoder_layers,flexible,0.1846855768119648
+contrasts of the design,encoder_layers,ranks,0.18724044116834399
+contrasts of the design,decoder_layers,flexible,0.17546627562577993
+contrasts of the design,decoder_layers,ranks,0.1774508178245363
+contrasts of the design,background_words x encoder_layers,flexible,0.047113124118134064
+contrasts of the design,background_words x decoder_layers,flexible,0.06757460215169542
+contrasts of the design,encoder_layers x decoder_layers,flexible,0.12094929908361907
+contrasts of the design,background_words x encoder_layers x decoder_layers,flexible,0.04352755427482452
+contrasts of the design,all,share of the interaction explained,0.24093664333729173
+contrasts of the design,all,share of its systematic part,0.2532930778741289
+two parts of the acquisition point,all,mean later misreading,1.380504437747806
+two parts of the acquisition point,all,"r between the parts, all records",0.1779250264319134
+two parts of the acquisition point,background_words,"first correct reading, reliability",0.9447722788545544
+two parts of the acquisition point,background_words,"first correct reading, flexible",0.4792288913724969
+two parts of the acquisition point,encoder_layers,"first correct reading, reliability",0.957888011895125
+two parts of the acquisition point,encoder_layers,"first correct reading, flexible",0.2231171668601578
+two parts of the acquisition point,decoder_layers,"first correct reading, reliability",0.9094611323502243
+two parts of the acquisition point,decoder_layers,"first correct reading, flexible",0.2152317023846278
+two parts of the acquisition point,background_words,"later misreading, reliability",0.9609556694771596
+two parts of the acquisition point,background_words,"later misreading, flexible",0.09834598551118445
+two parts of the acquisition point,encoder_layers,"later misreading, reliability",0.9646226665172817
+two parts of the acquisition point,encoder_layers,"later misreading, flexible",0.33270439940981017
+two parts of the acquisition point,decoder_layers,"later misreading, reliability",0.9118021471194484
+two parts of the acquisition point,decoder_layers,"later misreading, flexible",0.18970156793687293
+two parts of the acquisition point,background_words,r between the parts,0.0579077685055127
+two parts of the acquisition point,encoder_layers,r between the parts,-0.3064587619250253
+two parts of the acquisition point,decoder_layers,r between the parts,-0.33657147046456876

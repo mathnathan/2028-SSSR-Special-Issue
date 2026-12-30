@@ -1,0 +1,6 @@
+definition,missing_values,runs_with_a_missing_value,acquisition_point_reliability,acquisition_point_reliability_one_run,relative_acquisition_point_reliability,relative_acquisition_point_reliability_one_run,shift_from_one_late_misreading
+Amount of training during which it was misread,0,0,0.9729510968644571,0.42836779023507193,0.951216848717131,0.2888770972542208,0.0078125
+First correct reading,0,0,0.9326763788913219,0.2239743758994101,0.8824057717284315,0.1351946387647425,0.0
+Mean of the first three correct readings,0,0,0.9482222307227411,0.27616338973240423,0.9056962430710647,0.1667249872970675,0.0
+Start of the first three correct readings in a row,1,1,0.9328280220891072,0.22439485347256866,0.8728470309416078,0.12511802112287154,0.0
+First occasion after the last misreading,190,116,0.8334544062266804,0.09441415052404448,0.8170030066220779,0.08509686821850296,7.5078125
