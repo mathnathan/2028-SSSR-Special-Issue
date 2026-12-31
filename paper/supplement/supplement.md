@@ -4,7 +4,7 @@ This document accompanies the article in seven supplements, given in the order i
 
 ## S1.1 The Architecture
 
-Every learner is a BRIDGE model (Author, 2026) trained on a single pathway, from print to sound (Figure S1). A printed word enters the orthographic encoder one letter at a time, with marks for the language and for the beginning and end of the word. The encoder relates the letters to one another through layers of the kind introduced by Vaswani et al. (2017), in which the representation of each letter is adjusted by the letters around it. Encoder depth refers to the number of such layers through which the printed word passes. The mixing layer then condenses the encoded letters into an embedding of four vectors, whatever the length of the word, so that everything the learner knows about a printed word must pass through this small embedding on its way to a pronunciation. The phonological decoder reads the word only through the embedding and produces the pronunciation one phoneme at a time, given the phonemes that precede it. Decoder depth refers to the number of layers through which the embedding is transformed into a phonological output.
+Every learner is a BRIDGE model (Authors, 2026) trained on a single pathway, from print to sound (Figure S1). A printed word enters the orthographic encoder one letter at a time, with marks for the language and for the beginning and end of the word. The encoder relates the letters to one another through layers of the kind introduced by Vaswani et al. (2017), in which the representation of each letter is adjusted by the letters around it. Encoder depth refers to the number of such layers through which the printed word passes. The mixing layer then condenses the encoded letters into an embedding of four vectors, whatever the length of the word, so that everything the learner knows about a printed word must pass through this small embedding on its way to a pronunciation. The phonological decoder reads the word only through the embedding and produces the pronunciation one phoneme at a time, given the phonemes that precede it. Decoder depth refers to the number of layers through which the embedding is transformed into a phonological output.
 
 ![](figureS1_architecture.png){width="6.3in"}
 
@@ -302,7 +302,7 @@ The article proposes that the word scores could be used to predict which words s
 
 ## S7.1 Status of These Analyses
 
-The analyses in this supplement were not planned. They were prompted by the modest size of the confirmatory correlation, which raised the question of whether other characteristics of words would do better. They differ from the other analyses in one practical respect as well. The numbers reported in the article and in Supplements S1 to S6 are read from tables written by the study's analysis code, whereas those in this supplement come from separate scripts, which are provided in the study's repository. Their results should be read as suggestions for further research.
+The analyses in this supplement were not planned. They were prompted by the modest size of the confirmatory correlation, which raised the question of whether other characteristics of words would do better. They differ from the other analyses in one practical respect as well. Apart from the selection of the words (Supplement S1), the numbers reported in the article and in Supplements S1 to S6 can be computed from the training records in the study's repository, whereas those in this supplement also require published word norms, which must be obtained from their owners. The code for both is provided in the repository. Their results should be read as suggestions for further research.
 
 Unless otherwise noted, results are for the relative acquisition point. As Table S13 shows, the word scores on that measure are unrelated to overall word difficulty, so that a characteristic cannot appear to explain a dimension merely because it explains which words are difficult.
 
@@ -320,7 +320,7 @@ Two controls were set beforehand. The same characteristics and methods had to ex
 
 ## S7.4 What the Characteristics Explain
 
-Table S19 gives the result. With the flexible method the 172 characteristics explained .82 of the variance in overall word difficulty but only .30, .17, and .19 of the variance in the three dimensions. The reliability of the word scores does not account for the difference, because the scores of all three dimensions agreed at .90 or higher between halves of the training runs.
+Table S19 gives the result. With the flexible method the 172 characteristics explained .82 of the variance in overall word difficulty but only .30, .16, and .19 of the variance in the three dimensions. The reliability of the word scores does not account for the difference, because the scores of all three dimensions agreed at .90 or higher between halves of the training runs.
 
 @@ variance_explained | Table S19 | Proportion of Variance Explained by the 172 Word Characteristics in Words Not Used for Fitting | Linear: ridge regression. Flexible: gradient-boosted regression trees. Each morphological family was predicted by a model fitted to other families.
 
@@ -340,7 +340,7 @@ First, words of the same morphological family had similar scores. The intraclass
 
 ## S7.7 Could the Analysis Conceal an Explanation?
 
-A characteristic might also seem to explain little because the analysis had divided its effect among several dimensions. To examine this possibility, we predicted all seven contrasts of the design (Table S15) from the 172 characteristics with the flexible method and added the variance explained. This total does not depend on how the dimensions are rotated. It amounted to .24 of the interaction sum of squares, or about a quarter of its systematic part, which is the figure given in the article. Nor did a few extreme words determine the result. When the word effects were replaced with their ranks, the variance explained in the contrasts for the three design factors was .34, .19, and .18, compared with .30, .19, and .18 before.
+A characteristic might also seem to explain little because the analysis had divided its effect among several dimensions. To examine this possibility, we predicted all seven contrasts of the design (Table S15) from the 172 characteristics with the flexible method and added the variance explained. This total does not depend on how the dimensions are rotated. It amounted to .24 of the interaction sum of squares, or about a quarter of its systematic part, which is the figure given in the article. Nor did a few extreme words determine the result. When the word effects were replaced with their ranks, the variance explained in the contrasts for the three design factors was .34, .19, and .18, compared with .30, .18, and .18 before.
 
 ## S7.8 Two Parts of the Acquisition Point
 
@@ -350,13 +350,13 @@ Both parts showed a reliable learner-by-word interaction (reliabilities of .91 o
 
 ## S7.9 Limits of These Analyses
 
-Three limits should be kept in mind. All of them used a single set of random numbers and no more than three divisions of the families into parts. The flexible method decided when to stop adding trees by consulting a random tenth of the words to which it was being fitted, which may have included relatives of the others; the words on which it was evaluated never did. And ratings by people were missing for many words, which may understate what those characteristics could explain.
+Three limits should be kept in mind. All of them used a single set of random numbers and no more than three divisions of the families into parts. The flexible method decided when to stop adding trees by consulting a random 15% of the words to which it was being fitted, which may have included relatives of the others; the words on which it was evaluated never did. And ratings by people were missing for many words, which may understate what those characteristics could explain.
 
 # References
 
 Atkinson, K., & Titze, B. (2020). *VarCon: Variant conversion info* (Version 2020.12.07) [Data set]. https://wordlist.aspell.net/varcon-readme/
 
-Author. (2026). *BRIDGE* [Computer software]. Details withheld for review.
+Authors. (2026). *BRIDGE* (Version 32b66a4) [Computer software]. Anonymous GitHub. https://anonymous.4open.science/r/BRIDGE-SSR-2028/
 
 Balota, D. A., Yap, M. J., Hutchison, K. A., Cortese, M. J., Kessler, B., Loftis, B., Neely, J. H., Nelson, D. L., Simpson, G. B., & Treiman, R. (2007). The English Lexicon Project. *Behavior Research Methods, 39*(3), 445–459. https://doi.org/10.3758/BF03193014
 
